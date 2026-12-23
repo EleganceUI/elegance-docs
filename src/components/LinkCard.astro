@@ -1,0 +1,85 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description: string;
+  href?: string;
+  badge?: string;
+}
+
+const { title, description, href, badge } = Astro.props;
+const resolvedHref = href
+  ? href.startsWith('http')
+    ? href
+    : withBase(href)
+  : undefined;
+---
+
+{resolvedHref ? (
+  <a class="doc-link-card" href={resolvedHref}>
+    <div class="doc-link-card-head">
+      <span class="doc-link-card-title">{title}</span>
+      {badge && <span class="doc-link-card-badge">{badge}</span>}
+    </div>
+    <p class="doc-link-card-desc">{description}</p>
+  </a>
+) : (
+  <div class="doc-link-card static">
+    <div class="doc-link-card-head">
+      <span class="doc-link-card-title">{title}</span>
+      {badge && <span class="doc-link-card-badge">{badge}</span>}
+    </div>
+    <p class="doc-link-card-desc">{description}</p>
+  </div>
+)}
+
+<style>
+  .doc-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.3rem 1.4rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background: var(--bg-surface);
+    text-decoration: none !important;
+    transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+  }
+
+  a.doc-link-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .doc-link-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .doc-link-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .doc-link-card-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.14rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-indigo);
+    border: 1px solid var(--accent-border);
+  }
+
+  .doc-link-card-desc {
+    margin: 0 !important;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+</style>

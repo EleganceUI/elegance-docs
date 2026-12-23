@@ -1,0 +1,51 @@
+---
+title: Inspector & Performance
+description: Debug layout trees in real time with the F12 Inspector, visualize damage regions, and profile frame pacing with the F7 overlay and Puffin.
+---
+
+import Callout from '../../../components/Callout.astro';
+
+Elegance ships first-class diagnostic tools built directly into `elg-app` (enabled by default on desktop via the `inspector` feature).
+
+## Live View Inspector (`F12`)
+
+Press **`F12`** in any running Elegance app to open the live Inspector window. It receives real-time updates directly from your app without polling overhead:
+
+- **Live Element Tree:** Browse the mounted element hierarchy with instant search/filtering.
+- **Element Picker (Crosshair):** Hover and click any element in your main window to jump straight to it in the tree and highlight its bounds.
+- **Layout & Box Model Panel:** Inspect target vs. drawn bounds, padding, margins, alignment, and constraints visually.
+- **Damage Flash Overlay:** Toggle damage tracking in the Inspector settings to flash fading highlight boxes over the exact screen rectangles redrawn on each frame—making unnecessary redraws effortless to spot.
+- **Embedded Performance Tab:** View live F7 frame pacing charts and scene counts right inside the Inspector.
+
+## Performance Overlay (`F7` / `Ctrl+F12`)
+
+Press **`F7`** to toggle the real-time performance HUD:
+
+- **Frame Intervals Chart:** Live bar graph against your monitor's refresh budget (e.g., `16.6 ms` at 60 Hz or `8.3 ms` at 120 Hz).
+- **Active Frame Pacing:** Tracks active-frame average, median, worst, 1% / 0.1% lows, and jitter—ignoring idle sleep gaps so sparse event-driven apps report accurate rendering speed.
+- **Stage Breakdown:** Separate timings for **UI build**, **submit**, **GPU draw**, **present**, and **event-to-show** latency.
+- **Scene Cost:** Live counts of mounted views, display commands, glyphs, vector paths, and offscreen render passes, plus process CPU & RAM usage.
+
+## Deep CPU Profiling with Puffin
+
+For flame-graph level profiling across layout, shaping, and display-list building, compile with the `puffin` feature and enable the profiler environment variable:
+
+```bash
+cargo run -p eleganceui-examples --example core-elements --release --features puffin
+# In your environment:
+ELG_PROFILE=puffin
+```
+
+Then connect with `puffin_viewer` to inspect per-frame zones in real time.
+
+## Hot Patching with `dx`
+
+Iterate on view code without restarting your app using the `hotreload` feature (`subsecond`):
+
+```bash
+dx serve --hot-patch --package eleganceui-examples --example hotpatch --features hotreload
+```
+
+<Callout type="tip" title="Disabling dev overlays in production">
+  To omit the Inspector and F7 overlay completely from a shipping binary, disable default features (`default-features = false`) and opt into only the features your app needs, or toggle them via `App` configuration.
+</Callout>

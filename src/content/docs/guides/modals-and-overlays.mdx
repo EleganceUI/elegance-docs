@@ -1,0 +1,90 @@
+---
+title: Modals & Overlays
+description: Present anchored popovers, tooltips, modal sheets, confirmation alerts, and context menus across desktop and web.
+---
+
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
+
+Elegance provides declarative modifiers for floating and modal UI. On desktop platforms with compositor support, popovers, tooltips, and menus open as lightweight native popup windows that can extend beyond the parent window's bounds; on the web (and non-composited environments) they fall back seamlessly to the window's floating layer.
+
+## Live Demo: Interactive Popovers
+
+<LiveDemo
+  example="popover"
+  title="Interactive Popovers"
+  height={360}
+  autoload={false}
+  caption="Click 'Edit…' or the info icon to open anchored popovers. Click outside or press Esc to dismiss."
+/>
+
+## Popovers (`.popover`)
+
+Attach `.popover(is_open, content)` to any anchor view. The content closure builds fresh UI inside a dedicated popup scope each time it opens, and clicking outside or pressing `Esc` sets the binding back to `false`:
+
+```rust
+let editing = State::new(false);
+
+elg! {
+    Button("Edit…", move || editing.set(true))
+        .popover(
+            editing,
+            move || elg! { Editor(name: name, editing: editing) },
+            edge: .trailing,
+        )
+}
+```
+
+## Modal Sheets (`.sheet`)
+
+Present centered dialog sheets over a dimmed scrim with `.sheet(is_open, content)`. Pressing `Esc` or clicking the backdrop dismisses the sheet unless configured otherwise:
+
+```rust
+let show_sheet = State::new(false);
+
+elg! {
+    Button("Create Project", move || show_sheet.set(true))
+        .sheet(show_sheet, move || elg! {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("New Project").font(.title3)
+                TextField("Project name", name)
+                HStack {
+                    Spacer()
+                    Button("Cancel", move || show_sheet.set(false))
+                        .button_style(PlainButtonStyle)
+                    Button("Create", move || { create(); show_sheet.set(false); })
+                }
+            }
+            .padding(24)
+            .frame(width: 360)
+        })
+}
+```
+
+## Confirmation Alerts (`.alert`)
+
+Use `.alert(is_open, title, message, actions)` for structured confirmations with primary, cancel, and destructive roles:
+
+```rust
+elg! {
+    Button("Delete Item", move || confirm.set(true))
+        .alert(
+            confirm,
+            "Delete item?",
+            "This action cannot be undone.",
+            [
+                AlertAction::cancel("Cancel"),
+                AlertAction::destructive("Delete", move || remove_item()),
+            ],
+        )
+}
+```
+
+## Tooltips & Context Menus
+
+- **`.tooltip("Helpful description")`** shows a hover tooltip near the pointer after a brief delay.
+- **`.context_menu(|| ...)`** opens a right-click menu anchored at the pointer position.
+
+<Callout type="info" title="Keyboard focus & modal behavior">
+  Popup windows never steal OS window activation from your main window. Elegance routes keyboard input directly to the deepest active popup or modal and closes modal overlays automatically when clicking outside.
+</Callout>

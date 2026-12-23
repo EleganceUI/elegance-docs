@@ -1,0 +1,140 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import '../styles/docs.css';
+import { DOC_NAV, getPrevNext } from '../data/nav';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  headings: MarkdownHeading[];
+}
+
+const { title, description, slug, headings } = Astro.props;
+const { prev, next, section } = getPrevNext(slug);
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title={title} description={description} activeNav="docs" hasSidebar={true}>
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation sections">
+      {DOC_NAV.map((group) => (
+        <div class="sidebar-group">
+          <h2 class="sidebar-group-title">
+            <span class="sidebar-group-dot" style={`background: ${group.accent};`} />
+            {group.title}
+          </h2>
+          <ul class="sidebar-list">
+            {group.items.map((item) => {
+              const active = item.slug === slug;
+              return (
+                <li>
+                  <a
+                    class={`sidebar-link ${active ? 'active' : ''}`}
+                    href={withBase(`docs/${item.slug}/`)}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <span>{item.title}</span>
+                    {item.badge && <span class="sidebar-pill">{item.badge}</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb">{section}</div>
+      <header class="docs-header">
+        <h1 class="docs-title">{title}</h1>
+        <p class="docs-lead">{description}</p>
+      </header>
+
+      <article class="prose">
+        <slot />
+      </article>
+
+      {(prev || next) && (
+        <nav class="docs-pager" aria-label="Page pagination">
+          {prev && (
+            <a class="pager-card prev" href={withBase(`docs/${prev.slug}/`)}>
+              <span class="pager-dir">← Previous</span>
+              <span class="pager-title">{prev.title}</span>
+            </a>
+          )}
+          {next && (
+            <a class="pager-card next" href={withBase(`docs/${next.slug}/`)}>
+              <span class="pager-dir">Next →</span>
+              <span class="pager-title">{next.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      {tocItems.length > 0 && (
+        <>
+          <h2 class="toc-title">On this page</h2>
+          <ul class="toc-list">
+            {tocItems.map((h) => (
+              <li class={`toc-item depth-${h.depth}`}>
+                <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </aside>
+  </div>
+
+  <script>
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById('docs-sidebar');
+    document.querySelectorAll('[data-toggle-sidebar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sidebar?.classList.toggle('open');
+      });
+    });
+
+    // Active heading tracking in right TOC
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    if (tocLinks.length > 0) {
+      const headingEls = tocLinks
+        .map((a) => document.getElementById(a.dataset.tocLink || ''))
+        .filter((el): el is HTMLElement => el !== null);
+
+      const setActive = (id: string) => {
+        tocLinks.forEach((a) => a.classList.toggle('active', a.dataset.tocLink === id));
+      };
+
+      const updateActiveHeading = () => {
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom && headingEls.length > 0) {
+          setActive(headingEls[headingEls.length - 1].id);
+          return;
+        }
+        const offset = 120;
+        let current = headingEls[0]?.id;
+        for (const el of headingEls) {
+          if (el.getBoundingClientRect().top <= offset) {
+            current = el.id;
+          } else {
+            break;
+          }
+        }
+        if (current) setActive(current);
+      };
+
+      window.addEventListener('scroll', updateActiveHeading, { passive: true });
+      updateActiveHeading();
+    }
+  </script>
+</BaseLayout>

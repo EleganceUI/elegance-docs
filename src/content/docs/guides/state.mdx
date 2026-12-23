@@ -1,390 +1,104 @@
 ---
-title: State and data flow
-description: "Keep data in state, edit it through bindings, derive values from it, and react to changes."
+title: State & Reactivity
+description: Manage reactive data cleanly with Copy State handles, two-way Bindings, derived Computed values, effects, and scopes.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-import Example from '../../../components/Example.astro';
-import Lang from '../../../components/Lang.astro';
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
 
-When something in your app changes, like a counter going up or a to-do being checked off, the
-screen has to follow. In Elegance you don't update views yourself. You keep the data in *state*,
-and the views that show it update on their own.
+Elegance's reactive engine (`elg-reactive`) tracks dependencies at the granularity of individual reads. You never call `setState` on a whole component tree or manually clone `Arc<Mutex<...>>` into every button callback.
 
-This page covers the pieces: `State` for values that change, `Binding` for editing a value that
-lives somewhere else, `Computed` for values worked out from others, and `effect` for reacting to
-changes outside the UI.
+## Live Demo: Reactive Todos
 
-<Example name="counter" />
+<LiveDemo
+  example="todos"
+  title="Reactive Todos"
+  height={440}
+  autoload={false}
+  caption="Add items, check them off via two-way Binding, and watch the derived counter and empty-state popover update automatically."
+/>
 
-## State
+## `State<T>`
 
-A state holds a value that can change. It's a small handle: copies of it refer to the same value,
-so you can hand it to as many closures as you need.
-
-```cpp
-const State<int> count(0);
-const State<std::string> name;                    // starts as std::string{}
-const State<std::vector<Todo>> todos(std::vector<Todo>{});
-
-count();          // read it (and subscribe, see below)
-count.peek();     // read it without subscribing
-count = 5;        // write it
-count += 1;       // and -=
-todos.update([](std::vector<Todo>& list) { list.push_back({}); }); // change it in place
-```
+Create reactive state inside a component with `State::new(initial)`:
 
 ```rust
-# #[derive(Clone, Default, PartialEq)] struct Todo { title: String }
 let mut count = State::new(0);
-let name = State::new(String::new());
 let todos = State::new(Vec::<Todo>::new());
-
-count.get();                      // read it (and subscribe, see below); also read() and with(|v| ..)
-count.peek();                     // read it without subscribing
-count.set(5);                     // write it
-count += 1;                       // and -=
-todos.write().push(Todo::default()); // change it in place; notifies when the guard drops
-todos.update(|list| list.clear()); // the same, as a closure
+let enabled = State::new(false);
 ```
 
-Writing the value a state already has does nothing. Changing it in place always counts as a
-change, since Elegance can't tell what you did to it.
+Because `State<T>` is **`Copy`**, closures can capture it freely with `move ||`:
 
-<Lang only="cpp">
+| Operation | Example |
+| --- | --- |
+| Read a `Clone` value (tracked) | `let n = count.get();` |
+| Borrow without cloning (tracked) | `let len = todos.read().len();` |
+| Read without subscribing | `let n = count.peek();` |
+| Replace value | `count.set(42);` |
+| Mutate in place | `todos.write().push(item);` |
+| Arithmetic / bool helpers | `count += 1;`, `enabled.toggle();` |
 
-Reading a state gives you a reference to its value, not a copy. The reference stays valid until
-the next write to the state, or until its last handle is gone, so copy anything that has to
-outlive a write. For example, `for (auto& todo : todos()) todos.update(...)` goes on reading the
-old value after the first update has freed it.
+## Derived Values: `State::map` and `Computed<T>`
 
-</Lang>
-
-<Aside type="caution">
-State belongs to the UI thread.
-<Lang only="cpp" inline>Writing it from another thread throws `elg::UsageError`, and so does reading it, in debug builds.</Lang>
-<Lang only="rust" inline>Its handles aren't `Send`, so the compiler won't let another thread have one.</Lang>
-To finish work done on another thread, hand the result back with `post_to_ui_thread`, as in
-[Networking](../networking/).
-</Aside>
-
-## How views follow state
-
-When Elegance runs a closure you gave it and the closure reads a state, Elegance remembers. When
-that state changes, the closure runs again, and only the thing it controls updates: one text, one
-color, one frame.
-
-These closures follow state:
-
-- Closures passed as a view's arguments: the content of a `Text`, `.opacity(...)`,
-  `.foreground_style(...)`, `.disabled(...)`, an `If` condition, and so on.
-- Computed values and effects (below).
-- The list a `ForEach` shows.
-
-```cpp
-Text([=] { return std::format("{} of {}", done(), total()); })
-```
+Derive memoized values that recalculate automatically when their inputs change:
 
 ```rust
-# let (done, total) = (State::new(1), State::new(3));
-Text(move || format!("{} of {}", done.get(), total.get()))
-Text("{done} of {total}") // the same, as interpolated text
-```
+let remaining = todos.map(|list| list.iter().filter(|t| !t.done).count());
+let is_empty = draft.map(String::is_empty);
 
-Changes are applied right after the event that made them, before the next frame. So a closure that
-reads three states runs once, even if one click changed all three. Changes made by two events in
-the same frame are applied after each of them, so the closure can run twice.
-
-Everything else runs only once: your view functions, a component's body, a style's body. Reading
-a state there gets its current value and nothing more:
-
-```cpp
-Text(std::format("{}", count()));                  // shows the count at the time; never updates
-Text([=] { return std::format("{}", count()); });  // follows the count
-```
-
-```rust
-# let count = State::new(0);
-Text(count.get().to_string())          // shows the count at the time; never updates
-Text(move || count.get().to_string())  // follows the count
-```
-
-You can also pass a state itself wherever a value is expected, and the view follows it:
-
-```cpp
-const State<std::string> name("Ada");
-const State<float> fade(1.f);
-
-Text(name).opacity(fade);
-```
-
-```rust
-let name = State::new("Ada".to_string());
-let fade = State::new(1.0_f32);
-
-elg! { Text(name).opacity(fade) }
-```
-
-## Binding
-
-A binding reads and writes a value that lives somewhere else. Controls that change a value, such
-as text fields, toggles, and sliders, take one, and so do your own components when they need to
-change their parent's state:
-
-```cpp
-View VolumeControl(Binding<float> volume) {
-    return HStack(Image("speaker-high"), Slider(volume));
+elg! {
+    Button("Add", add).disabled(is_empty)
+    Text("{remaining} left")
 }
-
-const State<float> volume(0.5f);
-VolumeControl(volume); // a State turns into a Binding
 ```
+
+For derivations that read multiple sources, use `Computed::new`:
 
 ```rust
-#[component]
-fn VolumeControl(volume: Binding<f32>) -> impl IntoView {
-    elg! {
-        HStack {
-            Image("speaker-high")
-            Slider(volume)
-        }
-    }
-}
-
-let volume = State::new(0.5_f32);
-elg! { VolumeControl(volume: volume.binding()) }
+let total = Computed::new(move || subtotal.get() + tax.get());
 ```
 
-You can make a binding from a pair of functions, to edit part of a value or to convert between
-units:
+## Two-Way `Binding<T>`
 
-```cpp
-const Binding<bool> done(
-    [=] { return todos()[index].done; },
-    [=](bool value) { todos.update([&](auto& list) { list[index].done = value; }); });
-
-const Binding<float> percent([=] { return volume() * 100; }, [=](float p) { volume = p / 100; });
-```
+Controls like `TextField`, `Toggle`, `Checkbox`, `Slider`, and `ColorPicker` accept anything convertible into a `Binding<T>`. A `State<T>` converts automatically, and you can build a custom `Binding::new(get, set)` to project into a single field of a collection:
 
 ```rust
-# #[derive(Clone, PartialEq)] struct Todo { done: bool }
-# let todos = State::new(vec![Todo { done: false }]);
-# let index = 0;
-# let volume = State::new(0.5_f32);
 let done = Binding::new(
-    move || todos.read()[index].done,
-    move |value| todos.write()[index].done = value,
+    move || todos.read().iter().any(|t| t.id == id && t.done),
+    move |value| {
+        if let Some(todo) = todos.write().iter_mut().find(|t| t.id == id) {
+            todo.done = value;
+        }
+    },
 );
 
-let percent = Binding::new(move || volume.get() * 100.0, move |p| volume.set(p / 100.0));
+elg! { Checkbox(title, done) }
 ```
 
-A *constant* binding shows a fixed value and ignores changes, which is useful in previews:
-<Lang only="cpp" inline>`Toggle("Always on", constant(true))`</Lang><Lang only="rust" inline>`Toggle("Always on", constant(true))`</Lang>.
-Elegance never makes one for you, so if you pass a plain value to a control that edits it, you get
-a compile error instead of a control that silently ignores the user.
+## Side Effects & Scopes
 
-## Read-only or two-way
-
-Every argument in Elegance follows one rule, and your own components should too:
-
-- If a view only **reads** an argument, it takes anything that produces a value: a plain value, a
-  state, a binding, a computed value, or a closure. In C++ that's a `Prop<T>`, and in Rust an
-  `impl IntoProp<T>` (or a `Prop<T>` prop on a component).
-- If a view **changes** an argument, it takes a binding: a text field's text, a toggle's value,
-  whether a popover is open.
-
-```cpp
-View SidebarItem(std::string title, Prop<bool> selected);
-
-SidebarItem("Inbox", true);
-SidebarItem("Inbox", [=] { return page() == Page::inbox; });
-```
+Run side effects in response to state changes using `effect(move || ...)`:
 
 ```rust
-#[component]
-fn SidebarItem(title: String, selected: Prop<bool>) -> impl IntoView {
-    // ...
-#   elg! { Text(title) }
-}
-
-# #[derive(Clone, Copy, PartialEq)] enum Page { Inbox }
-# let page = State::new(Page::Inbox);
-elg! {
-    VStack {
-        SidebarItem(title: "Inbox", selected: true)
-        SidebarItem(title: "Inbox", selected: move || page.get() == Page::Inbox)
-    }
-}
-```
-
-The shape of a layout, like a stack's spacing or a scroll view's direction, is a plain value.
-
-## Computed
-
-A computed value is worked out from state, and kept up to date. It's only recalculated when
-something reads it and something it depends on has changed since. If it comes out the same as
-before, nothing that reads it runs again.
-
-```cpp
-const auto visible = computed([=] {
-    return todos() | std::views::filter([&](const Todo& t) { return show_done() || !t.done; })
-                   | std::ranges::to<std::vector>();
-});
-const auto remaining = computed([=] { return std::ranges::count(todos(), false, &Todo::done); });
-
-Text([=] { return std::format("{} left", remaining()); });
-```
-
-```rust
-# #[derive(Clone, PartialEq)] struct Todo { done: bool }
-# let todos = State::new(Vec::<Todo>::new());
-# let show_done = State::new(true);
-let visible = computed(move || {
-    todos.read().iter().filter(|t| show_done.get() || !t.done).cloned().collect::<Vec<_>>()
-});
-let remaining = todos.map(|list| list.iter().filter(|t| !t.done).count());
-
-elg! { Text("{remaining} left") }
-```
-
-<Lang only="rust">`state.map(f)` is a shorthand for a computed value that depends on one state.</Lang>
-
-<Lang only="cpp">
-
-If the function throws, the computed value keeps that exception. Every read throws it again,
-without running the function, until one of the states it read before throwing changes. The next
-read then runs the function again. If it succeeds, that counts as a change, even when the new
-value equals the last good one.
-
-</Lang>
-
-## Effects
-
-An effect runs a function right away, and again whenever a state it read changes. Use one to keep
-something outside the interface in step with your state: a settings file, the window title, a
-request.
-
-```cpp
-effect([=] { save_settings(theme(), font_size()); });
-```
-
-```rust
-# fn save_settings(theme: String, size: f32) {}
-# let (theme, font_size) = (State::new(String::new()), State::new(13.0_f32));
-effect(move || save_settings(theme.get(), font_size.get()));
-```
-
-Make effects while building views. They stop when those views are removed, so they never outlive
-the part of the interface that made them. Later runs of an effect belong to the same view, so an
-effect or a timer that a run starts also ends with that view.
-
-<Lang only="cpp">
-
-Functions that Elegance will call later have to be there: an empty `std::function` or a null
-pointer passed to `Binding`, `computed`, `effect`, or a closure argument throws `UsageError` right
-away, rather than failing when it's called.
-
-</Lang>
-
-
-## Several changes at once, and reads that don't subscribe
-
-Changes made while handling an event are already grouped. Outside of one, such as in a callback
-from another library, `batch` groups them, so views update once:
-
-```cpp
-batch([&] {
-    first_name = "Ada";
-    last_name = "Lovelace";
+effect(move || {
+    let query = search.get();
+    // Runs initially and whenever `search` changes.
 });
 ```
 
+<Callout type="warning" title="Scope lifetime rule">
+  `State::new`, `Computed::new`, and `effect` must be created inside a reactive scope (such as a component body, `ForEach` row, or popup builder) so Elegance knows when to dispose them. When passing values into event closures, capture existing handles rather than calling `effect(...)` inside a click callback.
+</Callout>
+
+## Reading Without Subscribing
+
+If an effect needs to read a state value without re-running whenever that value changes, wrap the read in `untrack` or call `.peek()`:
+
 ```rust
-# let (first_name, last_name) = (State::new(String::new()), State::new(String::new()));
-batch(|| {
-    first_name.set("Ada".into());
-    last_name.set("Lovelace".into());
+effect(move || {
+    let trigger = selected_id.get(); // tracked
+    let label = untrack(|| current_label.get()); // not tracked
+    log_selection(trigger, &label);
 });
 ```
-
-When the outermost `batch` ends, the effects it scheduled run right away. Effects can't run during
-an event handler, an effect, a computed value, or layout, so a batch inside one of those leaves
-its effects to run when that's over. <Lang only="cpp" inline>If the function given to `batch`
-throws, the effects stay scheduled, and the exception goes on to your code.</Lang>
-
-`untrack` reads state inside a reactive closure without subscribing to it, so that state changing
-doesn't make the closure run again:
-
-```cpp
-Text([=] { return std::format("{} (as of {})", value(), untrack([&] { return updated_at(); })); });
-```
-
-```rust
-# let (value, updated_at) = (State::new(1), State::new(String::new()));
-Text(move || format!("{} (as of {})", value.get(), untrack(|| updated_at.get())))
-```
-
-## Timers
-
-`after` runs a function once after a delay, in seconds. `every` runs one repeatedly, the first
-time one interval from now. Both run on the UI thread, and changes they make to state apply the
-same way as a click's:
-
-```cpp
-const State<bool> loading(true);
-const Timer hide = after(3, [=] { loading = false; });
-hide.cancel(); // it won't run
-
-Clock().on_appear([=] { every(1, [=] { seconds += 1; }); }); // stops with the view
-```
-
-```rust
-# let (loading, mut seconds) = (State::new(true), State::new(0));
-let hide = after(3.0, move || loading.set(false));
-hide.cancel(); // it won't run
-
-Text("{seconds}").on_appear(move || { every(1.0, move || seconds += 1); }) // stops with the view
-```
-
-A timer started while views are being built, or in `on_appear`, belongs to that view, and stops
-when the view goes away. A timer started anywhere else, such as in a click handler, runs until it
-has fired (`after`) or until you cancel it (`every`). Dropping the `Timer` doesn't stop it; call
-`cancel()`, and use `active()` to check whether it's still going. If the app falls behind, `every`
-skips the runs it missed instead of making them up.
-
-A delay of 0 means as soon as the current event has been handled, and a negative one counts as 0.
-`every`'s interval is at least a millisecond. An infinite delay gives a timer that stays active
-but never fires. <Lang only="cpp" inline>A NaN delay throws `UsageError`, and starts nothing. An empty function gives a timer that's never active.</Lang><Lang only="rust" inline>A NaN delay panics, and starts nothing.</Lang>
-
-## Where to keep state
-
-- **In the view that uses it.** A state you create while building a view lives as long as that
-  view.
-- **In a parent, shared down.** When several views need the same state, create it in a view that
-  contains them all, and pass it (or a binding to it) down.
-- **In a model.** Group related states in a struct and pass that around. It's just a bundle of
-  handles, so it's cheap to copy:
-
-  ```cpp
-  struct Player {
-      State<bool> playing{false};
-      State<double> position{0.0};
-      State<float> volume{1.f};
-  };
-  ```
-
-  ```rust
-  #[derive(Clone, Copy)]
-  struct Player {
-      playing: State<bool>,
-      position: State<f64>,
-      volume: State<f32>,
-  }
-  ```
-
-- **In the environment**, for values that many views far apart need. See
-  [The environment](../environment/).
-
-Views inside an `If` or a `ForEach` are thrown away when they're removed, along with any state
-they created. State that has to survive belongs outside them.

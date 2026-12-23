@@ -1,0 +1,361 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  example: string;
+  title?: string;
+  caption?: string;
+  height?: number;
+  autoload?: boolean;
+  code?: string;
+}
+
+const {
+  example,
+  title = example,
+  caption,
+  height = 380,
+  autoload = false,
+  code,
+} = Astro.props;
+
+const demoSrc = withBase(`demos/${example}/index.html`);
+---
+
+<figure class="live-demo" data-live-demo data-src={demoSrc} data-autoload={autoload ? 'true' : 'false'}>
+  <div class="live-demo-bar">
+    <div class="live-demo-left">
+      <span class="live-demo-dots" aria-hidden="true">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-y"></span>
+        <span class="dot dot-g"></span>
+      </span>
+      <span class="live-demo-title">{title}</span>
+      <span class="live-demo-badge">
+        <span class="live-dot"></span>
+        WebAssembly · GPU
+      </span>
+    </div>
+    <div class="live-demo-actions">
+      <button type="button" class="demo-ctrl-btn" data-demo-reload title="Reload demo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+        <span>Reload</span>
+      </button>
+      <a class="demo-ctrl-btn" href={demoSrc} target="_blank" rel="noopener noreferrer" title="Open standalone">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+        <span>Pop out</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="live-demo-stage" style={`height: ${height}px;`}>
+    {autoload ? (
+      <iframe
+        class="live-demo-frame"
+        src={demoSrc}
+        title={`${title} — live Elegance WebAssembly demo`}
+        loading="lazy"
+      />
+    ) : (
+      <div class="live-demo-placeholder" data-demo-placeholder>
+        <div class="placeholder-glow" aria-hidden="true"></div>
+        <button type="button" class="demo-launch-btn" data-demo-launch>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4" />
+          </svg>
+          <span>Launch Interactive Demo</span>
+        </button>
+        <p class="placeholder-hint">
+          Runs compiled Rust + wgpu (WebGPU / WebGL2) live in your browser
+        </p>
+      </div>
+    )}
+  </div>
+
+  {code && (
+    <details class="live-demo-source">
+      <summary>
+        <span>View Rust source snippet</span>
+        <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </summary>
+      <pre class="live-demo-code"><code>{code}</code></pre>
+    </details>
+  )}
+
+  {caption && <figcaption class="live-demo-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .live-demo {
+    margin: 2rem 0;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-default);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .live-demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .live-demo-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .live-demo-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .demo-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 550;
+    text-decoration: none !important;
+    transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  }
+
+  .demo-ctrl-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-surface-hover);
+    border-color: var(--border-default);
+  }
+
+  .live-demo-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+  }
+
+  .dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    opacity: 0.85;
+  }
+  .dot-r { background: #fb7185; }
+  .dot-y { background: #fbbf24; }
+  .dot-g { background: #34d399; }
+
+  .live-demo-title {
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .live-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.16rem 0.58rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-indigo);
+    border: 1px solid var(--accent-border);
+    white-space: nowrap;
+  }
+
+  .live-dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--accent-emerald);
+  }
+
+  .live-demo-stage {
+    position: relative;
+    width: 100%;
+    background: var(--bg-code);
+  }
+
+  .live-demo-stage :global(.live-demo-frame) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+
+  .live-demo-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .placeholder-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.2), rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .demo-launch-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.45rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--grad-brand);
+    color: #ffffff;
+    font-size: 0.925rem;
+    font-weight: 650;
+    box-shadow: var(--shadow-glow);
+    transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast);
+  }
+
+  .demo-launch-btn:hover {
+    transform: translateY(-2px) scale(1.015);
+    filter: brightness(1.07);
+  }
+
+  .placeholder-hint {
+    position: relative;
+    z-index: 1;
+    margin: 0 !important;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .live-demo-source {
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-subtle);
+  }
+
+  .live-demo-source summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1.15rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .live-demo-source summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .live-demo-source summary:hover {
+    color: var(--text-primary);
+  }
+
+  .live-demo-source[open] .chev {
+    transform: rotate(180deg);
+  }
+
+  .live-demo-source .chev {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .live-demo-code {
+    margin: 0 !important;
+    padding: 1rem 1.25rem 1.2rem;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-code);
+    font-family: var(--font-mono);
+    font-size: 0.825rem;
+    line-height: 1.65;
+    color: var(--text-primary);
+    overflow-x: auto;
+  }
+
+  .live-demo-code code {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+  }
+
+  .live-demo-caption {
+    padding: 0.75rem 1.15rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+  }
+</style>
+
+<script>
+  function mountIframe(root: HTMLElement, forceReload = false) {
+    const src = root.dataset.src;
+    const stage = root.querySelector('.live-demo-stage');
+    if (!src || !stage) return;
+
+    const existing = stage.querySelector('iframe');
+    if (existing) {
+      if (forceReload) {
+        const sep = src.includes('?') ? '&' : '?';
+        existing.src = `${src}${sep}r=${Date.now()}`;
+      }
+      return;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'live-demo-frame';
+    iframe.style.width = '100%';
+    iframe.style.height = '100%';
+    iframe.style.border = '0';
+    iframe.style.display = 'block';
+    iframe.src = src;
+    iframe.title = `${root.querySelector('.live-demo-title')?.textContent || 'Elegance'} — live demo`;
+    stage.innerHTML = '';
+    stage.appendChild(iframe);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-live-demo]').forEach((root) => {
+    const launchBtn = root.querySelector<HTMLButtonElement>('[data-demo-launch]');
+    const reloadBtn = root.querySelector<HTMLButtonElement>('[data-demo-reload]');
+
+    launchBtn?.addEventListener('click', () => mountIframe(root, false));
+    reloadBtn?.addEventListener('click', () => mountIframe(root, true));
+  });
+</script>

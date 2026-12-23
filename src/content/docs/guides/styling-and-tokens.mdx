@@ -1,0 +1,64 @@
+---
+title: Styling & Design Tokens
+description: Use semantic theme colors, spacing, radii, and blur tokens—and customize styles cleanly through the environment.
+---
+
+import Callout from '../../../components/Callout.astro';
+
+Elegance separates visual identity from layout structure using **design tokens** propagated down the view tree through `EnvironmentValues`. Controls automatically adapt between dark mode and light mode when you use semantic tokens instead of hard-coded RGB values.
+
+## Semantic Colors (`ThemeColor`)
+
+Use leading-dot shorthands with `.foreground_style(...)`, `.fill(...)`, and `.background_in(...)`:
+
+| Token | Role |
+| --- | --- |
+| `.primary` / `.secondary` | High-contrast body text and muted captions |
+| `.accent` | Interactive highlights, focused controls, active indicators |
+| `.surface` / `.background` | Card surfaces and window canvas |
+| `.outline` | Subtle hairline borders and dividers |
+| `.danger` / `.warning` / `.success` | Semantic status and destructive action colors |
+| `ThemeColor::GlassUltraThin` … `GlassUltraThick` | Adaptive frosted glass tints for backdrop blur |
+
+```rust
+elg! {
+    VStack(alignment: .leading, spacing: 6) {
+        Text("Connected").foreground_style(.success)
+        Text("Latency: 12 ms").font(.caption).foreground_style(.secondary)
+    }
+    .padding(14)
+    .background_in(.surface, RoundedRectangle(12))
+}
+```
+
+## Reading the Environment Dynamically
+
+When a style depends on both reactive state and the current theme, use `Prop::from_environment`:
+
+```rust
+.background(Prop::from_environment(move |env| {
+    ShapeStyle::Color(if hovered.get() {
+        env.color(ThemeColor::Outline).with_opacity(0.35)
+    } else {
+        Color::CLEAR
+    })
+}))
+```
+
+## Colors & Color Spaces
+
+Create custom colors with `Color::hex`, `Color::new`, or opacity helpers:
+
+```rust
+let cobalt = Color::hex(0x3B82F6);
+let translucent = cobalt.with_opacity(0.25);
+let custom = Color::new(0.42, 0.36, 0.96, 1.0);
+```
+
+## Custom View Modifiers
+
+Package recurring visual treatments as reusable helper functions or custom `ViewModifier` implementations so your screens stay clean and consistent across dark and light modes.
+
+<Callout type="info" title="System color scheme sync">
+  Elegance tracks the OS color scheme automatically (`Window::dark_mode` and `Event::DarkModeChanged`) on Windows, macOS, Linux, and the web (`prefers-color-scheme`).
+</Callout>

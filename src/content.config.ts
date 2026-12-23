@@ -1,15 +1,13 @@
-import { defineCollection } from 'astro:content';
-import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
-export const collections = {
-	docs: defineCollection({
-		loader: docsLoader(),
-		schema: docsSchema({
-			// A generated API page's kind ("Class", "Instance Method") and the page it's listed under
-			// (scripts/gen-reference.mjs).
-			extend: z.object({ symbol: z.object({ kind: z.string(), parent: z.string() }).optional() }),
-		}),
-	}),
-};
+const docs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    badge: z.string().optional(),
+  }),
+});
+
+export const collections = { docs };

@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LiveDemo from '../components/LiveDemo.astro';
+import '../styles/home.css';
+import { withBase } from '../utils/url';
+import { Code } from 'astro:components';
+
+const todosSnippet = `#[component]
+fn TodoApp() -> impl IntoView {
+    let todos = State::new(vec![/* ... */]);
+    let draft = State::new(String::new());
+    let remaining = todos.map(|list| list.iter().filter(|t| !t.done).count());
+
+    elg! {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Todos").font(.large_title)
+            HStack {
+                TextField("What needs doing?", draft, on_submit: add)
+                Button("Add", add).disabled(draft.map(String::is_empty))
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(todos, id: |t| t.id) { todo in
+                        TodoRow(id: todo.id, title: todo.title.clone(), todos: todos)
+                            .transition(Transition::opacity())
+                    }
+                }
+                .background_in(.surface, RoundedRectangle(10))
+                .corner_radius(12)
+            }
+            Text("{remaining} left").font(.caption).foreground_style(.secondary)
+        }
+        .padding(24)
+    }
+}`;
+
+const architecture = [
+  { crate: 'elg-reactive', desc: 'Fine-grained Copy handles (State, Binding, Computed, Scope) with automatic dependency tracking.' },
+  { crate: 'elg-animation', desc: 'Frame clock, easing curves, spring physics, and implicit/explicit animation transactions.' },
+  { crate: 'elg-text', desc: 'Pure-Rust font shaping (rustybuzz), layout, and MSDF glyph atlas generation (fdsm).' },
+  { crate: 'elg-render', desc: 'Display list, damage tracking, and multi-backend wgpu GPU renderer with offscreen passes.' },
+  { crate: 'elg-platform', desc: 'Windowing (winit), popup windows, menus, trays, dialogs, accessibility, and WebAssembly host.' },
+  { crate: 'elg-ui', desc: 'Arena-backed element tree, layout engine, built-in controls, design tokens, and view modifiers.' },
+  { crate: 'elg-app', desc: 'Application lifecycle, event loop, hot patching, F7 performance overlay, and live Inspector.' },
+  { crate: 'eleganceui-wgpu', desc: 'Zero-copy shared GPU textures for embedding your own wgpu 3D scenes inside Elegance UI.' },
+];
+---
+
+<BaseLayout
+  title="Elegance"
+  description="A declarative, reactive, GPU-rendered UI framework written in pure Rust — for desktop and the web."
+  activeNav="home"
+>
+  <div class="home-shell">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+    <!-- Hero Section -->
+    <section class="home-section hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-pulse" aria-hidden="true"></span>
+          <span>Pure Rust · wgpu · Desktop & WebAssembly</span>
+        </div>
+
+        <h1 class="hero-title">
+          Declarative <span class="hero-gradient">GPU UI</span><br />
+          built for speed and craft.
+        </h1>
+
+        <p class="hero-subtitle">
+          Elegance brings a SwiftUI-inspired declarative DSL, fine-grained reactivity,
+          pure-Rust text shaping, and a modern wgpu renderer together in one cohesive Rust workspace.
+          Write your app once and run it natively or live in the browser.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={withBase('docs/start/introduction/')}>
+            Get Started
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a class="btn btn-secondary" href={withBase('demos/')}>
+            Explore Live Demos
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-label">Renderer</div>
+            <div class="hero-stat-value">wgpu · WebGPU / WebGL2</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">Text Stack</div>
+            <div class="hero-stat-value">100% Rust (MSDF)</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">Reactivity</div>
+            <div class="hero-stat-value">Copy State · Zero VDOM</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <LiveDemo
+          example="counter"
+          title="Counter"
+          height={310}
+          autoload={true}
+          caption="This is a real Rust Elegance application compiled to WebAssembly and rendered on your GPU."
+          code={`#[component]
+fn Counter() -> impl IntoView {
+    let mut count = State::new(0);
+
+    elg! {
+        VStack(spacing: 16) {
+            Text("{count}").font(.large_title)
+            HStack(spacing: 8) {
+                Button("−", move || count -= 1)
+                Button("+", move || count += 1)
+            }
+        }
+        .padding(24)
+    }
+}`}
+        />
+      </div>
+    </section>
+
+    <!-- Feature Bento Grid -->
+    <section class="home-section">
+      <div class="section-head">
+        <div class="section-kicker">Why Elegance</div>
+        <h2 class="section-title">Designed for fluid 120 Hz interfaces without the boilerplate</h2>
+        <p class="section-desc">
+          Every layer—from reactive state handles to multi-channel signed distance field glyphs—is engineered in Rust with zero C++ dependencies.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon sky">✦</div>
+          <h3>Expressive <code>elg!</code> DSL</h3>
+          <p>
+            Compose trees naturally with named arguments, dot-shorthand enums (<code>.leading</code>, <code>.large_title</code>), reactive <code>"{'{count}'}"</code> interpolation, and inline <code>if</code> / <code>match</code> / <code>ForEach</code>.
+          </p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon indigo">⚡</div>
+          <h3>Fine-Grained Reactivity</h3>
+          <p>
+            <code>State</code>, <code>Binding</code>, and <code>Computed</code> are lightweight <code>Copy</code> handles tied to scopes. Updating a value updates only the properties and layouts that read it.
+          </p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon violet">◈</div>
+          <h3>GPU-First Visual Effects</h3>
+          <p>
+            Anti-aliased vector paths, frosted glass backdrop blur, 12 blend modes, layered & inner shadows, gradients, masks, and zero-copy <code>GpuImageView</code> integration via wgpu.
+          </p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon emerald">Aa</div>
+          <h3>Pure-Rust Typography</h3>
+          <p>
+            Shaped with <code>rustybuzz</code> and rendered from MSDF glyph atlases via <code>fdsm</code>. Ships bundled variable Inter & JetBrains Mono plus full Phosphor icon support.
+          </p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon amber">⌘</div>
+          <h3>Native Desktop & Web</h3>
+          <p>
+            Native windowing, system menu bars, popup windows, file dialogs, trays, AccessKit accessibility, and first-class WebAssembly builds via <code>cargo xtask web</code>.
+          </p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon rose">◎</div>
+          <h3>Built-In Inspector & Profiler</h3>
+          <p>
+            Press <code>F12</code> for the live view inspector (with element picker, box model, and damage flash overlay) or <code>F7</code> for real-time frame pacing and GPU timing charts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code + Live Interactive Showcase -->
+    <section class="home-section">
+      <div class="section-head">
+        <div class="section-kicker">See It In Action</div>
+        <h2 class="section-title">Write readable Rust, ship interactive GPU apps</h2>
+        <p class="section-desc">
+          Here is the real Todos application—complete with two-way bindings, keyed list animations, hover states, and contextual popovers—running live beside its code.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <div>
+          <Code code={todosSnippet} lang="rust" themes={{ light: 'github-light-default', dark: 'github-dark-default' }} />
+        </div>
+        <div>
+          <LiveDemo
+            example="todos"
+            title="Reactive Todos"
+            height={455}
+            autoload={false}
+            caption="Try adding tasks, checking them off, or deleting every item to trigger the contextual popover."
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Stack -->
+    <section class="home-section">
+      <div class="section-head">
+        <div class="section-kicker">Clean Architecture</div>
+        <h2 class="section-title">Strictly layered Cargo workspace</h2>
+        <p class="section-desc">
+          Apps import a single ergonomic facade (<code>eleganceui::prelude::*</code>), backed by focused, acyclic crates from geometry to rendering.
+        </p>
+      </div>
+
+      <div class="stack-grid">
+        {architecture.map((item) => (
+          <div class="stack-card">
+            <div class="stack-crate">{item.crate}</div>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

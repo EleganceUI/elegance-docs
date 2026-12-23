@@ -1,239 +1,102 @@
 ---
-title: Layout
-description: "How views get their size and position, and how to steer it with stacks, spacers, frames, padding, alignment, and priority."
+title: Layout & Containers
+description: Stacks, flow wrapping, adaptive and structured grids, scroll views, lazy containers, split views, and frame modifiers.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-import Example from '../../../components/Example.astro';
-import Lang from '../../../components/Lang.astro';
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
 
-You rarely give a view an exact position in Elegance. Instead you arrange views in stacks, and
-each view works out its own size from the space it's offered. This page explains how that works,
-and how to get the result you have in mind.
+Elegance uses a single-pass constraint-based layout system inspired by SwiftUI: parents propose a size, children return the size they need, and parents position them.
 
-## How a view gets its size
+## Live Demo: Adaptive `VGrid` and Structured `Grid`
 
-Layout is a short conversation between a parent and each of its children:
+<LiveDemo
+  example="grids"
+  title="Adaptive VGrid & Structured Grid"
+  height={460}
+  autoload={false}
+  caption="VGrid automatically calculates how many 150 pt columns fit; Grid aligns columns and supports spanning rows."
+/>
 
-1. The parent **offers** the child a size.
-2. The child **picks** its own size, with the offer in mind.
-3. The parent **places** the child.
+## Core Layout Containers
 
-Different views answer the offer differently:
-
-- **Text** takes the width its words need, up to what's offered, and wraps onto more lines when
-  it has to. If it runs out of lines, it ends with an ellipsis.
-- **Shapes** take everything they're offered.
-- **Images** keep their own size, unless you make them `.resizable()`.
-- **Stacks** share their space among their children (more on that below).
-- A **window** offers its whole size to its content, then centers whatever size the content picks.
-
-Sizes are in points, not pixels: Elegance scales them to the display, so a 16-point margin looks
-the same on a regular screen and a high-resolution one.
-
-## Stacks
-
-`VStack` lines its children up top to bottom, `HStack` side by side, and `ZStack` on top of each
-other, with the first child at the back.
-
-```cpp
-VStack({.alignment = HorizontalAlignment::leading, .spacing = 4},
-       Text("Elegance").font(Font::headline),
-       Text("Native apps, in C++ or Rust").foreground_style(ThemeColor::secondary));
-
-ZStack({.alignment = Alignment::bottom_trailing},
-       Image({.file = "photo.jpg"}),
-       Text("NEW").padding(4).background(ThemeColor::accent));
-```
-
-```rust
-VStack(alignment: .leading, spacing: 4) {
-    Text("Elegance").font(.headline)
-    Text("Native apps, in C++ or Rust").foreground_style(.secondary)
-}
-
-ZStack(alignment: .bottom_trailing) {
-    Image(ImageSource::file("/path/to/photo.jpg"))
-    Text("NEW").padding(4).background(.accent)
-}
-```
-
-Without a `spacing`, a stack leaves 8 points between its children (and none next to a `Spacer`).
-The alignment works across the stack: a `VStack` aligns its children's left or right edges or
-centers, an `HStack` their tops, bottoms, or centers.
-
-### Who gets the space
-
-A stack serves its least flexible children first. Text and images get the room they need; what's
-left goes to the flexible ones, like shapes, spacers, and views with an unlimited frame. When
-there isn't enough for everyone, raise the `layout_priority` of the child that matters most:
-
-```cpp
-HStack(Text("A long title that might need to be cut short").line_limit(1),
-       Text("12:30").layout_priority(1)); // the time is never cut
-```
+### Stacks: `VStack`, `HStack`, `ZStack`
+Arrange children vertically, horizontally, or layered along the Z-axis:
 
 ```rust
 elg! {
-    HStack {
-        Text("A long title that might need to be cut short").line_limit(1)
-        Text("12:30").layout_priority(1) // the time is never cut
-    }
-}
-```
-
-## Spacers and separators
-
-A `Spacer` stretches along its stack, pushing the views on either side apart. It's the usual way
-to put something at the far end of a row:
-
-```cpp
-HStack(Text("Settings").font(Font::headline), Spacer(), Button("Done", done));
-```
-
-```rust
-# let done = || {};
-elg! {
-    HStack {
-        Text("Settings").font(.headline)
+    HStack(alignment: .center, spacing: 12) {
+        Image("sparkle")
+        VStack(alignment: .leading, spacing: 2) {
+            Text("GPU Accelerated").font(.headline)
+            Text("Batched wgpu rendering").font(.caption).foreground_style(.secondary)
+        }
         Spacer()
-        Button("Done", done)
+        Button("Details", open_details)
+    }
+    .padding(16)
+}
+```
+
+### Flow Layouts: `HFlow` & `VFlow`
+`HFlow` wraps children onto new rows when the proposed width runs out; `VFlow` wraps into new columns when height runs out. Both support independent main-axis and cross-axis spacing plus line alignment:
+
+```rust
+elg! {
+    HFlow(alignment: .leading, horizontal_spacing: 8, vertical_spacing: 8) {
+        ForEach(tags, id: |t| *t) { tag in
+            Text(tag)
+                .padding(horizontal: 12, vertical: 6)
+                .background_in(.surface, RoundedRectangle(8))
+        }
     }
 }
 ```
 
-<Lang only="cpp">`Spacer(20)` never shrinks below 20 points.</Lang>
-<Lang only="rust">`Spacer().min_length(20)` never shrinks below 20 points.</Lang>
-A `Separator` draws a thin line across its stack: horizontal in a `VStack`, and vertical in an
-`HStack` when you give it the vertical axis
-(<Lang only="cpp" inline>`Separator(Axis::vertical)`</Lang><Lang only="rust" inline>`Separator().axis(.vertical)`</Lang>).
-You can also change its color, thickness, and inset.
-
-## Padding
-
-`padding` adds space around a view:
-
-```cpp
-Text("A").padding();                              // 16 points on every side
-Text("B").padding(8);                             // 8 on every side
-Text("C").padding(Edges::horizontal, 12);         // left and right only
-Text("D").padding(EdgeInsets{.top = 4, .bottom = 12});
-Text("E").padding(EdgeInsets::symmetric(16, 8));  // 16 left and right, 8 top and bottom
-```
+### Adaptive Grids (`VGrid` / `HGrid`) & Structured `Grid`
+Use `VGrid` with `GridItem::adaptive(min_width)`, `GridItem::flexible()`, or `GridItem::fixed(size)` for responsive card layouts, and `Grid` + `GridRow` for aligned tabular columns with `.grid_column_alignment(...)` and `.grid_cell_columns(n)`:
 
 ```rust
-Text("B").padding(8)                         // 8 points on every side
-Text("C").padding_edges(.horizontal, 12)     // left and right only
-Text("D").padding(top: 4, bottom: 12)
-Text("E").padding(horizontal: 16, vertical: 8)
+elg! {
+    VGrid([GridItem::adaptive(150)], spacing: 12) {
+        ForEach(games, id: |g| g.id) { game in
+            Card(game: game.clone())
+        }
+    }
+}
 ```
 
-## Frames
-
-`frame` with a width and height gives a view that size, and centers its content inside:
-
-```cpp
-Circle().fill(ThemeColor::accent).frame(40, 40);
-Text("Title").frame({.width = 200, .alignment = Alignment::leading});
-```
+### Scrolling & Lazy Virtualization
+Wrap overflowing content in `ScrollView`. For large datasets (hundreds or thousands of rows), use **`LazyVStack`**, **`LazyHStack`**, **`LazyVGrid`**, **`LazyHGrid`**, or virtualized **`Table`** so only visible items are mounted:
 
 ```rust
-Circle().fill(.accent).frame(40, 40)
-Text("Title").frame(width: 200, alignment: .leading)
+elg! {
+    ScrollView {
+        LazyVStack(alignment: .leading, spacing: 8) {
+            ForEach(records, id: |r| r.id) { record in
+                RecordRow(record: record.clone())
+            }
+        }
+        .padding(16)
+    }
+}
 ```
 
-A frame can also give a range instead of a size. Most often you'll use this to let a view take all
-the space there is:
+### Split Views & Navigation
+`NavigationSplitView` builds responsive sidebar-plus-detail layouts with collapsible sidebars, while `NavigationStack` manages push/pop drill-down hierarchies.
 
-```cpp
-Button(Text("Continue").frame({.max_width = infinity}), next); // a full-width button
+## Sizing & Positioning Modifiers
 
-VStack(Text("Top left")).frame({.max_width = infinity, .max_height = infinity, .alignment = Alignment::top_leading});
-```
+| Modifier | Purpose |
+| --- | --- |
+| `.padding(16)` / `.padding(horizontal: 16, vertical: 10)` | Adds inset space around a view |
+| `.frame(width: 240, height: 120)` | Fixes width and/or height |
+| `.frame(max_width: .infinity, alignment: .leading)` | Expands to fill available width and aligns content |
+| `.offset(x, y)` | Visually shifts a view without altering layout flow |
+| `.background(...)` / `.background_in(style, shape)` | Paints behind a view using the view's measured bounds |
+| `.overlay(...)` / `.overlay_with(view, \|o\| o.alignment(.bottom))` | Layers content in front of a view |
+| `.clipped()` / `.corner_radius(12)` | Clips overflow to bounds or a rounded rectangle |
 
-```rust
-# let next = || {};
-Button(action: next) { Text("Continue").frame(max_width: .infinity) } // a full-width button
-
-VStack { Text("Top left") }.frame(max_width: .infinity, max_height: .infinity, alignment: .top_leading)
-```
-
-The range can have a minimum, an ideal, and a maximum for each side (`min_width`, `ideal_width`,
-`max_width`, and the same for height). The frame takes the size it's offered, kept within that
-range, and puts the content inside it.
-
-<Aside>
-To make a button wider, put the frame on its **label**, as above. A frame around the whole button
-makes room around it, but the button itself stays the size of its label.
-</Aside>
-
-### Keeping a size or a shape
-
-`fixed_size()` makes a view take its ideal size whatever it's offered: text that should never wrap,
-for example. `aspect_ratio` keeps a view in proportion:
-
-```cpp
-Text("Never wraps").fixed_size();
-Rectangle().fill(ThemeColor::surface).aspect_ratio(16.f / 9.f);
-Image({.file = "cover.jpg"}).resizable().aspect_ratio(ContentMode::fill).frame(120, 120).clipped();
-```
-
-```rust
-# let cover = "/path/to/cover.jpg";
-Text("Never wraps").fixed_size()
-Rectangle().fill(.surface).aspect_ratio(16.0 / 9.0, .fit)
-Image(ImageSource::file(cover)).resizable().aspect_ratio(mode: .fill).frame(120, 120).clipped()
-```
-
-With `fit`, all of the content stays visible. With `fill`, it covers the whole space and spills
-over on one side, so you usually clip it with `.clipped()` or `.clip_shape()`.
-
-## Backgrounds and overlays
-
-`background` puts a view behind another and `overlay` puts one in front, both sized to match.
-Neither changes the layout:
-
-```cpp
-Text("3")
-    .padding(6)
-    .background(ThemeColor::danger, Circle())
-    .overlay(Circle().stroke_border(Color::white, 2));
-
-Image("bell").overlay(Circle().fill(ThemeColor::danger).frame(8, 8), Alignment::top_trailing);
-```
-
-```rust
-Text("3")
-    .padding(6)
-    .background_in(.danger, Circle())
-    .overlay(Circle().stroke_border(.white, 2))
-
-Image("bell").overlay(Circle().fill(.danger).frame(8, 8), alignment: .top_trailing)
-```
-
-## Moving and layering
-
-`offset` moves a view where it's drawn, without moving anything around it, which is handy while
-dragging. `z_index` changes which siblings are drawn on top:
-
-```cpp
-Text("Dragged").offset(drag_x, drag_y).z_index(1);
-```
-
-```rust
-# let (drag_x, drag_y) = (State::new(0.0_f32), State::new(0.0_f32));
-elg! { Text("Dragged").offset(drag_x, drag_y).z_index(1) }
-```
-
-## Scrolling
-
-A `ScrollView` lets its content be as tall (or wide) as it likes and shows the part that fits.
-[Lists and dynamic content](../lists/) covers scroll views and lazy stacks.
-
-## Putting it together
-
-<Example name="layout" />
-
-The `FlowLayout` in this example arranges its children like words in a paragraph. It's a custom
-layout: a type that measures and places its children itself. See
-[Custom layouts](../custom-layouts/).
+<Callout type="tip" title="Spacer and flexible expansion">
+  Insert `Spacer()` inside `HStack` or `VStack` to push siblings apart, or use `.frame(max_width: .infinity)` when you want a card or row to stretch cleanly across its container.
+</Callout>

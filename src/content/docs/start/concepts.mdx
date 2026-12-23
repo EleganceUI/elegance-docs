@@ -1,0 +1,45 @@
+---
+title: Core Concepts
+description: How Elegance lowers views into an element arena, tracks reactive dependencies, and renders frames on the GPU.
+---
+
+import Callout from '../../../components/Callout.astro';
+
+Understanding four core ideas makes everything in Elegance predictable and fast.
+
+## 1. Views Lower Into an Arena of Elements
+
+When you write `elg! { VStack { Text("Hi") } }`, you construct lightweight `View` descriptions. When mounted, `ViewNode::lower` converts views into persistent elements stored inside an arena (`Tree`) addressed by `ElementId`.
+
+Unlike immediate-mode or virtual-DOM frameworks, Elegance does **not** rebuild the entire tree on every state change. Instead:
+
+- Reactive properties subscribe directly to the exact element property they drive (such as text content, opacity, color, or offset).
+- Structural changes (`if`, `match`, `ForEach`) mount, update in place, or smoothly animate out only the affected subtree.
+
+## 2. Scopes Own Reactive Lifetime
+
+Every mounted component, `if` branch, and `ForEach` row runs inside a reactive `Scope`. Any `State`, `Computed`, `effect`, or timer created inside that scope is automatically disposed when the scope ends.
+
+- Handles (`State`, `Binding`, `Computed`, `Signal`) are **`Copy`**. You never wrap them in `Rc<RefCell<...>>` or call `.clone()`.
+- Reading a handle inside an effect, `Computed`, or reactive modifier closure automatically subscribes to updates.
+- To read without subscribing, use `.peek()` or `untrack(|| ...)`.
+
+## 3. Two Frames: Target vs. Drawn
+
+Every element tracks two rectangles:
+- **Target frame** (`target_of`) — where layout placed the element.
+- **Drawn frame** (`frame_of`) — where the element currently appears on screen while a layout animation is in flight.
+
+Layout always operates on target frames, while painting and pointer hit-testing follow drawn frames so interactive controls remain clickable right where you see them—even mid-animation.
+
+## 4. Damage-Tracked GPU Rendering
+
+During each frame that changes, Elegance walks the element tree to produce a compact **display list**, diffs damage regions, and submits batched GPU commands via `wgpu`:
+
+- **Zero idle CPU/GPU usage.** When nothing is animating and no state changes, Elegance sleeps until the next event.
+- **Anti-aliased vector paths & MSDF text.** Curves, rounded rectangles, icons, and text stay sharp at every DPI scale and rotation angle.
+- **Native & Web parity.** The same display list renders through DirectX 12, Vulkan, Metal, WebGPU, or WebGL2.
+
+<Callout type="note" title="Main-thread rule">
+  <code>App::run()</code> must be called on the process's main thread. Background threads can safely schedule work back onto the UI thread using <code>post_to_ui_thread(|| ...)</code>.
+</Callout>

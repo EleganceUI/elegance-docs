@@ -1,0 +1,81 @@
+---
+title: Shapes, Blur & Effects
+description: GPU-rendered vector shapes, gradients, frosted glass backdrop blur, blend modes, layered shadows, transforms, and masks.
+---
+
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
+
+Elegance's `wgpu` renderer draws anti-aliased vector shapes, multi-stop gradients, real-time Gaussian and backdrop blurs, blend modes, shadows, and arbitrary masks directly on the GPU.
+
+## Live Demo: GPU Effects Gallery
+
+<LiveDemo
+  example="effects-gallery"
+  title="Effects Gallery"
+  height={560}
+  autoload={false}
+  caption="Drag the blur slider or tap the green/blue square under 'rotation_effect' to trigger a spring rotation."
+/>
+
+## Built-In Shapes & Gradients
+
+Combine `Rectangle()`, `RoundedRectangle(radius)`, `Circle()`, `Capsule()`, or custom `PathShape` with solid fills or gradients (`LinearGradient`, `RadialGradient`, `AngularGradient`, `EllipticalGradient`):
+
+```rust
+let rainbow = [0x38BDF8, 0x6366F1, 0xA855F7, 0x38BDF8].map(Color::hex);
+
+elg! {
+    HStack(spacing: 16) {
+        Circle()
+            .fill(AngularGradient::colors(rainbow))
+            .frame(64, 64)
+
+        RoundedRectangle(14)
+            .fill(
+                LinearGradient::colors([Color::hex(0x38BDF8), Color::hex(0x6366F1)])
+                    .from_to(UnitPoint::LEADING, UnitPoint::TRAILING)
+            )
+            .frame(120, 64)
+    }
+}
+```
+
+## Frosted Glass (Backdrop Blur)
+
+Layer a translucent glass tint over `.backdrop_blur_in(...)` with optional saturation boost and subtle film noise:
+
+```rust
+elg! {
+    Text("Frosted Material")
+        .padding(16)
+        .background_in(ThemeColor::GlassRegular, RoundedRectangle(14))
+        .backdrop_blur_in(ThemeBlur::Xl, RoundedRectangle(14), |o| {
+            o.saturation(1.8).noise(0.02)
+        })
+}
+```
+
+## Shadows & Inner Shadows
+
+Stack multiple drop shadows with custom offset, blur radius, and positive or negative spread—or apply `.inner_shadow_with(...)` to shapes and text alike:
+
+```rust
+elg! {
+    RoundedRectangle(14)
+        .fill(.surface)
+        .frame(120, 80)
+        .shadow_with(|s| s.color(Color::BLACK.with_opacity(0.18)).radius(2).y(1))
+        .shadow_with(|s| s.color(Color::BLACK.with_opacity(0.14)).radius(24).y(12))
+}
+```
+
+## Transforms, Blend Modes & Masks
+
+- **Transforms:** `.rotation_effect(degrees)`, `.scale_effect(factor)`, `.scale_effect_xy(sx, sy)`, `.offset(x, y)`.
+- **Color filters:** `.grayscale(...)`, `.sepia(...)`, `.hue_rotation(...)`, `.saturation(...)`, `.contrast(...)`, `.brightness(...)`, `.color_invert()`, `.color_multiply(...)`.
+- **Compositing:** `.blend_mode(BlendMode::Multiply)` (12 blend modes), `.compositing_group().opacity(0.5)`, `.mask(shape_or_gradient_or_icon)`.
+
+<Callout type="tip" title="Anti-aliased vector geometry">
+  Rotated shapes, triangles, and custom paths automatically receive GPU edge anti-aliasing so diagonal edges render cleanly without jagged stair-stepping.
+</Callout>

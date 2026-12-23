@@ -1,7 +1,8 @@
 ---
 /**
- * Minimal architectural 1px-stroke SVG header graphics for documentation pages.
- * Quiet neutral hairlines with a single restrained semantic accent stroke.
+ * Subtle tonal background graphics for documentation header bands,
+ * inspired by Apple Developer Documentation (SwiftUI / DocC) collection banners:
+ * simple, oversized, low-contrast filled geometric shapes in the band's own hue.
  */
 interface Props {
   slug: string;
@@ -24,7 +25,8 @@ type Motif =
   | 'platform'
   | 'web'
   | 'inspector'
-  | 'a11y';
+  | 'a11y'
+  | 'demos';
 
 const motifMap: Record<string, Motif> = {
   'start/introduction': 'start',
@@ -45,162 +47,151 @@ const motifMap: Record<string, Motif> = {
   'guides/web': 'web',
   'guides/inspector-and-debugging': 'inspector',
   'guides/accessibility': 'a11y',
+  'demos': 'demos',
 };
 
 const motif: Motif = motifMap[slug] || 'start';
 ---
 
 <svg
-  class="topic-graphic"
-  width="136"
-  height="88"
-  viewBox="0 0 136 88"
+  class="band-graphic-svg"
+  viewBox="0 0 360 220"
   fill="none"
+  preserveAspectRatio="xMaxYMid slice"
   aria-hidden="true"
 >
   {motif === 'start' && (
-    <>
-      <rect x="14" y="14" width="108" height="60" rx="6" stroke="var(--border-strong)" stroke-width="1.25" />
-      <line x1="14" y1="28" x2="122" y2="28" stroke="var(--border-default)" stroke-width="1.25" />
-      <rect x="24" y="38" width="38" height="26" rx="3" stroke="var(--sym-article-fg)" stroke-width="1.25" />
-      <line x1="72" y1="42" x2="108" y2="42" stroke="var(--border-strong)" stroke-width="1.25" />
-      <line x1="72" y1="51" x2="98" y2="51" stroke="var(--border-default)" stroke-width="1.25" />
-      <line x1="72" y1="60" x2="90" y2="60" stroke="var(--border-default)" stroke-width="1.25" />
-    </>
+    <g fill="var(--band-shape)">
+      <circle cx="96" cy="52" r="18" />
+      <rect x="134" y="38" width="196" height="28" rx="14" />
+      <circle cx="96" cy="116" r="18" />
+      <rect x="134" y="102" width="196" height="28" rx="14" />
+      <circle cx="96" cy="180" r="18" />
+      <rect x="134" y="166" width="196" height="28" rx="14" />
+    </g>
   )}
 
   {motif === 'dsl' && (
-    <>
-      <path d="M40 24 24 44l16 20" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M96 24 112 44l-16 20" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-      <rect x="52" y="24" width="32" height="14" rx="3" stroke="var(--sym-macro-fg)" stroke-width="1.25" />
-      <rect x="46" y="48" width="44" height="16" rx="3" stroke="var(--border-default)" stroke-width="1.25" />
-      <line x1="68" y1="38" x2="68" y2="48" stroke="var(--border-default)" stroke-width="1.25" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="86" y="28" width="160" height="26" rx="13" />
+      <rect x="122" y="72" width="204" height="26" rx="13" />
+      <rect x="122" y="116" width="148" height="26" rx="13" />
+      <rect x="86" y="160" width="184" height="26" rx="13" />
+    </g>
   )}
 
   {motif === 'layout' && (
-    <>
-      <rect x="16" y="14" width="32" height="60" rx="4" stroke="var(--border-strong)" stroke-width="1.25" />
-      <rect x="56" y="14" width="64" height="26" rx="4" stroke="var(--sym-struct-fg)" stroke-width="1.25" />
-      <rect x="56" y="48" width="28" height="26" rx="4" stroke="var(--border-default)" stroke-width="1.25" />
-      <rect x="92" y="48" width="28" height="26" rx="4" stroke="var(--border-default)" stroke-width="1.25" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="76" y="24" width="76" height="172" rx="16" />
+      <rect x="172" y="24" width="160" height="76" rx="16" />
+      <rect x="172" y="120" width="70" height="76" rx="16" />
+      <rect x="262" y="120" width="70" height="76" rx="16" />
+    </g>
   )}
 
   {motif === 'state' && (
-    <>
-      <circle cx="28" cy="44" r="10" stroke="var(--sym-fn-fg)" stroke-width="1.3" />
-      <circle cx="72" cy="24" r="8" stroke="var(--border-strong)" stroke-width="1.25" />
-      <circle cx="72" cy="64" r="8" stroke="var(--border-strong)" stroke-width="1.25" />
-      <circle cx="112" cy="44" r="9" stroke="var(--border-default)" stroke-width="1.25" />
-      <line x1="37" y1="39" x2="64" y2="27" stroke="var(--border-default)" stroke-width="1.2" />
-      <line x1="37" y1="49" x2="64" y2="61" stroke="var(--border-default)" stroke-width="1.2" />
-      <line x1="80" y1="27" x2="103" y2="40" stroke="var(--border-default)" stroke-width="1.2" />
-      <line x1="80" y1="61" x2="103" y2="48" stroke="var(--border-default)" stroke-width="1.2" />
-    </>
+    <g fill="var(--band-shape)">
+      <circle cx="104" cy="110" r="30" />
+      <rect x="156" y="42" width="168" height="28" rx="14" />
+      <rect x="156" y="96" width="132" height="28" rx="14" />
+      <rect x="156" y="150" width="168" height="28" rx="14" />
+    </g>
   )}
 
   {motif === 'controls' && (
-    <>
-      <rect x="20" y="18" width="44" height="20" rx="10" stroke="var(--sym-struct-fg)" stroke-width="1.25" />
-      <circle cx="54" cy="28" r="6" stroke="var(--sym-struct-fg)" stroke-width="1.25" />
-      <line x1="20" y1="58" x2="116" y2="58" stroke="var(--border-default)" stroke-width="1.4" stroke-linecap="round" />
-      <line x1="20" y1="58" x2="74" y2="58" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round" />
-      <circle cx="74" cy="58" r="5.5" fill="var(--bg-band)" stroke="var(--text-secondary)" stroke-width="1.3" />
-      <rect x="76" y="18" width="40" height="20" rx="4" stroke="var(--border-default)" stroke-width="1.25" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="96" y="34" width="112" height="52" rx="26" />
+      <circle cx="182" cy="60" r="18" fill="var(--band-cutout)" />
+      <rect x="228" y="34" width="102" height="52" rx="14" />
+      <rect x="96" y="122" width="234" height="18" rx="9" />
+      <circle cx="204" cy="131" r="22" />
+      <rect x="96" y="170" width="150" height="26" rx="13" />
+    </g>
   )}
 
   {motif === 'modals' && (
-    <>
-      <rect x="16" y="16" width="84" height="54" rx="5" stroke="var(--border-default)" stroke-width="1.25" stroke-dasharray="3 3" />
-      <rect x="44" y="26" width="74" height="46" rx="5" fill="var(--bg-band)" stroke="var(--sym-article-fg)" stroke-width="1.3" />
-      <line x1="56" y1="40" x2="96" y2="40" stroke="var(--border-strong)" stroke-width="1.25" />
-      <line x1="56" y1="50" x2="84" y2="50" stroke="var(--border-default)" stroke-width="1.25" />
-      <rect x="88" y="57" width="20" height="8" rx="2" stroke="var(--border-strong)" stroke-width="1.15" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="72" y="26" width="188" height="120" rx="18" opacity="0.65" />
+      <rect x="132" y="66" width="198" height="126" rx="18" />
+    </g>
   )}
 
   {motif === 'text' && (
-    <>
-      <line x1="18" y1="64" x2="118" y2="64" stroke="var(--border-default)" stroke-width="1" stroke-dasharray="2 3" />
-      <line x1="18" y1="24" x2="118" y2="24" stroke="var(--border-default)" stroke-width="1" stroke-dasharray="2 3" />
-      <path d="M36 64 52 24l16 40" stroke="var(--sym-enum-fg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      <line x1="42" y1="50" x2="62" y2="50" stroke="var(--sym-enum-fg)" stroke-width="1.4" />
-      <path d="M84 44c0-6 5-10 11-10s10 4 10 10v20" stroke="var(--border-strong)" stroke-width="1.4" stroke-linecap="round" />
-      <circle cx="94" cy="54" r="9.5" stroke="var(--border-strong)" stroke-width="1.4" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="86" y="34" width="240" height="32" rx="16" />
+      <rect x="86" y="88" width="190" height="24" rx="12" />
+      <rect x="86" y="132" width="220" height="24" rx="12" />
+      <rect x="86" y="176" width="140" height="20" rx="10" />
+    </g>
   )}
 
   {motif === 'tokens' && (
-    <>
-      <rect x="20" y="22" width="26" height="44" rx="4" stroke="var(--sym-article-fg)" stroke-width="1.25" />
-      <rect x="55" y="22" width="26" height="44" rx="4" stroke="var(--sym-struct-fg)" stroke-width="1.25" />
-      <rect x="90" y="22" width="26" height="44" rx="4" stroke="var(--sym-fn-fg)" stroke-width="1.25" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="84" y="28" width="68" height="164" rx="16" opacity="0.55" />
+      <rect x="172" y="28" width="68" height="164" rx="16" opacity="0.8" />
+      <rect x="260" y="28" width="68" height="164" rx="16" />
+    </g>
   )}
 
   {motif === 'effects' && (
-    <>
-      <circle cx="54" cy="44" r="22" stroke="var(--border-strong)" stroke-width="1.25" />
-      <circle cx="82" cy="44" r="22" stroke="var(--sym-struct-fg)" stroke-width="1.25" />
-      <circle cx="68" cy="44" r="8" stroke="var(--border-default)" stroke-width="1.15" stroke-dasharray="2 2" />
-    </>
+    <g fill="var(--band-shape)">
+      <circle cx="164" cy="110" r="68" opacity="0.6" />
+      <circle cx="244" cy="110" r="68" opacity="0.85" />
+    </g>
   )}
 
   {motif === 'animation' && (
-    <>
-      <line x1="18" y1="68" x2="118" y2="68" stroke="var(--border-default)" stroke-width="1.1" />
-      <line x1="18" y1="20" x2="18" y2="68" stroke="var(--border-default)" stroke-width="1.1" />
-      <path d="M20 66 C 48 66, 48 22, 114 22" stroke="var(--sym-fn-fg)" stroke-width="1.5" stroke-linecap="round" />
-      <circle cx="20" cy="66" r="3" fill="var(--bg-band)" stroke="var(--border-strong)" stroke-width="1.25" />
-      <circle cx="114" cy="22" r="3" fill="var(--bg-band)" stroke="var(--sym-fn-fg)" stroke-width="1.25" />
-    </>
+    <g fill="var(--band-shape)">
+      <circle cx="96" cy="154" r="20" opacity="0.35" />
+      <circle cx="146" cy="128" r="24" opacity="0.55" />
+      <circle cx="204" cy="96" r="28" opacity="0.75" />
+      <circle cx="272" cy="64" r="34" />
+    </g>
   )}
 
   {motif === 'canvas' && (
-    <>
-      <polygon points="68,14 110,36 68,58 26,36" stroke="var(--sym-trait-fg)" stroke-width="1.25" stroke-linejoin="round" />
-      <polyline points="26,50 68,72 110,50" stroke="var(--border-strong)" stroke-width="1.25" stroke-linejoin="round" />
-      <line x1="68" y1="58" x2="68" y2="72" stroke="var(--border-default)" stroke-width="1.15" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="136" y="36" width="124" height="124" rx="22" transform="rotate(14 198 98)" opacity="0.6" />
+      <rect x="176" y="58" width="124" height="124" rx="22" transform="rotate(-8 238 120)" />
+    </g>
   )}
 
   {motif === 'platform' && (
-    <>
-      <rect x="20" y="16" width="96" height="56" rx="5" stroke="var(--border-strong)" stroke-width="1.25" />
-      <line x1="20" y1="29" x2="116" y2="29" stroke="var(--border-default)" stroke-width="1.25" />
-      <line x1="48" y1="29" x2="48" y2="72" stroke="var(--border-default)" stroke-width="1.25" />
-      <rect x="58" y="39" width="46" height="22" rx="3" stroke="var(--sym-article-fg)" stroke-width="1.2" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="78" y="26" width="252" height="34" rx="12" />
+      <rect x="78" y="76" width="84" height="118" rx="14" opacity="0.75" />
+      <rect x="178" y="76" width="152" height="118" rx="14" />
+    </g>
   )}
 
   {motif === 'web' && (
-    <>
-      <circle cx="68" cy="44" r="26" stroke="var(--border-strong)" stroke-width="1.25" />
-      <ellipse cx="68" cy="44" rx="12" ry="26" stroke="var(--sym-enum-fg)" stroke-width="1.2" />
-      <line x1="42" y1="44" x2="94" y2="44" stroke="var(--border-default)" stroke-width="1.2" />
-      <line x1="46" y1="31" x2="90" y2="31" stroke="var(--border-default)" stroke-width="1.1" />
-      <line x1="46" y1="57" x2="90" y2="57" stroke="var(--border-default)" stroke-width="1.1" />
-    </>
+    <g stroke="var(--band-shape)" stroke-width="16" fill="none">
+      <circle cx="216" cy="110" r="76" />
+      <ellipse cx="216" cy="110" rx="36" ry="76" />
+      <line x1="140" y1="110" x2="292" y2="110" />
+    </g>
   )}
 
   {motif === 'inspector' && (
-    <>
-      <rect x="22" y="18" width="92" height="52" rx="4" stroke="var(--border-default)" stroke-width="1.2" stroke-dasharray="3 3" />
-      <rect x="38" y="30" width="60" height="28" rx="3" stroke="var(--sym-demo-fg)" stroke-width="1.3" />
-      <line x1="68" y1="18" x2="68" y2="30" stroke="var(--border-strong)" stroke-width="1.1" />
-      <line x1="22" y1="44" x2="38" y2="44" stroke="var(--border-strong)" stroke-width="1.1" />
-    </>
+    <g fill="var(--band-shape)">
+      <rect x="80" y="26" width="248" height="168" rx="20" opacity="0.45" />
+      <rect x="122" y="58" width="164" height="104" rx="14" opacity="0.7" />
+      <rect x="164" y="88" width="80" height="44" rx="10" />
+    </g>
   )}
 
   {motif === 'a11y' && (
-    <>
-      <circle cx="68" cy="44" r="24" stroke="var(--border-default)" stroke-width="1.25" />
-      <circle cx="68" cy="31" r="4" stroke="var(--sym-trait-fg)" stroke-width="1.3" />
-      <line x1="53" y1="41" x2="83" y2="41" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round" />
-      <path d="M68 41v12m0 0-7 10m7-10 7 10" stroke="var(--border-strong)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-    </>
+    <g fill="var(--band-shape)">
+      <circle cx="218" cy="110" r="82" opacity="0.4" />
+      <circle cx="218" cy="110" r="52" opacity="0.65" />
+      <circle cx="218" cy="110" r="24" />
+    </g>
+  )}
+
+  {motif === 'demos' && (
+    <g fill="var(--band-shape)">
+      <rect x="84" y="30" width="244" height="160" rx="22" opacity="0.65" />
+      <polygon points="186,78 248,110 186,142" fill="var(--band-cutout)" />
+    </g>
   )}
 </svg>

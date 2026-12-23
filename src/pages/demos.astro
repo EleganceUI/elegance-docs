@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LiveDemo from '../components/LiveDemo.astro';
-import SymbolBadge from '../components/SymbolBadge.astro';
+import TopicGraphic from '../components/TopicGraphic.astro';
 import '../styles/home.css';
 import { DEMOS } from '../data/nav';
 import { withBase } from '../utils/url';
@@ -12,14 +12,19 @@ import { withBase } from '../utils/url';
   description="Real Rust Elegance applications compiled to WebAssembly and running live on WebGPU or WebGL2."
   activeNav="demos"
 >
-  <section class="page-band">
-    <div class="page-container" style="padding-top:2.75rem;padding-bottom:2.75rem;">
-      <div class="hero-kicker">
-        <SymbolBadge kind="demo" size="sm" />
-        <span>WebAssembly Playground</span>
+  <section class="demos-hero-band">
+    <div class="demos-hero-bg" aria-hidden="true">
+      <TopicGraphic slug="demos" />
+    </div>
+    <div class="page-container demos-hero-inner">
+      <div class="demos-hero-crumbs">
+        <a href={withBase('')}>Elegance</a>
+        <span>/</span>
+        <span>Demos</span>
       </div>
-      <h1 class="hero-title" style="font-size:clamp(1.95rem,3vw,2.5rem);">Interactive Demos</h1>
-      <p class="hero-subtitle" style="margin-bottom:0;max-width:44rem;">
+      <div class="demos-hero-kind">WebAssembly Playground</div>
+      <h1 class="demos-hero-title">Interactive Demos</h1>
+      <p class="demos-hero-lead">
         Unmodified Rust examples from the Elegance repository compiled via
         <code>cargo xtask web &lt;example&gt; --release</code> and rendered live on WebGPU or WebGL2.
       </p>
@@ -56,6 +61,88 @@ import { withBase } from '../utils/url';
 </BaseLayout>
 
 <style>
+  .demos-hero-band {
+    position: relative;
+    overflow: hidden;
+    background: var(--band-demos-bg);
+    --band-shape: var(--band-demos-shape);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .demos-hero-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(46%, 30rem);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 1.5rem;
+  }
+
+  .demos-hero-bg :global(.band-graphic-svg) {
+    width: 100%;
+    height: 100%;
+    max-height: 14rem;
+  }
+
+  .demos-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 2.35rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .demos-hero-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--band-text-muted);
+  }
+
+  .demos-hero-crumbs a {
+    color: var(--band-text-sub);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(148, 163, 184, 0.35);
+  }
+
+  .demos-hero-kind {
+    margin-bottom: 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 550;
+    color: var(--band-text-muted);
+  }
+
+  .demos-hero-title {
+    margin: 0 0 0.7rem;
+    font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.12;
+    color: var(--band-text);
+  }
+
+  .demos-hero-lead {
+    margin: 0;
+    max-width: 44rem;
+    font-size: 1.06rem;
+    line-height: 1.55;
+    color: var(--band-text-sub);
+  }
+
+  .demos-hero-lead code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.12em 0.38em;
+    border-radius: 4px;
+    background: rgba(128, 128, 128, 0.16);
+  }
+
   .gallery-item {
     display: flex;
     flex-direction: column;

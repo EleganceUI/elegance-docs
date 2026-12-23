@@ -15,8 +15,17 @@ interface Props {
 }
 
 const { title, description, slug, headings } = Astro.props;
-const { prev, next, section, articleKind, kind } = getPageMeta(slug);
+const { prev, next, section, articleKind } = getPageMeta(slug);
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const bandTone =
+  section === 'Start here'
+    ? 'start'
+    : section === 'Essentials'
+      ? 'essentials'
+      : section === 'Visuals & motion'
+        ? 'visuals'
+        : 'platform';
 ---
 
 <BaseLayout title={title} description={description} activeNav="docs" hasSidebar={true}>
@@ -117,26 +126,20 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
     </aside>
 
     <div class="docs-content-area">
-      <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
-        <a href={withBase('')}>Elegance</a>
-        <span class="sep" aria-hidden="true">›</span>
-        <span>{section}</span>
-        <span class="sep" aria-hidden="true">›</span>
-        <span class="current" aria-current="page">{title}</span>
-      </nav>
-
-      <header class="docs-hero-band">
+      <header class="docs-hero-band" data-band={bandTone}>
+        <div class="docs-hero-bg" aria-hidden="true">
+          <TopicGraphic slug={slug} />
+        </div>
         <div class="docs-hero-inner">
           <div class="docs-hero-text">
-            <div class="docs-hero-kind">
-              <SymbolBadge kind={kind} size="sm" />
-              <span>{articleKind}</span>
-            </div>
+            <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
+              <a href={withBase('')}>Elegance</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <span class="current" aria-current="page">{section}</span>
+            </nav>
+            <div class="docs-hero-kind">{articleKind}</div>
             <h1 class="docs-title">{title}</h1>
             <p class="docs-lead">{description}</p>
-          </div>
-          <div class="docs-hero-graphic">
-            <TopicGraphic slug={slug} />
           </div>
         </div>
       </header>

@@ -5,6 +5,7 @@ import SymbolBadge from '../components/SymbolBadge.astro';
 import TopicGraphic from '../components/TopicGraphic.astro';
 import '../styles/docs.css';
 import { DOC_NAV, getPageMeta } from '../data/nav';
+import { getSymbolSlug } from '../data/api';
 import { withBase } from '../utils/url';
 
 interface Props {
@@ -89,17 +90,21 @@ const bandTone =
                         data-symbols-for={item.slug}
                         hidden={!active}
                       >
-                        {item.symbols!.map((sym) => (
-                          <li>
-                            <a
-                              class="sidebar-symbol-link"
-                              href={withBase(`docs/${item.slug}/${sym.anchor ? `#${sym.anchor}` : ''}`)}
-                            >
-                              <SymbolBadge kind={sym.kind} size="sm" />
-                              <span>{sym.name}</span>
-                            </a>
-                          </li>
-                        ))}
+                        {item.symbols!.map((sym) => {
+                          const cleanName = sym.name.replace(/^#\[|\]$|!$/g, '');
+                          const refSlug = getSymbolSlug(cleanName);
+                          const href = refSlug
+                            ? withBase(`reference/${refSlug}/`)
+                            : withBase(`docs/${item.slug}/${sym.anchor ? `#${sym.anchor}` : ''}`);
+                          return (
+                            <li>
+                              <a class="sidebar-symbol-link" href={href}>
+                                <SymbolBadge kind={sym.kind} size="sm" />
+                                <span>{sym.name}</span>
+                              </a>
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
                   </li>
@@ -110,8 +115,17 @@ const bandTone =
         </div>
       ))}
 
-      <div class="sidebar-section" style="padding-top:0.5rem;border-top:1px solid var(--border-subtle);">
+      <div class="sidebar-section" style="padding-top:0.6rem;border-top:1px solid var(--border-subtle);">
         <ul class="sidebar-list">
+          <li>
+            <div class="sidebar-item-row">
+              <span class="sidebar-sub-spacer" aria-hidden="true" />
+              <a class="sidebar-link" href={withBase('reference/')}>
+                <SymbolBadge kind="struct" size="sm" />
+                <span class="sidebar-link-text">API Reference</span>
+              </a>
+            </div>
+          </li>
           <li>
             <div class="sidebar-item-row">
               <span class="sidebar-sub-spacer" aria-hidden="true" />

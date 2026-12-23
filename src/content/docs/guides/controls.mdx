@@ -1,12 +1,14 @@
 ---
 title: Controls & Tables
-description: Explore Elegance's built-in interactive controls—from buttons and sliders to TabView, ComboBox, ColorPicker, and virtualized Table.
+description: Build interactive forms, settings panels, and data views with Elegance's built-in controls—every one keyboard-accessible and bound directly to reactive state.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
 import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
 
-Elegance ships a comprehensive suite of keyboard-accessible, theme-aware controls out of the box—every one rendered on the GPU with full AccessKit accessibility semantics.
+Elegance ships a complete suite of interactive controls in `eleganceui::prelude::*`. Controls read and write reactive state directly through `State<T>` or `Binding<T>`, support keyboard focus traversal, and publish native AccessKit semantics automatically.
 
 ## Live Demo: Core Elements Showcase
 
@@ -20,97 +22,328 @@ Elegance ships a comprehensive suite of keyboard-accessible, theme-aware control
 
 ## Buttons, Links & Toggles
 
+Use `Button` for actions, `Link` for navigation or underlined text actions, and `Toggle` / `Checkbox` for boolean state. Both `Toggle` and `Checkbox` accept any `State<bool>` or `Binding<bool>` and support labeled or unlabeled forms.
+
 ```rust
+let dark_mode = State::new(true);
+let remember = State::new(false);
+
 elg! {
-    HStack(spacing: 12) {
-        Button("Save", save)
-        Button("Cancel", cancel).button_style(PlainButtonStyle)
-        Link("Documentation", open_docs)
-        Toggle("Dark mode", dark)
-        Checkbox("Remember me", remember)
+    VStack(alignment: .leading, spacing: 12) {
+        HStack(spacing: 10) {
+            Button("Save Changes", save)
+            Button("Cancel", cancel).button_style(BorderedButtonStyle)
+            Link("Open documentation", open_docs)
+        }
+        Toggle("Dark mode", dark_mode)
+        Checkbox("Remember my selection", remember)
     }
 }
 ```
+
+<TopicList
+  heading="Related API"
+  items={[
+    { name: 'Button', kind: 'struct', summary: 'Triggers an action closure on click, Space, or Enter. Style with PlainButtonStyle or BorderedButtonStyle.' },
+    { name: 'Link', kind: 'struct', summary: 'Actionable inline link control with focus ring and hover underline. Style with PlainLinkStyle.' },
+    { name: 'Toggle', kind: 'struct', summary: 'Two-state switch bound to a State<bool> or Binding<bool>.' },
+    { name: 'Checkbox', kind: 'struct', summary: 'Labeled or unlabeled check box bound to boolean state.' },
+  ]}
+/>
 
 ## Numeric & Range Controls
 
-- **`Slider(value, min: 0.0, max: 100.0)`** — single-thumb continuous slider.
-- **`RangeSlider(low, high, min: 0.0, max: 100.0)`** — dual-thumb interval slider with `.step(...)`, `.min_span(...)`, and keyboard arrow support.
-- **`Stepper("Copies", copies).min(0).max(10).step(1)`** — discrete increment/decrement control with optional `.wrap(true)`.
-- **`NumberInput`** — typed numeric input field with validation.
+Choose the numeric control that matches how the user enters values:
+
+- Use **`Slider`** when scrubbing a single continuous `f32` value across a known min/max range.
+- Use **`RangeSlider`** when selecting a lower and upper bound (`RangeInclusive<f32>` or `(f32, f32)`).
+- Use **`Stepper`** for small discrete increments (such as copy counts or zoom levels) backed by `i32`, `f32`, or `f64`.
+- Use **`NumberInput`** when typing exact numbers with keyboard validation (`i32`, `f32`, or `f64`).
+
+### Slider & RangeSlider
+
+`Slider` binds to a `State<f32>` or `Binding<f32>`. `RangeSlider` binds to a single `State<RangeInclusive<f32>>` (like `20.0..=80.0_f32`) or `State<(f32, f32)>`—dragging either thumb or pressing Left/Right arrow keys keeps both endpoints clamped within bounds.
 
 ```rust
-let low = State::new(20.0f32);
-let high = State::new(75.0f32);
-
-elg! {
-    RangeSlider(low, high, min: 0.0, max: 100.0)
-        .step(5.0)
-        .min_span(10.0)
-}
-```
-
-## Pickers, ComboBox & ColorPicker
-
-- **`Picker`** supports segmented, menu, and **`RadioPickerStyle`** (vertical or `RadioPickerStyle::horizontal()`).
-- **`ComboBox`** provides a searchable dropdown with keyboard filtering and optional free-text entry.
-- **`ColorPicker`** opens an interactive HSV saturation-value area, hue/alpha sliders, hex input, and optional swatch palette.
-
-```rust
-let accent = State::new(Color::hex(0x6366F1));
-let city = State::new(String::from("Tokyo"));
+let volume = State::new(0.75_f32);
+let price_range = State::new(20.0..=80.0_f32);
 
 elg! {
     VStack(alignment: .leading, spacing: 14) {
-        ComboBox("Search cities…", city, ["Tokyo", "Zurich", "Seattle", "Seoul"])
-        ColorPicker("Accent color", accent)
+        Slider(volume)
+            .min(0.0)
+            .max(1.0)
+            .step(0.05)
+
+        RangeSlider(price_range)
+            .min(0.0)
+            .max(100.0)
+            .step(5.0)
+            .min_distance(10.0)
     }
 }
 ```
 
-## Organization: `TabView` & `DisclosureGroup`
+<ParamList
+  heading="Slider & RangeSlider Builders"
+  items={[
+    {
+      name: '.min(value)',
+      type: 'impl IntoProp<f32>',
+      defaultVal: '0.0',
+      description: 'Value at the leading edge of the track.',
+    },
+    {
+      name: '.max(value)',
+      type: 'impl IntoProp<f32>',
+      defaultVal: '1.0',
+      description: 'Value at the trailing edge of the track.',
+    },
+    {
+      name: '.step(increment)',
+      type: 'impl IntoProp<f32>',
+      defaultVal: '0.0',
+      description: 'Snaps values to multiples of the step size. Leave at 0.0 for smooth continuous dragging.',
+    },
+    {
+      name: '.min_distance(gap)',
+      type: 'impl IntoProp<f32>',
+      defaultVal: '0.0',
+      description: 'RangeSlider only. Enforces a minimum gap between the start and end thumbs.',
+    },
+    {
+      name: '.on_editing_changed(cb)',
+      type: 'impl FnMut(bool)',
+      description: 'Called with true when the user begins dragging a thumb and false when released.',
+    },
+  ]}
+/>
+
+### Stepper & NumberInput
+
+Both `Stepper` and `NumberInput` automatically accept `State` or `Binding` of `i32`, `f32`, or `f64` inside `elg!`:
 
 ```rust
+let copies = State::new(3_i32);
+let opacity = State::new(0.85_f64);
+
 elg! {
-    TabView(active_tab, [
-        Tab(MyTab::General, "General", || elg! { GeneralPane() }),
-        Tab(MyTab::Appearance, "Appearance", || elg! { AppearancePane() }),
+    VStack(alignment: .leading, spacing: 12) {
+        Stepper("Copies", copies)
+            .min(1)
+            .max(10)
+            .step(1)
+            .wrap(true)
+
+        NumberInput(opacity)
+            .min(0.0)
+            .max(1.0)
+            .step(0.05)
+    }
+}
+```
+
+<ParamList
+  heading="Stepper Builders"
+  items={[
+    {
+      name: '.min(bound) / .max(bound)',
+      type: 'impl IntoProp<f64>',
+      description: 'Clamps the value within the given bounds and disables the decrement/increment button at the limits (unless wrap is enabled).',
+    },
+    {
+      name: '.step(delta)',
+      type: 'impl IntoProp<f64>',
+      defaultVal: '1.0',
+      description: 'Amount added or subtracted each time the user clicks + / − or presses Up / Down.',
+    },
+    {
+      name: '.wrap(enabled)',
+      type: 'impl IntoProp<bool>',
+      defaultVal: 'false',
+      description: 'When true, stepping past max wraps around to min and vice versa.',
+    },
+  ]}
+/>
+
+<TopicList
+  heading="Numeric Control APIs"
+  items={[
+    { name: 'Slider', kind: 'struct', summary: 'Single-thumb continuous or stepped slider bound to f32 state.' },
+    { name: 'RangeSlider', kind: 'struct', summary: 'Dual-thumb interval slider bound to RangeInclusive<f32> or (f32, f32).' },
+    { name: 'Stepper', kind: 'struct', summary: 'Discrete − / + increment control with optional wrap-around.' },
+    { name: 'NumberInput', kind: 'struct', summary: 'Validated text field for editing i32, f32, or f64 values.' },
+  ]}
+/>
+
+## Text Input, Pickers, ComboBox & ColorPicker
+
+### Picker & Radio Groups
+
+`Picker` binds to any `Clone + PartialEq + 'static` enum or value and renders as a segmented control by default. Pass `.picker_style(RadioPickerStyle::new())` (or `RadioPickerStyle::horizontal()`) for radio buttons:
+
+```rust
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Quality { Fast, Balanced, Ultra }
+
+let quality = State::new(Quality::Balanced);
+
+elg! {
+    Picker(quality, [
+        (Quality::Fast, "Fast"),
+        (Quality::Balanced, "Balanced"),
+        (Quality::Ultra, "Ultra"),
     ])
-    .tab_placement(.top) // also .bottom, .leading, .trailing
+    .picker_style(RadioPickerStyle::new())
 }
 ```
 
-`DisclosureGroup` collapses and expands sections on demand—and only mounts its children while expanded:
+### Searchable ComboBox & HSV ColorPicker
+
+`ComboBox` pairs a text input with a live-filtered dropdown popup. Set `.allow_custom(false)` when input must match one of the provided options. `ColorPicker` binds directly to `State<Color>` and opens an interactive HSV picker with hex input and optional opacity slider.
 
 ```rust
+let font_choice = State::new(String::from("Inter"));
+let accent = State::new(Color::new(0.22, 0.56, 0.98, 0.85));
+
 elg! {
-    DisclosureGroup("Advanced settings", is_open) {
-        Toggle("Enable verbose diagnostics", verbose)
+    VStack(alignment: .leading, spacing: 14) {
+        ComboBox("Choose a font…", font_choice, [
+            "Inter",
+            "JetBrains Mono",
+            "Fira Code",
+            "IBM Plex Sans",
+        ])
+        .allow_custom(true)
+        .frame(width: 280)
+
+        ColorPicker("Accent color", accent)
+            .supports_opacity(true)
+            .frame(width: 300)
     }
 }
 ```
 
-## Virtualized `Table`
+<TopicList
+  heading="Selection & Input APIs"
+  items={[
+    { name: 'TextField', kind: 'struct', summary: 'Single-line text input with placeholder, selection, clipboard, and on_submit callback.' },
+    { name: 'TextArea', kind: 'struct', summary: 'Multi-line scrollable text editor bound to String state.' },
+    { name: 'Picker', kind: 'struct', summary: 'Single-choice selector supporting segmented, menu, and radio styles.' },
+    { name: 'ComboBox', kind: 'struct', summary: 'Searchable text input with keyboard-navigable dropdown suggestions.' },
+    { name: 'ColorPicker', kind: 'struct', summary: 'Swatch button and popover HSV/alpha/hex color editor bound to Color.' },
+  ]}
+/>
 
-`Table` renders large multi-column datasets smoothly by virtualizing visible rows, with built-in column widths (`fixed`, `flexible`, `min`), clickable header sorting, and single or multi-row selection:
+## Organization: TabView & DisclosureGroup
+
+### TabView
+
+`TabView` binds to a `State<T>` representing the selected tab and takes `Tab(value, "Label") { ... }` children inside its block. Only the active tab's body is mounted at a time.
 
 ```rust
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SettingsTab { General, Appearance, Shortcuts }
+
+let active = State::new(SettingsTab::General);
+
 elg! {
-    Table(rows, id: |r| r.id)
-        .selection(selected_id)
-        .sort(sort_state)
-        .columns([
-            TableColumn::new("Name", |r: &Item| elg! { Text(r.name.clone()) })
-                .width(ColumnWidth::flexible())
-                .sortable(|a, b| a.name.cmp(&b.name)),
-            TableColumn::new("Size", |r: &Item| elg! { Text(format!("{} KB", r.kb)) })
-                .width(ColumnWidth::fixed(96.0))
-                .alignment(.trailing)
-                .sortable(|a, b| a.kb.cmp(&b.kb)),
-        ])
+    TabView(active, placement: TabPlacement::Top) {
+        Tab(SettingsTab::General, "General") { GeneralPane() }
+        Tab(SettingsTab::Appearance, "Appearance") { AppearancePane() }
+        Tab(SettingsTab::Shortcuts, "Shortcuts") { ShortcutsPane() }
+    }
 }
 ```
 
-<Callout type="tip" title="Customizing control styles">
-  Every built-in control supports styling traits (`.button_style(...)`, `.picker_style(...)`, `.link_style(...)`, `.tab_view_style(...)`) and inherits semantic design tokens from the active environment.
+### DisclosureGroup
+
+`DisclosureGroup` creates a collapsible section whose children remain unmounted while collapsed. Pass a `State<bool>` to control expansion programmatically, or omit it for uncontrolled toggle behavior:
+
+```rust
+let expanded = State::new(true);
+
+elg! {
+    VStack(alignment: .leading, spacing: 10) {
+        DisclosureGroup("Advanced diagnostics", expanded) {
+            Toggle("Verbose logging", verbose)
+        }
+        DisclosureGroup("Release notes") {
+            Text("Uncontrolled section manages its own open state.")
+        }
+    }
+}
+```
+
+## Virtualized Table
+
+`Table` renders large multi-column datasets smoothly by virtualizing visible rows. Pass your items, a stable row-key closure, optional reactive `sort` and `selection` bindings, and `TableColumn` children inside the block:
+
+```rust
+let selected: State<Option<usize>> = State::new(None);
+let sort: State<Option<TableSort>> = State::new(Some(TableSort {
+    column: 0,
+    order: SortOrder::Ascending,
+}));
+
+elg! {
+    Table(rows, |r: &FileRow| r.id, sort: sort, selection: selected, row_height: 30) {
+        TableColumn("Name", |r: &FileRow| Text(r.name.clone()))
+            .width(TableWidth::Flex(2.0))
+            .min_width(120)
+            .sort_by(|a, b| a.name.cmp(&b.name))
+
+        TableColumn("Size", |r: &FileRow| Text(r.size_label.clone()).foreground_style(.secondary))
+            .width(TableWidth::Fixed(100.0))
+            .alignment(.trailing)
+            .sort_by(|a, b| a.bytes.cmp(&b.bytes))
+    }
+}
+```
+
+<ParamList
+  heading="Table & TableColumn Options"
+  items={[
+    {
+      name: 'selection',
+      type: 'impl IntoBinding<Option<K>>',
+      description: 'Two-way binding tracking the selected row key. Users can click rows or navigate with Up/Down arrows.',
+    },
+    {
+      name: 'sort',
+      type: 'impl IntoBinding<Option<TableSort>>',
+      description: 'Tracks the active sorted column index and SortOrder (Ascending or Descending).',
+    },
+    {
+      name: 'row_height',
+      type: 'f32',
+      defaultVal: '32.0',
+      description: 'Fixed row height in logical points used by the virtualizer to compute visible rows in O(1).',
+    },
+    {
+      name: '.width(TableWidth)',
+      type: 'TableWidth::Fixed(f32) | TableWidth::Flex(f32)',
+      description: 'Sets either a fixed column pixel width or a proportional flex share; columns can also be dragged to resize.',
+    },
+    {
+      name: '.sort_by(cmp)',
+      type: 'impl Fn(&T, &T) -> Ordering',
+      description: 'Makes the column header clickable to sort rows in ascending or descending order.',
+    },
+  ]}
+/>
+
+<TopicList
+  heading="Organization & Table APIs"
+  items={[
+    { name: 'TabView', kind: 'struct', summary: 'Tabbed container supporting Top, Bottom, Leading, and Trailing tab bar placement.' },
+    { name: 'Tab', kind: 'struct', summary: 'Individual tab definition inside a TabView.' },
+    { name: 'DisclosureGroup', kind: 'struct', summary: 'Collapsible section that lazily mounts its content when expanded.' },
+    { name: 'Table', kind: 'struct', summary: 'Virtualized multi-column data table with sorting, resizing, and row selection.' },
+    { name: 'TableColumn', kind: 'struct', summary: 'Column definition specifying cell builder, width, alignment, and sort comparator.' },
+  ]}
+/>
+
+<Callout type="tip" title="Browse all 60+ control APIs">
+  Need every method signature and style trait? Open the full [Controls & Inputs API Reference](../../../reference/#controls).
 </Callout>

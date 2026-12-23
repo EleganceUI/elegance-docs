@@ -1,0 +1,117 @@
+---
+import SymbolBadge from './SymbolBadge.astro';
+import type { SymbolKind } from './SymbolBadge.astro';
+import { getSymbolSlug } from '../data/api';
+import { withBase } from '../utils/url';
+
+export interface TopicEntry {
+  name: string;
+  kind: SymbolKind;
+  summary: string;
+  href?: string;
+  signature?: string;
+}
+
+interface Props {
+  items: TopicEntry[];
+  heading?: string;
+}
+
+const { items, heading } = Astro.props;
+---
+
+<div class="topic-list-wrap">
+  {heading && <div class="topic-list-heading">{heading}</div>}
+  <ul class="topic-list">
+    {items.map((item) => {
+      const slug = getSymbolSlug(item.name) || item.name.toLowerCase();
+      const target = item.href ? withBase(item.href) : withBase(`reference/${slug}/`);
+      return (
+        <li class="topic-row">
+          <a class="topic-link" href={target}>
+            <div class="topic-row-top">
+              <SymbolBadge kind={item.kind} size="sm" />
+              <code class="topic-name">{item.signature || item.name}</code>
+            </div>
+            <p class="topic-summary">{item.summary}</p>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  .topic-list-wrap {
+    margin: 1.35rem 0 1.85rem;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .topic-list-heading {
+    padding: 0.65rem 0 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .topic-list {
+    list-style: none;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .topic-row {
+    margin: 0 !important;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .topic-row:first-child {
+    border-top: none;
+  }
+
+  .topic-link {
+    display: block;
+    padding: 0.85rem 0.6rem;
+    margin: 0 -0.6rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none !important;
+    transition: background var(--dur-fast);
+  }
+
+  .topic-link:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  .topic-row-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .topic-name {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .topic-link:hover .topic-name {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .topic-summary {
+    margin: 0 0 0 1.8rem !important;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+</style>

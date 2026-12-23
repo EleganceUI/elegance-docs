@@ -1,12 +1,14 @@
 ---
 title: State & Reactivity
-description: Manage reactive data cleanly with Copy State handles, two-way Bindings, derived Computed values, effects, and scopes.
+description: Manage reactive data cleanly with scoped Copy handles—State, Binding, Computed, and effect—without manual Arc/Mutex boilerplate.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
 import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
 
-Elegance's reactive engine (`elg-reactive`) tracks dependencies at the granularity of individual reads. You never call `setState` on a whole component tree or manually clone `Arc<Mutex<...>>` into every button callback.
+Elegance's reactive engine (`elg-reactive`) tracks dependencies at the granularity of individual reads. When a `State` changes, only the text elements, modifiers, computed values, or conditional branches that actually read that handle re-evaluate.
 
 ## Live Demo: Reactive Todos
 
@@ -18,50 +20,76 @@ Elegance's reactive engine (`elg-reactive`) tracks dependencies at the granulari
   caption="Add items, check them off via two-way Binding, and watch the derived counter and empty-state popover update automatically."
 />
 
-## `State<T>`
+## Creating & Mutating `State<T>`
 
-Create reactive state inside a component with `State::new(initial)`:
+Allocate reactive state inside a component body with `State::new(initial)`. Because `State<T>` is **`Copy`**, closures capture it directly with `move ||` without `.clone()` calls:
 
 ```rust
 let mut count = State::new(0);
 let todos = State::new(Vec::<Todo>::new());
 let enabled = State::new(false);
+
+// Mutate inside button or event callbacks:
+let increment = move || count += 1;
+let toggle = move || enabled.toggle();
+let add = move || todos.write().push(new_item());
 ```
 
-Because `State<T>` is **`Copy`**, closures can capture it freely with `move ||`:
+<ParamList
+  heading="State<T> Methods"
+  items={[
+    {
+      name: '.get()',
+      type: 'T (where T: Clone)',
+      description: 'Clones and returns the current value, subscribing the active effect, computed, or reactive view property.',
+    },
+    {
+      name: '.read()',
+      type: 'Ref<T>',
+      description: 'Borrows the current value without cloning and subscribes to updates.',
+    },
+    {
+      name: '.peek()',
+      type: 'T (where T: Clone)',
+      description: 'Reads the current value without registering a reactive dependency.',
+    },
+    {
+      name: '.set(value)',
+      type: 'T',
+      description: 'Replaces the stored value and notifies all dependent subscribers.',
+    },
+    {
+      name: '.write()',
+      type: 'WriteGuard<T>',
+      description: 'Borrows the stored value mutably in place (e.g. todos.write().push(item)) and notifies subscribers when dropped.',
+    },
+    {
+      name: '.map(f)',
+      type: 'impl Fn(&T) -> U -> Computed<U>',
+      description: 'Shorthand for creating a memoized Computed derived from a single State.',
+    },
+  ]}
+/>
 
-| Operation | Example |
-| --- | --- |
-| Read a `Clone` value (tracked) | `let n = count.get();` |
-| Borrow without cloning (tracked) | `let len = todos.read().len();` |
-| Read without subscribing | `let n = count.peek();` |
-| Replace value | `count.set(42);` |
-| Mutate in place | `todos.write().push(item);` |
-| Arithmetic / bool helpers | `count += 1;`, `enabled.toggle();` |
+## Derived Values (`Computed<T>`)
 
-## Derived Values: `State::map` and `Computed<T>`
-
-Derive memoized values that recalculate automatically when their inputs change:
+Use `State::map` for single-source derivations or `Computed::new` when combining multiple reactive sources. Computeds are lazy and cached—downstream views only update when the computed result actually changes:
 
 ```rust
 let remaining = todos.map(|list| list.iter().filter(|t| !t.done).count());
-let is_empty = draft.map(String::is_empty);
+let total = Computed::new(move || subtotal.get() + tax.get());
 
 elg! {
-    Button("Add", add).disabled(is_empty)
-    Text("{remaining} left")
+    VStack(alignment: .leading, spacing: 6) {
+        Text("{remaining} tasks remaining")
+        Text("Total: ${total:.2}")
+    }
 }
-```
-
-For derivations that read multiple sources, use `Computed::new`:
-
-```rust
-let total = Computed::new(move || subtotal.get() + tax.get());
 ```
 
 ## Two-Way `Binding<T>`
 
-Controls like `TextField`, `Toggle`, `Checkbox`, `Slider`, and `ColorPicker` accept anything convertible into a `Binding<T>`. A `State<T>` converts automatically, and you can build a custom `Binding::new(get, set)` to project into a single field of a collection:
+Controls like `TextField`, `Toggle`, `Checkbox`, `Slider`, and `ColorPicker` accept any `impl IntoBinding<T>`. A `State<T>` converts automatically; use `Binding::new(get, set)` to bind a control to a single field inside a collection or struct:
 
 ```rust
 let done = Binding::new(
@@ -76,29 +104,32 @@ let done = Binding::new(
 elg! { Checkbox(title, done) }
 ```
 
-## Side Effects & Scopes
+## Side Effects, Scopes & `untrack`
 
-Run side effects in response to state changes using `effect(move || ...)`:
+Use `effect(move || ...)` to run side effects whenever any tracked handle read inside the closure changes. Every `State`, `Computed`, and `effect` is owned by the enclosing reactive `Scope` and disposed automatically when its component unmounts.
+
+To read a handle inside an effect without subscribing to it, wrap the read in `untrack(|| ...)`:
 
 ```rust
 effect(move || {
-    let query = search.get();
-    // Runs initially and whenever `search` changes.
+    let selected = selected_id.get();          // tracked
+    let label = untrack(|| current_label.get()); // not tracked
+    log_selection(selected, &label);
 });
 ```
 
-<Callout type="warning" title="Scope lifetime rule">
-  `State::new`, `Computed::new`, and `effect` must be created inside a reactive scope (such as a component body, `ForEach` row, or popup builder) so Elegance knows when to dispose them. When passing values into event closures, capture existing handles rather than calling `effect(...)` inside a click callback.
+<Callout type="warning" title="Create reactive handles during view building">
+  `State::new`, `Computed::new`, and `effect` must be called inside a reactive scope (such as a component body, `ForEach` row, or popup builder) so Elegance knows when to dispose them. Capture existing handles inside click callbacks rather than creating new effects inside event handlers.
 </Callout>
 
-## Reading Without Subscribing
-
-If an effect needs to read a state value without re-running whenever that value changes, wrap the read in `untrack` or call `.peek()`:
-
-```rust
-effect(move || {
-    let trigger = selected_id.get(); // tracked
-    let label = untrack(|| current_label.get()); // not tracked
-    log_selection(trigger, &label);
-});
-```
+<TopicList
+  heading="Reactivity APIs"
+  items={[
+    { name: 'State', kind: 'struct', summary: 'Scoped Copy handle to mutable reactive state.' },
+    { name: 'Binding', kind: 'struct', summary: 'Two-way getter/setter handle accepted by interactive controls.' },
+    { name: 'Computed', kind: 'struct', summary: 'Lazily evaluated, memoized derived reactive value.' },
+    { name: 'effect', kind: 'fn', summary: 'Runs a closure immediately and re-runs it whenever tracked dependencies change.' },
+    { name: 'untrack', kind: 'fn', summary: 'Executes a closure without recording reactive reads as dependencies.' },
+    { name: 'Scope', kind: 'struct', summary: 'Ownership boundary that disposes reactive handles, effects, and timers together.' },
+  ]}
+/>

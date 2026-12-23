@@ -1,0 +1,277 @@
+---
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+import SymbolBadge from '../../components/SymbolBadge.astro';
+import { API_REF, getCategory, getSymbolSlug, kindDisplayName } from '../../data/api';
+import type { ApiSymbol } from '../../data/api';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  return API_REF.symbols.map((sym) => ({
+    params: { slug: sym.slug },
+    props: { sym },
+  }));
+}
+
+interface Props {
+  sym: ApiSymbol;
+}
+
+const { sym } = Astro.props;
+const category = getCategory(sym.category);
+const initializers = sym.methods.filter((m) => !m.hasSelf);
+const instanceMethods = sym.methods.filter((m) => m.hasSelf);
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Converts inline `code`, **bold**, and known symbol links safely for API docstrings. */
+function renderInline(raw: string): string {
+  const parts = raw.split(/(`[^`]+`)/g);
+  return parts
+    .map((part) => {
+      if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+        const inner = part.slice(1, -1);
+        const symSlug = getSymbolSlug(inner);
+        const codeHtml = `<code class="ref-inline-code">${escapeHtml(inner)}</code>`;
+        if (symSlug && symSlug !== sym.slug) {
+          return `<a class="ref-inline-link" href="${withBase(`reference/${symSlug}/`)}">${codeHtml}</a>`;
+        }
+        return codeHtml;
+      }
+      return escapeHtml(part).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    })
+    .join('');
+}
+
+const bandByCategory: Record<string, 'start' | 'essentials' | 'visuals' | 'platform' | 'demos'> = {
+  controls: 'essentials',
+  layout: 'essentials',
+  modifiers: 'essentials',
+  state: 'essentials',
+  dsl: 'start',
+  animation: 'visuals',
+  'paint-shapes': 'visuals',
+  'text-media': 'essentials',
+  'styles-tokens': 'visuals',
+  'events-a11y': 'platform',
+  'app-windows': 'platform',
+  desktop: 'platform',
+  wgpu: 'visuals',
+};
+
+const graphicByCategory: Record<string, string> = {
+  controls: 'guides/controls',
+  layout: 'guides/layout',
+  modifiers: 'guides/dsl-and-views',
+  state: 'guides/state',
+  dsl: 'guides/dsl-and-views',
+  animation: 'guides/animation',
+  'paint-shapes': 'guides/shapes-and-effects',
+  'text-media': 'guides/text-and-icons',
+  'styles-tokens': 'guides/styling-and-tokens',
+  'events-a11y': 'guides/accessibility',
+  'app-windows': 'guides/windows-and-desktop',
+  desktop: 'guides/windows-and-desktop',
+  wgpu: 'guides/canvas-and-wgpu',
+};
+
+const toc: Array<{ slug: string; text: string; depth: number }> = [
+  { slug: 'declaration', text: 'Declaration', depth: 2 },
+];
+if (sym.dslOverloads.length > 0) toc.push({ slug: 'dsl-usage', text: 'elg! DSL Usage', depth: 2 });
+if (sym.docs) toc.push({ slug: 'overview', text: 'Overview', depth: 2 });
+if (sym.variants.length > 0) toc.push({ slug: 'variants', text: 'Variants', depth: 2 });
+if (sym.fields.length > 0) {
+  toc.push({
+    slug: 'fields',
+    text: sym.kind === 'fn' ? 'Parameters' : 'Fields',
+    depth: 2,
+  });
+}
+if (initializers.length > 0) toc.push({ slug: 'initializers', text: 'Initializers & Associated Functions', depth: 2 });
+if (instanceMethods.length > 0) {
+  toc.push({
+    slug: 'methods',
+    text: sym.name.endsWith('Ext') ? 'View Modifiers' : 'Methods & Builders',
+    depth: 2,
+  });
+}
+if (sym.traits.length > 0) toc.push({ slug: 'traits', text: 'Implemented Traits', depth: 2 });
+---
+
+<ReferenceLayout
+  title={sym.name}
+  description={sym.summary || `${kindDisplayName(sym.kind)} in ${sym.crate}.`}
+  activeSlug={sym.slug}
+  activeCategory={sym.category}
+  breadcrumbSection={category?.title || 'Reference'}
+  kindLabel={kindDisplayName(sym.kind)}
+  bandTone={bandByCategory[sym.category] || 'platform'}
+  graphicSlug={graphicByCategory[sym.category] || 'guides/dsl-and-views'}
+  toc={toc}
+>
+  <div class="ref-import-bar">
+    <code>use {sym.importPath};</code>
+    <span class="ref-crate-tag">{sym.crate}</span>
+  </div>
+
+  <section id="declaration">
+    <pre class="ref-decl-box"><code>{sym.declaration}</code></pre>
+  </section>
+
+  {sym.dslOverloads.length > 0 && (
+    <section id="dsl-usage">
+      <h2 class="ref-section-title" style="margin-top:0;padding-top:0;border-top:none;">elg! DSL Usage</h2>
+      <div class="ref-dsl-list">
+        {sym.dslOverloads.map((line) => (
+          <div class="ref-dsl-item">{line}</div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sym.docs && (
+    <section id="overview" class="prose">
+      <h2 class="ref-section-title">Overview</h2>
+      {sym.docs.split(/\n\s*\n/).map((para) => {
+        if (para.trim().startsWith('```')) {
+          const code = para.replace(/^```[^\n]*\n?/, '').replace(/\n?```$/, '');
+          return <pre class="ref-decl-box"><code>{code}</code></pre>;
+        }
+        return <p set:html={renderInline(para)} />;
+      })}
+    </section>
+  )}
+
+  {sym.variants.length > 0 && (
+    <section id="variants">
+      <h2 class="ref-section-title">Variants</h2>
+      <div class="ref-method-list">
+        {sym.variants.map((v) => (
+          <div class="ref-method-card" id={`variant-${v.name.toLowerCase()}`}>
+            <pre class="ref-method-sig"><code>{v.signature}</code></pre>
+            {v.docs && (
+              <div class="ref-method-body">
+                <p class="ref-method-docs" set:html={renderInline(v.docs)} />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sym.fields.length > 0 && (
+    <section id="fields">
+      <h2 class="ref-section-title">{sym.kind === 'fn' ? 'Parameters' : 'Fields'}</h2>
+      <div class="ref-method-list">
+        {sym.fields.map((f) => (
+          <div class="ref-method-card">
+            <div class="ref-method-body">
+              <div class="ref-param-line">
+                <span class="ref-param-name">{f.name}</span>
+                <span class="ref-param-type">{f.type}</span>
+              </div>
+              {f.docs && <p class="ref-method-docs" style="margin-top:0.45rem;" set:html={renderInline(f.docs)} />}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {initializers.length > 0 && (
+    <section id="initializers">
+      <h2 class="ref-section-title">Initializers & Associated Functions</h2>
+      <div class="ref-method-list">
+        {initializers.map((m) => (
+          <div class="ref-method-card" id={`fn-${m.name}`}>
+            <pre class="ref-method-sig"><code>{m.signature}</code></pre>
+            <div class="ref-method-body">
+              {m.docs && <p class="ref-method-docs" set:html={renderInline(m.docs)} />}
+              {(m.params.length > 0 || m.returns) && (
+                <div class="ref-method-params">
+                  {m.params.length > 0 && <div class="ref-param-label">Parameters</div>}
+                  {m.params.map((p) => (
+                    <div class="ref-param-line">
+                      <span class="ref-param-name">{p.name}</span>
+                      <span class="ref-param-type">{p.type}</span>
+                    </div>
+                  ))}
+                  {m.returns && (
+                    <div class="ref-param-line" style="margin-top:0.2rem;">
+                      <span class="ref-param-label" style="margin:0;">Returns</span>
+                      <span class="ref-param-type">{m.returns}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {instanceMethods.length > 0 && (
+    <section id="methods">
+      <h2 class="ref-section-title">
+        {sym.name.endsWith('Ext') ? 'View Modifiers' : 'Methods & Builders'}
+      </h2>
+      <div class="ref-method-list">
+        {instanceMethods.map((m) => (
+          <div class="ref-method-card" id={`method-${m.name}`}>
+            <pre class="ref-method-sig"><code>{m.signature}</code></pre>
+            <div class="ref-method-body">
+              {m.docs && <p class="ref-method-docs" set:html={renderInline(m.docs)} />}
+              {(m.params.length > 0 || m.returns) && (
+                <div class="ref-method-params">
+                  {m.params.length > 0 && <div class="ref-param-label">Parameters</div>}
+                  {m.params.map((p) => (
+                    <div class="ref-param-line">
+                      <span class="ref-param-name">{p.name}</span>
+                      <span class="ref-param-type">{p.type}</span>
+                    </div>
+                  ))}
+                  {m.returns && (
+                    <div class="ref-param-line" style="margin-top:0.2rem;">
+                      <span class="ref-param-label" style="margin:0;">Returns</span>
+                      <span class="ref-param-type">{m.returns}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sym.traits.length > 0 && (
+    <section id="traits">
+      <h2 class="ref-section-title">Implemented Traits</h2>
+      <div class="ref-traits-row">
+        {sym.traits.map((t) => {
+          const tSlug = getSymbolSlug(t);
+          return tSlug ? (
+            <a class="ref-trait-pill" href={withBase(`reference/${tSlug}/`)}>
+              <SymbolBadge kind="trait" size="sm" />
+              <span>{t}</span>
+            </a>
+          ) : (
+            <span class="ref-trait-pill">
+              <SymbolBadge kind="trait" size="sm" />
+              <span>{t}</span>
+            </span>
+          );
+        })}
+      </div>
+    </section>
+  )}
+</ReferenceLayout>

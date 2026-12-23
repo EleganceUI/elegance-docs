@@ -1,0 +1,181 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SymbolBadge from '../components/SymbolBadge.astro';
+import TopicGraphic from '../components/TopicGraphic.astro';
+import '../styles/docs.css';
+import '../styles/reference.css';
+import { API_REF } from '../data/api';
+import { withBase } from '../utils/url';
+
+interface TocItem {
+  slug: string;
+  text: string;
+  depth?: number;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  activeSlug?: string;
+  activeCategory?: string;
+  breadcrumbSection: string;
+  kindLabel: string;
+  bandTone?: 'start' | 'essentials' | 'visuals' | 'platform' | 'demos';
+  graphicSlug?: string;
+  toc?: TocItem[];
+}
+
+const {
+  title,
+  description,
+  activeSlug,
+  activeCategory,
+  breadcrumbSection,
+  kindLabel,
+  bandTone = 'platform',
+  graphicSlug = 'guides/dsl-and-views',
+  toc = [],
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} activeNav="reference" hasSidebar={true}>
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="API Reference navigator">
+      <div class="sidebar-section" style="margin-bottom:1.1rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border-subtle);">
+        <ul class="sidebar-list">
+          <li>
+            <a class={`sidebar-link ${!activeSlug ? 'active' : ''}`} href={withBase('reference/')}>
+              <SymbolBadge kind="article" size="sm" />
+              <span class="sidebar-link-text">API Reference Overview</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href={withBase('docs/start/introduction/')}>
+              <SymbolBadge kind="article" size="sm" />
+              <span class="sidebar-link-text">← Guides & Tutorials</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {API_REF.categories.map((cat) => {
+        const items = API_REF.byCategory[cat.id] || [];
+        const isOpen = activeCategory ? cat.id === activeCategory : cat.id === 'controls' || cat.id === 'layout';
+        return (
+          <div class="sidebar-section">
+            <details class="sidebar-section-details" open={isOpen}>
+              <summary class="sidebar-section-summary">
+                <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+                <span>{cat.title}</span>
+              </summary>
+              <ul class="sidebar-list">
+                {items.map((sym) => {
+                  const active = sym.slug === activeSlug;
+                  return (
+                    <li>
+                      <a
+                        class={`sidebar-link ${active ? 'active' : ''}`}
+                        href={withBase(`reference/${sym.slug}/`)}
+                        aria-current={active ? 'page' : undefined}
+                        style="font-family:var(--font-mono);font-size:0.82rem;"
+                      >
+                        <SymbolBadge kind={sym.kind} size="sm" />
+                        <span class="sidebar-link-text">{sym.name}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          </div>
+        );
+      })}
+    </aside>
+
+    <div class="docs-content-area">
+      <header class="docs-hero-band" data-band={bandTone}>
+        <div class="docs-hero-bg" aria-hidden="true">
+          <TopicGraphic slug={graphicSlug} />
+        </div>
+        <div class="docs-hero-inner">
+          <div class="docs-hero-text">
+            <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
+              <a href={withBase('')}>Elegance</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href={withBase('reference/')}>API Reference</a>
+              {activeSlug && (
+                <>
+                  <span class="sep" aria-hidden="true">/</span>
+                  <span class="current">{breadcrumbSection}</span>
+                </>
+              )}
+            </nav>
+            <div class="docs-hero-kind">{kindLabel}</div>
+            <h1 class="docs-title">{title}</h1>
+            <p class="docs-lead">{description}</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="docs-body-grid">
+        <main class="docs-main">
+          <slot />
+        </main>
+
+        <aside class="docs-toc" aria-label="On this page">
+          {toc.length > 0 && (
+            <>
+              <h2 class="toc-title">On this page</h2>
+              <ul class="toc-list">
+                {toc.map((h) => (
+                  <li class={`toc-item depth-${h.depth || 2}`}>
+                    <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('docs-sidebar');
+    document.querySelectorAll('[data-toggle-sidebar]').forEach((btn) => {
+      btn.addEventListener('click', () => sidebar?.classList.toggle('open'));
+    });
+
+    const activeLink = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
+    activeLink?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    if (tocLinks.length > 0) {
+      const headingEls = tocLinks
+        .map((a) => document.getElementById(a.dataset.tocLink || ''))
+        .filter((el): el is HTMLElement => el !== null);
+      const setActive = (id: string) =>
+        tocLinks.forEach((a) => a.classList.toggle('active', a.dataset.tocLink === id));
+      const update = () => {
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom && headingEls.length) {
+          setActive(headingEls[headingEls.length - 1].id);
+          return;
+        }
+        let current = headingEls[0]?.id;
+        for (const el of headingEls) {
+          if (el.getBoundingClientRect().top <= 120) current = el.id;
+          else break;
+        }
+        if (current) setActive(current);
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+  </script>
+</BaseLayout>

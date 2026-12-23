@@ -8,6 +8,8 @@
     "build": "astro check && astro build",
     "build:fast": "astro build",
     "build:demos": "node scripts/build-demos.mjs",
+    "rust:json": "node scripts/gen-rust-json.mjs",
+    "gen:api": "node scripts/gen-api.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

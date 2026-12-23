@@ -230,6 +230,8 @@ const indexUrl = withBase('search-index.json');
         const descL = doc.description.toLowerCase();
         const bodyL = doc.body.toLowerCase();
         let score = 0;
+        if (titleL === q) score += 60;
+        else if (titleL.startsWith(q)) score += 25;
         for (const t of terms) {
           if (titleL.includes(t)) score += 12;
           if (descL.includes(t)) score += 5;

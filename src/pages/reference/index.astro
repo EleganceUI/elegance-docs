@@ -1,0 +1,85 @@
+---
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+import SymbolBadge from '../../components/SymbolBadge.astro';
+import { API_REF } from '../../data/api';
+import { withBase } from '../../utils/url';
+
+const toc = API_REF.categories.map((c) => ({ slug: c.id, text: c.title, depth: 2 }));
+---
+
+<ReferenceLayout
+  title="API Reference"
+  description={`Complete reference for all ${API_REF.symbolCount} public structs, enums, traits, macros, functions, and view modifiers exported by Elegance.`}
+  breadcrumbSection="Overview"
+  kindLabel="Rust API Reference"
+  bandTone="platform"
+  graphicSlug="guides/dsl-and-views"
+  toc={toc}
+>
+  <div class="ref-filter-box">
+    <svg class="ref-filter-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+    <input
+      id="ref-filter"
+      class="ref-filter-input"
+      type="search"
+      placeholder={`Filter ${API_REF.symbolCount} symbols (e.g. Slider, Table, State, ViewExt)…`}
+      autocomplete="off"
+    />
+  </div>
+
+  {API_REF.categories.map((cat) => {
+    const items = API_REF.byCategory[cat.id] || [];
+    return (
+      <section class="ref-cat-section" id={cat.id} data-ref-section>
+        <div class="ref-cat-header">
+          <h2 class="ref-cat-title">{cat.title}</h2>
+          <span class="ref-cat-count">{items.length} symbols</span>
+        </div>
+        <p class="ref-cat-desc">{cat.description}</p>
+
+        <div class="ref-symbol-grid">
+          {items.map((sym) => (
+            <a
+              class="ref-symbol-card"
+              href={withBase(`reference/${sym.slug}/`)}
+              data-ref-item={`${sym.name.toLowerCase()} ${sym.summary.toLowerCase()} ${sym.kind}`}
+            >
+              <div class="ref-symbol-card-top">
+                <div class="ref-symbol-card-name">
+                  <SymbolBadge kind={sym.kind} size="sm" />
+                  <code>{sym.name}</code>
+                </div>
+                {sym.methodCount > 0 && (
+                  <span class="ref-symbol-card-methods">{sym.methodCount} fn</span>
+                )}
+              </div>
+              {sym.summary && <p class="ref-symbol-card-summary">{sym.summary}</p>}
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  <script>
+    const input = document.getElementById('ref-filter') as HTMLInputElement | null;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-ref-section]'));
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      for (const sec of sections) {
+        const cards = Array.from(sec.querySelectorAll<HTMLElement>('[data-ref-item]'));
+        let shown = 0;
+        for (const card of cards) {
+          const hay = card.dataset.refItem || '';
+          const match = !q || hay.includes(q);
+          card.hidden = !match;
+          if (match) shown++;
+        }
+        sec.hidden = shown === 0;
+      }
+    });
+  </script>
+</ReferenceLayout>

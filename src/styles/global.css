@@ -71,7 +71,7 @@ button {
   height: 100%;
   padding: 0 1.25rem;
   display: grid;
-  grid-template-columns: 1fr minmax(14rem, 24rem) 1fr;
+  grid-template-columns: minmax(9rem, 1fr) minmax(13rem, 20rem) minmax(max-content, 1fr);
   align-items: center;
   gap: 1rem;
 }
@@ -165,6 +165,7 @@ button {
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--text-secondary);
   transition: color var(--dur-fast), background var(--dur-fast);
 }

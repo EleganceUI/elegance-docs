@@ -9,7 +9,7 @@ import { withBase } from '../utils/url';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'docs' | 'demos';
+  activeNav?: 'home' | 'docs' | 'reference' | 'demos';
   hasSidebar?: boolean;
 }
 
@@ -82,6 +82,9 @@ const fullTitle = title === 'Elegance' ? 'Elegance Documentation' : `${title} | 
           <nav class="header-nav" aria-label="Primary navigation">
             <a class={`header-nav-link ${activeNav === 'docs' ? 'active' : ''}`} href={withBase('docs/start/introduction/')}>
               Documentation
+            </a>
+            <a class={`header-nav-link ${activeNav === 'reference' ? 'active' : ''}`} href={withBase('reference/')}>
+              API Reference
             </a>
             <a class={`header-nav-link ${activeNav === 'demos' ? 'active' : ''}`} href={withBase('demos/')}>
               Demos

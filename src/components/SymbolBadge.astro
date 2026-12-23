@@ -1,5 +1,5 @@
 ---
-export type SymbolKind = 'article' | 'struct' | 'trait' | 'fn' | 'macro' | 'enum' | 'demo';
+export type SymbolKind = 'article' | 'struct' | 'trait' | 'fn' | 'macro' | 'enum' | 'type' | 'demo';
 
 interface Props {
   kind: SymbolKind;
@@ -15,10 +15,11 @@ const labels: Record<SymbolKind, { text?: string; title: string }> = {
   fn: { text: 'ƒ', title: 'Function' },
   macro: { text: 'M', title: 'Macro' },
   enum: { text: 'E', title: 'Enum' },
+  type: { text: 'A', title: 'Type Alias' },
   demo: { title: 'Interactive Demo' },
 };
 
-const meta = labels[kind];
+const meta = labels[kind] || labels.article;
 ---
 
 <span class={`sym-badge sym-${kind} sym-${size}`} title={meta.title} aria-hidden="true">
@@ -68,5 +69,6 @@ const meta = labels[kind];
   .sym-fn      { color: var(--sym-fn-fg);      background: var(--sym-fn-bg); }
   .sym-macro   { color: var(--sym-macro-fg);   background: var(--sym-macro-bg); }
   .sym-enum    { color: var(--sym-enum-fg);    background: var(--sym-enum-bg); }
+  .sym-type    { color: var(--sym-article-fg); background: var(--sym-article-bg); }
   .sym-demo    { color: var(--sym-demo-fg);    background: var(--sym-demo-bg); }
 </style>

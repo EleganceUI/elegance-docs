@@ -1,12 +1,14 @@
 ---
 title: Layout & Containers
-description: Stacks, flow wrapping, adaptive and structured grids, scroll views, lazy containers, split views, and frame modifiers.
+description: Arrange views using constraint-based stacks, wrapping flows, adaptive and structured grids, virtualized scroll containers, and split views.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
 import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
 
-Elegance uses a single-pass constraint-based layout system inspired by SwiftUI: parents propose a size, children return the size they need, and parents position them.
+Elegance uses a single-pass constraint-based layout model: a parent proposes available dimensions, each child measures and returns the size it wants, and the parent places each child inside its coordinate space.
 
 ## Live Demo: Adaptive `VGrid` and Structured `Grid`
 
@@ -18,10 +20,9 @@ Elegance uses a single-pass constraint-based layout system inspired by SwiftUI: 
   caption="VGrid automatically calculates how many 150 pt columns fit; Grid aligns columns and supports spanning rows."
 />
 
-## Core Layout Containers
+## Linear & Layered Stacks
 
-### Stacks: `VStack`, `HStack`, `ZStack`
-Arrange children vertically, horizontally, or layered along the Z-axis:
+Use `VStack` for vertical columns, `HStack` for horizontal rows, and `ZStack` to layer views back-to-front. Insert `Spacer()` to push siblings apart along a stack's main axis.
 
 ```rust
 elg! {
@@ -38,12 +39,31 @@ elg! {
 }
 ```
 
-### Flow Layouts: `HFlow` & `VFlow`
-`HFlow` wraps children onto new rows when the proposed width runs out; `VFlow` wraps into new columns when height runs out. Both support independent main-axis and cross-axis spacing plus line alignment:
+<ParamList
+  heading="Stack Named Arguments"
+  items={[
+    {
+      name: 'spacing',
+      type: 'f32',
+      defaultVal: '8.0',
+      description: 'Gap in logical points inserted between adjacent child views.',
+    },
+    {
+      name: 'alignment',
+      type: 'HorizontalAlignment | VerticalAlignment | Alignment',
+      defaultVal: '.center',
+      description: 'Cross-axis alignment for VStack/HStack, or 2D alignment for ZStack.',
+    },
+  ]}
+/>
+
+## Wrapping Flow Layouts (`HFlow` & `VFlow`)
+
+`HFlow` arranges children left-to-right and wraps onto new rows whenever the proposed width fills up. `VFlow` arranges children top-to-bottom and wraps into columns when the proposed height fills up.
 
 ```rust
 elg! {
-    HFlow(alignment: .leading, horizontal_spacing: 8, vertical_spacing: 8) {
+    HFlow(spacing: 8, line_spacing: 8, line_alignment: .leading) {
         ForEach(tags, id: |t| *t) { tag in
             Text(tag)
                 .padding(horizontal: 12, vertical: 6)
@@ -53,8 +73,34 @@ elg! {
 }
 ```
 
-### Adaptive Grids (`VGrid` / `HGrid`) & Structured `Grid`
-Use `VGrid` with `GridItem::adaptive(min_width)`, `GridItem::flexible()`, or `GridItem::fixed(size)` for responsive card layouts, and `Grid` + `GridRow` for aligned tabular columns with `.grid_column_alignment(...)` and `.grid_cell_columns(n)`:
+<ParamList
+  heading="HFlow & VFlow Options"
+  items={[
+    {
+      name: 'spacing',
+      type: 'f32',
+      defaultVal: '8.0',
+      description: 'Gap between adjacent items within the same row (HFlow) or column (VFlow).',
+    },
+    {
+      name: 'line_spacing',
+      type: 'f32',
+      defaultVal: '8.0',
+      description: 'Gap between wrapped rows (HFlow) or wrapped columns (VFlow).',
+    },
+    {
+      name: 'line_alignment',
+      type: 'HorizontalAlignment | VerticalAlignment',
+      defaultVal: '.leading / .top',
+      description: 'Aligns each wrapped row or column inside the container bounds.',
+    },
+  ]}
+/>
+
+## Grids (`VGrid`, `HGrid`, and `Grid`)
+
+- **`VGrid` / `HGrid`** flow items automatically into tracks described by `GridItem::adaptive(min_width)`, `GridItem::flexible()`, or `GridItem::fixed(size)`.
+- **`Grid` + `GridRow`** align tabular columns to their widest cell and support column alignment (`.grid_column_alignment(.trailing)`) and multi-column spans (`.grid_cell_columns(3)`).
 
 ```rust
 elg! {
@@ -66,8 +112,9 @@ elg! {
 }
 ```
 
-### Scrolling & Lazy Virtualization
-Wrap overflowing content in `ScrollView`. For large datasets (hundreds or thousands of rows), use **`LazyVStack`**, **`LazyHStack`**, **`LazyVGrid`**, **`LazyHGrid`**, or virtualized **`Table`** so only visible items are mounted:
+## Scrolling & Lazy Virtualization
+
+Wrap scrollable content in `ScrollView`. When rendering hundreds or thousands of items, put a single `ForEach` inside **`LazyVStack`** or **`LazyHStack`** so Elegance mounts only the rows near the visible viewport:
 
 ```rust
 elg! {
@@ -82,21 +129,62 @@ elg! {
 }
 ```
 
-### Split Views & Navigation
-`NavigationSplitView` builds responsive sidebar-plus-detail layouts with collapsible sidebars, while `NavigationStack` manages push/pop drill-down hierarchies.
+## Sizing & Frame Modifiers
 
-## Sizing & Positioning Modifiers
+Every view supports layout modifiers from `ViewExt` and `DecorationExt`:
 
-| Modifier | Purpose |
-| --- | --- |
-| `.padding(16)` / `.padding(horizontal: 16, vertical: 10)` | Adds inset space around a view |
-| `.frame(width: 240, height: 120)` | Fixes width and/or height |
-| `.frame(max_width: .infinity, alignment: .leading)` | Expands to fill available width and aligns content |
-| `.offset(x, y)` | Visually shifts a view without altering layout flow |
-| `.background(...)` / `.background_in(style, shape)` | Paints behind a view using the view's measured bounds |
-| `.overlay(...)` / `.overlay_with(view, \|o\| o.alignment(.bottom))` | Layers content in front of a view |
-| `.clipped()` / `.corner_radius(12)` | Clips overflow to bounds or a rounded rectangle |
+<ParamList
+  heading="Common Layout Modifiers"
+  items={[
+    {
+      name: '.padding(all) / .padding(horizontal: x, vertical: y)',
+      type: 'f32 | EdgeInsets',
+      description: 'Adds inset space around a view. Individual edges (top, bottom, leading, trailing) are also supported.',
+    },
+    {
+      name: '.frame(width: w, height: h)',
+      type: 'Option<f32>',
+      description: 'Fixes explicit width and/or height in logical points.',
+    },
+    {
+      name: '.frame(max_width: .infinity, alignment: .leading)',
+      type: 'f32, Alignment',
+      description: 'Expands the view to fill available parent space and positions its content using alignment.',
+    },
+    {
+      name: '.background_in(style, shape)',
+      type: 'ShapeStyle, Shape',
+      description: 'Paints a solid color, theme token, or gradient clipped to a shape behind the view.',
+    },
+    {
+      name: '.overlay(view) / .overlay_with(view, |o| ...)',
+      type: 'impl IntoView',
+      description: 'Layers a view on top of the receiver using its measured bounds and optional alignment.',
+    },
+    {
+      name: '.clipped() / .corner_radius(r)',
+      type: 'f32',
+      description: 'Clips overflow to the element bounds or a rounded rectangle of radius r.',
+    },
+  ]}
+/>
 
-<Callout type="tip" title="Spacer and flexible expansion">
-  Insert `Spacer()` inside `HStack` or `VStack` to push siblings apart, or use `.frame(max_width: .infinity)` when you want a card or row to stretch cleanly across its container.
+<TopicList
+  heading="Layout Container APIs"
+  items={[
+    { name: 'VStack', kind: 'struct', summary: 'Vertical linear stack with spacing and horizontal cross-axis alignment.' },
+    { name: 'HStack', kind: 'struct', summary: 'Horizontal linear stack with spacing and vertical cross-axis alignment.' },
+    { name: 'ZStack', kind: 'struct', summary: 'Overlapping container that layers children back-to-front.' },
+    { name: 'HFlow', kind: 'struct', summary: 'Horizontal wrapping container that flows items into rows.' },
+    { name: 'VFlow', kind: 'struct', summary: 'Vertical wrapping container that flows items into columns.' },
+    { name: 'VGrid', kind: 'struct', summary: 'Vertical grid with fixed, flexible, or adaptive column tracks.' },
+    { name: 'Grid', kind: 'struct', summary: 'Structured row/column grid supporting alignment and cell spanning.' },
+    { name: 'ScrollView', kind: 'struct', summary: 'Scrollable viewport supporting vertical and horizontal scrolling.' },
+    { name: 'LazyVStack', kind: 'struct', summary: 'Virtualized vertical stack that mounts only visible ForEach items.' },
+    { name: 'ViewExt', kind: 'trait', summary: 'Core layout, framing, padding, clipping, and visibility modifiers on every view.' },
+  ]}
+/>
+
+<Callout type="tip" title="Custom layouts">
+  Need a bespoke layout algorithm (like a radial menu or masonry wall)? Implement `ContainerLayout` or `CachedLayout` and invoke it directly in `elg!` as `(MyLayout { .. }) { children }`.
 </Callout>

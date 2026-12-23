@@ -1,0 +1,121 @@
+---
+export interface ParamItem {
+  name: string;
+  type?: string;
+  defaultVal?: string;
+  required?: boolean;
+  description: string;
+}
+
+interface Props {
+  items: ParamItem[];
+  heading?: string;
+}
+
+const { items, heading } = Astro.props;
+---
+
+<div class="param-list-wrap">
+  {heading && <div class="param-list-heading">{heading}</div>}
+  <dl class="param-list">
+    {items.map((item) => (
+      <div class="param-row">
+        <dt class="param-term">
+          <code class="param-name">{item.name}</code>
+          {item.type && <code class="param-type">{item.type}</code>}
+          {item.required && <span class="param-req">required</span>}
+          {item.defaultVal && <span class="param-default">default: <code>{item.defaultVal}</code></span>}
+        </dt>
+        <dd class="param-desc">{item.description}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .param-list-wrap {
+    margin: 1.35rem 0 1.85rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .param-list-heading {
+    padding: 0.6rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg-code-bar);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .param-list {
+    margin: 0;
+    padding: 0;
+  }
+
+  .param-row {
+    padding: 0.9rem 1.05rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .param-row:last-child {
+    border-bottom: none;
+  }
+
+  .param-term {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.65rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .param-name {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--text-primary);
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .param-type {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: var(--accent-bg) !important;
+    border: 1px solid var(--accent-border) !important;
+    border-radius: var(--radius-xs);
+    padding: 0.08rem 0.42rem !important;
+  }
+
+  .param-req {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--sym-demo-fg);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .param-default {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .param-default code {
+    font-size: 0.78rem;
+    padding: 0.05rem 0.32rem;
+  }
+
+  .param-desc {
+    margin: 0;
+    font-size: 0.915rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+</style>

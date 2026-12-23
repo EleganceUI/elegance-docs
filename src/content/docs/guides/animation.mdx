@@ -1,12 +1,14 @@
 ---
 title: Animation & Transitions
-description: Drive smooth 60–120 Hz motion with implicit animations, explicit with_animation transactions, spring physics, and mount/unmount transitions.
+description: Drive interruptible 60–120 Hz motion with implicit .animation modifiers, explicit with_animation transactions, spring physics, and transitions.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
 import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
 
-Elegance's animation engine (`elg-animation`) interpolates layout frames, opacity, offsets, rotations, scales, and colors directly on the frame clock—keeping hit-testing synchronized with the moving elements.
+Elegance's animation engine (`elg-animation`) interpolates layout frames, opacity, offsets, rotations, scales, and colors directly on the frame clock—keeping hit-testing synchronized with each element's drawn position while moving.
 
 ## Live Demo: Continuous GPU Animations
 
@@ -20,7 +22,7 @@ Elegance's animation engine (`elg-animation`) interpolates layout frames, opacit
 
 ## Implicit Property Animations (`.animation`)
 
-Attach `.animation(curve, trigger)` to a view so changes to that trigger animate its visual properties automatically:
+Attach `.animation(curve, trigger)` to a view so changes to `trigger` smoothly animate visual modifiers applied above it:
 
 ```rust
 let active = State::new(false);
@@ -37,7 +39,7 @@ elg! {
 
 ## Explicit Transactions (`with_animation`)
 
-Wrap state mutations in `with_animation` to animate every layout, property, and list change triggered by that update:
+Wrap state updates in `with_animation(animation, || ...)` when you want every layout change, list insertion/removal, and property update caused by that mutation to animate together:
 
 ```rust
 let toggle = move |_| {
@@ -49,18 +51,40 @@ let toggle = move |_| {
 
 ## Built-In Curves & Springs
 
-| Constructor | Feel |
-| --- | --- |
-| `Animation::linear(duration)` | Constant speed |
-| `Animation::ease_in(duration)` / `ease_out` / `ease_in_out` | Classic cubic easing |
-| `Animation::smooth(duration)` | Natural smooth deceleration |
-| `Animation::spring(duration, bounce)` | Physically based spring with velocity continuity |
-
-Chain `.delay(seconds)` or `.repeat_forever(autoreverses)` to compose rhythmic motion.
+<ParamList
+  heading="Animation Constructors & Combinators"
+  items={[
+    {
+      name: 'Animation::linear(duration)',
+      type: 'f64 (seconds)',
+      description: 'Constant-velocity interpolation with no acceleration or deceleration.',
+    },
+    {
+      name: 'Animation::ease_in / ease_out / ease_in_out(duration)',
+      type: 'f64 (seconds)',
+      description: 'Standard cubic easing curves for smooth starts and stops.',
+    },
+    {
+      name: 'Animation::smooth(duration)',
+      type: 'f64 (seconds)',
+      description: 'Balanced natural deceleration suited for UI state and layout changes.',
+    },
+    {
+      name: 'Animation::spring(duration, bounce)',
+      type: 'f64, f64',
+      description: 'Physically based spring preserving velocity across interruptions. Use 0.0 bounce for critically damped motion.',
+    },
+    {
+      name: '.delay(seconds) / .repeat_forever(autoreverses)',
+      type: 'f64 | bool',
+      description: 'Delays the start of an animation or repeats it continuously (optionally reversing each cycle).',
+    },
+  ]}
+/>
 
 ## Mount & Unmount Transitions (`.transition`)
 
-Give elements inside `if` or `ForEach` animated entrances and exits. Elegance retains exiting children under their parent while the exit animation runs, skips them during layout, and removes them cleanly once complete:
+Attach `.transition(...)` to elements inside `if` or `ForEach` to animate insertions and removals. Elegance keeps exiting views mounted under their parent until the exit animation completes, skips them during layout, and disposes their scope once finished:
 
 ```rust
 elg! {
@@ -73,6 +97,17 @@ elg! {
 }
 ```
 
-<Callout type="tip" title="Interruptible animations">
-  Retargeting an animation mid-flight smoothly blends from the element's current drawn value rather than snapping, and Elegance stops ticking the frame clock the instant all active animations settle.
+<TopicList
+  heading="Animation APIs"
+  items={[
+    { name: 'Animation', kind: 'struct', summary: 'Timing curve or spring configuration with delay and repeat combinators.' },
+    { name: 'with_animation', kind: 'fn', summary: 'Runs a state mutation inside an explicit animation transaction.' },
+    { name: 'Transition', kind: 'struct', summary: 'Mount and unmount transition effects (opacity, scale, move, combined).' },
+    { name: 'ImplicitAnimationExt', kind: 'trait', summary: 'The .animation(curve, value) modifier for implicit property animations.' },
+    { name: 'TransitionExt', kind: 'trait', summary: 'The .transition(...) modifier for conditional and list views.' },
+  ]}
+/>
+
+<Callout type="tip" title="Zero idle power draw">
+  Retargeting an animation mid-flight smoothly blends from the current drawn value without snapping, and Elegance stops ticking the frame clock the instant all active animations settle.
 </Callout>

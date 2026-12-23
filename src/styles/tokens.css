@@ -24,84 +24,84 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ── Dark Mode (True Neutral Charcoal — zero purple/blue tint) ────────────── */
+/* ── Dark Mode (Soft Neutral Charcoal — easy on the eyes, no pitch black) ─── */
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-canvas: #09090b;
-  --bg-band: #161618;
-  --bg-surface: #131316;
-  --bg-surface-hover: #1c1c20;
-  --bg-elevated: #1b1b1f;
-  --bg-code: #141417;
-  --bg-code-bar: #1a1a1e;
-  --bg-inline-code: #1e1e22;
-  --bg-active-row: #232327;
+  --bg-canvas: #141417;
+  --bg-band: #1b1b1f;
+  --bg-surface: #1a1a1e;
+  --bg-surface-hover: #222228;
+  --bg-elevated: #202026;
+  --bg-code: #19191e;
+  --bg-code-bar: #202026;
+  --bg-inline-code: #24242b;
+  --bg-active-row: #282830;
 
-  --text-primary: #f5f5f7;
-  --text-secondary: #a1a1a6;
-  --text-muted: #76767d;
+  --text-primary: #f2f2f5;
+  --text-secondary: #adadb5;
+  --text-muted: #7f7f88;
 
-  --border-subtle: #202024;
-  --border-default: #2a2a2f;
-  --border-strong: #3a3a40;
+  --border-subtle: #26262d;
+  --border-default: #32323a;
+  --border-strong: #44444f;
 
   /* Single disciplined interactive link accent */
-  --accent: #2997ff;
-  --accent-hover: #5ac8fa;
-  --accent-bg: rgba(41, 151, 255, 0.12);
-  --accent-border: rgba(41, 151, 255, 0.35);
+  --accent: #3898ff;
+  --accent-hover: #64b0ff;
+  --accent-bg: rgba(56, 152, 255, 0.14);
+  --accent-border: rgba(56, 152, 255, 0.38);
 
   /* Semantic symbol-kind colors (DocC / IDE convention) */
   --sym-article-fg: #60a5fa;
-  --sym-article-bg: rgba(96, 165, 250, 0.13);
+  --sym-article-bg: rgba(96, 165, 250, 0.15);
 
-  --sym-struct-fg: #a78bfa;
-  --sym-struct-bg: rgba(167, 139, 250, 0.14);
+  --sym-struct-fg: #b197fc;
+  --sym-struct-bg: rgba(177, 151, 252, 0.16);
 
   --sym-trait-fg: #fbbf24;
-  --sym-trait-bg: rgba(251, 191, 36, 0.13);
+  --sym-trait-bg: rgba(251, 191, 36, 0.15);
 
   --sym-fn-fg: #34d399;
-  --sym-fn-bg: rgba(52, 211, 153, 0.13);
+  --sym-fn-bg: rgba(52, 211, 153, 0.15);
 
   --sym-macro-fg: #f472b6;
-  --sym-macro-bg: rgba(244, 114, 182, 0.13);
+  --sym-macro-bg: rgba(244, 114, 182, 0.15);
 
   --sym-enum-fg: #2dd4bf;
-  --sym-enum-bg: rgba(45, 212, 191, 0.13);
+  --sym-enum-bg: rgba(45, 212, 191, 0.15);
 
   --sym-demo-fg: #fb923c;
-  --sym-demo-bg: rgba(251, 146, 60, 0.14);
+  --sym-demo-bg: rgba(251, 146, 60, 0.15);
 
-  --callout-info: #2997ff;
+  --callout-info: #3898ff;
   --callout-tip: #34d399;
   --callout-warning: #fbbf24;
 
-  /* Apple DocC-style subtle tinted header bands (Dark) */
-  --band-start-bg: linear-gradient(180deg, #0d2645 0%, #071324 100%);
-  --band-start-shape: rgba(100, 175, 255, 0.14);
+  /* Apple DocC-style subtle tinted header bands (Dark, blended to charcoal) */
+  --band-start-bg: linear-gradient(180deg, #163052 0%, #121c2c 100%);
+  --band-start-shape: rgba(110, 180, 255, 0.15);
 
-  --band-essentials-bg: linear-gradient(180deg, #420d32 0%, #1c0615 100%);
-  --band-essentials-shape: rgba(235, 115, 195, 0.14);
+  --band-essentials-bg: linear-gradient(180deg, #4b153b 0%, #241320 100%);
+  --band-essentials-shape: rgba(235, 125, 200, 0.15);
 
-  --band-visuals-bg: linear-gradient(180deg, #0c3130 0%, #061717 100%);
-  --band-visuals-shape: rgba(90, 215, 200, 0.14);
+  --band-visuals-bg: linear-gradient(180deg, #133c3b 0%, #122323 100%);
+  --band-visuals-shape: rgba(95, 218, 204, 0.15);
 
-  --band-platform-bg: linear-gradient(180deg, #1d1b42 0%, #0d0c20 100%);
-  --band-platform-shape: rgba(155, 150, 255, 0.14);
+  --band-platform-bg: linear-gradient(180deg, #272452 0%, #18172b 100%);
+  --band-platform-shape: rgba(162, 156, 255, 0.15);
 
-  --band-demos-bg: linear-gradient(180deg, #331c10 0%, #170d07 100%);
-  --band-demos-shape: rgba(250, 165, 110, 0.14);
+  --band-demos-bg: linear-gradient(180deg, #422516 0%, #221712 100%);
+  --band-demos-shape: rgba(250, 170, 115, 0.15);
 
-  --band-cutout: rgba(9, 9, 11, 0.45);
+  --band-cutout: rgba(20, 20, 23, 0.45);
   --band-text: #f5f5f7;
-  --band-text-muted: rgba(245, 245, 247, 0.68);
+  --band-text-muted: rgba(245, 245, 247, 0.7);
   --band-text-sub: rgba(245, 245, 247, 0.88);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* ── Light Mode (Crisp White + Warm Neutral Ink) ──────────────────────────── */

@@ -1,0 +1,72 @@
+---
+export type SymbolKind = 'article' | 'struct' | 'trait' | 'fn' | 'macro' | 'enum' | 'demo';
+
+interface Props {
+  kind: SymbolKind;
+  size?: 'sm' | 'md';
+}
+
+const { kind, size = 'sm' } = Astro.props;
+
+const labels: Record<SymbolKind, { text?: string; title: string }> = {
+  article: { title: 'Article' },
+  struct: { text: 'S', title: 'Struct' },
+  trait: { text: 'T', title: 'Trait' },
+  fn: { text: 'ƒ', title: 'Function' },
+  macro: { text: 'M', title: 'Macro' },
+  enum: { text: 'E', title: 'Enum' },
+  demo: { title: 'Interactive Demo' },
+};
+
+const meta = labels[kind];
+---
+
+<span class={`sym-badge sym-${kind} sym-${size}`} title={meta.title} aria-hidden="true">
+  {kind === 'article' ? (
+    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 2.5h5.5L13 6v7.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" />
+      <path d="M9.5 2.5V6H13" />
+      <path d="M5.5 9h5M5.5 11.5h3.5" />
+    </svg>
+  ) : kind === 'demo' ? (
+    <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
+      <path d="M4.5 3.2 13 8l-8.5 4.8V3.2Z" />
+    </svg>
+  ) : (
+    meta.text
+  )}
+</span>
+
+<style>
+  .sym-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .sym-sm {
+    width: 1.2rem;
+    height: 1.2rem;
+    font-size: 0.68rem;
+  }
+
+  .sym-md {
+    width: 1.45rem;
+    height: 1.45rem;
+    font-size: 0.76rem;
+  }
+
+  .sym-article { color: var(--sym-article-fg); background: var(--sym-article-bg); }
+  .sym-struct  { color: var(--sym-struct-fg);  background: var(--sym-struct-bg); }
+  .sym-trait   { color: var(--sym-trait-fg);   background: var(--sym-trait-bg); }
+  .sym-fn      { color: var(--sym-fn-fg);      background: var(--sym-fn-bg); }
+  .sym-macro   { color: var(--sym-macro-fg);   background: var(--sym-macro-bg); }
+  .sym-enum    { color: var(--sym-enum-fg);    background: var(--sym-enum-bg); }
+  .sym-demo    { color: var(--sym-demo-fg);    background: var(--sym-demo-bg); }
+</style>

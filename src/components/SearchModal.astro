@@ -48,11 +48,11 @@ const indexUrl = withBase('search-index.json');
   }
 
   .search-dialog {
-    width: min(38rem, 100%);
-    border-radius: var(--radius-lg);
+    width: min(36rem, 100%);
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-strong);
     background: var(--bg-elevated);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
     overflow: hidden;
   }
 
@@ -80,9 +80,9 @@ const indexUrl = withBase('search-index.json');
     font-family: var(--font-mono);
     font-size: 0.7rem;
     padding: 0.14rem 0.42rem;
-    border-radius: 0.35rem;
+    border-radius: var(--radius-xs);
     border: 1px solid var(--border-default);
-    background: var(--bg-subtle);
+    background: var(--bg-code);
     color: var(--text-muted);
   }
 
@@ -105,8 +105,8 @@ const indexUrl = withBase('search-index.json');
 
   .search-results :global(.search-item:hover),
   .search-results :global(.search-item.selected) {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
+    background: var(--bg-active-row);
+    border-color: var(--border-default);
   }
 
   .search-results :global(.search-item-top) {
@@ -122,11 +122,11 @@ const indexUrl = withBase('search-index.json');
   }
 
   .search-results :global(.search-item-sec) {
+    font-family: var(--font-mono);
     font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--accent-indigo);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: lowercase;
   }
 
   .search-results :global(.search-item-desc) {
@@ -151,7 +151,7 @@ const indexUrl = withBase('search-index.json');
     gap: 1.25rem;
     padding: 0.65rem 1.15rem;
     border-top: 1px solid var(--border-subtle);
-    background: var(--bg-subtle);
+    background: var(--bg-code-bar);
     font-size: 0.75rem;
     color: var(--text-muted);
   }

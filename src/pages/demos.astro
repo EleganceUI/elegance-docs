@@ -1,120 +1,117 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LiveDemo from '../components/LiveDemo.astro';
+import SymbolBadge from '../components/SymbolBadge.astro';
 import '../styles/home.css';
 import { DEMOS } from '../data/nav';
 import { withBase } from '../utils/url';
 ---
 
 <BaseLayout
-  title="Interactive Live Demos"
-  description="Try real Rust Elegance applications compiled to WebAssembly and running live on WebGPU or WebGL2 right in your browser."
+  title="Interactive Demos"
+  description="Real Rust Elegance applications compiled to WebAssembly and running live on WebGPU or WebGL2."
   activeNav="demos"
 >
-  <div class="home-shell">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-
-    <section class="home-section" style="padding-top:4rem;padding-bottom:2rem;">
-      <div class="section-head" style="margin-bottom:2rem;">
-        <div class="section-kicker">Compiled WebAssembly Playground</div>
-        <h1 class="section-title" style="font-size:clamp(2.2rem,4vw,3rem);">
-          Interactive Elegance Demos
-        </h1>
-        <p class="section-desc">
-          Every demo below is an unmodified Rust desktop example from the Elegance repository,
-          compiled with <code>cargo xtask web &lt;example&gt; --release</code> and rendered live via WebGPU (with automatic WebGL2 fallback).
-          Click <strong>Launch Interactive Demo</strong> on any card to spin up its GPU canvas.
-        </p>
+  <section class="page-band">
+    <div class="page-container" style="padding-top:2.75rem;padding-bottom:2.75rem;">
+      <div class="hero-kicker">
+        <SymbolBadge kind="demo" size="sm" />
+        <span>WebAssembly Playground</span>
       </div>
+      <h1 class="hero-title" style="font-size:clamp(1.95rem,3vw,2.5rem);">Interactive Demos</h1>
+      <p class="hero-subtitle" style="margin-bottom:0;max-width:44rem;">
+        Unmodified Rust examples from the Elegance repository compiled via
+        <code>cargo xtask web &lt;example&gt; --release</code> and rendered live on WebGPU or WebGL2.
+      </p>
+    </div>
+  </section>
 
-      <div class="gallery-grid">
-        {DEMOS.map((demo, idx) => (
-          <article class={`gallery-item ${demo.wide ? 'gallery-card-wide' : ''}`}>
-            <div class="gallery-meta">
-              <div class="gallery-tags">
-                {demo.tags.map((tag) => (
-                  <span class="gallery-tag">{tag}</span>
-                ))}
-              </div>
-              <a class="gallery-guide-link" href={withBase(`docs/${demo.guideSlug}/`)}>
-                Read the guide →
-              </a>
-            </div>
+  <section class="page-container">
+    <div class="gallery-grid">
+      {DEMOS.map((demo, idx) => (
+        <article class={`gallery-item ${demo.wide ? 'gallery-card-wide' : ''}`}>
+          <div class="gallery-head">
             <h2 class="gallery-title">{demo.title}</h2>
-            <p class="gallery-desc">{demo.description}</p>
-            <LiveDemo
-              example={demo.id}
-              title={demo.title}
-              height={demo.height}
-              autoload={idx === 0}
-              code={demo.sourceSnippet}
-            />
-          </article>
-        ))}
-      </div>
-    </section>
-  </div>
+            <a class="gallery-guide-link" href={withBase(`docs/${demo.guideSlug}/`)}>
+              Guide →
+            </a>
+          </div>
+          <p class="gallery-desc">{demo.description}</p>
+          <div class="gallery-tags">
+            {demo.tags.map((tag) => (
+              <span class="gallery-tag">{tag}</span>
+            ))}
+          </div>
+          <LiveDemo
+            example={demo.id}
+            title={demo.title}
+            height={demo.height}
+            autoload={idx === 0}
+            code={demo.sourceSnippet}
+          />
+        </article>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .gallery-item {
     display: flex;
     flex-direction: column;
-    padding: 1.75rem 1.85rem 1.25rem;
-    border-radius: var(--radius-xl);
+    padding: 1.4rem 1.5rem 1rem;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-default);
     background: var(--bg-surface);
-    box-shadow: var(--shadow-sm);
   }
 
-  .gallery-item :global(.live-demo) {
-    margin: auto 0 0.25rem;
-    padding-top: 0;
+  .gallery-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .gallery-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .gallery-guide-link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    white-space: nowrap;
   }
 
   .gallery-desc {
-    margin: 0 0 1.35rem;
-    font-size: 0.96rem;
-    line-height: 1.65;
+    margin: 0 0 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
     color: var(--text-secondary);
-  }
-
-  .gallery-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 0.85rem;
   }
 
   .gallery-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
   }
 
   .gallery-tag {
+    font-family: var(--font-mono);
     font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.18rem 0.6rem;
-    border-radius: var(--radius-pill);
-    background: var(--accent-soft);
-    color: var(--accent-indigo);
-    border: 1px solid var(--accent-border);
+    padding: 0.14rem 0.45rem;
+    border-radius: var(--radius-xs);
+    background: var(--bg-code);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
   }
 
-  .gallery-guide-link {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--accent-primary);
-  }
-
-  .gallery-title {
-    margin: 0 0 0.45rem;
-    font-size: 1.4rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
-    color: var(--text-primary);
+  .gallery-item :global(.live-demo) {
+    margin: auto 0 0.25rem;
   }
 </style>

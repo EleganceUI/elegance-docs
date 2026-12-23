@@ -20,7 +20,7 @@ const {
   hasSidebar = false,
 } = Astro.props;
 
-const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Rust' : `${title} · Elegance`;
+const fullTitle = title === 'Elegance' ? 'Elegance Documentation' : `${title} | Elegance`;
 ---
 
 <!doctype html>
@@ -44,7 +44,7 @@ const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Ru
   <body>
     <header class="site-header">
       <div class="site-header-inner">
-        <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div class="header-left">
           {hasSidebar && (
             <button
               type="button"
@@ -52,7 +52,7 @@ const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Ru
               data-toggle-sidebar
               aria-label="Toggle navigation sidebar"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <line x1="4" y1="7" x2="20" y2="7" />
                 <line x1="4" y1="12" x2="20" y2="12" />
                 <line x1="4" y1="17" x2="20" y2="17" />
@@ -60,61 +60,52 @@ const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Ru
             </button>
           )}
           <a class="brand-link" href={withBase('')}>
-            <img class="brand-mark" src={withBase('favicon.svg')} alt="" width="32" height="32" />
+            <img class="brand-mark" src={withBase('favicon.svg')} alt="" width="26" height="26" />
             <span>Elegance</span>
-            <span class="brand-badge">Rust</span>
           </a>
         </div>
 
-        <nav class="header-nav" aria-label="Primary navigation">
-          <a class={`header-nav-link ${activeNav === 'docs' ? 'active' : ''}`} href={withBase('docs/start/introduction/')}>
-            Docs
-          </a>
-          <a class={`header-nav-link ${activeNav === 'demos' ? 'active' : ''}`} href={withBase('demos/')}>
-            Live Demos
-          </a>
-          <a
-            class="header-nav-link"
-            href="https://github.com/EleganceUI/elegance-rewrite"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        </nav>
-
-        <div class="header-actions">
+        <div class="header-center">
           <button type="button" class="search-trigger" data-open-search aria-label="Search documentation">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <span class="search-trigger-label">Search docs…</span>
+            <span class="search-trigger-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span class="search-trigger-label">Search</span>
+            </span>
             <kbd class="search-kbd">Ctrl K</kbd>
           </button>
+        </div>
 
-          <button type="button" class="icon-btn" data-toggle-theme aria-label="Toggle color theme" title="Toggle light / dark theme">
-            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="header-right">
+          <nav class="header-nav" aria-label="Primary navigation">
+            <a class={`header-nav-link ${activeNav === 'docs' ? 'active' : ''}`} href={withBase('docs/start/introduction/')}>
+              Documentation
+            </a>
+            <a class={`header-nav-link ${activeNav === 'demos' ? 'active' : ''}`} href={withBase('demos/')}>
+              Demos
+            </a>
+            <a
+              class="header-nav-link"
+              href="https://github.com/EleganceUI/elegance-rewrite"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </nav>
+
+          <button type="button" class="theme-btn" data-toggle-theme aria-label="Toggle color theme" title="Switch light / dark theme">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
-            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
+            <span class="theme-btn-label" data-theme-label>Dark</span>
           </button>
-
-          <a
-            class="icon-btn"
-            href="https://github.com/EleganceUI/elegance-rewrite"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Elegance on GitHub"
-            title="GitHub"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-          </a>
         </div>
       </div>
     </header>
@@ -123,14 +114,11 @@ const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Ru
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div style="display:flex;align-items:center;gap:0.65rem;">
-          <img src={withBase('favicon.svg')} alt="" width="22" height="22" style="border-radius:6px;" />
-          <span>Elegance UI — Pure Rust, Declarative, GPU-Rendered.</span>
-        </div>
+        <span>Elegance UI — Declarative GPU UI for Rust</span>
         <div class="footer-links">
           <a href={withBase('docs/start/introduction/')}>Documentation</a>
-          <a href={withBase('demos/')}>Interactive Demos</a>
-          <a href="https://github.com/EleganceUI/elegance-rewrite" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a href={withBase('demos/')}>Live Demos</a>
+          <a href="https://github.com/EleganceUI/elegance-rewrite" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </footer>
@@ -138,7 +126,14 @@ const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Ru
     <SearchModal />
 
     <script>
-      // Theme switcher
+      function syncThemeLabel() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        document.querySelectorAll('[data-theme-label]').forEach((el) => {
+          el.textContent = cur === 'dark' ? 'Dark' : 'Light';
+        });
+      }
+      syncThemeLabel();
+
       document.querySelectorAll('[data-toggle-theme]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const cur = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -147,16 +142,16 @@ const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Ru
           try {
             localStorage.setItem('elg-theme', next);
           } catch {}
+          syncThemeLabel();
         });
       });
 
-      // Enhance Shiki code blocks with language bar + copy button
       document.querySelectorAll<HTMLPreElement>('pre.astro-code').forEach((pre) => {
         if (pre.parentElement?.classList.contains('code-block-wrap')) return;
         const wrap = document.createElement('div');
         wrap.className = 'code-block-wrap';
 
-        const lang = pre.getAttribute('data-language') || 'code';
+        const lang = pre.getAttribute('data-language') || 'text';
         const bar = document.createElement('div');
         bar.className = 'code-block-bar';
         bar.innerHTML = `<span class="code-lang">${lang}</span><button type="button" class="code-copy-btn">Copy</button>`;
@@ -166,12 +161,12 @@ const fullTitle = title === 'Elegance' ? 'Elegance — Declarative GPU UI for Ru
           const text = pre.textContent || '';
           try {
             await navigator.clipboard.writeText(text);
-            copyBtn.textContent = 'Copied!';
+            copyBtn.textContent = 'Copied';
             copyBtn.classList.add('copied');
             setTimeout(() => {
               copyBtn.textContent = 'Copy';
               copyBtn.classList.remove('copied');
-            }, 1800);
+            }, 1600);
           } catch {}
         });
 

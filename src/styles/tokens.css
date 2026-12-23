@@ -1,121 +1,140 @@
-/* Luminous GPU Palette — Elegance Documentation Theme */
+/* Elegance Documentation Design Tokens
+   Informed by Apple DocC structure and Stripe Docs typography & restraint.
+   Strict neutral surfaces, 8px spacing scale, semantic symbol-kind colors. */
 
 :root {
-  /* Typography */
-  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* Layout rhythm (airy, generous spacing) */
-  --nav-height: 4.25rem;
-  --sidebar-width: 17.5rem;
-  --toc-width: 15.5rem;
-  --content-max: 52rem;
-  --page-max: 90rem;
-  --home-max: 76rem;
+  /* 8px base layout dimensions */
+  --nav-height: 3.5rem;        /* 56px */
+  --sidebar-width: 18.5rem;    /* 296px — generous breathing room */
+  --toc-width: 14.5rem;        /* 232px */
+  --content-max: 47rem;        /* ~752px optimal technical reading width */
+  --page-max: 92rem;
+  --home-max: 72rem;
 
-  /* Radii */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.125rem;
-  --radius-xl: 1.5rem;
-  --radius-pill: 9999px;
+  /* Restrained radii (Stripe / DocC discipline) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 
-  /* Transitions */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 150ms;
-  --dur-med: 240ms;
+  --dur-fast: 140ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ── Dark Mode (Default) ──────────────────────────────────────────────────── */
+/* ── Dark Mode (True Neutral Charcoal — zero purple/blue tint) ────────────── */
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-canvas: #090d16;
-  --bg-subtle: #0e1424;
-  --bg-surface: #121a2d;
-  --bg-surface-hover: #18233c;
-  --bg-elevated: #172137;
-  --bg-glass: rgba(9, 13, 22, 0.76);
-  --bg-code: #0c1220;
-  --bg-inline-code: rgba(99, 102, 241, 0.14);
+  --bg-canvas: #09090b;
+  --bg-band: #161618;
+  --bg-surface: #131316;
+  --bg-surface-hover: #1c1c20;
+  --bg-elevated: #1b1b1f;
+  --bg-code: #141417;
+  --bg-code-bar: #1a1a1e;
+  --bg-inline-code: #1e1e22;
+  --bg-active-row: #232327;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #a8b5cb;
-  --text-muted: #70809c;
-  --text-inverse: #090d16;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-muted: #76767d;
 
-  --border-subtle: rgba(148, 163, 184, 0.13);
-  --border-default: rgba(148, 163, 184, 0.2);
-  --border-strong: rgba(148, 163, 184, 0.32);
+  --border-subtle: #202024;
+  --border-default: #2a2a2f;
+  --border-strong: #3a3a40;
 
-  /* Luminous Sapphire -> Indigo -> Violet Accents */
-  --accent-sky: #38bdf8;
-  --accent-indigo: #818cf8;
-  --accent-violet: #c084fc;
-  --accent-emerald: #34d399;
-  --accent-amber: #fbbf24;
-  --accent-rose: #fb7185;
+  /* Single disciplined interactive link accent */
+  --accent: #2997ff;
+  --accent-hover: #5ac8fa;
+  --accent-bg: rgba(41, 151, 255, 0.12);
+  --accent-border: rgba(41, 151, 255, 0.35);
 
-  --accent-primary: #60a5fa;
-  --accent-primary-hover: #93c5fd;
-  --accent-soft: rgba(56, 189, 248, 0.12);
-  --accent-soft-strong: rgba(99, 102, 241, 0.22);
-  --accent-border: rgba(99, 102, 241, 0.38);
+  /* Semantic symbol-kind colors (DocC / IDE convention) */
+  --sym-article-fg: #60a5fa;
+  --sym-article-bg: rgba(96, 165, 250, 0.13);
 
-  --grad-brand: linear-gradient(135deg, #38bdf8 0%, #6366f1 52%, #a855f7 100%);
-  --grad-brand-text: linear-gradient(110deg, #7dd3fc 0%, #a5b4fc 50%, #e879f9 100%);
-  --grad-glow: radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.12) 45%, transparent 100%);
-  --grad-card-border: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.25), rgba(148, 163, 184, 0.1));
+  --sym-struct-fg: #a78bfa;
+  --sym-struct-bg: rgba(167, 139, 250, 0.14);
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 10px 30px -6px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 64px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(129, 140, 248, 0.14);
-  --shadow-glow: 0 0 40px -10px rgba(99, 102, 241, 0.45);
+  --sym-trait-fg: #fbbf24;
+  --sym-trait-bg: rgba(251, 191, 36, 0.13);
+
+  --sym-fn-fg: #34d399;
+  --sym-fn-bg: rgba(52, 211, 153, 0.13);
+
+  --sym-macro-fg: #f472b6;
+  --sym-macro-bg: rgba(244, 114, 182, 0.13);
+
+  --sym-enum-fg: #2dd4bf;
+  --sym-enum-bg: rgba(45, 212, 191, 0.13);
+
+  --sym-demo-fg: #fb923c;
+  --sym-demo-bg: rgba(251, 146, 60, 0.14);
+
+  --callout-info: #2997ff;
+  --callout-tip: #34d399;
+  --callout-warning: #fbbf24;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* ── Light Mode (Crisp, Airy, High Contrast) ─────────────────────────────── */
+/* ── Light Mode (Crisp White + Warm Neutral Ink) ──────────────────────────── */
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --bg-canvas: #fafbfe;
-  --bg-subtle: #f2f5fb;
+  --bg-canvas: #ffffff;
+  --bg-band: #f5f5f7;
   --bg-surface: #ffffff;
-  --bg-surface-hover: #f5f7fd;
+  --bg-surface-hover: #f5f5f7;
   --bg-elevated: #ffffff;
-  --bg-glass: rgba(250, 251, 254, 0.84);
-  --bg-code: #f6f8fc;
-  --bg-inline-code: rgba(79, 70, 229, 0.08);
+  --bg-code: #f7f7f9;
+  --bg-code-bar: #efeff3;
+  --bg-inline-code: #f1f1f4;
+  --bg-active-row: #eceef2;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-inverse: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #4e4e54;
+  --text-muted: #6e6e73;
 
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-default: rgba(15, 23, 42, 0.13);
-  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-subtle: #ebebf0;
+  --border-default: #dcdce2;
+  --border-strong: #c5c5cd;
 
-  --accent-sky: #0284c7;
-  --accent-indigo: #4f46e5;
-  --accent-violet: #7c3aed;
-  --accent-emerald: #059669;
-  --accent-amber: #d97706;
-  --accent-rose: #e11d48;
+  --accent: #0066cc;
+  --accent-hover: #004ea2;
+  --accent-bg: rgba(0, 102, 204, 0.08);
+  --accent-border: rgba(0, 102, 204, 0.28);
 
-  --accent-primary: #2563eb;
-  --accent-primary-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.08);
-  --accent-soft-strong: rgba(79, 70, 229, 0.13);
-  --accent-border: rgba(79, 70, 229, 0.28);
+  --sym-article-fg: #1d4ed8;
+  --sym-article-bg: rgba(37, 99, 235, 0.1);
 
-  --grad-brand: linear-gradient(135deg, #0284c7 0%, #4f46e5 52%, #7c3aed 100%);
-  --grad-brand-text: linear-gradient(110deg, #0284c7 0%, #4f46e5 50%, #9333ea 100%);
-  --grad-glow: radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(99, 102, 241, 0.09) 45%, transparent 100%);
-  --grad-card-border: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(124, 58, 237, 0.2), rgba(15, 23, 42, 0.08));
+  --sym-struct-fg: #6d28d9;
+  --sym-struct-bg: rgba(124, 58, 237, 0.1);
 
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
-  --shadow-lg: 0 24px 56px -14px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(79, 70, 229, 0.1);
-  --shadow-glow: 0 12px 36px -10px rgba(79, 70, 229, 0.28);
+  --sym-trait-fg: #b45309;
+  --sym-trait-bg: rgba(217, 119, 6, 0.11);
+
+  --sym-fn-fg: #047857;
+  --sym-fn-bg: rgba(5, 150, 105, 0.11);
+
+  --sym-macro-fg: #be185d;
+  --sym-macro-bg: rgba(219, 39, 119, 0.1);
+
+  --sym-enum-fg: #0f766e;
+  --sym-enum-bg: rgba(13, 148, 136, 0.11);
+
+  --sym-demo-fg: #c2410c;
+  --sym-demo-bg: rgba(234, 88, 12, 0.1);
+
+  --callout-info: #0066cc;
+  --callout-tip: #047857;
+  --callout-warning: #b45309;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
 }

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LiveDemo from '../components/LiveDemo.astro';
+import SymbolBadge from '../components/SymbolBadge.astro';
+import type { SymbolKind } from '../components/SymbolBadge.astro';
 import '../styles/home.css';
 import { withBase } from '../utils/url';
 import { Code } from 'astro:components';
@@ -9,7 +11,9 @@ const todosSnippet = `#[component]
 fn TodoApp() -> impl IntoView {
     let todos = State::new(vec![/* ... */]);
     let draft = State::new(String::new());
-    let remaining = todos.map(|list| list.iter().filter(|t| !t.done).count());
+    let remaining = todos.map(|list| {
+        list.iter().filter(|t| !t.done).count()
+    });
 
     elg! {
         VStack(alignment: .leading, spacing: 12) {
@@ -21,85 +25,157 @@ fn TodoApp() -> impl IntoView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(todos, id: |t| t.id) { todo in
-                        TodoRow(id: todo.id, title: todo.title.clone(), todos: todos)
-                            .transition(Transition::opacity())
+                        TodoRow(
+                            id: todo.id,
+                            title: todo.title.clone(),
+                            todos: todos,
+                        )
+                        .transition(Transition::opacity())
                     }
                 }
                 .background_in(.surface, RoundedRectangle(10))
                 .corner_radius(12)
             }
-            Text("{remaining} left").font(.caption).foreground_style(.secondary)
+            Text("{remaining} left")
+                .font(.caption)
+                .foreground_style(.secondary)
         }
         .padding(24)
     }
 }`;
 
-const architecture = [
-  { crate: 'elg-reactive', desc: 'Fine-grained Copy handles (State, Binding, Computed, Scope) with automatic dependency tracking.' },
-  { crate: 'elg-animation', desc: 'Frame clock, easing curves, spring physics, and implicit/explicit animation transactions.' },
-  { crate: 'elg-text', desc: 'Pure-Rust font shaping (rustybuzz), layout, and MSDF glyph atlas generation (fdsm).' },
-  { crate: 'elg-render', desc: 'Display list, damage tracking, and multi-backend wgpu GPU renderer with offscreen passes.' },
-  { crate: 'elg-platform', desc: 'Windowing (winit), popup windows, menus, trays, dialogs, accessibility, and WebAssembly host.' },
-  { crate: 'elg-ui', desc: 'Arena-backed element tree, layout engine, built-in controls, design tokens, and view modifiers.' },
-  { crate: 'elg-app', desc: 'Application lifecycle, event loop, hot patching, F7 performance overlay, and live Inspector.' },
-  { crate: 'eleganceui-wgpu', desc: 'Zero-copy shared GPU textures for embedding your own wgpu 3D scenes inside Elegance UI.' },
+interface TopicCardItem {
+  title: string;
+  href: string;
+  kind: SymbolKind;
+  desc: string;
+  symbols: Array<{ name: string; kind: SymbolKind }>;
+}
+
+const topics: TopicCardItem[] = [
+  {
+    title: 'The elg! DSL & views',
+    href: 'docs/guides/dsl-and-views/',
+    kind: 'macro',
+    desc: 'Compose declarative view trees with named arguments, dot shorthand, reactive interpolation, and reusable components.',
+    symbols: [
+      { name: 'elg!', kind: 'macro' },
+      { name: '#[component]', kind: 'macro' },
+      { name: 'IntoView', kind: 'trait' },
+    ],
+  },
+  {
+    title: 'Layout & containers',
+    href: 'docs/guides/layout/',
+    kind: 'struct',
+    desc: 'Constraint-based stacks, wrapping flows, adaptive grids, lazy scrolling, and split views.',
+    symbols: [
+      { name: 'VStack', kind: 'struct' },
+      { name: 'HFlow', kind: 'struct' },
+      { name: 'VGrid', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'State & reactivity',
+    href: 'docs/guides/state/',
+    kind: 'fn',
+    desc: 'Scoped Copy handles that track individual reads and update only dependent views.',
+    symbols: [
+      { name: 'State', kind: 'struct' },
+      { name: 'Binding', kind: 'struct' },
+      { name: 'effect', kind: 'fn' },
+    ],
+  },
+  {
+    title: 'Controls & tables',
+    href: 'docs/guides/controls/',
+    kind: 'struct',
+    desc: 'Keyboard-accessible controls: tabs, steppers, range sliders, combo boxes, color pickers, and virtualized tables.',
+    symbols: [
+      { name: 'TabView', kind: 'struct' },
+      { name: 'Table', kind: 'struct' },
+      { name: 'ColorPicker', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'Shapes, blur & effects',
+    href: 'docs/guides/shapes-and-effects/',
+    kind: 'enum',
+    desc: 'Anti-aliased vector shapes, gradients, frosted glass backdrop blur, blend modes, shadows, and masks.',
+    symbols: [
+      { name: 'BlendMode', kind: 'enum' },
+      { name: 'ThemeColor', kind: 'enum' },
+      { name: 'LinearGradient', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'Animation & transitions',
+    href: 'docs/guides/animation/',
+    kind: 'fn',
+    desc: 'Interruptible frame-clock curves, spring physics, and animated mount/unmount transitions.',
+    symbols: [
+      { name: 'Animation', kind: 'struct' },
+      { name: 'with_animation', kind: 'fn' },
+      { name: 'Transition', kind: 'struct' },
+    ],
+  },
+];
+
+const crates = [
+  { name: 'elg-reactive', role: 'Scoped Copy handles (State, Binding, Computed, Scope) and dependency tracking.' },
+  { name: 'elg-animation', role: 'Frame clock, easing curves, spring physics, and animation transactions.' },
+  { name: 'elg-text', role: 'Pure-Rust OpenType shaping (rustybuzz) and MSDF glyph atlas generation (fdsm).' },
+  { name: 'elg-render', role: 'Display list, damage tracking, and batched wgpu GPU renderer.' },
+  { name: 'elg-platform', role: 'Windowing (winit), popup windows, native menus, dialogs, trays, AccessKit, and web host.' },
+  { name: 'elg-ui', role: 'Element arena, layout engine, built-in controls, design tokens, and view modifiers.' },
+  { name: 'elg-app', role: 'Application lifecycle, event loop, hot patching, F7 performance HUD, and F12 Inspector.' },
+  { name: 'eleganceui-wgpu', role: 'Zero-copy shared GPU textures for embedding custom wgpu scenes in GpuImageView.' },
 ];
 ---
 
 <BaseLayout
   title="Elegance"
-  description="A declarative, reactive, GPU-rendered UI framework written in pure Rust — for desktop and the web."
+  description="Documentation for Elegance — a declarative, reactive, GPU-rendered UI framework written in pure Rust."
   activeNav="home"
 >
-  <div class="home-shell">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-
-    <!-- Hero Section -->
-    <section class="home-section hero-grid">
+  <!-- Top Quiet Header Band -->
+  <section class="page-band">
+    <div class="page-container hero-grid">
       <div>
-        <div class="hero-eyebrow">
-          <span class="hero-pulse" aria-hidden="true"></span>
-          <span>Pure Rust · wgpu · Desktop & WebAssembly</span>
+        <div class="hero-kicker">
+          <SymbolBadge kind="article" size="sm" />
+          <span>Documentation · Pure Rust</span>
         </div>
 
-        <h1 class="hero-title">
-          Declarative <span class="hero-gradient">GPU UI</span><br />
-          built for speed and craft.
-        </h1>
+        <h1 class="hero-title">Elegance</h1>
 
         <p class="hero-subtitle">
-          Elegance brings a SwiftUI-inspired declarative DSL, fine-grained reactivity,
-          pure-Rust text shaping, and a modern wgpu renderer together in one cohesive Rust workspace.
-          Write your app once and run it natively or live in the browser.
+          A declarative, reactive, GPU-rendered UI framework written in Rust.
+          Describe interfaces with the <code>elg!</code> macro, connect fine-grained state,
+          and ship natively on desktop or compiled to WebAssembly.
         </p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href={withBase('docs/start/introduction/')}>
-            Get Started
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
+            Read the documentation
           </a>
           <a class="btn btn-secondary" href={withBase('demos/')}>
-            Explore Live Demos
+            Interactive demos
           </a>
         </div>
 
-        <div class="hero-stats">
+        <div class="hero-facts">
           <div>
-            <div class="hero-stat-label">Renderer</div>
-            <div class="hero-stat-value">wgpu · WebGPU / WebGL2</div>
+            <div class="hero-fact-label">Renderer</div>
+            <div class="hero-fact-value">wgpu (DX12, Vulkan, Metal, Web)</div>
           </div>
           <div>
-            <div class="hero-stat-label">Text Stack</div>
-            <div class="hero-stat-value">100% Rust (MSDF)</div>
+            <div class="hero-fact-label">Typography</div>
+            <div class="hero-fact-value">Pure Rust (rustybuzz + MSDF)</div>
           </div>
           <div>
-            <div class="hero-stat-label">Reactivity</div>
-            <div class="hero-stat-value">Copy State · Zero VDOM</div>
+            <div class="hero-fact-label">Reactivity</div>
+            <div class="hero-fact-value">Fine-grained Copy handles</div>
           </div>
         </div>
       </div>
@@ -108,9 +184,9 @@ const architecture = [
         <LiveDemo
           example="counter"
           title="Counter"
-          height={310}
+          height={300}
           autoload={true}
-          caption="This is a real Rust Elegance application compiled to WebAssembly and rendered on your GPU."
+          caption="Live Rust example compiled with cargo xtask web counter --release."
           code={`#[component]
 fn Counter() -> impl IntoView {
     let mut count = State::new(0);
@@ -128,76 +204,46 @@ fn Counter() -> impl IntoView {
 }`}
         />
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Feature Bento Grid -->
-    <section class="home-section">
+  <!-- Documentation Topics Directory -->
+  <section class="page-container">
+    <div class="section-head">
+      <h2 class="section-title">Topics</h2>
+      <p class="section-desc">
+        Start with the fundamentals or jump straight to layout, state, controls, visual effects, and platform tooling.
+      </p>
+    </div>
+
+    <div class="topics-grid">
+      {topics.map((topic) => (
+        <a class="topic-card" href={withBase(topic.href)}>
+          <div class="topic-card-head">
+            <SymbolBadge kind={topic.kind} size="md" />
+            <span class="topic-card-title">{topic.title}</span>
+          </div>
+          <p class="topic-card-desc">{topic.desc}</p>
+          <div class="topic-card-symbols">
+            {topic.symbols.map((sym) => (
+              <span class="symbol-chip">
+                <SymbolBadge kind={sym.kind} size="sm" />
+                <span>{sym.name}</span>
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Code + Interactive Example -->
+  <section class="section-divider">
+    <div class="page-container">
       <div class="section-head">
-        <div class="section-kicker">Why Elegance</div>
-        <h2 class="section-title">Designed for fluid 120 Hz interfaces without the boilerplate</h2>
+        <h2 class="section-title">In practice</h2>
         <p class="section-desc">
-          Every layer—from reactive state handles to multi-channel signed distance field glyphs—is engineered in Rust with zero C++ dependencies.
-        </p>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-card">
-          <div class="bento-icon sky">✦</div>
-          <h3>Expressive <code>elg!</code> DSL</h3>
-          <p>
-            Compose trees naturally with named arguments, dot-shorthand enums (<code>.leading</code>, <code>.large_title</code>), reactive <code>"{'{count}'}"</code> interpolation, and inline <code>if</code> / <code>match</code> / <code>ForEach</code>.
-          </p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-icon indigo">⚡</div>
-          <h3>Fine-Grained Reactivity</h3>
-          <p>
-            <code>State</code>, <code>Binding</code>, and <code>Computed</code> are lightweight <code>Copy</code> handles tied to scopes. Updating a value updates only the properties and layouts that read it.
-          </p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-icon violet">◈</div>
-          <h3>GPU-First Visual Effects</h3>
-          <p>
-            Anti-aliased vector paths, frosted glass backdrop blur, 12 blend modes, layered & inner shadows, gradients, masks, and zero-copy <code>GpuImageView</code> integration via wgpu.
-          </p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-icon emerald">Aa</div>
-          <h3>Pure-Rust Typography</h3>
-          <p>
-            Shaped with <code>rustybuzz</code> and rendered from MSDF glyph atlases via <code>fdsm</code>. Ships bundled variable Inter & JetBrains Mono plus full Phosphor icon support.
-          </p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-icon amber">⌘</div>
-          <h3>Native Desktop & Web</h3>
-          <p>
-            Native windowing, system menu bars, popup windows, file dialogs, trays, AccessKit accessibility, and first-class WebAssembly builds via <code>cargo xtask web</code>.
-          </p>
-        </div>
-
-        <div class="bento-card">
-          <div class="bento-icon rose">◎</div>
-          <h3>Built-In Inspector & Profiler</h3>
-          <p>
-            Press <code>F12</code> for the live view inspector (with element picker, box model, and damage flash overlay) or <code>F7</code> for real-time frame pacing and GPU timing charts.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Code + Live Interactive Showcase -->
-    <section class="home-section">
-      <div class="section-head">
-        <div class="section-kicker">See It In Action</div>
-        <h2 class="section-title">Write readable Rust, ship interactive GPU apps</h2>
-        <p class="section-desc">
-          Here is the real Todos application—complete with two-way bindings, keyed list animations, hover states, and contextual popovers—running live beside its code.
+          The Todos example combines two-way <code>Binding</code>, keyed <code>ForEach</code> transitions, and derived state—rendered live beside its source.
         </p>
       </div>
 
@@ -208,33 +254,42 @@ fn Counter() -> impl IntoView {
         <div>
           <LiveDemo
             example="todos"
-            title="Reactive Todos"
-            height={455}
+            title="Todos"
+            height={445}
             autoload={false}
-            caption="Try adding tasks, checking them off, or deleting every item to trigger the contextual popover."
+            caption="Add tasks, toggle completion, or remove every row to see the contextual popover."
           />
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Architecture Stack -->
-    <section class="home-section">
+  <!-- Workspace Crates Reference -->
+  <section class="section-divider">
+    <div class="page-container">
       <div class="section-head">
-        <div class="section-kicker">Clean Architecture</div>
-        <h2 class="section-title">Strictly layered Cargo workspace</h2>
+        <h2 class="section-title">Workspace architecture</h2>
         <p class="section-desc">
-          Apps import a single ergonomic facade (<code>eleganceui::prelude::*</code>), backed by focused, acyclic crates from geometry to rendering.
+          Applications depend on the single <code>eleganceui</code> facade, layered cleanly over focused crates.
         </p>
       </div>
 
-      <div class="stack-grid">
-        {architecture.map((item) => (
-          <div class="stack-card">
-            <div class="stack-crate">{item.crate}</div>
-            <p>{item.desc}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  </div>
+      <table class="crates-table">
+        <thead>
+          <tr>
+            <th style="width: 14rem;">Crate</th>
+            <th>Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          {crates.map((c) => (
+            <tr>
+              <td class="crate-name">{c.name}</td>
+              <td>{c.role}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
 </BaseLayout>

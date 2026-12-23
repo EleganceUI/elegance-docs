@@ -1,14 +1,17 @@
 ---
 import { withBase } from '../utils/url';
+import SymbolBadge from './SymbolBadge.astro';
+import type { SymbolKind } from './SymbolBadge.astro';
 
 interface Props {
   title: string;
   description: string;
   href?: string;
   badge?: string;
+  kind?: SymbolKind;
 }
 
-const { title, description, href, badge } = Astro.props;
+const { title, description, href, badge, kind = 'article' } = Astro.props;
 const resolvedHref = href
   ? href.startsWith('http')
     ? href
@@ -19,15 +22,21 @@ const resolvedHref = href
 {resolvedHref ? (
   <a class="doc-link-card" href={resolvedHref}>
     <div class="doc-link-card-head">
-      <span class="doc-link-card-title">{title}</span>
+      <div class="doc-link-card-left">
+        <SymbolBadge kind={kind} size="sm" />
+        <span class="doc-link-card-title">{title}</span>
+      </div>
       {badge && <span class="doc-link-card-badge">{badge}</span>}
     </div>
     <p class="doc-link-card-desc">{description}</p>
   </a>
 ) : (
-  <div class="doc-link-card static">
+  <div class="doc-link-card">
     <div class="doc-link-card-head">
-      <span class="doc-link-card-title">{title}</span>
+      <div class="doc-link-card-left">
+        <SymbolBadge kind={kind} size="sm" />
+        <span class="doc-link-card-title">{title}</span>
+      </div>
       {badge && <span class="doc-link-card-badge">{badge}</span>}
     </div>
     <p class="doc-link-card-desc">{description}</p>
@@ -39,46 +48,51 @@ const resolvedHref = href
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    padding: 1.3rem 1.4rem;
+    padding: 1.1rem 1.2rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-default);
     background: var(--bg-surface);
     text-decoration: none !important;
-    transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+    transition: border-color var(--dur-fast), background var(--dur-fast);
   }
 
   a.doc-link-card:hover {
-    border-color: var(--accent-border);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+    background: var(--bg-surface-hover);
   }
 
   .doc-link-card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem;
+    gap: 0.5rem;
+  }
+
+  .doc-link-card-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
   }
 
   .doc-link-card-title {
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 650;
     color: var(--text-primary);
   }
 
   .doc-link-card-badge {
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.14rem 0.5rem;
-    border-radius: var(--radius-pill);
-    background: var(--accent-soft);
-    color: var(--accent-indigo);
-    border: 1px solid var(--accent-border);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-xs);
+    background: var(--bg-code);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
   }
 
   .doc-link-card-desc {
     margin: 0 !important;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     line-height: 1.55;
     color: var(--text-secondary);
   }

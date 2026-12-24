@@ -1,25 +1,44 @@
 ---
 title: Introduction
-description: What Elegance is, how the pure-Rust architecture fits together, and where to go next.
+description: What Elegance is, what it includes, and how to start building desktop and web apps in Rust.
 ---
 
 import Callout from '../../../components/Callout.astro';
 import CardGrid from '../../../components/CardGrid.astro';
 import LinkCard from '../../../components/LinkCard.astro';
 
-Elegance is a **declarative, reactive, GPU-rendered UI framework** written entirely in Rust. It pairs an ergonomic SwiftUI-inspired macro DSL (`elg!`) with fine-grained reactive state, pure-Rust text shaping, and a modern `wgpu` rendering pipeline.
+Elegance is a **declarative, reactive, GPU-rendered UI framework** for Rust. You describe your interface as a tree of views, style it with chained modifiers, and connect it to reactive state. When state changes, only the views that read it update.
 
-One Elegance application compiles and runs natively across **Windows, macOS, and Linux**—and compiles directly to **WebAssembly** with WebGPU and WebGL2 support.
+Write your app once and run it natively on **Windows, macOS, and Linux**, or compile it to **WebAssembly** for the browser.
 
-## Core Design Principles
+```rust
+use eleganceui::prelude::*;
 
-- **Pure Rust from top to bottom.** There is no C++ core, no HarfBuzz or FreeType wrapper, and no external JavaScript runtime. Text shaping uses `rustybuzz`, multi-channel distance field glyphs use `fdsm`, and GPU rendering runs on `wgpu`.
-- **Fine-grained reactivity without virtual DOM diffing.** `State`, `Binding`, and `Computed` are lightweight `Copy` handles into a scoped reactive arena. Updating a value updates only the properties, layouts, or rows that depend on it.
-- **Explicit, acyclic layering.** Every subsystem lives in its own focused crate (`elg-geometry`, `elg-reactive`, `elg-animation`, `elg-paint`, `elg-text`, `elg-render`, `elg-platform`, `elg-ui`, `elg-app`), while apps import a single cohesive facade: `use eleganceui::prelude::*;`.
-- **Built-in developer tools.** Every app can open the live **Inspector** (`F12`) with element picking, box-model inspection, and damage-rect flashing, plus the **Performance Overlay** (`F7`) showing real-time frame pacing and GPU draw timings.
+#[component]
+fn Greeting() -> impl IntoView {
+    let name = State::new(String::from("Elegance"));
+
+    elg! {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Hello, {name}!").font(.title)
+            TextField("Your name", name)
+        }
+        .padding(24)
+    }
+}
+```
+
+## What's Included
+
+- **Views & layouts:** compose stacks (`VStack`, `HStack`, `ZStack`), wrapping flows (`HFlow`, `VFlow`), grids, lazy lists, split views, and custom layouts using the `elg!` macro or plain Rust.
+- **Built-in controls & overlays:** buttons, toggles, text fields, sliders, range sliders, steppers, pickers, combo boxes, color pickers, tabs, disclosure groups, virtualized tables, popovers, sheets, alerts, tooltips, and menus.
+- **Fine-grained reactive state:** `State`, `Binding`, `Computed`, and `effect` are lightweight `Copy` handles that track reads automatically and clean up when their view unmounts.
+- **GPU styling & animation:** light and dark themes, design tokens, gradients, vector shapes, backdrop blur, shadows, blend modes, spring and curve animations, layout transitions, a 2D `Canvas`, and direct `wgpu` integration.
+- **Desktop, media & web:** native menu bars, file dialogs, notifications, tray icons, accessibility, images, audio, video, camera feeds, and first-class WebAssembly builds.
+- **Developer tools:** press `F12` in any desktop app for the live Inspector (element picking, box model, and damage-rect flashing) or `F7` for the real-time performance overlay.
 
 <Callout type="tip" title="Try live demos right in the docs">
-  Throughout these guides you will find interactive **WebAssembly · GPU** demo frames. Each one is an unmodified Rust example from the Elegance repository running live on your browser's GPU.
+  Throughout these guides you will find interactive **WebAssembly · GPU** demo frames. Each one is a real Rust example running live on your browser's GPU.
 </Callout>
 
 ## Where to Go Next
@@ -43,7 +62,7 @@ One Elegance application compiles and runs natively across **Windows, macOS, and
   />
   <LinkCard
     title="Interactive Demos Gallery"
-    description="Launch all compiled Rust examples—todos, controls, tables, GPU effects, animations, and grids."
+    description="Launch all compiled Rust examples: todos, controls, tables, GPU effects, animations, and grids."
     href="demos/"
     badge="7 Demos"
   />

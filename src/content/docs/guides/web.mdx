@@ -5,7 +5,7 @@ description: Compile any Elegance app to WebAssembly with WebGPU and WebGL2 fall
 
 import Callout from '../../../components/Callout.astro';
 
-Elegance apps are written once. The same `App::new().window(...).run()` code that launches a native desktop window compiles directly to `wasm32-unknown-unknown` and renders inside a browser canvas using **WebGPU**—with automatic fallback to **WebGL2**.
+Elegance apps are written once. The same `App::new().window(...).run()` code that launches a native desktop window compiles directly to `wasm32-unknown-unknown` and renders inside a browser canvas using **WebGPU**, with automatic fallback to **WebGL2**.
 
 ## Prerequisites
 
@@ -30,9 +30,9 @@ cargo xtask web core-elements --release --no-webgl
 
 The command generates a completely self-contained static directory at `target/web/<example>/` containing:
 
-- `index.html` — adaptive loader that detects WebGPU availability, falls back to WebGL2, matches `prefers-color-scheme`, and displays a slim loading indicator.
-- `gpu/` & `webgl/` — compiled `.wasm` binaries and JS bindings (plus `.gz` and `.br` pre-compressed variants).
-- `fonts/` & `assets/` — on-demand full variable fonts, extended Greek/Cyrillic subsets, and Phosphor icon fonts.
+- `index.html`: adaptive loader that detects WebGPU availability, falls back to WebGL2, matches `prefers-color-scheme`, and displays a slim loading indicator.
+- `gpu/` & `webgl/`: compiled `.wasm` binaries and JS bindings (plus `.gz` and `.br` pre-compressed variants).
+- `fonts/` & `assets/`: on-demand full variable fonts, extended Greek/Cyrillic subsets, and Phosphor icon fonts.
 - `manifest.json`, `_headers`, and `Caddyfile` for static hosting.
 
 ## Optimizing Web Bundle Size & First Frame
@@ -52,13 +52,12 @@ early-fonts = ["Inter"]
 
 ## Verifying Web Compatibility
 
-Whenever you add new dependencies or platform code, verify the WebAssembly target compiles cleanly without pulling in desktop-only APIs:
+Whenever you add new dependencies or platform code, verify that your app compiles cleanly for `wasm32-unknown-unknown` without pulling in desktop-only APIs:
 
 ```bash
-cargo xtask wasm-check
-cargo clippy --target wasm32-unknown-unknown -p elg-platform -p elg-app -- -D warnings
+cargo check --target wasm32-unknown-unknown
 ```
 
 <Callout type="warning" title="No unwinding on wasm32">
-  Unlike desktop builds (`panic = "unwind"`), WebAssembly builds trap on panics. Library and app code should validate untrusted inputs and use graceful fallbacks instead of panicking.
+  Unlike desktop builds, WebAssembly builds abort on panics. Validate untrusted inputs and use graceful fallbacks instead of panicking.
 </Callout>

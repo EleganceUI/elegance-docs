@@ -1,8 +1,8 @@
 # Elegance Documentation
 
-The documentation website for **Elegance** — a declarative, reactive, GPU-rendered UI framework written in pure Rust.
+Documentation, API reference, and interactive WebAssembly demos for [Elegance](https://github.com/EleganceUI/elegance).
 
-Built with a custom **Astro + MDX** architecture featuring a spacious dark/light theme, instant client-side search (`Ctrl+K`), and **live WebAssembly-compiled Elegance examples** embedded directly in the guides and interactive demos gallery.
+**Live site:** [eleganceui.github.io/elegance-docs](https://eleganceui.github.io/elegance-docs/)
 
 ## Local Development
 
@@ -11,24 +11,18 @@ npm install
 npm run dev
 ```
 
-## Building Interactive WebAssembly Demos
+## Building Interactive Demos
 
-Interactive demos are compiled directly from the sibling `elegance` repository using `cargo xtask web <example> --release` and copied into `public/demos/<example>/`.
-
-### Prerequisites
+Live demos are compiled from the sibling `elegance` repository into `public/demos/<example>/`.
 
 ```bash
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
-```
 
-### Compile Demos
-
-```bash
-# Compiles all featured demos from ../elegance
+# Build all featured demos from ../elegance
 npm run build:demos
 
-# Or point to a custom path / specific examples
+# Or build specific examples from a custom checkout path
 ELEGANCE_DIR=/path/to/elegance node scripts/build-demos.mjs counter todos
 ```
 

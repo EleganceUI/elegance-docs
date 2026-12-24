@@ -1,6 +1,6 @@
 ---
 title: Controls & Tables
-description: Build interactive forms, settings panels, and data views with Elegance's built-in controls—every one keyboard-accessible and bound directly to reactive state.
+description: Build interactive forms, settings panels, and data views with Elegance's built-in, keyboard-accessible controls bound directly to reactive state.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
@@ -8,7 +8,7 @@ import Callout from '../../../components/Callout.astro';
 import ParamList from '../../../components/ParamList.astro';
 import TopicList from '../../../components/TopicList.astro';
 
-Elegance ships a complete suite of interactive controls in `eleganceui::prelude::*`. Controls read and write reactive state directly through `State<T>` or `Binding<T>`, support keyboard focus traversal, and publish native AccessKit semantics automatically.
+Elegance ships a complete suite of interactive controls in `eleganceui::prelude::*`. Controls read and write reactive state directly through `State<T>` or `Binding<T>`, support keyboard focus traversal, and publish native accessibility semantics automatically.
 
 ## Live Demo: Core Elements Showcase
 
@@ -62,7 +62,7 @@ Choose the numeric control that matches how the user enters values:
 
 ### Slider & RangeSlider
 
-`Slider` binds to a `State<f32>` or `Binding<f32>`. `RangeSlider` binds to a single `State<RangeInclusive<f32>>` (like `20.0..=80.0_f32`) or `State<(f32, f32)>`—dragging either thumb or pressing Left/Right arrow keys keeps both endpoints clamped within bounds.
+`Slider` binds to a `State<f32>` or `Binding<f32>`. `RangeSlider` binds to a single `State<RangeInclusive<f32>>` (like `20.0..=80.0_f32`) or `State<(f32, f32)>`. Dragging either thumb or pressing Left/Right arrow keys keeps both endpoints clamped within bounds.
 
 ```rust
 let volume = State::new(0.75_f32);

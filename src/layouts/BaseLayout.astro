@@ -15,7 +15,7 @@ interface Props {
 
 const {
   title,
-  description = 'Elegance — a declarative, reactive, GPU-rendered UI framework written in pure Rust.',
+  description = 'Elegance: a declarative, reactive, GPU-rendered UI framework for Rust.',
   activeNav = 'docs',
   hasSidebar = false,
 } = Astro.props;
@@ -117,7 +117,7 @@ const fullTitle = title === 'Elegance' ? 'Elegance Documentation' : `${title} | 
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <span>Elegance UI — Declarative GPU UI for Rust</span>
+        <span>Elegance UI · Declarative GPU UI for Rust</span>
         <div class="footer-links">
           <a href={withBase('docs/start/introduction/')}>Documentation</a>
           <a href={withBase('demos/')}>Live Demos</a>

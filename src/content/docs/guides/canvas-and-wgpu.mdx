@@ -5,7 +5,7 @@ description: Draw custom 2D vector graphics with Canvas, push live video frames 
 
 import Callout from '../../../components/Callout.astro';
 
-When declarative controls and shapes aren't enough—such as charts, custom editors, video players, or interactive 3D viewports—Elegance gives you three progressively lower-level escape hatches.
+When declarative controls and shapes aren't enough (such as charts, custom editors, video players, or interactive 3D viewports), Elegance gives you three progressively lower-level escape hatches.
 
 ## 1. Custom 2D Vector Drawing (`Canvas`)
 
@@ -32,10 +32,10 @@ For high-throughput 3D viewports, shaders, or game editors rendered with your ow
 
 Instead of reading pixels back to CPU memory every frame, `eleganceui-wgpu` allocates OS-shareable GPU memory (Vulkan external memory, Metal `IOSurface`, or DirectX 12 shared handles) and hands textures directly to Elegance's compositor:
 
-- **Zero CPU readback** — your custom wgpu render passes composite directly inside rounded corners, drop shadows, scroll views, and overlays.
-- **Independent render thread** — render 3D scenes at your own cadence while Elegance handles window chrome and UI controls.
+- **Zero CPU readback:** your custom wgpu render passes composite directly inside rounded corners, drop shadows, scroll views, and overlays.
+- **Independent render thread:** render 3D scenes at your own cadence while Elegance handles window chrome and UI controls.
 - See `examples/wgpu-direct/main.rs` in the repository for a complete spinning-cube example.
 
 <Callout type="info" title="Media & Camera feeds">
-  `elg-media` (re-exported in the prelude) also provides audio playback (`AudioPlayer`, `AudioStream`), microphone capture (`AudioRecorder`), `VideoPlayer`, and `Camera` capture feeds that plug straight into the UI layer.
+  `eleganceui::prelude::*` also provides audio playback (`AudioPlayer`, `AudioStream`), microphone capture (`AudioRecorder`), `VideoPlayer`, and `Camera` capture feeds that plug straight into your views.
 </Callout>

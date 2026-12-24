@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Builds `src/data/api-ref.json` directly from rustdoc JSON files generated for
- * `elegance-rewrite` (`npm run rust:json`).
+ * `elegance` (`npm run rust:json`).
  *
  * Extracts every public struct, enum, trait, function, macro, type alias,
  * view modifier extension trait, and `elg!` DSL overload exported to Elegance apps.
@@ -13,9 +13,10 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, '..');
-const eleganceDir = path.resolve(
-  process.env.ELEGANCE_DIR || path.join(docsRoot, '..', 'elegance-rewrite'),
-);
+const defaultSibling = fs.existsSync(path.join(docsRoot, '..', 'elegance', 'Cargo.toml'))
+  ? path.join(docsRoot, '..', 'elegance')
+  : path.join(docsRoot, '..', 'elegance-rewrite');
+const eleganceDir = path.resolve(process.env.ELEGANCE_DIR || defaultSibling);
 const jsonDir = path.resolve(
   docsRoot,
   process.env.RUST_DOC_JSON_DIR || path.join(eleganceDir, 'target', 'doc'),

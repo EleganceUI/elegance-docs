@@ -17,7 +17,7 @@ Add `eleganceui` from the Elegance repository to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-eleganceui = { git = "https://github.com/EleganceUI/elegance-rewrite", branch = "main" }
+eleganceui = { git = "https://github.com/EleganceUI/elegance", branch = "main" }
 ```
 
 For Windows release builds where you do not want a console window to appear alongside your GUI window, add the subsystem attribute at the top of `src/main.rs`:
@@ -45,8 +45,8 @@ The `eleganceui` facade enables sensible desktop defaults (`inspector` and `imag
 Clone the repository and launch any example directly with Cargo:
 
 ```bash
-git clone https://github.com/EleganceUI/elegance-rewrite
-cd elegance-rewrite
+git clone https://github.com/EleganceUI/elegance
+cd elegance
 
 # Minimal counter app
 cargo run -p eleganceui-examples --example counter

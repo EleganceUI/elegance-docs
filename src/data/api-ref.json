@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T07:32:46.300Z",
-  "symbolCount": 661,
+  "generatedAt": "2026-12-24T18:11:22.527Z",
+  "symbolCount": 683,
   "categories": [
     {
       "id": "controls",
@@ -351,6 +351,13 @@
         "methodCount": 5
       },
       {
+        "name": "SheetInFront",
+        "slug": "sheetinfront",
+        "kind": "struct",
+        "summary": "A sheet or an alert in front of what floated in its window before it opened.",
+        "methodCount": 0
+      },
+      {
         "name": "SheetOptions",
         "slug": "sheetoptions",
         "kind": "struct",
@@ -651,7 +658,7 @@
         "slug": "layout",
         "kind": "struct",
         "summary": "One layout pass over a tree.",
-        "methodCount": 22
+        "methodCount": 23
       },
       {
         "name": "LayoutChild",
@@ -679,7 +686,7 @@
         "slug": "layoutmodifier",
         "kind": "trait",
         "summary": "Takes part in layout, wrapping one view (padding, frame, ...).",
-        "methodCount": 7
+        "methodCount": 8
       },
       {
         "name": "LazyHStack",
@@ -741,8 +748,8 @@
         "name": "ScrollPosition",
         "slug": "scrollposition",
         "kind": "struct",
-        "summary": "Scrolls a scroll view from code: make one, give it to the scroll view, and call it from event handlers.",
-        "methodCount": 4
+        "summary": "Scrolls a scroll view from code, and says where it is: make one, give it to the scroll view, and call it from event handlers.",
+        "methodCount": 6
       },
       {
         "name": "ScrollView",
@@ -919,7 +926,7 @@
         "slug": "effectsext",
         "kind": "trait",
         "summary": "The modifiers that change how a view is hit and moved.",
-        "methodCount": 33
+        "methodCount": 41
       },
       {
         "name": "EnvironmentExt",
@@ -969,6 +976,13 @@
         "kind": "trait",
         "summary": "Animation of what a change of a value moves.",
         "methodCount": 1
+      },
+      {
+        "name": "KeyframeAnimatorExt",
+        "slug": "keyframeanimatorext",
+        "kind": "trait",
+        "summary": "View modifiers that drive parallel keyframe tracks on the frame clock.",
+        "methodCount": 6
       },
       {
         "name": "LayoutAnimationExt",
@@ -1024,6 +1038,13 @@
         "slug": "numberinputext",
         "kind": "trait",
         "summary": "The style of the number inputs inside a view.",
+        "methodCount": 1
+      },
+      {
+        "name": "PaneExt",
+        "slug": "paneext",
+        "kind": "trait",
+        "summary": "The modifiers that say what a split view is to do with a pane.",
         "methodCount": 1
       },
       {
@@ -1621,6 +1642,41 @@
         "methodCount": 1
       },
       {
+        "name": "KeyframePlayback",
+        "slug": "keyframeplayback",
+        "kind": "struct",
+        "summary": "Playback configuration for a KeyframeTimeline.",
+        "methodCount": 0
+      },
+      {
+        "name": "KeyframeProperty",
+        "slug": "keyframeproperty",
+        "kind": "enum",
+        "summary": "Which visual property of a view a PropertyTrack animates.",
+        "methodCount": 1
+      },
+      {
+        "name": "KeyframeSegment",
+        "slug": "keyframesegment",
+        "kind": "enum",
+        "summary": "One sequential segment inside a keyframe track.",
+        "methodCount": 2
+      },
+      {
+        "name": "KeyframeTimeline",
+        "slug": "keyframetimeline",
+        "kind": "struct",
+        "summary": "A collection of parallel PropertyTracks that play together on one timeline.",
+        "methodCount": 8
+      },
+      {
+        "name": "KeyframeValues",
+        "slug": "keyframevalues",
+        "kind": "struct",
+        "summary": "The combined visual values sampled from a KeyframeTimeline at a moment in time.",
+        "methodCount": 1
+      },
+      {
         "name": "layout_animation",
         "slug": "layout-animation",
         "kind": "fn",
@@ -1642,11 +1698,25 @@
         "methodCount": 0
       },
       {
+        "name": "PropertyTrack",
+        "slug": "propertytrack",
+        "kind": "struct",
+        "summary": "A sequential keyframe track driving a single scalar KeyframeProperty.",
+        "methodCount": 6
+      },
+      {
         "name": "set_frame_time",
         "slug": "set-frame-time",
         "kind": "fn",
         "summary": "Sets the time of the frame being built.",
         "methodCount": 0
+      },
+      {
+        "name": "Spring",
+        "slug": "spring",
+        "kind": "struct",
+        "summary": "Physical parameters of a damped spring for KeyframeSegment::Spring.",
+        "methodCount": 5
       },
       {
         "name": "take_flush_animation",
@@ -1661,6 +1731,13 @@
         "kind": "struct",
         "summary": "The look of a view as it appears and as it disappears.",
         "methodCount": 9
+      },
+      {
+        "name": "ValueTimeline",
+        "slug": "valuetimeline",
+        "kind": "struct",
+        "summary": "A generic keyframe timeline over any Interpolate type (such as Point, Color, or Transform2D), for Canvas or custom animations.",
+        "methodCount": 8
       },
       {
         "name": "with_animation",
@@ -1795,7 +1872,7 @@
         "slug": "graphicscontext",
         "kind": "struct",
         "summary": "Where the drawing of a canvas goes: its commands, in points from the top left corner of the canvas.",
-        "methodCount": 13
+        "methodCount": 16
       },
       {
         "name": "HorizontalAlignment",
@@ -1816,7 +1893,7 @@
         "slug": "layertransform",
         "kind": "struct",
         "summary": "A 2-by-2 matrix applied to a layer around a pivot, in the coordinates the layer's bounds use: x' = a x + c y, y' = b x + d y.",
-        "methodCount": 2
+        "methodCount": 8
       },
       {
         "name": "linear_premultiplied_to_srgb",
@@ -1858,7 +1935,7 @@
         "slug": "path",
         "kind": "struct",
         "summary": "A sequence of lines and curves.",
-        "methodCount": 21
+        "methodCount": 22
       },
       {
         "name": "PathShape",
@@ -1971,6 +2048,13 @@
         "kind": "struct",
         "summary": "The look of a stroked outline.",
         "methodCount": 0
+      },
+      {
+        "name": "Transform2D",
+        "slug": "transform2d",
+        "kind": "struct",
+        "summary": "A 2D affine transform:",
+        "methodCount": 20
       },
       {
         "name": "UnitPoint",
@@ -2912,7 +2996,7 @@
         "slug": "elementkind",
         "kind": "trait",
         "summary": "What an element is and does.",
-        "methodCount": 23
+        "methodCount": 30
       },
       {
         "name": "Environment",
@@ -3017,7 +3101,7 @@
         "slug": "floatinglayer",
         "kind": "struct",
         "summary": "The layer of a window, as the views in it reach it.",
-        "methodCount": 0
+        "methodCount": 4
       },
       {
         "name": "FloatingLayerKey",
@@ -3174,6 +3258,13 @@
         "methodCount": 0
       },
       {
+        "name": "Inlay",
+        "slug": "inlay",
+        "kind": "struct",
+        "summary": "What the layer of a window draws that is not in its tree: content with a window of its own, while it is shown in this one.",
+        "methodCount": 1
+      },
+      {
         "name": "InspectBadges",
         "slug": "inspectbadges",
         "kind": "struct",
@@ -3226,7 +3317,14 @@
         "name": "Key",
         "slug": "key",
         "kind": "enum",
-        "summary": "A key by what it means in the layout the user has, without the modifiers: Shift+1 is Digit(1).",
+        "summary": "A key by what it means in the layout the user has, without the modifiers: Shift+1 is Digit(1), and Shift+/ is Symbol('/').",
+        "methodCount": 0
+      },
+      {
+        "name": "keyframe_tracks_from_views",
+        "slug": "keyframe-tracks-from-views",
+        "kind": "fn",
+        "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
         "methodCount": 0
       },
       {
@@ -4004,7 +4102,7 @@
         "slug": "treeref",
         "kind": "struct",
         "summary": "The tree of a window, shared by what mounts into it and what acts on it.",
-        "methodCount": 36
+        "methodCount": 37
       },
       {
         "name": "UnderlineTabViewStyle",
@@ -4163,6 +4261,13 @@
         "methodCount": 2
       },
       {
+        "name": "CubicKeyframe",
+        "slug": "cubickeyframe",
+        "kind": "struct",
+        "summary": "A smooth cubic-spline keyframe moving to target over duration seconds.",
+        "methodCount": 2
+      },
+      {
         "name": "DragEvent",
         "slug": "dragevent",
         "kind": "struct",
@@ -4202,7 +4307,7 @@
         "slug": "eventdispatcher",
         "kind": "struct",
         "summary": "The input of one window, as it reaches the views in it.",
-        "methodCount": 23
+        "methodCount": 24
       },
       {
         "name": "EventHandler",
@@ -4310,11 +4415,32 @@
         "methodCount": 1
       },
       {
+        "name": "KeyframeAnimatorOptions",
+        "slug": "keyframeanimatoroptions",
+        "kind": "struct",
+        "summary": "Playback and anchor options for KeyframeAnimatorExt.",
+        "methodCount": 5
+      },
+      {
+        "name": "KeyframeTrack",
+        "slug": "keyframetrack",
+        "kind": "struct",
+        "summary": "Builder for a single property track inside a KeyframeTimeline, usable in both plain Rust and elg!:",
+        "methodCount": 5
+      },
+      {
         "name": "KeyKind",
         "slug": "keykind",
         "kind": "enum",
         "summary": "",
         "methodCount": 0
+      },
+      {
+        "name": "LinearKeyframe",
+        "slug": "linearkeyframe",
+        "kind": "struct",
+        "summary": "A linear keyframe moving to target over duration seconds.",
+        "methodCount": 2
       },
       {
         "name": "LongPressGesture",
@@ -4343,6 +4469,13 @@
         "kind": "struct",
         "summary": "Which of the keys that change what other keys mean are held.",
         "methodCount": 0
+      },
+      {
+        "name": "MoveKeyframe",
+        "slug": "movekeyframe",
+        "kind": "struct",
+        "summary": "An instant zero-duration jump to target.",
+        "methodCount": 1
       },
       {
         "name": "PhasedGesture",
@@ -4401,6 +4534,13 @@
         "methodCount": 1
       },
       {
+        "name": "SpringKeyframe",
+        "slug": "springkeyframe",
+        "kind": "struct",
+        "summary": "A spring-driven keyframe moving toward target over duration seconds with velocity continuity.",
+        "methodCount": 3
+      },
+      {
         "name": "TextInputEvent",
         "slug": "textinputevent",
         "kind": "enum",
@@ -4448,8 +4588,22 @@
         "name": "AppHandle",
         "slug": "apphandle",
         "kind": "struct",
-        "summary": "Ends a run from anywhere.",
+        "summary": "Quits an app from anywhere.",
         "methodCount": 1
+      },
+      {
+        "name": "CloseAnswer",
+        "slug": "closeanswer",
+        "kind": "enum",
+        "summary": "What an app answers when it is asked whether a window may close, or whether it may quit.",
+        "methodCount": 0
+      },
+      {
+        "name": "CloseRequest",
+        "slug": "closerequest",
+        "kind": "struct",
+        "summary": "A window that is about to close, or the app that is about to quit, for the handler of App::on_close_request.",
+        "methodCount": 3
       },
       {
         "name": "Error",
@@ -7410,8 +7564,8 @@
       "category": "app-windows",
       "crate": "elg-app",
       "importPath": "eleganceui::prelude::AppHandle",
-      "summary": "Ends a run from anywhere.",
-      "docs": "Ends a run from anywhere. A handle to an app that is not running does nothing.",
+      "summary": "Quits an app from anywhere.",
+      "docs": "Quits an app from anywhere. A handle to an app that is not running does nothing.",
       "declaration": "pub struct AppHandle { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -7423,7 +7577,7 @@
           "params": [],
           "returns": null,
           "hasSelf": true,
-          "docs": "Asks the run to end after the event it is handling. Callable from any thread: it is carried\nto the UI thread as a task of the run, so it ends the run it is made in and no later one."
+          "docs": "Asks the app to quit after the event it is handling, which it does unless its\n`on_close_request` says otherwise. Callable from any thread: it is carried\nto the UI thread as a task of the run, so it ends the run it is made in and no later one."
         }
       ],
       "traits": [
@@ -11082,6 +11236,83 @@
       ]
     },
     {
+      "name": "CloseAnswer",
+      "slug": "closeanswer",
+      "kind": "enum",
+      "category": "app-windows",
+      "crate": "elg-app",
+      "importPath": "eleganceui::prelude::CloseAnswer",
+      "summary": "What an app answers when it is asked whether a window may close, or whether it may quit.",
+      "docs": "What an app answers when it is asked whether a window may close, or whether it may quit.",
+      "declaration": "pub enum CloseAnswer {\n    Proceed,\n    Stay,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Proceed",
+          "signature": "Proceed",
+          "docs": "It goes on now."
+        },
+        {
+          "name": "Stay",
+          "signature": "Stay",
+          "docs": "Nothing happens, unless `CloseRequest::proceed` is called later, as after the user was asked."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "CloseRequest",
+      "slug": "closerequest",
+      "kind": "struct",
+      "category": "app-windows",
+      "crate": "elg-app",
+      "importPath": "eleganceui::prelude::CloseRequest",
+      "summary": "A window that is about to close, or the app that is about to quit, for the handler of App::on_close_request.",
+      "docs": "A window that is about to close, or the app that is about to quit, for the handler of\n`App::on_close_request`. It is cheap to copy and can be kept for as long as it\ntakes the user to answer.\n\nIt belongs to the UI thread and cannot be sent to another one, which an `AppHandle` can. An app\nthat saves on another thread keeps the request on the UI thread, as in what its dialog knows, has the thread say\nwith `post_to_ui_thread` that it is done, and calls `proceed` then.",
+      "declaration": "pub struct CloseRequest { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "window",
+          "signature": "pub fn window(&self) -> Option<&WindowHandle>",
+          "params": [],
+          "returns": "Option<&WindowHandle>",
+          "hasSelf": true,
+          "docs": "The window that would close, or `None` when the whole app would quit."
+        },
+        {
+          "name": "ends_app",
+          "signature": "pub fn ends_app(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the app would be over: it would quit, or the window is its last one."
+        },
+        {
+          "name": "proceed",
+          "signature": "pub fn proceed(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Closes the window or quits after all, without asking again. It does nothing once the window is gone or the\napp is not running."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug"
+      ]
+    },
+    {
       "name": "Color",
       "slug": "color",
       "kind": "struct",
@@ -12515,6 +12746,62 @@
         "Copy",
         "Debug",
         "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "CubicKeyframe",
+      "slug": "cubickeyframe",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::CubicKeyframe",
+      "summary": "A smooth cubic-spline keyframe moving to target over duration seconds.",
+      "docs": "A smooth cubic-spline keyframe moving to `target` over `duration` seconds.",
+      "declaration": "pub struct CubicKeyframe { /* private fields */ }",
+      "dslOverloads": [
+        "CubicKeyframe(impl Number)",
+        "CubicKeyframe(impl Number, impl Number)"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(target: impl Number, duration: impl Number) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "impl Number"
+            },
+            {
+              "name": "duration",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a cubic keyframe moving to `target` over `duration` seconds."
+        },
+        {
+          "name": "duration",
+          "signature": "pub fn duration(self, seconds: impl Number) -> Self",
+          "params": [
+            {
+              "name": "seconds",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the duration in seconds (for `CubicKeyframe(target, duration: 0.3)` in `elg!`)."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "IntoView",
         "PartialEq"
       ]
     },
@@ -14192,7 +14479,7 @@
       "importPath": "eleganceui::prelude::Effects",
       "summary": "What one effect modifier asks for.",
       "docs": "What one effect modifier asks for. Each modifier is an element of its own, so chained ones\napply one after the other.",
-      "declaration": "pub struct Effects {\n    pub clip_shape: Option<Shape>,\n    pub content_shape: Option<Shape>,\n    pub ignores_hits: bool,\n    pub offset: Option<(Prop<f32>, Prop<f32>)>,\n    pub z_index: Option<Prop<f32>>,\n    pub opacity: Option<Prop<f32>>,\n    pub shadow: Option<Shadow>,\n    pub inner_shadow: Option<Shadow>,\n    pub blur: Option<(Prop<f32>, bool)>,\n    pub color_filter: Option<ColorFilter>,\n    pub blend_mode: Option<BlendMode>,\n    pub compositing_group: bool,\n    pub rotation: Option<Prop<f32>>,\n    pub scale: Option<(Prop<f32>, Prop<f32>)>,\n    pub anchor: UnitPoint,\n}",
+      "declaration": "pub struct Effects {\n    pub clip_shape: Option<Shape>,\n    pub content_shape: Option<Shape>,\n    pub ignores_hits: bool,\n    pub offset: Option<(Prop<f32>, Prop<f32>)>,\n    pub z_index: Option<Prop<f32>>,\n    pub opacity: Option<Prop<f32>>,\n    pub shadow: Option<Shadow>,\n    pub inner_shadow: Option<Shadow>,\n    pub blur: Option<(Prop<f32>, bool)>,\n    pub color_filter: Option<ColorFilter>,\n    pub blend_mode: Option<BlendMode>,\n    pub compositing_group: bool,\n    pub rotation: Option<Prop<f32>>,\n    pub scale: Option<(Prop<f32>, Prop<f32>)>,\n    pub skew: Option<(Prop<f32>, Prop<f32>)>,\n    pub transform: Option<Prop<Transform2D>>,\n    pub anchor: UnitPoint,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -14266,9 +14553,19 @@
           "docs": ""
         },
         {
+          "name": "skew",
+          "type": "Option<(Prop<f32>, Prop<f32>)>",
+          "docs": ""
+        },
+        {
+          "name": "transform",
+          "type": "Option<Prop<Transform2D>>",
+          "docs": ""
+        },
+        {
           "name": "anchor",
           "type": "UnitPoint",
-          "docs": "What rotation and scale turn about."
+          "docs": "What rotation, scale, skew, and transform turn about."
         }
       ],
       "variants": [],
@@ -14716,6 +15013,116 @@
           "docs": ""
         },
         {
+          "name": "skew_effect",
+          "signature": "fn skew_effect(\n    self,\n    x_degrees: impl IntoProp<f32>,\n    y_degrees: impl IntoProp<f32>,\n) -> View",
+          "params": [
+            {
+              "name": "x_degrees",
+              "type": "impl IntoProp<f32>"
+            },
+            {
+              "name": "y_degrees",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Skews (shears) what the view draws by `x_degrees` horizontally and `y_degrees` vertically\nabout its centre, without changing its layout or where it is hit."
+        },
+        {
+          "name": "skew_effect_with",
+          "signature": "fn skew_effect_with(\n    self,\n    x_degrees: impl IntoProp<f32>,\n    y_degrees: impl IntoProp<f32>,\n    options: impl FnOnce(AnchorOptions) -> AnchorOptions,\n) -> View",
+          "params": [
+            {
+              "name": "x_degrees",
+              "type": "impl IntoProp<f32>"
+            },
+            {
+              "name": "y_degrees",
+              "type": "impl IntoProp<f32>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(AnchorOptions) -> AnchorOptions"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "The same, about the point `options` say."
+        },
+        {
+          "name": "skew_x",
+          "signature": "fn skew_x(self, degrees: impl IntoProp<f32>) -> View",
+          "params": [
+            {
+              "name": "degrees",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Skews what the view draws horizontally by `degrees` about its centre."
+        },
+        {
+          "name": "skew_y",
+          "signature": "fn skew_y(self, degrees: impl IntoProp<f32>) -> View",
+          "params": [
+            {
+              "name": "degrees",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Skews what the view draws vertically by `degrees` about its centre."
+        },
+        {
+          "name": "flip_horizontal",
+          "signature": "fn flip_horizontal(self) -> View",
+          "params": [],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Mirrors what the view draws horizontally about its centre."
+        },
+        {
+          "name": "flip_vertical",
+          "signature": "fn flip_vertical(self) -> View",
+          "params": [],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Mirrors what the view draws vertically about its centre."
+        },
+        {
+          "name": "transform_effect",
+          "signature": "fn transform_effect(self, transform: impl IntoProp<Transform2D>) -> View",
+          "params": [
+            {
+              "name": "transform",
+              "type": "impl IntoProp<Transform2D>"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Applies a 2D affine `transform` to what the view draws about its centre, without changing\nits layout or where it is hit."
+        },
+        {
+          "name": "transform_effect_with",
+          "signature": "fn transform_effect_with(\n    self,\n    transform: impl IntoProp<Transform2D>,\n    options: impl FnOnce(AnchorOptions) -> AnchorOptions,\n) -> View",
+          "params": [
+            {
+              "name": "transform",
+              "type": "impl IntoProp<Transform2D>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(AnchorOptions) -> AnchorOptions"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "The same, about the point `options` say."
+        },
+        {
           "name": "z_index",
           "signature": "fn z_index(self, z: impl IntoProp<f32>) -> View",
           "params": [
@@ -14857,6 +15264,23 @@
           "docs": "How much a stack gives this element room before others: higher first."
         },
         {
+          "name": "pane_size",
+          "signature": "fn pane_size(\n    &mut self,\n    _layout: &mut Layout<'_>,\n    _element: ElementId,\n) -> Option<Binding<Option<f32>>>",
+          "params": [
+            {
+              "name": "_layout",
+              "type": "&mut Layout<'_>"
+            },
+            {
+              "name": "_element",
+              "type": "ElementId"
+            }
+          ],
+          "returns": "Option<Binding<Option<f32>>>",
+          "hasSelf": true,
+          "docs": "The size that the view in this place keeps as a pane of a split view, where it was given one. An element that\nwraps a view says what the view does."
+        },
+        {
           "name": "grid_cell",
           "signature": "fn grid_cell(&mut self, _layout: &mut Layout<'_>, _element: ElementId) -> GridCell",
           "params": [
@@ -14976,6 +15400,59 @@
           "returns": "Option<EventBinding>",
           "hasSelf": true,
           "docs": "The handler of events the element has, if it has one."
+        },
+        {
+          "name": "allows_hit_testing",
+          "signature": "fn allows_hit_testing(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether hit testing visits this element and its subtree."
+        },
+        {
+          "name": "clips_hit_testing",
+          "signature": "fn clips_hit_testing(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether hit testing clips this element's subtree to its drawn frame."
+        },
+        {
+          "name": "hit_order",
+          "signature": "fn hit_order(&self, children: Vec<ElementId>) -> Vec<ElementId>",
+          "params": [
+            {
+              "name": "children",
+              "type": "Vec<ElementId>"
+            }
+          ],
+          "returns": "Vec<ElementId>",
+          "hasSelf": true,
+          "docs": "Which of its `children` hit testing visits, what is behind the others first."
+        },
+        {
+          "name": "fills_hit_frame",
+          "signature": "fn fills_hit_frame(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether this element, with nothing inside it, takes hits across its drawn frame, and not only on\na line in it (as a shape with a stroke and no fill does)."
+        },
+        {
+          "name": "covers_hit_frame",
+          "signature": "fn covers_hit_frame(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether this element itself takes hits across its whole drawn frame even when its children\nhave gaps (as `content_shape` does)."
+        },
+        {
+          "name": "drag_region_role",
+          "signature": "fn drag_region_role(&self) -> DragRegionRole",
+          "params": [],
+          "returns": "DragRegionRole",
+          "hasSelf": true,
+          "docs": "How this element contributes to or carves out window drag regions."
         },
         {
           "name": "accessibility",
@@ -15972,6 +16449,14 @@
           "returns": "bool",
           "hasSelf": true,
           "docs": "Whether pressing at `location` moves the window: the innermost handler there is a window\ndrag area."
+        },
+        {
+          "name": "drag_areas",
+          "signature": "pub fn drag_areas(&self) -> Vec<Rect>",
+          "params": [],
+          "returns": "Vec<Rect>",
+          "hasSelf": true,
+          "docs": "Disjoint rectangles in window points where pressing moves the window."
         },
         {
           "name": "next_deadline",
@@ -17841,7 +18326,59 @@
       "dslOverloads": [],
       "fields": [],
       "variants": [],
-      "methods": [],
+      "methods": [
+        {
+          "name": "of_window",
+          "signature": "pub fn of_window(tree: &TreeRef, root: ElementId) -> Option<Self>",
+          "params": [
+            {
+              "name": "tree",
+              "type": "&TreeRef"
+            },
+            {
+              "name": "root",
+              "type": "ElementId"
+            }
+          ],
+          "returns": "Option<Self>",
+          "hasSelf": false,
+          "docs": "The layer of the window whose content is under `root`, as `window_layer` made it."
+        },
+        {
+          "name": "next",
+          "signature": "pub fn next(&self) -> u64",
+          "params": [],
+          "returns": "u64",
+          "hasSelf": true,
+          "docs": "The name that what is shown next in the layer gets. What has this name or a later one is in front of what is\nthere now."
+        },
+        {
+          "name": "sheet_since",
+          "signature": "pub fn sheet_since(&self, since: u64) -> Option<SheetInFront>",
+          "params": [
+            {
+              "name": "since",
+              "type": "u64"
+            }
+          ],
+          "returns": "Option<SheetInFront>",
+          "hasSelf": true,
+          "docs": "The first sheet or alert that opened in the window since `since` (`next` of then) and is still\ndrawn. It says that it is leaving only if none of the others is open either."
+        },
+        {
+          "name": "set_inlays",
+          "signature": "pub fn set_inlays(&self, inlays: Vec<Inlay>)",
+          "params": [
+            {
+              "name": "inlays",
+              "type": "Vec<Inlay>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Draws `inlays` from the next frame on, in place of those before."
+        }
+      ],
       "traits": [
         "Clone"
       ]
@@ -19889,7 +20426,45 @@
           "params": [],
           "returns": null,
           "hasSelf": true,
-          "docs": "Ends the clip that was pushed last. Does nothing when there is none."
+          "docs": "Ends the clip that was pushed last. Does nothing when the innermost open scope is not a\nclip."
+        },
+        {
+          "name": "push_transform",
+          "signature": "pub fn push_transform(&mut self, transform: Transform2D)",
+          "params": [
+            {
+              "name": "transform",
+              "type": "Transform2D"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Transforms everything drawn until the matching `pop_transform` by\n`transform`, in the canvas's local coordinates (origin at the top-left corner). Scopes nest\nwith each other and with `push_clip`."
+        },
+        {
+          "name": "pop_transform",
+          "signature": "pub fn pop_transform(&mut self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Ends the transform pushed last. Does nothing when the innermost open scope is not a\ntransform."
+        },
+        {
+          "name": "with_transform",
+          "signature": "pub fn with_transform(&mut self, transform: Transform2D, draw: impl FnOnce(&mut Self))",
+          "params": [
+            {
+              "name": "transform",
+              "type": "Transform2D"
+            },
+            {
+              "name": "draw",
+              "type": "impl FnOnce(&mut Self)"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Runs `draw` with `transform` pushed and automatically popped afterward."
         }
       ],
       "traits": []
@@ -21014,7 +21589,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::HSplitView",
       "summary": "Panes from left to right, with a divider between each two that can be dragged.",
-      "docs": "Panes from left to right, with a divider between each two that can be dragged. A pane is at its ideal size at first, and then where it was dragged; what the window gains or loses goes to the pane with the highest layout priority, and to the last of equals, up to what it can be.",
+      "docs": "Panes from left to right, with a divider between each two that can be dragged. A pane is at its ideal size at first, and then where it was dragged; what the window gains or loses goes to the pane with the highest layout priority, and to the last of equals, up to what it can be. `PaneExt::pane_size` reads and sets the size of a pane.",
       "declaration": "pub struct HSplitView { /* private fields */ }",
       "dslOverloads": [
         "HSplitView()",
@@ -21936,6 +22511,59 @@
       "traits": []
     },
     {
+      "name": "Inlay",
+      "slug": "inlay",
+      "kind": "struct",
+      "category": "styles-tokens",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::Inlay",
+      "summary": "What the layer of a window draws that is not in its tree: content with a window of its own, while it is shown in this one.",
+      "docs": "What the layer of a window draws that is not in its tree: content with a window of its own, while it is shown in\nthis one. Copies of it share what is drawn, and two are equal only if they do: to compare what they draw would cost\nas much as to draw it.",
+      "declaration": "pub struct Inlay {\n    pub under: Option<u64>,\n    pub commands: Rc<[Command]>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "under",
+          "type": "Option<u64>",
+          "docs": "The sheet that it is drawn under (`SheetInFront::sheet`); none to be in front of everything."
+        },
+        {
+          "name": "commands",
+          "type": "Rc<[Command]>",
+          "docs": "In the points of the window."
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(under: Option<u64>, commands: Vec<Command>, origin: Point) -> Self",
+          "params": [
+            {
+              "name": "under",
+              "type": "Option<u64>"
+            },
+            {
+              "name": "commands",
+              "type": "Vec<Command>"
+            },
+            {
+              "name": "origin",
+              "type": "Point"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "`commands`, made as if they were at the corner of a window, with that corner at `origin`."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "InspectBadges",
       "slug": "inspectbadges",
       "kind": "struct",
@@ -22648,9 +23276,9 @@
       "category": "styles-tokens",
       "crate": "elg-platform",
       "importPath": "eleganceui::prelude::Key",
-      "summary": "A key by what it means in the layout the user has, without the modifiers: Shift+1 is Digit(1).",
-      "docs": "A key by what it means in the layout the user has, without the modifiers: Shift+1 is `Digit(1)`.\nKeys that are not here, and the modifier keys themselves, are `Unknown`; a modifier key goes with\nthe state of `Modifiers` it makes.",
-      "declaration": "pub enum Key {\n    Letter(char),\n    Digit(u8),\n    Function(u8),\n    Enter,\n    Escape,\n    Backspace,\n    Tab,\n    Space,\n    Delete,\n    Insert,\n    Home,\n    End,\n    PageUp,\n    PageDown,\n    Left,\n    Right,\n    Up,\n    Down,\n    Menu,\n    Unknown,\n}",
+      "summary": "A key by what it means in the layout the user has, without the modifiers: Shift+1 is Digit(1), and Shift+/ is Symbol('/').",
+      "docs": "A key by what it means in the layout the user has, without the modifiers: Shift+1 is `Digit(1)`, and\nShift+/ is `Symbol('/')`.\nKeys that are not here, and the modifier keys themselves, are `Unknown`; a modifier key goes with\nthe state of `Modifiers` it makes.",
+      "declaration": "pub enum Key {\n    Letter(char),\n    Digit(u8),\n    Symbol(char),\n    Function(u8),\n    Enter,\n    Escape,\n    Backspace,\n    Tab,\n    Space,\n    Delete,\n    Insert,\n    Home,\n    End,\n    PageUp,\n    PageDown,\n    Left,\n    Right,\n    Up,\n    Down,\n    Menu,\n    Unknown,\n}",
       "dslOverloads": [],
       "fields": [],
       "variants": [
@@ -22663,6 +23291,11 @@
           "name": "Digit",
           "signature": "Digit(u8)",
           "docs": "A digit of the row above the letters, 0 to 9."
+        },
+        {
+          "name": "Symbol",
+          "signature": "Symbol(char)",
+          "docs": "A key that types ASCII punctuation when no modifier is held: `Symbol('/')`, `Symbol('[')`. A layout that\nhas the character only with Shift has no such key: `/` is on the 7 of a German keyboard, which is\n`Digit(7)` there.\n\nIn a browser with Shift held, a key of a layout other than the US one can be told by the character that\nit makes with Shift, since a page is not told what it makes without."
         },
         {
           "name": "Function",
@@ -22868,6 +23501,704 @@
         "Clone",
         "Copy",
         "Debug",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "keyframe_tracks_from_views",
+      "slug": "keyframe-tracks-from-views",
+      "kind": "fn",
+      "category": "styles-tokens",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::keyframe_tracks_from_views",
+      "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
+      "docs": "Extracts `PropertyTrack`s built as `KeyframeTrack` views inside `elg! { KeyframeTimeline { ... } }`.",
+      "declaration": "pub fn keyframe_tracks_from_views(\n    views: impl IntoIterator<Item = View>,\n) -> Vec<PropertyTrack>",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "views",
+          "type": "impl IntoIterator<Item = View>",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "KeyframeAnimatorExt",
+      "slug": "keyframeanimatorext",
+      "kind": "trait",
+      "category": "modifiers",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::KeyframeAnimatorExt",
+      "summary": "View modifiers that drive parallel keyframe tracks on the frame clock.",
+      "docs": "View modifiers that drive parallel keyframe tracks on the frame clock.",
+      "declaration": "pub trait KeyframeAnimatorExt: IntoView + Sized",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "keyframe_animator",
+          "signature": "fn keyframe_animator(self, timeline: KeyframeTimeline) -> View",
+          "params": [
+            {
+              "name": "timeline",
+              "type": "KeyframeTimeline"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Plays `timeline` once on mount. Pass `repeating: true`, `autoreverses: true`, `delay: ...`,\nor `anchor: ...` in `elg!`, or use `keyframe_animator_with`."
+        },
+        {
+          "name": "keyframe_animator_with",
+          "signature": "fn keyframe_animator_with(\n    self,\n    timeline: KeyframeTimeline,\n    options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions,\n) -> View",
+          "params": [
+            {
+              "name": "timeline",
+              "type": "KeyframeTimeline"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Plays `timeline` on mount with custom `KeyframeAnimatorOptions`."
+        },
+        {
+          "name": "keyframe_animator_on",
+          "signature": "fn keyframe_animator_on(\n    self,\n    timeline: KeyframeTimeline,\n    trigger: impl AnimationValue + Clone,\n) -> View",
+          "params": [
+            {
+              "name": "timeline",
+              "type": "KeyframeTimeline"
+            },
+            {
+              "name": "trigger",
+              "type": "impl AnimationValue + Clone"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Replays `timeline` from the start whenever `trigger` changes."
+        },
+        {
+          "name": "keyframe_animator_on_with",
+          "signature": "fn keyframe_animator_on_with(\n    self,\n    timeline: KeyframeTimeline,\n    trigger: impl AnimationValue + Clone,\n    options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions,\n) -> View",
+          "params": [
+            {
+              "name": "timeline",
+              "type": "KeyframeTimeline"
+            },
+            {
+              "name": "trigger",
+              "type": "impl AnimationValue + Clone"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Replays `timeline` from the start whenever `trigger` changes, with custom options."
+        },
+        {
+          "name": "keyframe_animator_when",
+          "signature": "fn keyframe_animator_when(\n    self,\n    timeline: KeyframeTimeline,\n    active: impl IntoProp<bool>,\n) -> View",
+          "params": [
+            {
+              "name": "timeline",
+              "type": "KeyframeTimeline"
+            },
+            {
+              "name": "active",
+              "type": "impl IntoProp<bool>"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Plays `timeline` while `active` is `true` and resets to neutral when `false`."
+        },
+        {
+          "name": "keyframe_animator_when_with",
+          "signature": "fn keyframe_animator_when_with(\n    self,\n    timeline: KeyframeTimeline,\n    active: impl IntoProp<bool>,\n    options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions,\n) -> View",
+          "params": [
+            {
+              "name": "timeline",
+              "type": "KeyframeTimeline"
+            },
+            {
+              "name": "active",
+              "type": "impl IntoProp<bool>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "Plays `timeline` while `active` is `true` with custom options."
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "KeyframeAnimatorOptions",
+      "slug": "keyframeanimatoroptions",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::KeyframeAnimatorOptions",
+      "summary": "Playback and anchor options for KeyframeAnimatorExt.",
+      "docs": "Playback and anchor options for `KeyframeAnimatorExt`.",
+      "declaration": "pub struct KeyframeAnimatorOptions {\n    pub playback: KeyframePlayback,\n    pub anchor: UnitPoint,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "playback",
+          "type": "KeyframePlayback",
+          "docs": ""
+        },
+        {
+          "name": "anchor",
+          "type": "UnitPoint",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "repeating",
+          "signature": "pub fn repeating(self, repeating: bool) -> Self",
+          "params": [
+            {
+              "name": "repeating",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Plays forever when `true`, or once when `false`."
+        },
+        {
+          "name": "repeat_count",
+          "signature": "pub fn repeat_count(self, count: i32) -> Self",
+          "params": [
+            {
+              "name": "count",
+              "type": "i32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Plays `count` times (at least once)."
+        },
+        {
+          "name": "autoreverses",
+          "signature": "pub fn autoreverses(self, autoreverses: bool) -> Self",
+          "params": [
+            {
+              "name": "autoreverses",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Runs backwards on every second play when `true`."
+        },
+        {
+          "name": "delay",
+          "signature": "pub fn delay(self, seconds: impl Number) -> Self",
+          "params": [
+            {
+              "name": "seconds",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Waits `seconds` before playback begins."
+        },
+        {
+          "name": "anchor",
+          "signature": "pub fn anchor(self, anchor: impl Into<UnitPoint>) -> Self",
+          "params": [
+            {
+              "name": "anchor",
+              "type": "impl Into<UnitPoint>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Anchor point for scale, rotation, and skew (defaults to `UnitPoint::CENTER`)."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "KeyframePlayback",
+      "slug": "keyframeplayback",
+      "kind": "struct",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::KeyframePlayback",
+      "summary": "Playback configuration for a KeyframeTimeline.",
+      "docs": "Playback configuration for a `KeyframeTimeline`.",
+      "declaration": "pub struct KeyframePlayback {\n    pub delay: f64,\n    pub plays: i32,\n    pub autoreverses: bool,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "delay",
+          "type": "f64",
+          "docs": "Delay in seconds before playback begins."
+        },
+        {
+          "name": "plays",
+          "type": "i32",
+          "docs": "Number of plays; negative repeats forever."
+        },
+        {
+          "name": "autoreverses",
+          "type": "bool",
+          "docs": "When true, every second play runs backwards."
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "KeyframeProperty",
+      "slug": "keyframeproperty",
+      "kind": "enum",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::KeyframeProperty",
+      "summary": "Which visual property of a view a PropertyTrack animates.",
+      "docs": "Which visual property of a view a `PropertyTrack` animates.",
+      "declaration": "pub enum KeyframeProperty {\n    Opacity,\n    OffsetX,\n    OffsetY,\n    Scale,\n    ScaleX,\n    ScaleY,\n    Rotation,\n    SkewX,\n    SkewY,\n    Blur,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Opacity",
+          "signature": "Opacity",
+          "docs": ""
+        },
+        {
+          "name": "OffsetX",
+          "signature": "OffsetX",
+          "docs": ""
+        },
+        {
+          "name": "OffsetY",
+          "signature": "OffsetY",
+          "docs": ""
+        },
+        {
+          "name": "Scale",
+          "signature": "Scale",
+          "docs": ""
+        },
+        {
+          "name": "ScaleX",
+          "signature": "ScaleX",
+          "docs": ""
+        },
+        {
+          "name": "ScaleY",
+          "signature": "ScaleY",
+          "docs": ""
+        },
+        {
+          "name": "Rotation",
+          "signature": "Rotation",
+          "docs": ""
+        },
+        {
+          "name": "SkewX",
+          "signature": "SkewX",
+          "docs": ""
+        },
+        {
+          "name": "SkewY",
+          "signature": "SkewY",
+          "docs": ""
+        },
+        {
+          "name": "Blur",
+          "signature": "Blur",
+          "docs": ""
+        }
+      ],
+      "methods": [
+        {
+          "name": "neutral",
+          "signature": "pub const fn neutral(self) -> f32",
+          "params": [],
+          "returns": "f32",
+          "hasSelf": true,
+          "docs": "Neutral starting value when a track does not specify an explicit initial value."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "KeyframeSegment",
+      "slug": "keyframesegment",
+      "kind": "enum",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::KeyframeSegment",
+      "summary": "One sequential segment inside a keyframe track.",
+      "docs": "One sequential segment inside a keyframe track.",
+      "declaration": "pub enum KeyframeSegment<T> {\n    Linear { target: T, duration: f64 },\n    Cubic { target: T, duration: f64 },\n    Spring { target: T, duration: f64, spring: Spring },\n    Move { target: T },\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Linear",
+          "signature": "Linear { target: T, duration: f64 }",
+          "docs": "Linearly interpolates to `target` over `duration` seconds."
+        },
+        {
+          "name": "Cubic",
+          "signature": "Cubic { target: T, duration: f64 }",
+          "docs": "Smoothly interpolates to `target` over `duration` seconds using a cubic spline through\nneighboring keyframes."
+        },
+        {
+          "name": "Spring",
+          "signature": "Spring { target: T, duration: f64, spring: Spring }",
+          "docs": "Moves toward `target` over `duration` seconds using damped spring physics, carrying velocity\nfrom the previous segment."
+        },
+        {
+          "name": "Move",
+          "signature": "Move { target: T }",
+          "docs": "Jumps immediately to `target` with zero duration."
+        }
+      ],
+      "methods": [
+        {
+          "name": "duration",
+          "signature": "pub fn duration(&self) -> f64",
+          "params": [],
+          "returns": "f64",
+          "hasSelf": true,
+          "docs": "The duration of this segment in seconds (always finite and non-negative)."
+        },
+        {
+          "name": "target",
+          "signature": "pub fn target(&self) -> &T",
+          "params": [],
+          "returns": "&T",
+          "hasSelf": true,
+          "docs": "The target value at the end of this segment."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "KeyframeTimeline",
+      "slug": "keyframetimeline",
+      "kind": "struct",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::KeyframeTimeline",
+      "summary": "A collection of parallel PropertyTracks that play together on one timeline.",
+      "docs": "A collection of parallel `PropertyTrack`s that play together on one timeline.",
+      "declaration": "pub struct KeyframeTimeline { /* private fields */ }",
+      "dslOverloads": [
+        "KeyframeTimeline()",
+        "KeyframeTimeline { children... }"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates an empty timeline with no tracks."
+        },
+        {
+          "name": "track",
+          "signature": "pub fn track(self, track: PropertyTrack) -> Self",
+          "params": [
+            {
+              "name": "track",
+              "type": "PropertyTrack"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Adds a `PropertyTrack` to this timeline."
+        },
+        {
+          "name": "tracks",
+          "signature": "pub fn tracks(self, tracks: impl IntoIterator<Item = PropertyTrack>) -> Self",
+          "params": [
+            {
+              "name": "tracks",
+              "type": "impl IntoIterator<Item = PropertyTrack>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Adds multiple `PropertyTrack`s to this timeline."
+        },
+        {
+          "name": "all_tracks",
+          "signature": "pub fn all_tracks(&self) -> &[PropertyTrack]",
+          "params": [],
+          "returns": "&[PropertyTrack]",
+          "hasSelf": true,
+          "docs": "The tracks in this timeline."
+        },
+        {
+          "name": "is_empty",
+          "signature": "pub fn is_empty(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the timeline has no tracks."
+        },
+        {
+          "name": "duration",
+          "signature": "pub fn duration(&self) -> f64",
+          "params": [],
+          "returns": "f64",
+          "hasSelf": true,
+          "docs": "Total duration in seconds (the longest track's duration)."
+        },
+        {
+          "name": "values",
+          "signature": "pub fn values(&self, time: f64) -> KeyframeValues",
+          "params": [
+            {
+              "name": "time",
+              "type": "f64"
+            }
+          ],
+          "returns": "KeyframeValues",
+          "hasSelf": true,
+          "docs": "Evaluates every track at `time` seconds (`0.0..=duration`). Tracks shorter than `time` hold\ntheir final value while longer tracks finish."
+        },
+        {
+          "name": "sample_playback",
+          "signature": "pub fn sample_playback(\n    &self,\n    elapsed: f64,\n    playback: KeyframePlayback,\n) -> (KeyframeValues, bool)",
+          "params": [
+            {
+              "name": "elapsed",
+              "type": "f64"
+            },
+            {
+              "name": "playback",
+              "type": "KeyframePlayback"
+            }
+          ],
+          "returns": "(KeyframeValues, bool)",
+          "hasSelf": true,
+          "docs": "Evaluates this timeline at `elapsed` seconds under `playback`, returning\n`(values, still_animating)`."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "KeyframeTrack",
+      "slug": "keyframetrack",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::KeyframeTrack",
+      "summary": "Builder for a single property track inside a KeyframeTimeline, usable in both plain Rust and elg!:",
+      "docs": "Builder for a single property track inside a `KeyframeTimeline`, usable in both plain Rust\nand `elg!`:\n\n```rust\nKeyframeTrack(.offset_y) {\n    LinearKeyframe(0, duration: 0.1)\n    SpringKeyframe(-24, duration: 0.35, spring: .bouncy)\n    SpringKeyframe(0, duration: 0.4, spring: .smooth)\n}\n```",
+      "declaration": "pub struct KeyframeTrack { /* private fields */ }",
+      "dslOverloads": [
+        "KeyframeTrack(impl Into<KeyframeProperty>)",
+        "KeyframeTrack { children... }"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(property: impl Into<KeyframeProperty>) -> Self",
+          "params": [
+            {
+              "name": "property",
+              "type": "impl Into<KeyframeProperty>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Starts a track animating `property`."
+        },
+        {
+          "name": "initial",
+          "signature": "pub fn initial(self, value: impl Number) -> Self",
+          "params": [
+            {
+              "name": "value",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets an explicit initial value at `t = 0`, overriding the property's neutral default."
+        },
+        {
+          "name": "segment",
+          "signature": "pub fn segment(self, segment: impl Into<KeyframeSegment<f32>>) -> Self",
+          "params": [
+            {
+              "name": "segment",
+              "type": "impl Into<KeyframeSegment<f32>>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends a single keyframe segment."
+        },
+        {
+          "name": "keyframes",
+          "signature": "pub fn keyframes(self, views: impl IntoIterator<Item = View>) -> Self",
+          "params": [
+            {
+              "name": "views",
+              "type": "impl IntoIterator<Item = View>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends keyframes built as views inside an `elg!` block."
+        },
+        {
+          "name": "into_track",
+          "signature": "pub fn into_track(self) -> PropertyTrack",
+          "params": [],
+          "returns": "PropertyTrack",
+          "hasSelf": true,
+          "docs": "Unwraps the underlying `PropertyTrack`."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "IntoView",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "KeyframeValues",
+      "slug": "keyframevalues",
+      "kind": "struct",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::KeyframeValues",
+      "summary": "The combined visual values sampled from a KeyframeTimeline at a moment in time.",
+      "docs": "The combined visual values sampled from a `KeyframeTimeline` at a moment in time.",
+      "declaration": "pub struct KeyframeValues {\n    pub opacity: f32,\n    pub offset_x: f32,\n    pub offset_y: f32,\n    pub scale_x: f32,\n    pub scale_y: f32,\n    pub rotation: f32,\n    pub skew_x: f32,\n    pub skew_y: f32,\n    pub blur: f32,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "opacity",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "offset_x",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "offset_y",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "scale_x",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "scale_y",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "rotation",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "skew_x",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "skew_y",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "blur",
+          "type": "f32",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "is_identity",
+          "signature": "pub fn is_identity(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether every property is at its neutral identity value."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
         "PartialEq"
       ]
     },
@@ -23170,6 +24501,60 @@
           "docs": "A rotation by `degrees` clockwise on screen, combined with a scale, about `pivot`."
         },
         {
+          "name": "skew",
+          "signature": "pub fn skew(x_degrees: f32, y_degrees: f32, pivot: Point) -> Self",
+          "params": [
+            {
+              "name": "x_degrees",
+              "type": "f32"
+            },
+            {
+              "name": "y_degrees",
+              "type": "f32"
+            },
+            {
+              "name": "pivot",
+              "type": "Point"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "A skew (shear) by `x_degrees` along X and `y_degrees` along Y, about `pivot`."
+        },
+        {
+          "name": "from_transform",
+          "signature": "pub fn from_transform(transform: Transform2D, pivot: Point) -> Self",
+          "params": [
+            {
+              "name": "transform",
+              "type": "Transform2D"
+            },
+            {
+              "name": "pivot",
+              "type": "Point"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "A layer transform from the linear 2x2 part of `transform`, applied about `pivot`."
+        },
+        {
+          "name": "is_finite",
+          "signature": "pub fn is_finite(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether every entry and the pivot are finite."
+        },
+        {
+          "name": "determinant",
+          "signature": "pub fn determinant(&self) -> f32",
+          "params": [],
+          "returns": "f32",
+          "hasSelf": true,
+          "docs": "The determinant of the linear 2x2 matrix (`a * d - b * c`)."
+        },
+        {
           "name": "apply",
           "signature": "pub fn apply(&self, point: Point) -> Point",
           "params": [
@@ -23181,6 +24566,27 @@
           "returns": "Point",
           "hasSelf": true,
           "docs": "Where `point` goes."
+        },
+        {
+          "name": "invert",
+          "signature": "pub fn invert(&self) -> Option<Self>",
+          "params": [],
+          "returns": "Option<Self>",
+          "hasSelf": true,
+          "docs": "The inverse transform about the same `pivot`, or `None` if singular or non-finite."
+        },
+        {
+          "name": "invert_point",
+          "signature": "pub fn invert_point(&self, point: Point) -> Option<Point>",
+          "params": [
+            {
+              "name": "point",
+              "type": "Point"
+            }
+          ],
+          "returns": "Option<Point>",
+          "hasSelf": true,
+          "docs": "Maps `point` back through the inverse of this transform, if invertible."
         }
       ],
       "traits": [
@@ -23457,6 +24863,19 @@
           "returns": "f32",
           "hasSelf": true,
           "docs": "How much room a stack gives the element before others: higher first."
+        },
+        {
+          "name": "pane_size",
+          "signature": "pub fn pane_size(&mut self, id: ElementId) -> Option<Binding<Option<f32>>>",
+          "params": [
+            {
+              "name": "id",
+              "type": "ElementId"
+            }
+          ],
+          "returns": "Option<Binding<Option<f32>>>",
+          "hasSelf": true,
+          "docs": "The size that the view in `id`'s place keeps as a pane of a split view; see\n`ElementKind::pane_size`."
         },
         {
           "name": "grid_cell",
@@ -23861,6 +25280,14 @@
           "docs": "A priority of its own for the modified view, which otherwise has its content's."
         },
         {
+          "name": "pane_size",
+          "signature": "fn pane_size(&self) -> Option<Binding<Option<f32>>>",
+          "params": [],
+          "returns": "Option<Binding<Option<f32>>>",
+          "hasSelf": true,
+          "docs": "The size that the modified view keeps as a pane of a split view, which otherwise is its content's."
+        },
+        {
           "name": "grid_cell",
           "signature": "fn grid_cell(&self) -> Option<GridCell>",
           "params": [],
@@ -24219,6 +25646,62 @@
       "traits": [
         "Clone",
         "Debug",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "LinearKeyframe",
+      "slug": "linearkeyframe",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::LinearKeyframe",
+      "summary": "A linear keyframe moving to target over duration seconds.",
+      "docs": "A linear keyframe moving to `target` over `duration` seconds.",
+      "declaration": "pub struct LinearKeyframe { /* private fields */ }",
+      "dslOverloads": [
+        "LinearKeyframe(impl Number)",
+        "LinearKeyframe(impl Number, impl Number)"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(target: impl Number, duration: impl Number) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "impl Number"
+            },
+            {
+              "name": "duration",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a linear keyframe moving to `target` over `duration` seconds."
+        },
+        {
+          "name": "duration",
+          "signature": "pub fn duration(self, seconds: impl Number) -> Self",
+          "params": [
+            {
+              "name": "seconds",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the duration in seconds (for `LinearKeyframe(target, duration: 0.2)` in `elg!`)."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "IntoView",
         "PartialEq"
       ]
     },
@@ -26187,6 +27670,44 @@
       ]
     },
     {
+      "name": "MoveKeyframe",
+      "slug": "movekeyframe",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::MoveKeyframe",
+      "summary": "An instant zero-duration jump to target.",
+      "docs": "An instant zero-duration jump to `target`.",
+      "declaration": "pub struct MoveKeyframe { /* private fields */ }",
+      "dslOverloads": [
+        "MoveKeyframe(impl Number)"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(target: impl Number) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates an instant jump to `target`."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "IntoView",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "NavigationSplitView",
       "slug": "navigationsplitview",
       "kind": "struct",
@@ -27507,6 +29028,36 @@
       ]
     },
     {
+      "name": "PaneExt",
+      "slug": "paneext",
+      "kind": "trait",
+      "category": "modifiers",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PaneExt",
+      "summary": "The modifiers that say what a split view is to do with a pane.",
+      "docs": "The modifiers that say what a split view is to do with a pane.",
+      "declaration": "pub trait PaneExt: IntoView + Sized",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "pane_size",
+          "signature": "fn pane_size(self, size: impl IntoBinding<Option<f32>>) -> View",
+          "params": [
+            {
+              "name": "size",
+              "type": "impl IntoBinding<Option<f32>>"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "The size of the view as a pane of an `HSplitView` (its width) or a `VSplitView` (its height), in points.\nNone is its ideal size. Dragging a divider writes the sizes of the panes on both sides of it, so an app can\nsave them and give them back, and setting it moves the dividers.\n\nIt is the size that the pane has when there is room for it: it is held to what the pane can be, and what the\nwindow gains or loses goes to a pane as `HSplitView` says, without being written. A pane that is hidden by\nan `If` and shown again has the size that it had."
+        }
+      ],
+      "traits": []
+    },
+    {
       "name": "Path",
       "slug": "path",
       "kind": "struct",
@@ -27822,6 +29373,19 @@
           "returns": "Path",
           "hasSelf": true,
           "docs": "A copy scaled by `(sx, sy)` and then moved by `(dx, dy)`. A negative scale mirrors the\npath and reverses its winding."
+        },
+        {
+          "name": "transform",
+          "signature": "pub fn transform(&self, transform: Transform2D) -> Path",
+          "params": [
+            {
+              "name": "transform",
+              "type": "Transform2D"
+            }
+          ],
+          "returns": "Path",
+          "hasSelf": true,
+          "docs": "A copy with every control point mapped through `transform`."
         }
       ],
       "traits": [
@@ -29319,7 +30883,7 @@
       "importPath": "eleganceui::prelude::PopupRequest",
       "summary": "Content that is to float in a window of its own.",
       "docs": "Content that is to float in a window of its own.",
-      "declaration": "pub struct PopupRequest {\n    pub tooltip: bool,\n    pub menu: bool,\n    pub level: i32,\n    pub placement: FloatingPlacement,\n    pub anchor: Rect,\n    pub content: Rc<dyn Fn(&EnvironmentValues) -> View>,\n    pub environment: EnvironmentValues,\n    pub dismiss: FloatingDismiss,\n    pub motion: Option<PopupMotion>,\n    pub on_close: Rc<dyn Fn()>,\n}",
+      "declaration": "pub struct PopupRequest {\n    pub tooltip: bool,\n    pub menu: bool,\n    pub level: i32,\n    pub placement: FloatingPlacement,\n    pub anchor: Rect,\n    pub content: Rc<dyn Fn(&EnvironmentValues) -> View>,\n    pub environment: EnvironmentValues,\n    pub dismiss: FloatingDismiss,\n    pub motion: Option<PopupMotion>,\n    pub since: u64,\n    pub on_close: Rc<dyn Fn()>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -29366,6 +30930,11 @@
           "name": "motion",
           "type": "Option<PopupMotion>",
           "docs": ""
+        },
+        {
+          "name": "since",
+          "type": "u64",
+          "docs": "What `FloatingLayer::next` said in the window as it was asked for: a sheet that\nopens there later is in front of it."
         },
         {
           "name": "on_close",
@@ -29836,6 +31405,116 @@
         "Clone",
         "IntoLabel",
         "IntoProp",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "PropertyTrack",
+      "slug": "propertytrack",
+      "kind": "struct",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::PropertyTrack",
+      "summary": "A sequential keyframe track driving a single scalar KeyframeProperty.",
+      "docs": "A sequential keyframe track driving a single scalar `KeyframeProperty`.",
+      "declaration": "pub struct PropertyTrack {\n    pub property: KeyframeProperty,\n    pub initial: Option<f32>,\n    pub segments: Vec<KeyframeSegment<f32>>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "property",
+          "type": "KeyframeProperty",
+          "docs": ""
+        },
+        {
+          "name": "initial",
+          "type": "Option<f32>",
+          "docs": "Optional explicit initial value at `t = 0`; defaults to `property.neutral()`."
+        },
+        {
+          "name": "segments",
+          "type": "Vec<KeyframeSegment<f32>>",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(property: KeyframeProperty) -> Self",
+          "params": [
+            {
+              "name": "property",
+              "type": "KeyframeProperty"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates an empty track for `property`."
+        },
+        {
+          "name": "initial",
+          "signature": "pub fn initial(self, value: f32) -> Self",
+          "params": [
+            {
+              "name": "value",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets an explicit starting value at `t = 0`."
+        },
+        {
+          "name": "push",
+          "signature": "pub fn push(self, segment: KeyframeSegment<f32>) -> Self",
+          "params": [
+            {
+              "name": "segment",
+              "type": "KeyframeSegment<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends a segment to this track."
+        },
+        {
+          "name": "extend",
+          "signature": "pub fn extend(self, segments: impl IntoIterator<Item = KeyframeSegment<f32>>) -> Self",
+          "params": [
+            {
+              "name": "segments",
+              "type": "impl IntoIterator<Item = KeyframeSegment<f32>>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends multiple segments to this track."
+        },
+        {
+          "name": "duration",
+          "signature": "pub fn duration(&self) -> f64",
+          "params": [],
+          "returns": "f64",
+          "hasSelf": true,
+          "docs": "Total duration of this track in seconds."
+        },
+        {
+          "name": "sample",
+          "signature": "pub fn sample(&self, time: f64) -> f32",
+          "params": [
+            {
+              "name": "time",
+              "type": "f64"
+            }
+          ],
+          "returns": "f32",
+          "hasSelf": true,
+          "docs": "Evaluates this track at `time` seconds (`0.0..=duration`)."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
         "PartialEq"
       ]
     },
@@ -31892,8 +33571,8 @@
       "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ScrollPosition",
-      "summary": "Scrolls a scroll view from code: make one, give it to the scroll view, and call it from event handlers.",
-      "docs": "Scrolls a scroll view from code: make one, give it to the scroll view, and call it from event\nhandlers. Copies are of the same scroll view.",
+      "summary": "Scrolls a scroll view from code, and says where it is: make one, give it to the scroll view, and call it from event handlers.",
+      "docs": "Scrolls a scroll view from code, and says where it is: make one, give it to the scroll view, and call\nit from event handlers. Copies are of the same scroll view.",
       "declaration": "pub struct ScrollPosition { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -31945,6 +33624,31 @@
           "returns": null,
           "hasSelf": true,
           "docs": "Scrolls to the end, keeping the horizontal offset."
+        },
+        {
+          "name": "scroll_to_offset",
+          "signature": "pub fn scroll_to_offset(&self, offset: Point, animated: bool)",
+          "params": [
+            {
+              "name": "offset",
+              "type": "Point"
+            },
+            {
+              "name": "animated",
+              "type": "bool"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Scrolls so that `offset` of the content, in points from its top left corner, is at the top left of\nthe view, or as near to that as it scrolls. What a lazy list above it has not made yet is as long as\nthe list estimates: to come back to a row of one, use `scroll_to`."
+        },
+        {
+          "name": "offset",
+          "signature": "pub fn offset(&self) -> Point",
+          "params": [],
+          "returns": "Point",
+          "hasSelf": true,
+          "docs": "How far the scroll view is scrolled, in points; while it glides, where it will come to rest. Reading\nit depends on it. It is zero until the scroll view is laid out, and stays as it was once that is gone."
         }
       ],
       "traits": [
@@ -33164,6 +34868,39 @@
       "traits": []
     },
     {
+      "name": "SheetInFront",
+      "slug": "sheetinfront",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::SheetInFront",
+      "summary": "A sheet or an alert in front of what floated in its window before it opened.",
+      "docs": "A sheet or an alert in front of what floated in its window before it opened.",
+      "declaration": "pub struct SheetInFront {\n    pub sheet: u64,\n    pub leaving: bool,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "sheet",
+          "type": "u64",
+          "docs": "Its name in the layer, for `Inlay::under`."
+        },
+        {
+          "name": "leaving",
+          "type": "bool",
+          "docs": "It is closed, and drawn until its motion is over: nothing is its own any more."
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "SheetOptions",
       "slug": "sheetoptions",
       "kind": "struct",
@@ -34009,6 +35746,175 @@
       "traits": [
         "Clone",
         "Default"
+      ]
+    },
+    {
+      "name": "Spring",
+      "slug": "spring",
+      "kind": "struct",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::Spring",
+      "summary": "Physical parameters of a damped spring for KeyframeSegment::Spring.",
+      "docs": "Physical parameters of a damped spring for `KeyframeSegment::Spring`.",
+      "declaration": "pub struct Spring {\n    pub response: f64,\n    pub damping: f64,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "response",
+          "type": "f64",
+          "docs": "Undamped natural period in seconds (smaller is stiffer/faster)."
+        },
+        {
+          "name": "damping",
+          "type": "f64",
+          "docs": "Damping ratio (`1.0` settles without overshoot, `< 1.0` bounces, `> 1.0` is overdamped)."
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(response: f64, damping: f64) -> Self",
+          "params": [
+            {
+              "name": "response",
+              "type": "f64"
+            },
+            {
+              "name": "damping",
+              "type": "f64"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "A damped spring with the given `response` (seconds) and `damping` ratio. Non-finite inputs\nfall back to sensible defaults and values are clamped to safe ranges."
+        },
+        {
+          "name": "smooth",
+          "signature": "pub const fn smooth() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Smooth spring with no overshoot (`response = 0.5`, `damping = 1.0`)."
+        },
+        {
+          "name": "snappy",
+          "signature": "pub const fn snappy() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Quick, crisp spring with subtle overshoot (`response = 0.35`, `damping = 0.85`)."
+        },
+        {
+          "name": "bouncy",
+          "signature": "pub const fn bouncy() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Playful, bouncy spring (`response = 0.5`, `damping = 0.7`)."
+        },
+        {
+          "name": "step",
+          "signature": "pub fn step(self, pos: f64, vel: f64, target: f64, dt: f64) -> (f64, f64)",
+          "params": [
+            {
+              "name": "pos",
+              "type": "f64"
+            },
+            {
+              "name": "vel",
+              "type": "f64"
+            },
+            {
+              "name": "target",
+              "type": "f64"
+            },
+            {
+              "name": "dt",
+              "type": "f64"
+            }
+          ],
+          "returns": "(f64, f64)",
+          "hasSelf": true,
+          "docs": "Advances a 1D spring from `(pos, vel)` toward `target` by `dt` seconds, returning\n`(new_pos, new_vel)`."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "SpringKeyframe",
+      "slug": "springkeyframe",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::SpringKeyframe",
+      "summary": "A spring-driven keyframe moving toward target over duration seconds with velocity continuity.",
+      "docs": "A spring-driven keyframe moving toward `target` over `duration` seconds with velocity\ncontinuity.",
+      "declaration": "pub struct SpringKeyframe { /* private fields */ }",
+      "dslOverloads": [
+        "SpringKeyframe(impl Number)",
+        "SpringKeyframe(impl Number, impl Number)"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(target: impl Number, duration: impl Number) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "impl Number"
+            },
+            {
+              "name": "duration",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a spring keyframe moving toward `target` over `duration` seconds with\n`Spring::smooth()`."
+        },
+        {
+          "name": "duration",
+          "signature": "pub fn duration(self, seconds: impl Number) -> Self",
+          "params": [
+            {
+              "name": "seconds",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the duration in seconds (for `SpringKeyframe(target, duration: 0.4, spring: .bouncy)`)."
+        },
+        {
+          "name": "spring",
+          "signature": "pub fn spring(self, spring: impl Into<Spring>) -> Self",
+          "params": [
+            {
+              "name": "spring",
+              "type": "impl Into<Spring>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the spring parameters (for example `.smooth`, `.snappy`, or `.bouncy` in `elg!`)."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "IntoView",
+        "PartialEq"
       ]
     },
     {
@@ -36925,7 +38831,7 @@
         {
           "name": "Integrated",
           "signature": "Integrated",
-          "docs": "The content goes under the title bar and the controls of the system stay over it, as the\ntraffic lights do on macOS. Where there is no such thing it is the same as `System`."
+          "docs": "The content goes under the title bar and the controls of the system stay over it, as the\ntraffic lights do on macOS. There the app says which of its views drag the window, as with\n`Hidden`: the title bar does not, or a press on a button in it would. Where there is no such\nthing it is the same as `System`."
         }
       ],
       "methods": [],
@@ -38228,6 +40134,329 @@
       "traits": []
     },
     {
+      "name": "Transform2D",
+      "slug": "transform2d",
+      "kind": "struct",
+      "category": "paint-shapes",
+      "crate": "elg-geometry",
+      "importPath": "eleganceui::prelude::Transform2D",
+      "summary": "A 2D affine transform:",
+      "docs": "A 2D affine transform:\n\n```text\nx' = a * x + c * y + tx\ny' = b * x + d * y + ty\n```\n\nPositive rotation angles turn clockwise on screen (y-down coordinates), matching\n`rotation_effect`.",
+      "declaration": "pub struct Transform2D {\n    pub a: f32,\n    pub b: f32,\n    pub c: f32,\n    pub d: f32,\n    pub tx: f32,\n    pub ty: f32,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "a",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "b",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "c",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "d",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "tx",
+          "type": "f32",
+          "docs": ""
+        },
+        {
+          "name": "ty",
+          "type": "f32",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "identity",
+          "signature": "pub const fn identity() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "The identity transform."
+        },
+        {
+          "name": "from_matrix",
+          "signature": "pub const fn from_matrix(a: f32, b: f32, c: f32, d: f32, tx: f32, ty: f32) -> Self",
+          "params": [
+            {
+              "name": "a",
+              "type": "f32"
+            },
+            {
+              "name": "b",
+              "type": "f32"
+            },
+            {
+              "name": "c",
+              "type": "f32"
+            },
+            {
+              "name": "d",
+              "type": "f32"
+            },
+            {
+              "name": "tx",
+              "type": "f32"
+            },
+            {
+              "name": "ty",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "A transform from raw matrix components: `x' = a*x + c*y + tx`, `y' = b*x + d*y + ty`."
+        },
+        {
+          "name": "translation",
+          "signature": "pub fn translation(dx: f32, dy: f32) -> Self",
+          "params": [
+            {
+              "name": "dx",
+              "type": "f32"
+            },
+            {
+              "name": "dy",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Translates points by `(dx, dy)`."
+        },
+        {
+          "name": "rotation",
+          "signature": "pub fn rotation(degrees: f32) -> Self",
+          "params": [
+            {
+              "name": "degrees",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Rotates points clockwise on screen by `degrees`."
+        },
+        {
+          "name": "scale",
+          "signature": "pub fn scale(sx: f32, sy: f32) -> Self",
+          "params": [
+            {
+              "name": "sx",
+              "type": "f32"
+            },
+            {
+              "name": "sy",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Scales points by `sx` horizontally and `sy` vertically."
+        },
+        {
+          "name": "uniform_scale",
+          "signature": "pub fn uniform_scale(scale: f32) -> Self",
+          "params": [
+            {
+              "name": "scale",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Scales points uniformly by `scale` on both axes."
+        },
+        {
+          "name": "skew",
+          "signature": "pub fn skew(x_degrees: f32, y_degrees: f32) -> Self",
+          "params": [
+            {
+              "name": "x_degrees",
+              "type": "f32"
+            },
+            {
+              "name": "y_degrees",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Skews (shears) points by `x_degrees` along the X axis and `y_degrees` along the Y axis:\n`x' = x + tan(x_degrees) * y`, `y' = tan(y_degrees) * x + y`.\n\nAngles at or past ±90 degrees are clamped so the matrix stays finite."
+        },
+        {
+          "name": "flip_horizontal",
+          "signature": "pub const fn flip_horizontal() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Mirrors points horizontally across the Y axis."
+        },
+        {
+          "name": "flip_vertical",
+          "signature": "pub const fn flip_vertical() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Mirrors points vertically across the X axis."
+        },
+        {
+          "name": "then",
+          "signature": "pub fn then(self, next: Self) -> Self",
+          "params": [
+            {
+              "name": "next",
+              "type": "Self"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Applies `self` first, then `next` (`next * self`)."
+        },
+        {
+          "name": "translated",
+          "signature": "pub fn translated(self, dx: f32, dy: f32) -> Self",
+          "params": [
+            {
+              "name": "dx",
+              "type": "f32"
+            },
+            {
+              "name": "dy",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Applies `self`, then translates by `(dx, dy)`."
+        },
+        {
+          "name": "rotated",
+          "signature": "pub fn rotated(self, degrees: f32) -> Self",
+          "params": [
+            {
+              "name": "degrees",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Applies `self`, then rotates clockwise by `degrees`."
+        },
+        {
+          "name": "scaled",
+          "signature": "pub fn scaled(self, sx: f32, sy: f32) -> Self",
+          "params": [
+            {
+              "name": "sx",
+              "type": "f32"
+            },
+            {
+              "name": "sy",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Applies `self`, then scales by `(sx, sy)`."
+        },
+        {
+          "name": "skewed",
+          "signature": "pub fn skewed(self, x_degrees: f32, y_degrees: f32) -> Self",
+          "params": [
+            {
+              "name": "x_degrees",
+              "type": "f32"
+            },
+            {
+              "name": "y_degrees",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Applies `self`, then skews by `(x_degrees, y_degrees)`."
+        },
+        {
+          "name": "is_finite",
+          "signature": "pub fn is_finite(self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether every entry is finite."
+        },
+        {
+          "name": "is_identity",
+          "signature": "pub fn is_identity(self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether this is the exact identity transform."
+        },
+        {
+          "name": "determinant",
+          "signature": "pub fn determinant(self) -> f32",
+          "params": [],
+          "returns": "f32",
+          "hasSelf": true,
+          "docs": "The determinant of the linear 2x2 part (`a * d - b * c`)."
+        },
+        {
+          "name": "invert",
+          "signature": "pub fn invert(self) -> Option<Self>",
+          "params": [],
+          "returns": "Option<Self>",
+          "hasSelf": true,
+          "docs": "The inverse transform, or `None` if this transform is singular or non-finite."
+        },
+        {
+          "name": "apply_point",
+          "signature": "pub fn apply_point(self, point: Point) -> Point",
+          "params": [
+            {
+              "name": "point",
+              "type": "Point"
+            }
+          ],
+          "returns": "Point",
+          "hasSelf": true,
+          "docs": "Transforms a single point."
+        },
+        {
+          "name": "apply_rect",
+          "signature": "pub fn apply_rect(self, rect: Rect) -> Rect",
+          "params": [
+            {
+              "name": "rect",
+              "type": "Rect"
+            }
+          ],
+          "returns": "Rect",
+          "hasSelf": true,
+          "docs": "The axis-aligned bounding box of `rect`'s four transformed corners."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "Transition",
       "slug": "transition",
       "kind": "struct",
@@ -39001,6 +41230,23 @@
           "docs": "The elements a point hits, outermost first, or none when it hits nothing. Points are in the\ncoordinates elements were placed in."
         },
         {
+          "name": "hit_test_scroll",
+          "signature": "pub fn hit_test_scroll(&self, root: ElementId, point: Point) -> Vec<ElementId>",
+          "params": [
+            {
+              "name": "root",
+              "type": "ElementId"
+            },
+            {
+              "name": "point",
+              "type": "Point"
+            }
+          ],
+          "returns": "Vec<ElementId>",
+          "hasSelf": true,
+          "docs": "The elements that a scroll or a pinch at a point goes to, outermost first. These are the ones\nthat a press there hits, except beside an open popover or menu: a press there is that one's, which it\ncloses, and what is behind it still scrolls."
+        },
+        {
           "name": "size_that_fits",
           "signature": "pub fn size_that_fits(&self, id: ElementId, proposal: ProposedSize) -> Size",
           "params": [
@@ -39269,6 +41515,142 @@
       "variants": [],
       "methods": [],
       "traits": []
+    },
+    {
+      "name": "ValueTimeline",
+      "slug": "valuetimeline",
+      "kind": "struct",
+      "category": "animation",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::ValueTimeline",
+      "summary": "A generic keyframe timeline over any Interpolate type (such as Point, Color, or Transform2D), for Canvas or custom animations.",
+      "docs": "A generic keyframe timeline over any `Interpolate` type (such as `Point`, `Color`, or\n`Transform2D`), for `Canvas` or custom animations.",
+      "declaration": "pub struct ValueTimeline<T> { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(initial: T) -> Self",
+          "params": [
+            {
+              "name": "initial",
+              "type": "T"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a timeline starting at `initial`."
+        },
+        {
+          "name": "push",
+          "signature": "pub fn push(self, segment: KeyframeSegment<T>) -> Self",
+          "params": [
+            {
+              "name": "segment",
+              "type": "KeyframeSegment<T>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends a `KeyframeSegment`."
+        },
+        {
+          "name": "linear",
+          "signature": "pub fn linear(self, target: T, duration: f64) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "T"
+            },
+            {
+              "name": "duration",
+              "type": "f64"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends a linear keyframe to `target` over `duration` seconds."
+        },
+        {
+          "name": "cubic",
+          "signature": "pub fn cubic(self, target: T, duration: f64) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "T"
+            },
+            {
+              "name": "duration",
+              "type": "f64"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends a cubic-eased keyframe to `target` over `duration` seconds."
+        },
+        {
+          "name": "spring",
+          "signature": "pub fn spring(self, target: T, duration: f64, spring: Spring) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "T"
+            },
+            {
+              "name": "duration",
+              "type": "f64"
+            },
+            {
+              "name": "spring",
+              "type": "Spring"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends a spring keyframe to `target` over `duration` seconds."
+        },
+        {
+          "name": "jump",
+          "signature": "pub fn jump(self, target: T) -> Self",
+          "params": [
+            {
+              "name": "target",
+              "type": "T"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends an instant jump to `target`."
+        },
+        {
+          "name": "duration",
+          "signature": "pub fn duration(&self) -> f64",
+          "params": [],
+          "returns": "f64",
+          "hasSelf": true,
+          "docs": "Total duration in seconds."
+        },
+        {
+          "name": "value",
+          "signature": "pub fn value(&self, time: f64) -> T",
+          "params": [
+            {
+              "name": "time",
+              "type": "f64"
+            }
+          ],
+          "returns": "T",
+          "hasSelf": true,
+          "docs": "Evaluates the timeline at `time` seconds."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ]
     },
     {
       "name": "version",
@@ -41388,7 +43770,7 @@
           "params": [],
           "returns": null,
           "hasSelf": true,
-          "docs": "Closes the window, as the user does. The app quits when its last window closes."
+          "docs": "Closes the window, as the user does: `App::on_close_request` is asked first.\nThe app quits when its last window closes."
         },
         {
           "name": "is_fullscreen",

@@ -1,6 +1,6 @@
 ---
 title: Animation & Transitions
-description: Drive interruptible 60–120 Hz motion with implicit .animation modifiers, explicit with_animation transactions, spring physics, and transitions.
+description: Drive interruptible 60 to 120 Hz motion with implicit .animation modifiers, explicit with_animation transactions, multi-track keyframe timelines, spring physics, and transitions.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
@@ -8,16 +8,16 @@ import Callout from '../../../components/Callout.astro';
 import ParamList from '../../../components/ParamList.astro';
 import TopicList from '../../../components/TopicList.astro';
 
-Elegance interpolates layout frames, opacity, offsets, rotations, scales, and colors directly on the display frame clock, keeping hit-testing synchronized with each element's drawn position while moving.
+Elegance interpolates layout frames, opacity, offsets, rotations, scales, skews, blur, and colors directly on the display frame clock, keeping hit-testing synchronized with each element's drawn position while moving.
 
-## Live Demo: Continuous GPU Animations
+## Live Demo: Implicit & Keyframe Animations
 
 <LiveDemo
   example="animation"
-  title="Continuous Animation"
-  height={330}
+  title="Animations"
+  height={360}
   autoload={false}
-  caption="Implicit repeating animations interpolate offset, opacity, and scale smoothly at your display's refresh rate."
+  caption="Implicit repeating animations alongside bouncing, pulsing, and tap-to-shake keyframe tracks."
 />
 
 ## Implicit Property Animations (`.animation`)
@@ -49,6 +49,105 @@ let toggle = move |_| {
 };
 ```
 
+## Keyframe Animations (`KeyframeTimeline` & `.keyframe_animator`)
+
+When a single curve is not enough, compose parallel per-property `KeyframeTrack` timelines inside `elg! { KeyframeTimeline { ... } }`. Each track plays a sequence of duration-based keyframes (`LinearKeyframe`, `CubicKeyframe`, `SpringKeyframe`, or `MoveKeyframe`), carrying velocity smoothly across segments:
+
+```rust
+let bounce = elg! {
+    KeyframeTimeline {
+        KeyframeTrack(.offset_y) {
+            LinearKeyframe(0.0, duration: 0.08)
+            SpringKeyframe(-28.0, duration: 0.36, spring: .bouncy)
+            SpringKeyframe(0.0, duration: 0.44, spring: .smooth)
+        }
+        KeyframeTrack(.scale_y) {
+            SpringKeyframe(0.86, duration: 0.1, spring: .snappy)
+            SpringKeyframe(1.14, duration: 0.28, spring: .bouncy)
+            SpringKeyframe(1.0, duration: 0.42, spring: .smooth)
+        }
+        KeyframeTrack(.rotation) {
+            CubicKeyframe(-6.0, duration: 0.26)
+            CubicKeyframe(6.0, duration: 0.26)
+            CubicKeyframe(0.0, duration: 0.36)
+        }
+    }
+};
+
+elg! {
+    RoundedRectangle(16.0)
+        .fill(.accent)
+        .frame(84, 84)
+        .keyframe_animator(bounce, repeating: true, anchor: .bottom)
+}
+```
+
+Attach a timeline to any view with three playback modes:
+
+- **`.keyframe_animator(timeline, ...)`:** Plays automatically on mount (supports `repeating: true`, `repeat_count: n`, `autoreverses: true`, `delay: secs`, and `anchor: .bottom`).
+- **`.keyframe_animator_on(timeline, trigger, ...)`:** Replays from the start whenever a `State`, `Binding`, or `Watch` changes (ideal for shaking an invalid input or popping a button on click).
+- **`.keyframe_animator_when(timeline, active, ...)`:** Plays while a reactive `bool` is `true` and resets cleanly to neutral when `false`.
+
+```rust
+let mut shakes = State::new(0i32);
+
+let shake = elg! {
+    KeyframeTimeline {
+        KeyframeTrack(.offset_x) {
+            SpringKeyframe(-14.0, duration: 0.07, spring: .snappy)
+            SpringKeyframe(14.0, duration: 0.07, spring: .snappy)
+            SpringKeyframe(0.0, duration: 0.12, spring: .smooth)
+        }
+        KeyframeTrack(.skew_x) {
+            LinearKeyframe(-8.0, duration: 0.07)
+            LinearKeyframe(8.0, duration: 0.07)
+            LinearKeyframe(0.0, duration: 0.12)
+        }
+    }
+};
+
+elg! {
+    Button("Trigger Shake", move || shakes += 1)
+        .keyframe_animator_on(shake, shakes)
+}
+```
+
+<ParamList
+  heading="Keyframe Types & Properties"
+  items={[
+    {
+      name: 'LinearKeyframe(target, duration: secs)',
+      type: 'Number, Number',
+      description: 'Interpolates linearly to target over the given duration in seconds.',
+    },
+    {
+      name: 'CubicKeyframe(target, duration: secs)',
+      type: 'Number, Number',
+      description: 'Smooth cubic spline through neighboring keyframes with continuous velocity.',
+    },
+    {
+      name: 'SpringKeyframe(target, duration: secs, spring: .bouncy)',
+      type: 'Number, Number, Spring',
+      description: 'Damped spring physics toward target. Built-in Spring presets: .smooth, .snappy, .bouncy, or Spring::new(response, damping).',
+    },
+    {
+      name: 'MoveKeyframe(target)',
+      type: 'Number',
+      description: 'Jumps immediately to target with zero duration.',
+    },
+    {
+      name: 'KeyframeTrack(.property)',
+      type: 'KeyframeProperty',
+      description: 'Supported properties: .opacity, .offset_x, .offset_y, .scale, .scale_x, .scale_y, .rotation, .skew_x, .skew_y, and .blur.',
+    },
+    {
+      name: 'ValueTimeline<T>',
+      type: 'T: Interpolate',
+      description: 'Generic keyframe timeline for sampling custom Point, Color, or Transform2D values inside Canvas or custom views.',
+    },
+  ]}
+/>
+
 ## Built-In Curves & Springs
 
 <ParamList
@@ -70,9 +169,9 @@ let toggle = move |_| {
       description: 'Balanced natural deceleration suited for UI state and layout changes.',
     },
     {
-      name: 'Animation::spring(duration, bounce)',
+      name: 'Animation::spring(response, damping)',
       type: 'f64, f64',
-      description: 'Physically based spring preserving velocity across interruptions. Use 0.0 bounce for critically damped motion.',
+      description: 'Physically based spring preserving velocity across interruptions. Damping 1.0 settles without overshoot; lower values bounce.',
     },
     {
       name: '.delay(seconds) / .repeat_forever(autoreverses)',
@@ -102,6 +201,11 @@ elg! {
   items={[
     { name: 'Animation', kind: 'struct', summary: 'Timing curve or spring configuration with delay and repeat combinators.' },
     { name: 'with_animation', kind: 'fn', summary: 'Runs a state mutation inside an explicit animation transaction.' },
+    { name: 'KeyframeTimeline', kind: 'struct', summary: 'Parallel per-property keyframe tracks evaluated on the frame clock.' },
+    { name: 'KeyframeTrack', kind: 'struct', summary: 'Sequential track of Linear, Cubic, Spring, and Move keyframes for one property.' },
+    { name: 'Spring', kind: 'struct', summary: 'Damped spring parameters (.smooth, .snappy, .bouncy) for spring keyframes.' },
+    { name: 'KeyframeAnimatorExt', kind: 'trait', summary: 'View modifiers .keyframe_animator, .keyframe_animator_on, and .keyframe_animator_when.' },
+    { name: 'ValueTimeline', kind: 'struct', summary: 'Generic keyframe timeline over any Interpolate type (Point, Color, Transform2D).' },
     { name: 'Transition', kind: 'struct', summary: 'Mount and unmount transition effects (opacity, scale, move, combined).' },
     { name: 'ImplicitAnimationExt', kind: 'trait', summary: 'The .animation(curve, value) modifier for implicit property animations.' },
     { name: 'TransitionExt', kind: 'trait', summary: 'The .transition(...) modifier for conditional and list views.' },

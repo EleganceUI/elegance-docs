@@ -1,6 +1,6 @@
 ---
 title: Windows & Desktop APIs
-description: Configure windows, title bars, native menus, file dialogs, notifications, tray icons, and taskbar progress.
+description: Configure windows, confirm before closing or quitting, build native menus, and use file dialogs, notifications, tray icons, and taskbar progress.
 ---
 
 import Callout from '../../../components/Callout.astro';
@@ -25,6 +25,27 @@ fn main() -> Result<std::process::ExitCode, Error> {
 ```
 
 You can register multiple windows on the same `App`, update window titles dynamically via `WindowHandle::set_title`, or request attention with `request_attention`.
+
+## Asking Before Closing or Quitting (`App::on_close_request`)
+
+Register a handler with `App::on_close_request` to intercept window close buttons, `WindowHandle::close()`, `App::quit()`, and macOS Dock Quit / logout requests. Return `CloseAnswer::Proceed` to continue immediately, or return `CloseAnswer::Stay`, prompt the user (for example with an alert or sheet), and call `request.proceed()` once confirmed:
+
+```rust
+app.on_close_request(move |request| {
+    if !has_unsaved_changes.get() {
+        return CloseAnswer::Proceed;
+    }
+
+    // `request.window()` is `Some(&WindowHandle)` for a single window or `None` for app quit.
+    // `request.ends_app()` is `true` when quitting or closing the last open window.
+    pending_close.set(Some(request.clone()));
+    show_unsaved_alert.set(true);
+
+    CloseAnswer::Stay
+});
+```
+
+`CloseRequest` stays on the UI thread. If your app saves work asynchronously on a background thread before closing, keep the `CloseRequest` in UI state and call `request.proceed()` from `post_to_ui_thread` once the save completes.
 
 ## System Menu Bars
 

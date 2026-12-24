@@ -160,9 +160,9 @@ export const DOC_NAV: NavSection[] = [
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'RoundedRectangle', kind: 'struct', anchor: 'built-in-shapes--gradients' },
-          { name: 'LinearGradient', kind: 'struct', anchor: 'built-in-shapes--gradients' },
-          { name: 'BlendMode', kind: 'enum', anchor: 'transforms-blend-modes--masks' },
+          { name: 'RoundedRectangle', kind: 'struct', anchor: 'shapes--gradients' },
+          { name: 'Transform2D', kind: 'struct', anchor: '2d-transforms-rotation-scale-skew-flip--transform2d' },
+          { name: 'BlendMode', kind: 'enum', anchor: 'transforms-color-filters-blend-modes--masks' },
         ],
       },
       {
@@ -172,6 +172,7 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'Animation', kind: 'struct', anchor: 'built-in-curves--springs' },
+          { name: 'KeyframeTimeline', kind: 'struct', anchor: 'keyframe-animations-keyframetimeline--keyframe_animator' },
           { name: 'with_animation', kind: 'fn', anchor: 'explicit-transactions-with_animation' },
           { name: 'Transition', kind: 'struct', anchor: 'mount--unmount-transitions-transition' },
         ],
@@ -199,6 +200,7 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'WindowDesc', kind: 'struct', anchor: 'configuring-windows-windowdesc' },
+          { name: 'CloseRequest', kind: 'struct', anchor: 'asking-before-closing-or-quitting-appon_close_request' },
           { name: 'TrayIcon', kind: 'struct', anchor: 'desktop-services-eleganceuidesktop' },
           { name: 'Os', kind: 'enum', anchor: 'safe-background-threading' },
         ],
@@ -317,34 +319,43 @@ fn Counter() -> impl IntoView {
   {
     id: 'effects-gallery',
     title: 'Effects Gallery',
-    tagline: 'Backdrop blur materials, blend modes, layered shadows, gradients & masks',
+    tagline: 'Backdrop blur materials, blend modes, shadows, gradients, 2D transforms & masks',
     description:
-      'Real-time frosted glass backdrop blur, interactive blur radius slider, 12 blend modes, inner shadows, and spring-animated rotations on wgpu.',
+      'Real-time frosted glass backdrop blur, interactive blur slider, 12 blend modes, inner shadows, skew/flip/Transform2D playground, and masks organized with TabView and HFlow.',
     height: 560,
-    tags: ['Backdrop Blur', 'BlendMode', 'Shadows', 'Masks'],
+    tags: ['Backdrop Blur', 'Transform2D', 'BlendMode', 'Shadows', 'Masks'],
     wide: true,
     guideSlug: 'guides/shapes-and-effects',
-    sourceSnippet: `Text("regular")
-    .padding(10)
-    .background_in(ThemeColor::GlassRegular, RoundedRectangle(12))
-    .backdrop_blur_in(ThemeBlur::Xl, RoundedRectangle(12), |o| {
-        o.saturation(1.8).noise(0.02)
-    })`,
+    sourceSnippet: `RoundedRectangle(12)
+    .fill(LinearGradient::colors([Color::hex(0x3EA6FF), Color::hex(0x7B5BFF)]))
+    .frame(150, 96)
+    .transform_effect(
+        Transform2D::scale(1.0, 1.0)
+            .skewed(12.0, 0.0)
+            .rotated(-8.0),
+    )`,
   },
   {
     id: 'animation',
     title: 'Animation',
-    tagline: 'Declarative motion curves & springs on the frame clock',
+    tagline: 'Implicit motion curves, springs & multi-track keyframe timelines',
     description:
-      'Implicit property animations driven by the frame clock with smooth interpolation for offsets, opacity, and scale.',
-    height: 350,
-    tags: ['Animation', 'Curves', 'Frame Clock'],
+      'Implicit property animations alongside multi-track keyframe bounce, toggleable pulse, and tap-to-shake timelines driven by the frame clock.',
+    height: 360,
+    tags: ['Animation', 'KeyframeTimeline', 'Spring'],
     guideSlug: 'guides/animation',
-    sourceSnippet: `RoundedRectangle(16.0)
-    .fill(Color::new(0.24, 0.56, 0.96, 1.0))
-    .frame(96, 96)
-    .offset(move || if active.get() { 60.0 } else { -60.0 }, 0.0)
-    .animation(Animation::smooth(1.2).repeat_forever(true), active)`,
+    sourceSnippet: `let bounce = elg! {
+    KeyframeTimeline {
+        KeyframeTrack(.offset_y) {
+            SpringKeyframe(-28.0, duration: 0.36, spring: .bouncy)
+            SpringKeyframe(0.0, duration: 0.44, spring: .smooth)
+        }
+        KeyframeTrack(.scale_y) {
+            SpringKeyframe(1.14, duration: 0.28, spring: .bouncy)
+            SpringKeyframe(1.0, duration: 0.42, spring: .smooth)
+        }
+    }
+};`,
   },
   {
     id: 'popover',

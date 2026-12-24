@@ -5,7 +5,7 @@ description: Debug layout trees in real time with the F12 Inspector, visualize d
 
 import Callout from '../../../components/Callout.astro';
 
-Elegance ships first-class diagnostic tools built directly into `elg-app` (enabled by default on desktop via the `inspector` feature).
+Elegance ships built-in diagnostic tools enabled by default on desktop via the `inspector` feature.
 
 ## Live View Inspector (`F12`)
 
@@ -14,7 +14,7 @@ Press **`F12`** in any running Elegance app to open the live Inspector window. I
 - **Live Element Tree:** Browse the mounted element hierarchy with instant search/filtering.
 - **Element Picker (Crosshair):** Hover and click any element in your main window to jump straight to it in the tree and highlight its bounds.
 - **Layout & Box Model Panel:** Inspect target vs. drawn bounds, padding, margins, alignment, and constraints visually.
-- **Damage Flash Overlay:** Toggle damage tracking in the Inspector settings to flash fading highlight boxes over the exact screen rectangles redrawn on each frame—making unnecessary redraws effortless to spot.
+- **Damage Flash Overlay:** Toggle damage tracking in the Inspector settings to flash fading highlight boxes over the exact screen rectangles redrawn on each frame, making unnecessary redraws easy to spot.
 - **Embedded Performance Tab:** View live F7 frame pacing charts and scene counts right inside the Inspector.
 
 ## Performance Overlay (`F7` / `Ctrl+F12`)
@@ -22,7 +22,7 @@ Press **`F12`** in any running Elegance app to open the live Inspector window. I
 Press **`F7`** to toggle the real-time performance HUD:
 
 - **Frame Intervals Chart:** Live bar graph against your monitor's refresh budget (e.g., `16.6 ms` at 60 Hz or `8.3 ms` at 120 Hz).
-- **Active Frame Pacing:** Tracks active-frame average, median, worst, 1% / 0.1% lows, and jitter—ignoring idle sleep gaps so sparse event-driven apps report accurate rendering speed.
+- **Active Frame Pacing:** Tracks active-frame average, median, worst, 1% / 0.1% lows, and jitter, ignoring idle sleep gaps so event-driven apps report accurate rendering speed.
 - **Stage Breakdown:** Separate timings for **UI build**, **submit**, **GPU draw**, **present**, and **event-to-show** latency.
 - **Scene Cost:** Live counts of mounted views, display commands, glyphs, vector paths, and offscreen render passes, plus process CPU & RAM usage.
 

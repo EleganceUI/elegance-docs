@@ -53,10 +53,10 @@ fn main() -> Result<std::process::ExitCode, Error> {
 `use eleganceui::prelude::*;` imports the `elg!` and `#[component]` macros, `App`, `WindowDesc`, reactive types (`State`, `Binding`, `Computed`), layouts, controls, shapes, and view modifiers.
 
 ### 2. Defining a Component
-`#[component]` turns `fn Counter()` into a reusable view type that Elegance mounts in its own reactive `Scope`. State created inside a component stays alive for as long as that component remains mounted—and is preserved automatically across in-place updates.
+`#[component]` turns `fn Counter()` into a reusable view type that Elegance mounts in its own reactive `Scope`. State created inside a component stays alive for as long as that component remains mounted, and is preserved automatically across in-place updates.
 
 ### 3. Reactive State
-`let mut count = State::new(0);` allocates an `i32` in the reactive arena and returns a lightweight `Copy` handle. Because `State<T>` is `Copy`, both button closures capture `count` by value with `move ||` without `.clone()` noise.
+`let mut count = State::new(0);` creates reactive state and returns a lightweight `Copy` handle. Because `State<T>` is `Copy`, both button closures capture `count` by value with `move ||` without `.clone()` noise.
 
 ### 4. The `elg!` View Tree
 - `VStack(spacing: 16) { ... }` arranges children vertically with `16` logical points of spacing.

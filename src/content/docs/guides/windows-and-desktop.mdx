@@ -5,7 +5,7 @@ description: Configure windows, title bars, native menus, file dialogs, notifica
 
 import Callout from '../../../components/Callout.astro';
 
-Elegance integrates directly with native operating system capabilities through `elg-platform` and `elg-app`, with clean Rust APIs exposed in `eleganceui::prelude::*` and `eleganceui::desktop`.
+Elegance integrates directly with native operating system capabilities through clean Rust APIs exposed in `eleganceui::prelude::*` and `eleganceui::desktop`.
 
 ## Configuring Windows (`WindowDesc`)
 
@@ -57,5 +57,5 @@ std::thread::spawn(move || {
 ```
 
 <Callout type="note" title="No OS-specific boilerplate in app code">
-  Platform differences live inside `elg-platform`. When your app needs platform-aware copy or shortcuts (such as `Cmd` vs `Ctrl`), inspect `elg_core::Os::current()` instead of writing `#[cfg(target_os = ...)]`.
+  When your app needs platform-aware copy or shortcuts (such as `Cmd` vs `Ctrl`), inspect `eleganceui::Os::current()` instead of writing `#[cfg(target_os = ...)]`.
 </Callout>

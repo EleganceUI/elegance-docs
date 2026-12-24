@@ -1,11 +1,11 @@
 ---
 title: Accessibility
-description: Built-in screen reader support via AccessKit, semantic roles, focus traversal, and accessibility view modifiers.
+description: Built-in screen reader support, semantic roles, focus traversal, and accessibility view modifiers.
 ---
 
 import Callout from '../../../components/Callout.astro';
 
-Elegance treats accessibility as a core part of the element tree rather than an afterthought. Every built-in control publishes semantic roles, labels, values, and actions directly to the operating system's native assistive technology through **AccessKit** (`accesskit_windows`, `accesskit_macos`, and `accesskit_unix`).
+Elegance treats accessibility as a core part of the view tree rather than an afterthought. Every built-in control publishes semantic roles, labels, values, and actions directly to the operating system's native assistive technology.
 
 ## Built-In Control Semantics
 
@@ -33,10 +33,10 @@ elg! {
 
 Common modifiers include:
 
-- **`.accessibility_label("...")`** — Spoken name for icon-only buttons or custom elements.
-- **`.accessibility_value("...")`** — Dynamic textual representation of custom control state.
-- **`.accessibility_hint("...")`** — Additional context describing what activating the element does.
-- **`.accessibility_hidden(true)`** — Excludes purely decorative visuals from the accessibility tree.
+- **`.accessibility_label("...")`:** Spoken name for icon-only buttons or custom elements.
+- **`.accessibility_value("...")`:** Dynamic textual representation of custom control state.
+- **`.accessibility_hint("...")`:** Additional context describing what activating the element does.
+- **`.accessibility_hidden(true)`:** Excludes purely decorative visuals from the accessibility tree.
 
 ## Keyboard Navigation
 

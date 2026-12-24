@@ -120,22 +120,11 @@ const topics: TopicCardItem[] = [
     ],
   },
 ];
-
-const crates = [
-  { name: 'elg-reactive', role: 'Scoped Copy handles (State, Binding, Computed, Scope) and dependency tracking.' },
-  { name: 'elg-animation', role: 'Frame clock, easing curves, spring physics, and animation transactions.' },
-  { name: 'elg-text', role: 'Pure-Rust OpenType shaping (rustybuzz) and MSDF glyph atlas generation (fdsm).' },
-  { name: 'elg-render', role: 'Display list, damage tracking, and batched wgpu GPU renderer.' },
-  { name: 'elg-platform', role: 'Windowing (winit), popup windows, native menus, dialogs, trays, AccessKit, and web host.' },
-  { name: 'elg-ui', role: 'Element arena, layout engine, built-in controls, design tokens, and view modifiers.' },
-  { name: 'elg-app', role: 'Application lifecycle, event loop, hot patching, F7 performance HUD, and F12 Inspector.' },
-  { name: 'eleganceui-wgpu', role: 'Zero-copy shared GPU textures for embedding custom wgpu scenes in GpuImageView.' },
-];
 ---
 
 <BaseLayout
   title="Elegance"
-  description="Documentation for Elegance — a declarative, reactive, GPU-rendered UI framework written in pure Rust."
+  description="Documentation for Elegance, a declarative, reactive, GPU-rendered UI framework for Rust."
   activeNav="home"
 >
   <!-- Top Quiet Header Band -->
@@ -144,15 +133,15 @@ const crates = [
       <div>
         <div class="hero-kicker">
           <SymbolBadge kind="article" size="sm" />
-          <span>Documentation · Pure Rust</span>
+          <span>Documentation · Rust UI</span>
         </div>
 
         <h1 class="hero-title">Elegance</h1>
 
         <p class="hero-subtitle">
-          A declarative, reactive, GPU-rendered UI framework written in Rust.
-          Describe interfaces with the <code>elg!</code> macro, connect fine-grained state,
-          and ship natively on desktop or compiled to WebAssembly.
+          A declarative, reactive, GPU-rendered UI framework for Rust.
+          Describe interfaces with the <code>elg!</code> macro, bind fine-grained state,
+          and run natively on desktop or in the browser.
         </p>
 
         <div class="hero-actions">
@@ -169,16 +158,16 @@ const crates = [
 
         <div class="hero-facts">
           <div>
-            <div class="hero-fact-label">Renderer</div>
-            <div class="hero-fact-value">wgpu (DX12, Vulkan, Metal, Web)</div>
+            <div class="hero-fact-label">Platforms</div>
+            <div class="hero-fact-value">Windows, macOS, Linux &amp; Web</div>
           </div>
           <div>
-            <div class="hero-fact-label">Typography</div>
-            <div class="hero-fact-value">Pure Rust (rustybuzz + MSDF)</div>
+            <div class="hero-fact-label">Rendering</div>
+            <div class="hero-fact-value">GPU-accelerated vector UI</div>
           </div>
           <div>
             <div class="hero-fact-label">Reactivity</div>
-            <div class="hero-fact-value">Fine-grained Copy handles</div>
+            <div class="hero-fact-value">Fine-grained state updates</div>
           </div>
         </div>
       </div>
@@ -189,7 +178,7 @@ const crates = [
           title="Counter"
           height={300}
           autoload={true}
-          caption="Live Rust example compiled with cargo xtask web counter --release."
+          caption="Live Rust example running in your browser via WebAssembly."
           code={`#[component]
 fn Counter() -> impl IntoView {
     let mut count = State::new(0);
@@ -246,7 +235,7 @@ fn Counter() -> impl IntoView {
       <div class="section-head">
         <h2 class="section-title">In practice</h2>
         <p class="section-desc">
-          The Todos example combines two-way <code>Binding</code>, keyed <code>ForEach</code> transitions, and derived state—rendered live beside its source.
+          The Todos example combines two-way <code>Binding</code>, keyed <code>ForEach</code> transitions, and derived state, rendered live beside its source.
         </p>
       </div>
 
@@ -264,35 +253,6 @@ fn Counter() -> impl IntoView {
           />
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Workspace Crates Reference -->
-  <section class="section-divider">
-    <div class="page-container">
-      <div class="section-head">
-        <h2 class="section-title">Workspace architecture</h2>
-        <p class="section-desc">
-          Applications depend on the single <code>eleganceui</code> facade, layered cleanly over focused crates.
-        </p>
-      </div>
-
-      <table class="crates-table">
-        <thead>
-          <tr>
-            <th style="width: 14rem;">Crate</th>
-            <th>Responsibility</th>
-          </tr>
-        </thead>
-        <tbody>
-          {crates.map((c) => (
-            <tr>
-              <td class="crate-name">{c.name}</td>
-              <td>{c.role}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
   </section>
 </BaseLayout>

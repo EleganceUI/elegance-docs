@@ -49,7 +49,7 @@ const demoSrc = withBase(`demos/${example}/index.html`);
       <iframe
         class="live-demo-frame"
         src={demoSrc}
-        title={`${title} — live Elegance WebAssembly demo`}
+        title={`${title}: live Elegance WebAssembly demo`}
         loading="lazy"
       />
     ) : (
@@ -293,7 +293,7 @@ const demoSrc = withBase(`demos/${example}/index.html`);
     iframe.style.border = '0';
     iframe.style.display = 'block';
     iframe.src = src;
-    iframe.title = `${root.querySelector('.live-demo-title')?.textContent || 'Elegance'} — live demo`;
+    iframe.title = `${root.querySelector('.live-demo-title')?.textContent || 'Elegance'}: live demo`;
     stage.innerHTML = '';
     stage.appendChild(iframe);
   }

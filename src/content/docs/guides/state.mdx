@@ -1,6 +1,6 @@
 ---
 title: State & Reactivity
-description: Manage reactive data cleanly with scoped Copy handles—State, Binding, Computed, and effect—without manual Arc/Mutex boilerplate.
+description: Manage reactive data cleanly with scoped Copy handles (State, Binding, Computed, and effect) without manual Arc/Mutex boilerplate.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
@@ -8,7 +8,7 @@ import Callout from '../../../components/Callout.astro';
 import ParamList from '../../../components/ParamList.astro';
 import TopicList from '../../../components/TopicList.astro';
 
-Elegance's reactive engine (`elg-reactive`) tracks dependencies at the granularity of individual reads. When a `State` changes, only the text elements, modifiers, computed values, or conditional branches that actually read that handle re-evaluate.
+Elegance's reactive system tracks dependencies at the granularity of individual reads. When a `State` changes, only the text elements, modifiers, computed values, or conditional branches that actually read that handle re-evaluate.
 
 ## Live Demo: Reactive Todos
 
@@ -73,7 +73,7 @@ let add = move || todos.write().push(new_item());
 
 ## Derived Values (`Computed<T>`)
 
-Use `State::map` for single-source derivations or `Computed::new` when combining multiple reactive sources. Computeds are lazy and cached—downstream views only update when the computed result actually changes:
+Use `State::map` for single-source derivations or `Computed::new` when combining multiple reactive sources. Computeds are lazy and cached, so downstream views only update when the computed result actually changes:
 
 ```rust
 let remaining = todos.map(|list| list.iter().filter(|t| !t.done).count());

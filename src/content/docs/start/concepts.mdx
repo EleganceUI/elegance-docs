@@ -1,15 +1,15 @@
 ---
 title: Core Concepts
-description: How Elegance lowers views into an element arena, tracks reactive dependencies, and renders frames on the GPU.
+description: How Elegance mounts views, tracks reactive dependencies, animates layout, and renders frames on the GPU.
 ---
 
 import Callout from '../../../components/Callout.astro';
 
 Understanding four core ideas makes everything in Elegance predictable and fast.
 
-## 1. Views Lower Into an Arena of Elements
+## 1. Persistent View Trees
 
-When you write `elg! { VStack { Text("Hi") } }`, you construct lightweight `View` descriptions. When mounted, `ViewNode::lower` converts views into persistent elements stored inside an arena (`Tree`) addressed by `ElementId`.
+When you write `elg! { VStack { Text("Hi") } }`, you construct lightweight `View` descriptions that Elegance mounts into a persistent tree of UI elements.
 
 Unlike immediate-mode or virtual-DOM frameworks, Elegance does **not** rebuild the entire tree on every state change. Instead:
 
@@ -27,10 +27,10 @@ Every mounted component, `if` branch, and `ForEach` row runs inside a reactive `
 ## 3. Two Frames: Target vs. Drawn
 
 Every element tracks two rectangles:
-- **Target frame** (`target_of`) — where layout placed the element.
-- **Drawn frame** (`frame_of`) — where the element currently appears on screen while a layout animation is in flight.
+- **Target frame:** where layout placed the element.
+- **Drawn frame:** where the element currently appears on screen while a layout animation is in flight.
 
-Layout always operates on target frames, while painting and pointer hit-testing follow drawn frames so interactive controls remain clickable right where you see them—even mid-animation.
+Layout always operates on target frames, while painting and pointer hit-testing follow drawn frames so interactive controls remain clickable right where you see them, even mid-animation.
 
 ## 4. Damage-Tracked GPU Rendering
 

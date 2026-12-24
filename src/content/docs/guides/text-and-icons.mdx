@@ -1,13 +1,11 @@
 ---
 title: Text, Fonts & Icons
-description: Pure-Rust typography with rustybuzz shaping, MSDF glyph atlases, bundled Inter and JetBrains Mono, and Phosphor icons.
+description: Sharp GPU typography with OpenType shaping, bundled Inter and JetBrains Mono, and Phosphor icons.
 ---
 
 import Callout from '../../../components/Callout.astro';
 
-Elegance's typography pipeline (`elg-text`) is written in 100% pure Rust: `ttf-parser` reads font tables, `rustybuzz` handles OpenType shaping and ligatures, and `fdsm` generates multi-channel signed distance field (MSDF) glyphs packed into a GPU texture atlas.
-
-Because glyphs are rendered as distance fields, text stays razor-sharp across fractional DPI scales, animated zoom, and arbitrary rotations.
+Elegance renders typography directly on the GPU with full OpenType shaping, ligatures, variable font weights, and color emoji, so text stays sharp across fractional DPI scales, animated zoom, and arbitrary rotations.
 
 ## Semantic Text Styles
 
@@ -46,7 +44,7 @@ Every Elegance app ships with bundled Latin subsets of **Inter** (upright and it
 
 ## Built-In Icons
 
-Display crisp vector icons using `Image("icon-name")`—icons inherit `.font(...)` size and `.foreground_style(...)` tint just like text:
+Display crisp vector icons using `Image("icon-name")`. Icons inherit `.font(...)` size and `.foreground_style(...)` tint just like text:
 
 ```rust
 elg! {

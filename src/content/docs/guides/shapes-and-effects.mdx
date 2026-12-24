@@ -1,6 +1,6 @@
 ---
 title: Shapes, Blur & Effects
-description: GPU-rendered anti-aliased vector shapes, multi-stop gradients, frosted glass backdrop blur, blend modes, layered shadows, transforms, and masks.
+description: GPU-rendered anti-aliased vector shapes, multi-stop gradients, frosted glass backdrop blur, blend modes, layered shadows, 2D transforms, and masks.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
@@ -8,7 +8,7 @@ import Callout from '../../../components/Callout.astro';
 import ParamList from '../../../components/ParamList.astro';
 import TopicList from '../../../components/TopicList.astro';
 
-Elegance's `wgpu` renderer executes vector anti-aliasing, gradients, Gaussian and backdrop blurs, color adjustments, blend modes, drop/inner shadows, and arbitrary masks directly on the GPU.
+Elegance executes vector anti-aliasing, gradients, Gaussian and backdrop blurs, color adjustments, blend modes, drop/inner shadows, 2D affine transforms, and arbitrary masks directly on the GPU.
 
 ## Live Demo: GPU Effects Gallery
 
@@ -17,7 +17,7 @@ Elegance's `wgpu` renderer executes vector anti-aliasing, gradients, Gaussian an
   title="Effects Gallery"
   height={560}
   autoload={false}
-  caption="Drag the blur slider or click the green/blue square under 'rotation_effect' to trigger a spring rotation."
+  caption="Switch tabs to explore Glass & Blur, Color & Blend, Shadows & Gradients, and the interactive Transform2D playground."
 />
 
 ## Shapes & Gradients
@@ -72,15 +72,63 @@ elg! {
 }
 ```
 
+## 2D Transforms (Rotation, Scale, Skew, Flip & `Transform2D`)
+
+Transform any view visually around its anchor (default center) without affecting sibling layout. All transform modifiers accept reactive values and animate smoothly with `with_animation` or `.animation(...)`:
+
+```rust
+let skewed = State::new(false);
+
+elg! {
+    HStack(spacing: 20) {
+        RoundedRectangle(12)
+            .fill(.accent)
+            .frame(68, 56)
+            .skew_x(move || if skewed.get() { -20.0 } else { 20.0 })
+            .on_click(move |_| with_animation(Animation::spring(0.45, 0.8), move || skewed.toggle()))
+
+        Text("Mirror")
+            .font(.headline)
+            .flip_horizontal()
+
+        RoundedRectangle(12)
+            .fill(Color::hex(0x7B5BFF))
+            .frame(68, 56)
+            .transform_effect(
+                Transform2D::scale(1.1, 0.95)
+                    .skewed(14.0, -6.0)
+                    .rotated(-10.0)
+            )
+    }
+}
+```
+
+Use `Transform2D` when you want explicit composition order (`then`, `translated`, `rotated`, `scaled`, `skewed`), matrix inversion (`invert`), bounding-box queries (`apply_rect`), or transformed vector paths (`Path::transform`).
+
 ## Transforms, Color Filters, Blend Modes & Masks
 
 <ParamList
   heading="Visual Effect Modifiers"
   items={[
     {
-      name: '.rotation_effect(deg) / .scale_effect(s)',
+      name: '.rotation_effect(deg) / .scale_effect(s) / .scale_effect_xy(x, y)',
       type: 'impl IntoProp<f32>',
       description: 'Rotates (in degrees) or scales a view around its anchor without affecting sibling layout.',
+    },
+    {
+      name: '.skew_effect(x_deg, y_deg) / .skew_x(deg) / .skew_y(deg)',
+      type: 'impl IntoProp<f32>',
+      description: 'Shears a view horizontally or vertically in degrees around its anchor (supports _with for custom anchors).',
+    },
+    {
+      name: '.flip_horizontal() / .flip_vertical()',
+      type: 'View',
+      description: 'Mirrors a view across its horizontal or vertical center axis.',
+    },
+    {
+      name: '.transform_effect(transform)',
+      type: 'impl IntoProp<Transform2D>',
+      description: 'Applies an arbitrary composable 2D affine Transform2D around the view anchor.',
     },
     {
       name: '.blur(radius)',
@@ -113,7 +161,8 @@ elg! {
 <TopicList
   heading="Shapes & Effects APIs"
   items={[
-    { name: 'EffectsExt', kind: 'trait', summary: 'Blur, transforms, shadows, masks, blend modes, and color adjustments.' },
+    { name: 'EffectsExt', kind: 'trait', summary: 'Blur, transforms, skew, flip, shadows, masks, blend modes, and color adjustments.' },
+    { name: 'Transform2D', kind: 'struct', summary: 'Composable 2D affine matrix with translation, rotation, scale, skew, flip, and inversion.' },
     { name: 'BackdropExt', kind: 'trait', summary: 'Frosted glass backdrop blur modifiers.' },
     { name: 'ShapeExt', kind: 'trait', summary: 'Fill and stroke modifiers for vector shapes.' },
     { name: 'LinearGradient', kind: 'struct', summary: 'Multi-stop linear gradient between two UnitPoints.' },

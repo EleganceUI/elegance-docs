@@ -1,6 +1,6 @@
 ---
 title: Canvas & Direct wgpu
-description: Draw custom 2D vector graphics with Canvas, push live video frames via VideoFeed, or share zero-copy GPU textures with eleganceui-wgpu.
+description: Draw custom 2D vector graphics with Canvas and Transform2D, push live video frames via VideoFeed, or share zero-copy GPU textures with eleganceui-wgpu.
 ---
 
 import Callout from '../../../components/Callout.astro';
@@ -9,18 +9,32 @@ When declarative controls and shapes aren't enough (such as charts, custom edito
 
 ## 1. Custom 2D Vector Drawing (`Canvas`)
 
-`Canvas` provides an immediate 2D drawing context backed by Elegance's vector display list. Draw paths, arcs, gradients, text, and clipped layers with full DPI awareness:
+`Canvas` provides an immediate 2D drawing context backed by Elegance's vector display list. Draw shapes, paths, gradients, clipped scopes (`push_clip` / `pop_clip`), and nested 2D transform scopes (`with_transform`, `push_transform` / `pop_transform`) with full DPI awareness:
 
 ```rust
 elg! {
-    Canvas(|ctx, size| {
+    Canvas(|ctx| {
+        let size = ctx.size();
         let center = Point::new(size.width * 0.5, size.height * 0.5);
-        let radius = size.width.min(size.height) * 0.4;
-        ctx.fill_circle(center, radius, Color::hex(0x6366F1));
+
+        ctx.with_transform(
+            Transform2D::rotation(15.0)
+                .skewed(10.0, 0.0)
+                .translated(center.x, center.y),
+            |ctx| {
+                ctx.fill_rounded_rect(
+                    Rect::new(-40.0, -24.0, 80.0, 48.0),
+                    CornerRadii::all(10.0),
+                    Color::hex(0x6366F1),
+                );
+            },
+        );
     })
-    .frame(width: 240, height: 240)
+    .frame(width: 240, height: 180)
 }
 ```
+
+You can also transform any `Path` directly using `path.transform(Transform2D::...)` before calling `ctx.fill_path(...)` or `ctx.stroke_path(...)`.
 
 ## 2. Streaming Frames (`VideoFeed`)
 

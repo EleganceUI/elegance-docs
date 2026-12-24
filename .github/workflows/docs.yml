@@ -5,6 +5,8 @@ name: Docs
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   repository_dispatch:
     types: [docs]
@@ -15,11 +17,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 env:
   WASM_BINDGEN_VERSION: '0.2.130'
+  CARGO_INCREMENTAL: '0'
 
 jobs:
   build:
@@ -34,13 +37,21 @@ jobs:
           repository: ${{ github.repository_owner }}/elegance-rewrite
           path: elegance-rewrite
 
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
+      - name: Install Linux linker for xtask
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends lld
+
+      # Install the exact toolchain pinned by elegance-rewrite/rust-toolchain.toml
+      # and add wasm32-unknown-unknown to that active toolchain.
+      - name: Install Rust toolchain and wasm32 target
+        working-directory: elegance-rewrite
+        run: |
+          rustup show active-toolchain
+          rustup target add wasm32-unknown-unknown
 
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: elegance-rewrite
+          cache-on-failure: true
 
       - name: Install wasm-bindgen-cli
         uses: taiki-e/install-action@v2
@@ -70,12 +81,14 @@ jobs:
           DOCS_BASE: /${{ github.event.repository.name }}
         run: npm run build
 
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: elegance-docs/dist
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

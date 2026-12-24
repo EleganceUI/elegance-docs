@@ -13,7 +13,7 @@ npm run dev
 
 ## Building Interactive WebAssembly Demos
 
-Interactive demos are compiled directly from the sibling `elegance-rewrite` repository using `cargo xtask web <example> --release` and copied into `public/demos/<example>/`.
+Interactive demos are compiled directly from the sibling `elegance` repository using `cargo xtask web <example> --release` and copied into `public/demos/<example>/`.
 
 ### Prerequisites
 
@@ -25,11 +25,11 @@ cargo install wasm-bindgen-cli --version 0.2.130 --locked
 ### Compile Demos
 
 ```bash
-# Compiles all featured demos from ../elegance-rewrite
+# Compiles all featured demos from ../elegance
 npm run build:demos
 
 # Or point to a custom path / specific examples
-ELEGANCE_DIR=/path/to/elegance-rewrite node scripts/build-demos.mjs counter todos
+ELEGANCE_DIR=/path/to/elegance node scripts/build-demos.mjs counter todos
 ```
 
 ## Production Build

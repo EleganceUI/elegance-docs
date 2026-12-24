@@ -11,9 +11,10 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, '..');
-const eleganceDir = path.resolve(
-  process.env.ELEGANCE_DIR || path.join(docsRoot, '..', 'elegance-rewrite'),
-);
+const defaultSibling = fs.existsSync(path.join(docsRoot, '..', 'elegance', 'Cargo.toml'))
+  ? path.join(docsRoot, '..', 'elegance')
+  : path.join(docsRoot, '..', 'elegance-rewrite');
+const eleganceDir = path.resolve(process.env.ELEGANCE_DIR || defaultSibling);
 const toolchain = process.env.RUST_TOOLCHAIN || 'nightly-2026-10-30';
 
 const CRATES = [

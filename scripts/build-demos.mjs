@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
  * Builds interactive Elegance WebAssembly demos using `cargo xtask web`
- * from the sibling `elegance-rewrite` repository and copies the static
+ * from the sibling `elegance` repository and copies the static
  * bundles into `public/demos/<example>/`.
  *
  * Usage:
  *   node scripts/build-demos.mjs                  # builds all default demos
  *   node scripts/build-demos.mjs counter todos    # builds specific demos
- *   ELEGANCE_DIR=/path/to/elegance-rewrite node scripts/build-demos.mjs
+ *   ELEGANCE_DIR=/path/to/elegance node scripts/build-demos.mjs
  */
 
 import { execFileSync } from 'node:child_process';
@@ -17,9 +17,10 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, '..');
-const eleganceDir = path.resolve(
-  process.env.ELEGANCE_DIR || path.join(docsRoot, '..', 'elegance-rewrite'),
-);
+const defaultSibling = fs.existsSync(path.join(docsRoot, '..', 'elegance', 'Cargo.toml'))
+  ? path.join(docsRoot, '..', 'elegance')
+  : path.join(docsRoot, '..', 'elegance-rewrite');
+const eleganceDir = path.resolve(process.env.ELEGANCE_DIR || defaultSibling);
 const outRoot = path.join(docsRoot, 'public', 'demos');
 
 export const DEFAULT_DEMOS = [
@@ -55,7 +56,7 @@ function main() {
   if (!fs.existsSync(path.join(eleganceDir, 'Cargo.toml'))) {
     console.error(
       `[build-demos] Could not find Elegance repository at ${eleganceDir}.\n` +
-        `Set ELEGANCE_DIR=/path/to/elegance-rewrite and retry.`,
+        `Set ELEGANCE_DIR=/path/to/elegance and retry.`,
     );
     process.exit(1);
   }

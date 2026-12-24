@@ -1,0 +1,308 @@
+---
+import { withBase } from '../utils/url';
+import SymbolBadge from './SymbolBadge.astro';
+
+interface Props {
+  example: string;
+  title?: string;
+  caption?: string;
+  height?: number;
+  autoload?: boolean;
+  code?: string;
+}
+
+const {
+  example,
+  title = example,
+  caption,
+  height = 380,
+  autoload = false,
+  code,
+} = Astro.props;
+
+const demoSrc = withBase(`demos/${example}/index.html`);
+---
+
+<figure class="live-demo" data-live-demo data-src={demoSrc} data-autoload={autoload ? 'true' : 'false'}>
+  <div class="live-demo-bar">
+    <div class="live-demo-left">
+      <SymbolBadge kind="demo" size="sm" />
+      <span class="live-demo-title">{title}</span>
+      <span class="live-demo-meta">wasm · wgpu</span>
+    </div>
+    <div class="live-demo-actions">
+      <button type="button" class="demo-ctrl-btn" data-demo-reload title="Reload demo">
+        Reload
+      </button>
+      <a class="demo-ctrl-btn" href={demoSrc} target="_blank" rel="noopener noreferrer" title="Open standalone">
+        Open ↗
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="live-demo-stage"
+    data-stage-height={height}
+    style={autoload ? `height: ${height}px;` : undefined}
+  >
+    {autoload ? (
+      <iframe
+        class="live-demo-frame"
+        src={demoSrc}
+        title={`${title} — live Elegance WebAssembly demo`}
+        loading="lazy"
+      />
+    ) : (
+      <div class="live-demo-placeholder" data-demo-placeholder>
+        <button type="button" class="demo-launch-btn" data-demo-launch>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4.5 3.2 13 8l-8.5 4.8V3.2Z" />
+          </svg>
+          <span>Run interactive demo</span>
+        </button>
+        <p class="placeholder-hint">
+          Compiled Rust example rendered live with WebGPU or WebGL2
+        </p>
+      </div>
+    )}
+  </div>
+
+  {code && (
+    <details class="live-demo-source">
+      <summary>
+        <span>Source snippet</span>
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </summary>
+      <pre class="live-demo-code"><code>{code}</code></pre>
+    </details>
+  )}
+
+  {caption && <figcaption class="live-demo-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .live-demo {
+    margin: 1.75rem 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .live-demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    background: var(--bg-code-bar);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .live-demo-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .live-demo-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .live-demo-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .live-demo-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .demo-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-default);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  }
+
+  .demo-ctrl-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  .live-demo-stage {
+    position: relative;
+    width: 100%;
+    background: var(--bg-code);
+  }
+
+  .live-demo-stage :global(.live-demo-frame) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+
+  .live-demo-placeholder {
+    width: 100%;
+    min-height: 11.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+  }
+
+  .demo-launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 550;
+    transition: background var(--dur-fast), border-color var(--dur-fast);
+  }
+
+  .demo-launch-btn:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--accent);
+  }
+
+  .placeholder-hint {
+    margin: 0 !important;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+  }
+
+  .live-demo-source {
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-code-bar);
+  }
+
+  .live-demo-source summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 550;
+    color: var(--text-secondary);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .live-demo-source summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .live-demo-source summary:hover {
+    color: var(--text-primary);
+  }
+
+  .live-demo-source[open] .chev {
+    transform: rotate(180deg);
+  }
+
+  .live-demo-source .chev {
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .live-demo-code {
+    margin: 0 !important;
+    padding: 0.95rem 1.15rem 1.1rem;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-code);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.62;
+    color: var(--text-primary);
+    overflow-x: auto;
+  }
+
+  .live-demo-code code {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: inherit !important;
+  }
+
+  .live-demo-caption {
+    padding: 0.65rem 0.95rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+  }
+</style>
+
+<script>
+  function mountIframe(root: HTMLElement, forceReload = false) {
+    const src = root.dataset.src;
+    const stage = root.querySelector<HTMLElement>('.live-demo-stage');
+    if (!src || !stage) return;
+
+    const targetHeight = stage.dataset.stageHeight;
+    if (targetHeight) {
+      stage.style.height = `${targetHeight}px`;
+    }
+
+    const existing = stage.querySelector('iframe');
+    if (existing) {
+      if (forceReload) {
+        const sep = src.includes('?') ? '&' : '?';
+        existing.src = `${src}${sep}r=${Date.now()}`;
+      }
+      return;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'live-demo-frame';
+    iframe.style.width = '100%';
+    iframe.style.height = '100%';
+    iframe.style.border = '0';
+    iframe.style.display = 'block';
+    iframe.src = src;
+    iframe.title = `${root.querySelector('.live-demo-title')?.textContent || 'Elegance'} — live demo`;
+    stage.innerHTML = '';
+    stage.appendChild(iframe);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-live-demo]').forEach((root) => {
+    const launchBtn = root.querySelector<HTMLButtonElement>('[data-demo-launch]');
+    const reloadBtn = root.querySelector<HTMLButtonElement>('[data-demo-reload]');
+
+    launchBtn?.addEventListener('click', () => mountIframe(root, false));
+    reloadBtn?.addEventListener('click', () => mountIframe(root, true));
+  });
+</script>

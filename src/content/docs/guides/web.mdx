@@ -1,0 +1,64 @@
+---
+title: Web & WebAssembly
+description: Compile any Elegance app to WebAssembly with WebGPU and WebGL2 fallback using cargo xtask web.
+---
+
+import Callout from '../../../components/Callout.astro';
+
+Elegance apps are written once. The same `App::new().window(...).run()` code that launches a native desktop window compiles directly to `wasm32-unknown-unknown` and renders inside a browser canvas using **WebGPU**—with automatic fallback to **WebGL2**.
+
+## Prerequisites
+
+Install the WebAssembly Rust target and the exact `wasm-bindgen-cli` version pinned in `Cargo.lock`:
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+```
+
+## Building & Serving an Example
+
+From the `elegance-rewrite` repository root:
+
+```bash
+# Build release WebGPU + WebGL2 bundles and serve locally
+cargo xtask web counter --release --serve 8080
+
+# Build WebGPU only (faster iteration)
+cargo xtask web core-elements --release --no-webgl
+```
+
+The command generates a completely self-contained static directory at `target/web/<example>/` containing:
+
+- `index.html` — adaptive loader that detects WebGPU availability, falls back to WebGL2, matches `prefers-color-scheme`, and displays a slim loading indicator.
+- `gpu/` & `webgl/` — compiled `.wasm` binaries and JS bindings (plus `.gz` and `.br` pre-compressed variants).
+- `fonts/` & `assets/` — on-demand full variable fonts, extended Greek/Cyrillic subsets, and Phosphor icon fonts.
+- `manifest.json`, `_headers`, and `Caddyfile` for static hosting.
+
+## Optimizing Web Bundle Size & First Frame
+
+Every example can declare web metadata in `examples/Cargo.toml`:
+
+```toml
+[package.metadata.web.counter]
+title = "Counter"
+features = ["inspector"]
+early-fonts = ["Inter"]
+```
+
+- **Selective image decoders:** PNG is always included; only enable JPEG/GIF/WebP decoders when your page actually displays those formats.
+- **Metrics-only initial fonts:** On the web, initial `.wasm` bundles contain glyph metrics and shaping tables without heavy vector outlines, so layout runs immediately while full outlines stream in parallel.
+- **IndexedDB glyph cache:** Rendered MSDF glyph fields are persisted locally in the browser so repeat visits skip glyph rasterization.
+
+## Verifying Web Compatibility
+
+Whenever you add new dependencies or platform code, verify the WebAssembly target compiles cleanly without pulling in desktop-only APIs:
+
+```bash
+cargo xtask wasm-check
+cargo clippy --target wasm32-unknown-unknown -p elg-platform -p elg-app -- -D warnings
+```
+
+<Callout type="warning" title="No unwinding on wasm32">
+  Unlike desktop builds (`panic = "unwind"`), WebAssembly builds trap on panics. Library and app code should validate untrusted inputs and use graceful fallbacks instead of panicking.
+</Callout>

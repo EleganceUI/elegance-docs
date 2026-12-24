@@ -1,150 +1,341 @@
-/* The API reference (generated pages, both languages): each symbol its kind, name, declaration and
-   description; the topics at the top of the page list the symbols by kind, each name over its
-   summary. */
+/* ── API Reference Pages (Apple DocC + Stripe Reference Clarity) ──────────── */
 
-/* The kind above a symbol's name: "struct", "fn", "class", ... */
-.sl-markdown-content .elg-kind {
-	margin: 2.5rem 0 -0.5rem;
-	font-size: 0.9375rem;
-	font-weight: 600;
-	color: var(--sl-color-gray-3);
+.ref-filter-box {
+  position: relative;
+  margin-bottom: 1.5rem;
 }
 
-.sl-markdown-content h3:has(+ .elg-kind),
-.sl-markdown-content .elg-kind + h3 {
-	margin-top: 0.4rem;
+.ref-filter-input {
+  width: 100%;
+  max-width: 28rem;
+  height: 2.5rem;
+  padding: 0 0.9rem 0 2.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
 }
 
-/* The name comes first in the source, the kind under it; show the kind above. */
-.sl-markdown-content h3 + .elg-kind {
-	order: -1;
-	margin: 0.15rem 0 0.75rem;
+.ref-filter-input:focus {
+  outline: none;
+  border-color: var(--accent);
 }
 
-/* API names, on reference pages only (they're the ones with kind labels). */
-.sl-markdown-content:has(.elg-kind) h3 {
-	font-family: var(--sl-font-mono);
-	font-size: 1.25rem;
-	font-weight: 600;
-	letter-spacing: -0.01em;
+.ref-filter-icon {
+  position: absolute;
+  left: 0.78rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
 }
 
-/* Topics: what's on the page, by kind. */
-.elg-topics {
-	margin: 2rem 0 1rem;
+.ref-cat-section {
+  margin-bottom: 2.75rem;
 }
 
-.sl-markdown-content .elg-topics > p {
-	margin: 1.75rem 0 0.75rem;
-	font-size: 1.3125rem;
-	font-weight: 600;
-	color: var(--sl-color-white);
+.ref-cat-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
 }
 
-.sl-markdown-content .elg-topics > p:first-child {
-	margin-top: 0;
+.ref-cat-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-.elg-topics table {
-	display: block;
-	margin: 0;
-	overflow: visible;
+.ref-cat-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
-.elg-topics :is(thead, tbody, tr) {
-	display: block;
+.ref-cat-desc {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
 }
 
-.elg-topics thead {
-	display: none;
+.ref-symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 
-.elg-topics tr {
-	padding: 0.5rem 0;
+.ref-symbol-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-decoration: none;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
 }
 
-.sl-markdown-content .elg-topics td {
-	display: block;
-	padding: 0;
-	border: none;
-	background: transparent !important;
+.ref-symbol-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-hover);
 }
 
-.sl-markdown-content .elg-topics td:first-child {
-	font-weight: 600;
+.ref-symbol-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
-.sl-markdown-content .elg-topics td:last-child {
-	margin-top: 0.125rem;
-	font-size: 1rem;
-	color: var(--sl-color-gray-3);
+.ref-symbol-card-name {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
 }
 
-/* Methods: a collapsible list under the type. */
-.elg-methods {
-	margin: 1.25rem 0;
-	padding: 0 1.25rem;
-	border-radius: var(--elg-radius);
-	background: var(--elg-fill);
+.ref-symbol-card-name code {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.elg-methods > summary {
-	cursor: pointer;
-	padding: 0.875rem 0;
-	font-weight: 600;
-	font-size: 1rem;
-	color: var(--sl-color-white);
+.ref-symbol-card-methods {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
 }
 
-.elg-methods[open] > summary {
-	border-bottom: 1px solid var(--elg-code-rule);
-	margin-bottom: 0.75rem;
+.ref-symbol-card-summary {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.elg-methods > .expressive-code {
-	margin-top: 1rem !important;
+/* ── Individual Symbol Page ───────────────────────────────────────────────── */
+.ref-import-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-code);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
 
-/* Declarations inside the grey box sit on the page's colour. */
-.elg-methods > .expressive-code {
-	--elg-code-bg: var(--sl-color-black);
+.ref-import-bar code {
+  color: var(--text-primary);
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  overflow-x: auto;
 }
 
-.elg-methods > p {
-	margin: 0.5rem 0 0.75rem 0.25rem;
-	font-size: 1rem;
-	color: var(--sl-color-gray-2);
+.ref-crate-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  flex-shrink: 0;
 }
 
-.elg-methods > :last-child {
-	margin-bottom: 1.25rem;
+.ref-decl-box {
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-code);
+  font-family: var(--font-mono);
+  font-size: 0.855rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  overflow-x: auto;
 }
 
-/* Traits implemented, types implementing. */
-.sl-markdown-content .elg-traits {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0.25rem 0.75rem;
-	font-size: 1rem;
+.ref-dsl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0 1.75rem;
 }
 
-.elg-traits > span {
-	font-weight: 600;
-	color: var(--sl-color-gray-3);
+.ref-dsl-item {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--sym-macro-fg);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  overflow-x: auto;
 }
 
-/* Enum variants. */
-.elg-members dt {
-	margin-top: 0.75rem;
-	font-weight: 600;
+.ref-section-title {
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-.elg-members dd {
-	margin-left: 1rem;
-	color: var(--sl-color-gray-2);
+.ref-method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
-.elg-members dd > p {
-	margin: 0.25rem 0;
+.ref-method-card {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.ref-method-sig {
+  margin: 0;
+  padding: 0.85rem 1.05rem;
+  background: var(--bg-code);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+
+.ref-method-body {
+  padding: 0.9rem 1.05rem;
+}
+
+.ref-method-docs {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  white-space: pre-line;
+}
+
+.ref-inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.36em;
+  border-radius: var(--radius-xs);
+  background: var(--bg-inline-code);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.ref-inline-link {
+  text-decoration: none;
+}
+
+.ref-inline-link .ref-inline-code {
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.ref-inline-link:hover .ref-inline-code {
+  background: var(--accent-bg);
+}
+
+.ref-method-params {
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ref-param-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.ref-param-label {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.ref-param-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ref-param-type {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.08rem 0.4rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-inline-code);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent);
+}
+
+.ref-traits-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.ref-trait-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+a.ref-trait-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+@media (max-width: 780px) {
+  .ref-symbol-grid {
+    grid-template-columns: 1fr;
+  }
 }

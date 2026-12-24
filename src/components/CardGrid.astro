@@ -1,0 +1,30 @@
+---
+interface Props {
+  columns?: 2 | 3;
+}
+const { columns = 2 } = Astro.props;
+---
+
+<div class={`doc-card-grid cols-${columns}`}>
+  <slot />
+</div>
+
+<style>
+  .doc-card-grid {
+    display: grid;
+    gap: 1.15rem;
+    margin: 1.85rem 0;
+  }
+  .cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 720px) {
+    .cols-2,
+    .cols-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+title: Modals & Overlays
+description: Present anchored popovers, window-modal sheets, confirmation alerts, tooltips, and context menus across desktop and web.
+---
+
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+Elegance exposes modal and floating UI as declarative view modifiers driven by `State<bool>` or `Binding<bool>`. On desktop platforms with compositor support, popovers, tooltips, and menus open in lightweight native popup windows that can extend beyond the parent window's edges; on the web and non-composited environments they automatically use the window's floating layer.
+
+## Live Demo: Interactive Popovers
+
+<LiveDemo
+  example="popover"
+  title="Interactive Popovers"
+  height={360}
+  autoload={false}
+  caption="Click 'Edit…' or the info icon to open anchored popovers. Click outside or press Esc to dismiss."
+/>
+
+## Popovers (`.popover`)
+
+Attach `.popover(is_open, content)` to any anchor view. When `is_open` becomes `true`, Elegance runs `content` inside a dedicated popup scope and anchors the panel beside the view. Clicking outside or pressing `Esc` sets `is_open` back to `false`.
+
+```rust
+let editing = State::new(false);
+
+elg! {
+    Button("Edit…", move || editing.set(true))
+        .popover(
+            editing,
+            move || elg! { Editor(name: name, editing: editing) },
+            edge: .trailing,
+        )
+}
+```
+
+## Window-Modal Sheets (`.sheet` & `.sheet_with`)
+
+Use `.sheet(is_open, content)` to display a centered modal dialog over a dimmed scrim that blocks background pointer input. Use `.sheet_with(is_open, content, |o| ...)` when you want to customize backdrop dismissal (for example, requiring an explicit button click):
+
+```rust
+let show_sheet = State::new(false);
+
+elg! {
+    Button("Project Settings", move || show_sheet.set(true))
+        .sheet_with(
+            show_sheet,
+            move || elg! {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Required Action").font(.headline)
+                    Text("Clicking outside will not dismiss this sheet.")
+                        .foreground_style(.secondary)
+                    HStack {
+                        Spacer()
+                        Button("Close", move || show_sheet.set(false))
+                    }
+                }
+                .frame(width: 320)
+            },
+            |options| options.dismiss_on_scrim(false),
+        )
+}
+```
+
+## Confirmation Alerts (`.alert`)
+
+Present structured dialogs with title, explanatory message, and typed `AlertAction` buttons (`default`, `cancel`, `cancel_with`, `destructive`):
+
+```rust
+elg! {
+    Button("Delete Cache", move || confirm.set(true))
+        .alert(
+            confirm,
+            "Delete all cached data?",
+            "This removes temporary build outputs and cannot be undone.",
+            [
+                AlertAction::cancel("Cancel"),
+                AlertAction::destructive("Delete", move || clear_cache()),
+            ],
+        )
+}
+```
+
+<ParamList
+  heading="Overlay Modifiers"
+  items={[
+    {
+      name: '.popover(is_open, content)',
+      type: 'impl IntoBinding<bool>, impl Fn() -> impl IntoView',
+      description: 'Shows an anchored floating panel beside the view while is_open is true. Accepts optional edge: .top | .bottom | .leading | .trailing.',
+    },
+    {
+      name: '.sheet(is_open, content)',
+      type: 'impl IntoBinding<bool>, impl Fn() -> impl IntoView',
+      description: 'Presents a centered window-modal panel over a dimmed scrim. Clicking the scrim or pressing Escape sets is_open to false.',
+    },
+    {
+      name: '.sheet_with(is_open, content, configure)',
+      type: 'impl FnOnce(SheetOptions) -> SheetOptions',
+      description: 'Configures sheet behavior such as options.dismiss_on_scrim(false).',
+    },
+    {
+      name: '.alert(is_open, title, message, actions)',
+      type: 'impl IntoBinding<bool>, title, message, [AlertAction]',
+      description: 'Displays a modal confirmation alert and automatically dismisses when any action is clicked.',
+    },
+    {
+      name: '.tooltip(text) / .context_menu(builder)',
+      type: 'impl IntoProp<String> | impl Fn() -> Menu',
+      description: 'Shows a delayed hover tooltip or right-click context menu anchored to the pointer.',
+    },
+  ]}
+/>
+
+<TopicList
+  heading="Overlay & Modal APIs"
+  items={[
+    { name: 'PopoverExt', kind: 'trait', summary: 'Popover view modifiers (.popover, .popover_with).' },
+    { name: 'SheetExt', kind: 'trait', summary: 'Window-modal sheet modifiers (.sheet, .sheet_with).' },
+    { name: 'AlertExt', kind: 'trait', summary: 'Modal confirmation alert modifiers (.alert).' },
+    { name: 'AlertAction', kind: 'struct', summary: 'Typed alert button constructors (default, cancel, cancel_with, destructive).' },
+    { name: 'TooltipExt', kind: 'trait', summary: 'Hover tooltip modifiers (.tooltip, .tooltip_with).' },
+    { name: 'ContextMenuExt', kind: 'trait', summary: 'Right-click context menu modifier (.context_menu).' },
+  ]}
+/>
+
+<Callout type="info" title="Keyboard focus & popup windows">
+  Desktop popup windows never steal activation from the parent window. Elegance routes keyboard events directly to the deepest active popup or modal and closes modal overlays automatically when clicking outside.
+</Callout>

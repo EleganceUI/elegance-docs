@@ -1,0 +1,182 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import SearchModal from '../components/SearchModal.astro';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'home' | 'docs' | 'reference' | 'demos';
+  hasSidebar?: boolean;
+}
+
+const {
+  title,
+  description = 'Elegance — a declarative, reactive, GPU-rendered UI framework written in pure Rust.',
+  activeNav = 'docs',
+  hasSidebar = false,
+} = Astro.props;
+
+const fullTitle = title === 'Elegance' ? 'Elegance Documentation' : `${title} | Elegance`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('elg-theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="header-left">
+          {hasSidebar && (
+            <button
+              type="button"
+              class="icon-btn mobile-menu-btn"
+              data-toggle-sidebar
+              aria-label="Toggle navigation sidebar"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+          )}
+          <a class="brand-link" href={withBase('')}>
+            <img class="brand-mark" src={withBase('favicon.svg')} alt="" width="26" height="26" />
+            <span>Elegance</span>
+          </a>
+        </div>
+
+        <div class="header-center">
+          <button type="button" class="search-trigger" data-open-search aria-label="Search documentation">
+            <span class="search-trigger-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span class="search-trigger-label">Search</span>
+            </span>
+            <kbd class="search-kbd">Ctrl K</kbd>
+          </button>
+        </div>
+
+        <div class="header-right">
+          <nav class="header-nav" aria-label="Primary navigation">
+            <a class={`header-nav-link ${activeNav === 'docs' ? 'active' : ''}`} href={withBase('docs/start/introduction/')}>
+              Documentation
+            </a>
+            <a class={`header-nav-link ${activeNav === 'reference' ? 'active' : ''}`} href={withBase('reference/')}>
+              API Reference
+            </a>
+            <a class={`header-nav-link ${activeNav === 'demos' ? 'active' : ''}`} href={withBase('demos/')}>
+              Demos
+            </a>
+            <a
+              class="header-nav-link"
+              href="https://github.com/EleganceUI/elegance-rewrite"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </nav>
+
+          <button type="button" class="theme-btn" data-toggle-theme aria-label="Toggle color theme" title="Switch light / dark theme">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span class="theme-btn-label" data-theme-label>Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Elegance UI — Declarative GPU UI for Rust</span>
+        <div class="footer-links">
+          <a href={withBase('docs/start/introduction/')}>Documentation</a>
+          <a href={withBase('demos/')}>Live Demos</a>
+          <a href="https://github.com/EleganceUI/elegance-rewrite" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <SearchModal />
+
+    <script>
+      function syncThemeLabel() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        document.querySelectorAll('[data-theme-label]').forEach((el) => {
+          el.textContent = cur === 'dark' ? 'Dark' : 'Light';
+        });
+      }
+      syncThemeLabel();
+
+      document.querySelectorAll('[data-toggle-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+          const next = cur === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('elg-theme', next);
+          } catch {}
+          syncThemeLabel();
+        });
+      });
+
+      document.querySelectorAll<HTMLPreElement>('pre.astro-code').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-block-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+
+        const lang = pre.getAttribute('data-language') || 'text';
+        const bar = document.createElement('div');
+        bar.className = 'code-block-bar';
+        bar.innerHTML = `<span class="code-lang">${lang}</span><button type="button" class="code-copy-btn">Copy</button>`;
+
+        const copyBtn = bar.querySelector<HTMLButtonElement>('.code-copy-btn');
+        copyBtn?.addEventListener('click', async () => {
+          const text = pre.textContent || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = 'Copied';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+              copyBtn.classList.remove('copied');
+            }, 1600);
+          } catch {}
+        });
+
+        pre.parentNode?.insertBefore(wrap, pre);
+        wrap.appendChild(bar);
+        wrap.appendChild(pre);
+      });
+    </script>
+  </body>
+</html>

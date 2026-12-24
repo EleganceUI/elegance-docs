@@ -1,0 +1,67 @@
+---
+interface Props {
+  type?: 'info' | 'tip' | 'warning' | 'note';
+  title?: string;
+}
+
+const { type = 'info', title } = Astro.props;
+const defaultTitles: Record<string, string> = {
+  info: 'Note',
+  note: 'Note',
+  tip: 'Tip',
+  warning: 'Important',
+};
+const heading = title || defaultTitles[type];
+---
+
+<aside class={`callout callout-${type}`}>
+  <div class="callout-title">{heading}</div>
+  <div class="callout-body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    margin: 1.5rem 0;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    border-left-width: 3px;
+    background: var(--bg-surface);
+  }
+
+  .callout-info,
+  .callout-note {
+    border-left-color: var(--callout-info);
+  }
+
+  .callout-tip {
+    border-left-color: var(--callout-tip);
+  }
+
+  .callout-warning {
+    border-left-color: var(--callout-warning);
+  }
+
+  .callout-title {
+    font-size: 0.82rem;
+    font-weight: 650;
+    margin-bottom: 0.35rem;
+    color: var(--text-primary);
+  }
+
+  .callout-info .callout-title,
+  .callout-note .callout-title { color: var(--callout-info); }
+  .callout-tip .callout-title { color: var(--callout-tip); }
+  .callout-warning .callout-title { color: var(--callout-warning); }
+
+  .callout-body {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .callout-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

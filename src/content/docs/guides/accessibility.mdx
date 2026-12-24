@@ -1,143 +1,52 @@
 ---
 title: Accessibility
-description: "How Elegance apps work with screen readers, and the modifiers that improve what they say."
+description: Built-in screen reader support via AccessKit, semantic roles, focus traversal, and accessibility view modifiers.
 ---
 
-import Lang from '../../../components/Lang.astro';
+import Callout from '../../../components/Callout.astro';
 
-Elegance describes every window's contents to screen readers and other assistive technology,
-through [AccessKit](https://accesskit.dev). That works on Windows with Narrator, NVDA, and JAWS,
-and with testing tools that use UI Automation. It works on macOS with VoiceOver, and on Linux with
-Orca and other screen readers that use AT-SPI, under both X11 and Wayland. On Linux, if there's no
-accessibility bus, windows still open without delay.
+Elegance treats accessibility as a core part of the element tree rather than an afterthought. Every built-in control publishes semantic roles, labels, values, and actions directly to the operating system's native assistive technology through **AccessKit** (`accesskit_windows`, `accesskit_macos`, and `accesskit_unix`).
 
-## What you get for free
+## Built-In Control Semantics
 
-The built-in views describe themselves:
+Standard controls automatically expose appropriate roles and actions:
 
-- `Text` is a label with its text.
-- `Button` is a button named by its label's text, and screen readers can press it.
-- `Toggle` is a check box or switch with its state, and can be toggled.
-- `Slider` and `NumberInput` say their value and range, and can be set, raised, and lowered.
-- `TextField` and `TextArea` say their text and accept new text; a secure `TextField` is marked
-  as a password.
-- `Progress` (with how far along it is, when it knows) and images say what they are. A
-  `Separator` reads as a separator; hide one that's only decoration.
-- A list people can [select in](../lists/#selecting-rows) is a list box, and its rows say whether
-  they're selected; screen readers can select them.
-- Keyboard focus is reported, so screen readers follow Tab.
+- `Button` & `Link` expose button/link roles and default click actions.
+- `TextField` & `ComboBox` expose editable text value, caret/selection state, and focusability.
+- `Checkbox`, `Toggle`, `RadioPickerStyle` expose checked/toggled states.
+- `Slider`, `RangeSlider`, `Stepper` expose numeric values, bounds, and increment/decrement actions.
+- `TabView`, `DisclosureGroup`, `Table`, `Sheet`, and `Alert` expose structural container and modal semantics.
 
-This is on unless you turn it off<Lang only="cpp" inline> (with the `ELG_ACCESSIBILITY` CMake option)</Lang>.
-Nothing is worked out until a screen reader asks, so it costs nothing when none is running.
+## Accessibility Modifiers
 
-## Improving what's said
-
-Some views need help. A button with only an icon says nothing, because an icon has no words:
-
-```cpp
-Button(Image("trash"), remove).accessibility_label("Delete");
-```
+Enrich custom views and icon-only buttons with semantic metadata using the `.accessibility_*` modifiers:
 
 ```rust
-# let remove = || {};
-Button(action: remove) { Image("trash") }.accessibility_label("Delete")
-```
-
-These modifiers change what's said:
-
-```cpp
-.accessibility_label("Volume")                  // what it's called
-.accessibility_value([=] { return std::format("{}%", volume()); }) // what it holds, in words
-.accessibility_hint("Deletes the draft")        // what using it does, if the label doesn't say
-.accessibility_hidden()                         // decoration: leave it (and its contents) out
-.accessibility_role(AccessibilityRole::heading) // what it is
-.accessibility_element()                        // one element for everything inside
-.accessibility_action([=] { open(); })          // what the default action (click) does
-```
-
-```rust
-# let (volume, open) = (State::new(50), || {});
-# let _ = elg! { Text("x")
-.accessibility_label("Volume")                         // what it's called
-.accessibility_value(move || format!("{}%", volume.get())) // what it holds, in words
-.accessibility_hint("Deletes the draft")               // what using it does, if the label doesn't say
-.accessibility_hidden(true)                            // decoration: leave it, and what's inside, out
-.accessibility_role(.heading)                          // what it is
-.accessibility_element()                               // one element for everything inside
-.accessibility_action(open)                            // what its main action (a click) does
-# };
-```
-
-Labels, values, and hints can follow your state, like any other argument. Any text in them
-that isn't valid UTF-8 is cleaned up, with the replacement character (�) for each broken sequence,
-before a screen reader gets it. So is the window's title.
-
-### Custom controls
-
-To a screen reader, a control you've drawn yourself is just some shapes and text. `on_activate`
-makes it work with the pointer, the keyboard (Tab to it, then press Space or Return), and screen
-readers alike. Give it a role and a label too:
-
-```cpp
-ZStack({.alignment = Alignment::leading}, Capsule().fill(track_color),
-       Circle().fill(Color::white).frame(28, 28).padding(2).offset(knob_x, 0.f))
-    .frame(52, 32)
-    .on_activate(toggle)
-    .accessibility_element()
-    .accessibility_role(AccessibilityRole::toggle)
-    .accessibility_label("Dark mode")
-    .accessibility_value([=] { return dark() ? "On" : "Off"; });
-```
-
-```rust
-# let (dark, track_color, knob_x) = (State::new(false), Color::hex(0x34C759), 20.0);
-ZStack(alignment: .leading) {
-    Capsule().fill(track_color)
-    Circle().fill(.white).frame(28, 28).padding(2).offset(knob_x, 0.0)
+elg! {
+    Button(Image("trash"), remove_item)
+        .button_style(PlainButtonStyle)
+        .foreground_style(.danger)
+        .accessibility_label("Delete item")
+        .accessibility_hint("Permanently removes this item from your list")
 }
-.frame(52, 32)
-.on_activate(move || dark.toggle())
-.accessibility_element()
-.accessibility_role(.toggle)
-.accessibility_label("Dark mode")
-.accessibility_value(move || if dark.get() { "On" } else { "Off" })
 ```
 
-A screen reader can't activate a view that's disabled, either with `.disabled()` or inside a
-disabled view: its action, your own `accessibility_action` included, doesn't run. A screen
-reader's request is handled like an event, so state it changes takes effect once the request is
-over.
+Common modifiers include:
 
-### Rows
+- **`.accessibility_label("...")`** — Spoken name for icon-only buttons or custom elements.
+- **`.accessibility_value("...")`** — Dynamic textual representation of custom control state.
+- **`.accessibility_hint("...")`** — Additional context describing what activating the element does.
+- **`.accessibility_hidden(true)`** — Excludes purely decorative visuals from the accessibility tree.
 
-`accessibility_element()` makes a group read as one line, made of the text inside, instead of
-each text separately:
+## Keyboard Navigation
 
-```cpp
-HStack(Image("user"), Text(name), Spacer(), Text(email)).accessibility_element();
-```
+Elegance manages keyboard focus across windows, popovers, sheets, and alerts:
 
-```rust
-# let (name, email) = ("Ada", "ada@example.com");
-HStack {
-    Image("user")
-    Text(name)
-    Spacer()
-    Text(email)
-}
-.accessibility_element()
-```
+- **`Tab` / `Shift+Tab`** moves focus across interactive controls.
+- **`Space` / `Enter`** activates focused buttons, toggles, checkboxes, and disclosure headers.
+- **Arrow keys** adjust sliders, steppers, radio groups, tabs, and table row selection.
+- **`Esc`** dismisses active popovers, menus, combo-box dropdowns, sheets, and alerts.
 
-## Checking your app
-
-Turn on the system's screen reader and go through your app with Tab and the screen reader's keys:
-Narrator (Ctrl+Win+Enter) on Windows, VoiceOver (Cmd+F5) on macOS, or Orca on Linux.
-Accessibility Insights for Windows and the Inspect tool that comes with the Windows SDK show
-exactly what your app tells screen readers on Windows, and so does Accessibility Inspector, which
-comes with Xcode, on macOS.
-
-## Not yet supported
-
-Announcing changes as they happen, the
-cursor and selection inside text fields, and following the system's reduced-motion and
-high-contrast settings are planned.
+<Callout type="info" title="Always label icon-only controls">
+  Whenever you pass an `Image("icon")` as a button's label, attach `.accessibility_label("...")` so screen readers announce a clear action instead of an unlabeled button.
+</Callout>

@@ -1,0 +1,301 @@
+---
+import { withBase } from '../utils/url';
+const indexUrl = withBase('search-index.json');
+---
+
+<div class="search-backdrop" id="search-modal" hidden data-index-url={indexUrl}>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-input-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search guides, controls, modifiers, demos…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="search-esc">ESC</kbd>
+    </div>
+
+    <div class="search-results" id="search-results" role="listbox"></div>
+
+    <div class="search-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .search-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(5, 9, 18, 0.65);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh 1rem 2rem;
+  }
+
+  .search-backdrop[hidden] {
+    display: none;
+  }
+
+  .search-dialog {
+    width: min(36rem, 100%);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .search-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+  }
+
+  .search-input-row input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .search-esc,
+  .search-footer kbd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.14rem 0.42rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-default);
+    background: var(--bg-code);
+    color: var(--text-muted);
+  }
+
+  .search-results {
+    max-height: 22rem;
+    overflow-y: auto;
+    padding: 0.5rem;
+  }
+
+  .search-results :global(.search-item) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+
+  .search-results :global(.search-item:hover),
+  .search-results :global(.search-item.selected) {
+    background: var(--bg-active-row);
+    border-color: var(--border-default);
+  }
+
+  .search-results :global(.search-item-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .search-results :global(.search-item-title) {
+    font-weight: 650;
+    font-size: 0.94rem;
+  }
+
+  .search-results :global(.search-item-sec) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: lowercase;
+  }
+
+  .search-results :global(.search-item-desc) {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .search-results :global(.search-empty) {
+    padding: 2.25rem 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .search-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.65rem 1.15rem;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-code-bar);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .search-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+</style>
+
+<script>
+  interface SearchDoc {
+    title: string;
+    description: string;
+    section: string;
+    url: string;
+    body: string;
+  }
+
+  const modal = document.getElementById('search-modal') as HTMLElement | null;
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('search-results') as HTMLElement | null;
+
+  let docs: SearchDoc[] | null = null;
+  let selectedIndex = 0;
+
+  async function ensureIndex(): Promise<SearchDoc[]> {
+    if (docs) return docs;
+    const url = modal?.dataset.indexUrl || '/search-index.json';
+    const res = await fetch(url);
+    docs = (await res.json()) as SearchDoc[];
+    return docs;
+  }
+
+  function escapeHtml(s: string): string {
+    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  }
+
+  function render(items: SearchDoc[], query: string) {
+    if (!resultsEl) return;
+    if (items.length === 0) {
+      resultsEl.innerHTML = `<div class="search-empty">No results for "${escapeHtml(query)}"</div>`;
+      return;
+    }
+    selectedIndex = Math.min(selectedIndex, items.length - 1);
+    resultsEl.innerHTML = items
+      .map(
+        (item, i) => `
+      <a class="search-item ${i === selectedIndex ? 'selected' : ''}" href="${item.url}" data-idx="${i}">
+        <div class="search-item-top">
+          <span class="search-item-title">${escapeHtml(item.title)}</span>
+          <span class="search-item-sec">${escapeHtml(item.section)}</span>
+        </div>
+        <div class="search-item-desc">${escapeHtml(item.description)}</div>
+      </a>`,
+      )
+      .join('');
+  }
+
+  let currentMatches: SearchDoc[] = [];
+
+  async function runQuery(raw: string) {
+    const all = await ensureIndex();
+    const q = raw.trim().toLowerCase();
+    if (!q) {
+      currentMatches = all.slice(0, 8);
+      selectedIndex = 0;
+      render(currentMatches, '');
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const scored = all
+      .map((doc) => {
+        const titleL = doc.title.toLowerCase();
+        const descL = doc.description.toLowerCase();
+        const bodyL = doc.body.toLowerCase();
+        let score = 0;
+        if (titleL === q) score += 60;
+        else if (titleL.startsWith(q)) score += 25;
+        for (const t of terms) {
+          if (titleL.includes(t)) score += 12;
+          if (descL.includes(t)) score += 5;
+          if (bodyL.includes(t)) score += 2;
+        }
+        return { doc, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10)
+      .map((x) => x.doc);
+
+    currentMatches = scored;
+    selectedIndex = 0;
+    render(currentMatches, raw);
+  }
+
+  function openSearch() {
+    if (!modal || !input) return;
+    modal.hidden = false;
+    input.value = '';
+    input.focus();
+    runQuery('');
+  }
+
+  function closeSearch() {
+    if (!modal) return;
+    modal.hidden = true;
+  }
+
+  document.querySelectorAll('[data-open-search]').forEach((btn) => {
+    btn.addEventListener('click', openSearch);
+  });
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeSearch();
+  });
+
+  input?.addEventListener('input', () => {
+    runQuery(input.value);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal?.hidden) openSearch();
+      else closeSearch();
+      return;
+    }
+    if (modal?.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeSearch();
+    } else if (e.key === 'ArrowDown' && currentMatches.length > 0) {
+      e.preventDefault();
+      selectedIndex = (selectedIndex + 1) % currentMatches.length;
+      render(currentMatches, input?.value || '');
+    } else if (e.key === 'ArrowUp' && currentMatches.length > 0) {
+      e.preventDefault();
+      selectedIndex = (selectedIndex - 1 + currentMatches.length) % currentMatches.length;
+      render(currentMatches, input?.value || '');
+    } else if (e.key === 'Enter' && currentMatches[selectedIndex]) {
+      e.preventDefault();
+      window.location.href = currentMatches[selectedIndex].url;
+    }
+  });
+</script>

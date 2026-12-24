@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LiveDemo from '../components/LiveDemo.astro';
+import SymbolBadge from '../components/SymbolBadge.astro';
+import type { SymbolKind } from '../components/SymbolBadge.astro';
+import '../styles/home.css';
+import { withBase } from '../utils/url';
+import { Code } from 'astro:components';
+
+const todosSnippet = `#[component]
+fn TodoApp() -> impl IntoView {
+    let todos = State::new(vec![/* ... */]);
+    let draft = State::new(String::new());
+    let remaining = todos.map(|list| {
+        list.iter().filter(|t| !t.done).count()
+    });
+
+    elg! {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Todos").font(.large_title)
+            HStack {
+                TextField("What needs doing?", draft, on_submit: add)
+                Button("Add", add).disabled(draft.map(String::is_empty))
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(todos, id: |t| t.id) { todo in
+                        TodoRow(
+                            id: todo.id,
+                            title: todo.title.clone(),
+                            todos: todos,
+                        )
+                        .transition(Transition::opacity())
+                    }
+                }
+                .background_in(.surface, RoundedRectangle(10))
+                .corner_radius(12)
+            }
+            Text("{remaining} left")
+                .font(.caption)
+                .foreground_style(.secondary)
+        }
+        .padding(24)
+    }
+}`;
+
+interface TopicCardItem {
+  title: string;
+  href: string;
+  kind: SymbolKind;
+  desc: string;
+  symbols: Array<{ name: string; kind: SymbolKind }>;
+}
+
+const topics: TopicCardItem[] = [
+  {
+    title: 'The elg! DSL & views',
+    href: 'docs/guides/dsl-and-views/',
+    kind: 'macro',
+    desc: 'Compose declarative view trees with named arguments, dot shorthand, reactive interpolation, and reusable components.',
+    symbols: [
+      { name: 'elg!', kind: 'macro' },
+      { name: '#[component]', kind: 'macro' },
+      { name: 'IntoView', kind: 'trait' },
+    ],
+  },
+  {
+    title: 'Layout & containers',
+    href: 'docs/guides/layout/',
+    kind: 'struct',
+    desc: 'Constraint-based stacks, wrapping flows, adaptive grids, lazy scrolling, and split views.',
+    symbols: [
+      { name: 'VStack', kind: 'struct' },
+      { name: 'HFlow', kind: 'struct' },
+      { name: 'VGrid', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'State & reactivity',
+    href: 'docs/guides/state/',
+    kind: 'fn',
+    desc: 'Scoped Copy handles that track individual reads and update only dependent views.',
+    symbols: [
+      { name: 'State', kind: 'struct' },
+      { name: 'Binding', kind: 'struct' },
+      { name: 'effect', kind: 'fn' },
+    ],
+  },
+  {
+    title: 'Controls & tables',
+    href: 'docs/guides/controls/',
+    kind: 'struct',
+    desc: 'Keyboard-accessible controls: tabs, steppers, range sliders, combo boxes, color pickers, and virtualized tables.',
+    symbols: [
+      { name: 'TabView', kind: 'struct' },
+      { name: 'Table', kind: 'struct' },
+      { name: 'ColorPicker', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'Shapes, blur & effects',
+    href: 'docs/guides/shapes-and-effects/',
+    kind: 'enum',
+    desc: 'Anti-aliased vector shapes, gradients, frosted glass backdrop blur, blend modes, shadows, and masks.',
+    symbols: [
+      { name: 'BlendMode', kind: 'enum' },
+      { name: 'ThemeColor', kind: 'enum' },
+      { name: 'LinearGradient', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'Animation & transitions',
+    href: 'docs/guides/animation/',
+    kind: 'fn',
+    desc: 'Interruptible frame-clock curves, spring physics, and animated mount/unmount transitions.',
+    symbols: [
+      { name: 'Animation', kind: 'struct' },
+      { name: 'with_animation', kind: 'fn' },
+      { name: 'Transition', kind: 'struct' },
+    ],
+  },
+];
+
+const crates = [
+  { name: 'elg-reactive', role: 'Scoped Copy handles (State, Binding, Computed, Scope) and dependency tracking.' },
+  { name: 'elg-animation', role: 'Frame clock, easing curves, spring physics, and animation transactions.' },
+  { name: 'elg-text', role: 'Pure-Rust OpenType shaping (rustybuzz) and MSDF glyph atlas generation (fdsm).' },
+  { name: 'elg-render', role: 'Display list, damage tracking, and batched wgpu GPU renderer.' },
+  { name: 'elg-platform', role: 'Windowing (winit), popup windows, native menus, dialogs, trays, AccessKit, and web host.' },
+  { name: 'elg-ui', role: 'Element arena, layout engine, built-in controls, design tokens, and view modifiers.' },
+  { name: 'elg-app', role: 'Application lifecycle, event loop, hot patching, F7 performance HUD, and F12 Inspector.' },
+  { name: 'eleganceui-wgpu', role: 'Zero-copy shared GPU textures for embedding custom wgpu scenes in GpuImageView.' },
+];
+---
+
+<BaseLayout
+  title="Elegance"
+  description="Documentation for Elegance — a declarative, reactive, GPU-rendered UI framework written in pure Rust."
+  activeNav="home"
+>
+  <!-- Top Quiet Header Band -->
+  <section class="page-band">
+    <div class="page-container hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <SymbolBadge kind="article" size="sm" />
+          <span>Documentation · Pure Rust</span>
+        </div>
+
+        <h1 class="hero-title">Elegance</h1>
+
+        <p class="hero-subtitle">
+          A declarative, reactive, GPU-rendered UI framework written in Rust.
+          Describe interfaces with the <code>elg!</code> macro, connect fine-grained state,
+          and ship natively on desktop or compiled to WebAssembly.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={withBase('docs/start/introduction/')}>
+            Read the documentation
+          </a>
+          <a class="btn btn-secondary" href={withBase('reference/')}>
+            API Reference
+          </a>
+          <a class="btn btn-secondary" href={withBase('demos/')}>
+            Interactive demos
+          </a>
+        </div>
+
+        <div class="hero-facts">
+          <div>
+            <div class="hero-fact-label">Renderer</div>
+            <div class="hero-fact-value">wgpu (DX12, Vulkan, Metal, Web)</div>
+          </div>
+          <div>
+            <div class="hero-fact-label">Typography</div>
+            <div class="hero-fact-value">Pure Rust (rustybuzz + MSDF)</div>
+          </div>
+          <div>
+            <div class="hero-fact-label">Reactivity</div>
+            <div class="hero-fact-value">Fine-grained Copy handles</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <LiveDemo
+          example="counter"
+          title="Counter"
+          height={300}
+          autoload={true}
+          caption="Live Rust example compiled with cargo xtask web counter --release."
+          code={`#[component]
+fn Counter() -> impl IntoView {
+    let mut count = State::new(0);
+
+    elg! {
+        VStack(spacing: 16) {
+            Text("{count}").font(.large_title)
+            HStack(spacing: 8) {
+                Button("−", move || count -= 1)
+                Button("+", move || count += 1)
+            }
+        }
+        .padding(24)
+    }
+}`}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentation Topics Directory -->
+  <section class="page-container">
+    <div class="section-head">
+      <h2 class="section-title">Topics</h2>
+      <p class="section-desc">
+        Start with the fundamentals or jump straight to layout, state, controls, visual effects, and platform tooling.
+      </p>
+    </div>
+
+    <div class="topics-grid">
+      {topics.map((topic) => (
+        <a class="topic-card" href={withBase(topic.href)}>
+          <div class="topic-card-head">
+            <SymbolBadge kind={topic.kind} size="md" />
+            <span class="topic-card-title">{topic.title}</span>
+          </div>
+          <p class="topic-card-desc">{topic.desc}</p>
+          <div class="topic-card-symbols">
+            {topic.symbols.map((sym) => (
+              <span class="symbol-chip">
+                <SymbolBadge kind={sym.kind} size="sm" />
+                <span>{sym.name}</span>
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Code + Interactive Example -->
+  <section class="section-divider">
+    <div class="page-container">
+      <div class="section-head">
+        <h2 class="section-title">In practice</h2>
+        <p class="section-desc">
+          The Todos example combines two-way <code>Binding</code>, keyed <code>ForEach</code> transitions, and derived state—rendered live beside its source.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <div>
+          <Code code={todosSnippet} lang="rust" themes={{ light: 'github-light-default', dark: 'github-dark-default' }} />
+        </div>
+        <div>
+          <LiveDemo
+            example="todos"
+            title="Todos"
+            height={445}
+            autoload={false}
+            caption="Add tasks, toggle completion, or remove every row to see the contextual popover."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workspace Crates Reference -->
+  <section class="section-divider">
+    <div class="page-container">
+      <div class="section-head">
+        <h2 class="section-title">Workspace architecture</h2>
+        <p class="section-desc">
+          Applications depend on the single <code>eleganceui</code> facade, layered cleanly over focused crates.
+        </p>
+      </div>
+
+      <table class="crates-table">
+        <thead>
+          <tr>
+            <th style="width: 14rem;">Crate</th>
+            <th>Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          {crates.map((c) => (
+            <tr>
+              <td class="crate-name">{c.name}</td>
+              <td>{c.role}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

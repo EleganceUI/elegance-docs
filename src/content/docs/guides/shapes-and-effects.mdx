@@ -1,0 +1,127 @@
+---
+title: Shapes, Blur & Effects
+description: GPU-rendered anti-aliased vector shapes, multi-stop gradients, frosted glass backdrop blur, blend modes, layered shadows, transforms, and masks.
+---
+
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+Elegance's `wgpu` renderer executes vector anti-aliasing, gradients, Gaussian and backdrop blurs, color adjustments, blend modes, drop/inner shadows, and arbitrary masks directly on the GPU.
+
+## Live Demo: GPU Effects Gallery
+
+<LiveDemo
+  example="effects-gallery"
+  title="Effects Gallery"
+  height={560}
+  autoload={false}
+  caption="Drag the blur slider or click the green/blue square under 'rotation_effect' to trigger a spring rotation."
+/>
+
+## Shapes & Gradients
+
+Combine built-in shapes (`Rectangle`, `RoundedRectangle`, `Circle`, `Capsule`, or custom `PathShape`) with solid colors, theme tokens, or multi-stop gradients (`LinearGradient`, `RadialGradient`, `AngularGradient`, `EllipticalGradient`):
+
+```rust
+let rainbow = [0x38BDF8, 0x6366F1, 0xA855F7, 0x38BDF8].map(Color::hex);
+
+elg! {
+    HStack(spacing: 16) {
+        Circle()
+            .fill(AngularGradient::colors(rainbow))
+            .frame(64, 64)
+
+        RoundedRectangle(14)
+            .fill(
+                LinearGradient::colors([Color::hex(0x38BDF8), Color::hex(0x6366F1)])
+                    .from_to(UnitPoint::LEADING, UnitPoint::TRAILING)
+            )
+            .frame(120, 64)
+    }
+}
+```
+
+## Frosted Glass (Backdrop Blur)
+
+Layer an adaptive glass color token over `.backdrop_blur_in(...)` with optional saturation boost and subtle film noise:
+
+```rust
+elg! {
+    Text("Frosted Material")
+        .padding(16)
+        .background_in(ThemeColor::GlassRegular, RoundedRectangle(14))
+        .backdrop_blur_in(ThemeBlur::Xl, RoundedRectangle(14), |o| {
+            o.saturation(1.8).noise(0.02)
+        })
+}
+```
+
+## Layered Drop Shadows & Inner Shadows
+
+Stack multiple drop shadows with independent color, blur radius, offset, and positive/negative spread—or use `.inner_shadow_with(...)` on shapes and typography:
+
+```rust
+elg! {
+    RoundedRectangle(14)
+        .fill(.surface)
+        .frame(120, 80)
+        .shadow_with(|s| s.color(Color::BLACK.with_opacity(0.18)).radius(2).y(1))
+        .shadow_with(|s| s.color(Color::BLACK.with_opacity(0.14)).radius(24).y(12))
+}
+```
+
+## Transforms, Color Filters, Blend Modes & Masks
+
+<ParamList
+  heading="Visual Effect Modifiers"
+  items={[
+    {
+      name: '.rotation_effect(deg) / .scale_effect(s)',
+      type: 'impl IntoProp<f32>',
+      description: 'Rotates (in degrees) or scales a view around its anchor without affecting sibling layout.',
+    },
+    {
+      name: '.blur(radius)',
+      type: 'impl IntoProp<f32>',
+      description: 'Applies a GPU Gaussian blur to the view and its children.',
+    },
+    {
+      name: '.backdrop_blur_in(radius, shape, |o| ...)',
+      type: 'ThemeBlur | f32, Shape',
+      description: 'Blurs the rendered backdrop behind the view clipped to a shape, with optional saturation and noise.',
+    },
+    {
+      name: '.blend_mode(mode)',
+      type: 'BlendMode',
+      description: 'Composites the view using Multiply, Screen, Overlay, SoftLight, Difference, Hue, Luminosity, and more.',
+    },
+    {
+      name: '.mask(view) / .compositing_group()',
+      type: 'impl IntoView',
+      description: 'Masks a view using any gradient, shape, or icon alpha channel; compositing_group flattens opacity across children.',
+    },
+    {
+      name: '.grayscale / .sepia / .hue_rotation / .saturation / .contrast / .brightness',
+      type: 'impl IntoProp<f32>',
+      description: 'Real-time GPU color matrix adjustments that can be animated smoothly.',
+    },
+  ]}
+/>
+
+<TopicList
+  heading="Shapes & Effects APIs"
+  items={[
+    { name: 'EffectsExt', kind: 'trait', summary: 'Blur, transforms, shadows, masks, blend modes, and color adjustments.' },
+    { name: 'BackdropExt', kind: 'trait', summary: 'Frosted glass backdrop blur modifiers.' },
+    { name: 'ShapeExt', kind: 'trait', summary: 'Fill and stroke modifiers for vector shapes.' },
+    { name: 'LinearGradient', kind: 'struct', summary: 'Multi-stop linear gradient between two UnitPoints.' },
+    { name: 'AngularGradient', kind: 'struct', summary: 'Conic sweep gradient around a center point.' },
+    { name: 'BlendMode', kind: 'enum', summary: 'Compositing blend modes supported by the GPU renderer.' },
+  ]}
+/>
+
+<Callout type="tip" title="Anti-aliased vector edges">
+  Rotated shapes, triangles, and custom paths receive GPU edge anti-aliasing automatically so angled silhouettes stay smooth at every DPI scale.
+</Callout>

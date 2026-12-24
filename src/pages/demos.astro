@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LiveDemo from '../components/LiveDemo.astro';
+import TopicGraphic from '../components/TopicGraphic.astro';
+import '../styles/home.css';
+import { DEMOS } from '../data/nav';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Interactive Demos"
+  description="Real Rust Elegance applications compiled to WebAssembly and running live on WebGPU or WebGL2."
+  activeNav="demos"
+>
+  <section class="demos-hero-band">
+    <div class="demos-hero-bg" aria-hidden="true">
+      <TopicGraphic slug="demos" />
+    </div>
+    <div class="page-container demos-hero-inner">
+      <div class="demos-hero-crumbs">
+        <a href={withBase('')}>Elegance</a>
+        <span>/</span>
+        <span>Demos</span>
+      </div>
+      <div class="demos-hero-kind">WebAssembly Playground</div>
+      <h1 class="demos-hero-title">Interactive Demos</h1>
+      <p class="demos-hero-lead">
+        Unmodified Rust examples from the Elegance repository compiled via
+        <code>cargo xtask web &lt;example&gt; --release</code> and rendered live on WebGPU or WebGL2.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-container">
+    <div class="gallery-grid">
+      {DEMOS.map((demo, idx) => (
+        <article class={`gallery-item ${demo.wide ? 'gallery-card-wide' : ''}`}>
+          <div class="gallery-head">
+            <h2 class="gallery-title">{demo.title}</h2>
+            <a class="gallery-guide-link" href={withBase(`docs/${demo.guideSlug}/`)}>
+              Guide →
+            </a>
+          </div>
+          <p class="gallery-desc">{demo.description}</p>
+          <div class="gallery-tags">
+            {demo.tags.map((tag) => (
+              <span class="gallery-tag">{tag}</span>
+            ))}
+          </div>
+          <LiveDemo
+            example={demo.id}
+            title={demo.title}
+            height={demo.height}
+            autoload={idx === 0}
+            code={demo.sourceSnippet}
+          />
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .demos-hero-band {
+    position: relative;
+    overflow: hidden;
+    background: var(--band-demos-bg);
+    --band-shape: var(--band-demos-shape);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .demos-hero-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(46%, 30rem);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 1.5rem;
+  }
+
+  .demos-hero-bg :global(.band-graphic-svg) {
+    width: 100%;
+    height: 100%;
+    max-height: 14rem;
+  }
+
+  .demos-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 2.35rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .demos-hero-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--band-text-muted);
+  }
+
+  .demos-hero-crumbs a {
+    color: var(--band-text-sub);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(148, 163, 184, 0.35);
+  }
+
+  .demos-hero-kind {
+    margin-bottom: 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 550;
+    color: var(--band-text-muted);
+  }
+
+  .demos-hero-title {
+    margin: 0 0 0.7rem;
+    font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.12;
+    color: var(--band-text);
+  }
+
+  .demos-hero-lead {
+    margin: 0;
+    max-width: 44rem;
+    font-size: 1.06rem;
+    line-height: 1.55;
+    color: var(--band-text-sub);
+  }
+
+  .demos-hero-lead code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.12em 0.38em;
+    border-radius: 4px;
+    background: rgba(128, 128, 128, 0.16);
+  }
+
+  .gallery-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.5rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background: var(--bg-surface);
+  }
+
+  .gallery-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .gallery-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .gallery-guide-link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .gallery-desc {
+    margin: 0 0 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .gallery-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .gallery-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.14rem 0.45rem;
+    border-radius: var(--radius-xs);
+    background: var(--bg-code);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gallery-item :global(.live-demo) {
+    margin: auto 0 0.25rem;
+  }
+</style>

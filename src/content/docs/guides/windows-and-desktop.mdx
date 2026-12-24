@@ -1,0 +1,61 @@
+---
+title: Windows & Desktop APIs
+description: Configure windows, title bars, native menus, file dialogs, notifications, tray icons, and taskbar progress.
+---
+
+import Callout from '../../../components/Callout.astro';
+
+Elegance integrates directly with native operating system capabilities through `elg-platform` and `elg-app`, with clean Rust APIs exposed in `eleganceui::prelude::*` and `eleganceui::desktop`.
+
+## Configuring Windows (`WindowDesc`)
+
+Describe window title, initial size, constraints, title bar style, and backdrop material when registering windows on `App`:
+
+```rust
+fn main() -> Result<std::process::ExitCode, Error> {
+    App::new()
+        .window(
+            WindowDesc::new("Studio")
+                .size(1080, 720)
+                .min_size(640.0, 420.0),
+            StudioApp,
+        )
+        .run()
+}
+```
+
+You can register multiple windows on the same `App`, update window titles dynamically via `WindowHandle::set_title`, or request attention with `request_attention`.
+
+## System Menu Bars
+
+Configure application menus with `App::menu_bar(...)`:
+
+- On **macOS**, menus populate the system top screen menu bar (with standard app/edit/window items automatically included unless `App::standard_menus(false)` is set).
+- On **Windows**, menus appear in the native per-window menu bar.
+- Elsewhere, Elegance renders an integrated top menu bar automatically.
+
+## Desktop Services (`eleganceui::desktop`)
+
+| API | What it does |
+| --- | --- |
+| `choose_files`, `choose_folders`, `choose_save_file` | Native open/save file dialogs with `FileFilter` |
+| `notify(Notification::new(...))` | Native desktop notifications |
+| `set_badge(...)` / `set_progress(...)` | App icon badge count & taskbar/dock progress bar |
+| `TrayIcon` & `TrayMenuItem` | System tray / menu bar icon with interactive menus |
+
+## Safe Background Threading
+
+All UI mutations happen on the UI thread. To send results back from async I/O or background compute threads, use `post_to_ui_thread`:
+
+```rust
+std::thread::spawn(move || {
+    let result = compute_heavy_work();
+    post_to_ui_thread(move || {
+        output_state.set(result);
+    });
+});
+```
+
+<Callout type="note" title="No OS-specific boilerplate in app code">
+  Platform differences live inside `elg-platform`. When your app needs platform-aware copy or shortcuts (such as `Cmd` vs `Ctrl`), inspect `elg_core::Os::current()` instead of writing `#[cfg(target_os = ...)]`.
+</Callout>

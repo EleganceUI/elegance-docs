@@ -1,0 +1,112 @@
+---
+title: The elg! DSL & Views
+description: Master the elg! macro syntax, leading-dot shorthand, reactive string interpolation, control flow, and custom components.
+---
+
+import Callout from '../../../components/Callout.astro';
+
+The `elg!` macro gives Rust a clean, declarative syntax for composing UI trees while staying 100% type-checked at compile time.
+
+## Syntax Quick Reference
+
+| Syntax inside `elg!` | Meaning |
+| --- | --- |
+| `Name(a, b)` | Constructs a view via `Name::elg_new((a, b))` |
+| `Name(a, key: val)` | Constructs `Name(a)`, then calls builder method `.key(val)` |
+| `Name { child1 child2 }` | Passes child views to a container or label closure |
+| `ForEach(items, id: \|x\| x.id) { x in ... }` | Keyed reactive list with in-place updates & transitions |
+| `if cond { ... } else { ... }` | Reactive conditional view |
+| `match value { Pat => View(), ... }` | Reactive pattern-matched view |
+| `.leading`, `.large_title`, `.accent` | Leading-dot shorthand resolved against the parameter type |
+| `"{count} items"` | Reactive formatted string (`move \|\| format!(...)`) |
+| `{ expr }` | Escapes back to any Rust expression returning `impl IntoView` |
+
+## Leading-Dot Shorthand
+
+Whenever a constructor or modifier accepts a typed enum or token value, you can write `.variant` instead of spelling out the full module and enum name:
+
+```rust
+elg! {
+    VStack(alignment: .leading, spacing: 12) {
+        Text("Release Notes")
+            .font(.title2)
+            .foreground_style(.primary)
+
+        Text("Everything runs on the GPU.")
+            .font(.body)
+            .foreground_style(.secondary)
+    }
+    .frame(max_width: .infinity, alignment: .top_leading)
+}
+```
+
+## Reactive String Interpolation
+
+String literals containing `{...}` inside `elg!` automatically become reactive closures if they reference reactive state:
+
+```rust
+let name = State::new(String::from("Elegance"));
+let count = State::new(3);
+
+elg! {
+    Text("Hello, {name}! You have {count} updates.")
+}
+```
+
+For computed formatting expressions, pass a closure directly:
+
+```rust
+Text(move || format!("{:.1}% complete", progress.get() * 100.0))
+```
+
+## Conditional Views (`if` and `match`)
+
+Both `if` and `match` inside `elg!` are automatically reactive:
+
+```rust
+elg! {
+    VStack(spacing: 12) {
+        if items.read().is_empty() {
+            Text("Nothing here yet.").foreground_style(.secondary)
+        } else {
+            Text("Ready to go!")
+        }
+
+        match status.get() {
+            Status::Idle => Text("Idle").foreground_style(.secondary),
+            Status::Running => ProgressView(),
+            Status::Done => Text("Finished").foreground_style(.success),
+        }
+    }
+}
+```
+
+## Reusable Components with `#[component]`
+
+Annotate a function with `#[component]` to create a named view that accepts keyword arguments inside `elg!`:
+
+```rust
+#[component]
+fn StatCard(label: String, value: String) -> impl IntoView {
+    elg! {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label).font(.caption).foreground_style(.secondary)
+            Text(value).font(.title2)
+        }
+        .padding(16)
+        .background_in(.surface, RoundedRectangle(12))
+    }
+}
+
+// Usage inside another `elg!` block:
+elg! {
+    HStack(spacing: 12) {
+        StatCard(label: "Frame Time".into(), value: "0.4 ms".into())
+        StatCard(label: "Views".into(), value: "42".into())
+    }
+}
+```
+
+<Callout type="tip" title="In-place component updates">
+  When a `ForEach` row updates, Elegance compares props via `PartialEq`. If your prop type derives `PartialEq` and has not changed, the row is skipped entirely; otherwise its component body updates in place while preserving existing `State::new` handles by source location.
+</Callout>

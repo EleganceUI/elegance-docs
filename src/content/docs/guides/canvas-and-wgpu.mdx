@@ -1,22 +1,41 @@
 ---
 title: Canvas & Direct wgpu
-description: Draw custom 2D vector graphics with Canvas and Transform2D, push live video frames via VideoFeed, or share zero-copy GPU textures with eleganceui-wgpu.
+description: Draw custom 2D vector graphics with Canvas, Path, and GraphicsContext, push live video frames via VideoFeed, or share zero-copy GPU textures with eleganceui-wgpu.
 ---
 
 import Callout from '../../../components/Callout.astro';
+import TopicList from '../../../components/TopicList.astro';
 
-When declarative controls and shapes aren't enough (such as charts, custom editors, video players, or interactive 3D viewports), Elegance gives you three progressively lower-level escape hatches.
+When declarative controls and shapes are not enough (such as charts, waveforms, node editors, CAD viewports, or 3D scenes), Elegance gives you three progressively lower-level escape hatches.
 
-## 1. Custom 2D Vector Drawing (`Canvas`)
+## 1. Custom 2D Vector Drawing (`Canvas` & `GraphicsContext`)
 
-`Canvas` provides an immediate 2D drawing context backed by Elegance's vector display list. Draw shapes, paths, gradients, clipped scopes (`push_clip` / `pop_clip`), and nested 2D transform scopes (`with_transform`, `push_transform` / `pop_transform`) with full DPI awareness:
+`Canvas` provides an immediate 2D drawing context backed by Elegance's GPU vector display list. Draw rectangles, rounded rectangles, arbitrary `Path` curves (lines, quadratic/cubic Beziers, arcs), solid colors or gradients, strokes (`StrokeStyle`), clipped scopes (`push_clip` / `pop_clip`), and nested 2D transforms (`with_transform`, `push_transform` / `pop_transform`) with full DPI awareness:
 
 ```rust
+let phase = State::new(0.0_f32);
+
 elg! {
-    Canvas(|ctx| {
+    Canvas(move |ctx| {
         let size = ctx.size();
         let center = Point::new(size.width * 0.5, size.height * 0.5);
 
+        // Build a custom vector path
+        let mut wave = Path::new();
+        wave.move_to(Point::new(0.0, center.y));
+        for i in 1..=32 {
+            let t = i as f32 / 32.0;
+            let x = t * size.width;
+            let y = center.y + (t * std::f32::consts::TAU + phase.get()).sin() * 28.0;
+            wave.line_to(Point::new(x, y));
+        }
+        ctx.stroke_path(
+            &wave,
+            Color::hex(0x38BDF8),
+            &StrokeStyle::new(3.0).line_cap(LineCap::Round),
+        );
+
+        // Scoped 2D affine transform
         ctx.with_transform(
             Transform2D::rotation(15.0)
                 .skewed(10.0, 0.0)
@@ -30,15 +49,34 @@ elg! {
             },
         );
     })
-    .frame(width: 240, height: 180)
+    .frame(width: 320, height: 180)
+    .on_drag(move |event| phase.set(event.location.x * 0.03))
 }
 ```
 
-You can also transform any `Path` directly using `path.transform(Transform2D::...)` before calling `ctx.fill_path(...)` or `ctx.stroke_path(...)`.
+- Any reactive `State` read inside the `Canvas` closure automatically triggers a redraw when it changes.
+- For continuous frame-by-frame animation (like a real-time visualizer), call `ctx.request_frame()` and read `ctx.time()` (in seconds), or wrap your `Canvas` in `TimelineView::animation(...)`.
+- Transform any `Path` directly using `path.transform(Transform2D::...)` before filling or stroking.
 
-## 2. Streaming Frames (`VideoFeed`)
+## 2. Streaming Frames (`VideoFeed` & `VideoFeedView`)
 
-Push CPU-rendered or decoded RGBA frames from any background thread into a `VideoFeed` (using `FeedSender`), and display them inside your UI tree with automatic synchronization.
+Push CPU-rendered or decoded RGBA/YUV frames from any background thread into a `VideoFeed` (using `feed.sender()`), and display them reactively inside your UI tree with `VideoFeedView(&feed)`:
+
+```rust
+let feed = VideoFeed::new();
+let sender = feed.sender();
+
+std::thread::spawn(move || {
+    // Push RGBA pixels whenever a new frame is ready:
+    let _ = sender.push(PixelFormat::Rgba8, 640, 360, rgba_bytes, true);
+});
+
+elg! {
+    VideoFeedView(&feed)
+        .mode(.fit)
+        .frame(width: 640, height: 360)
+}
+```
 
 ## 3. Zero-Copy Shared Textures (`eleganceui-wgpu` + `GpuImageView`)
 
@@ -46,10 +84,50 @@ For high-throughput 3D viewports, shaders, or game editors rendered with your ow
 
 Instead of reading pixels back to CPU memory every frame, `eleganceui-wgpu` allocates OS-shareable GPU memory (Vulkan external memory, Metal `IOSurface`, or DirectX 12 shared handles) and hands textures directly to Elegance's compositor:
 
+```rust
+use eleganceui::prelude::*;
+use eleganceui_wgpu::{Bridge, Config};
+
+// On your render thread, create a shared Bridge and GpuImage handle:
+let (mut bridge, gpu_image) = pollster::block_on(Bridge::new(&adapter, Config::new(800, 600)))?;
+
+// Render each frame into the shared texture:
+bridge.render(|frame| {
+    let mut pass = frame.encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+        color_attachments: &[Some(frame.color_attachment(wgpu::LoadOp::Clear(wgpu::Color::BLACK)))],
+        ..Default::default()
+    });
+    // Record your custom wgpu draw calls...
+    drop(pass);
+})?;
+
+// Display the shared texture anywhere in your UI tree (supports clips, shadows, scroll views):
+elg! {
+    GpuImageView(&gpu_image)
+        .mode(.fill)
+        .corner_radius(12)
+        .on_size_change(move |size| {
+            // Send new physical dimensions to your render thread to call bridge.resize(w, h)
+        })
+}
+```
+
 - **Zero CPU readback:** your custom wgpu render passes composite directly inside rounded corners, drop shadows, scroll views, and overlays.
 - **Independent render thread:** render 3D scenes at your own cadence while Elegance handles window chrome and UI controls.
 - See `examples/wgpu-direct/main.rs` in the repository for a complete spinning-cube example.
 
-<Callout type="info" title="Media & Camera feeds">
-  `eleganceui::prelude::*` also provides audio playback (`AudioPlayer`, `AudioStream`), microphone capture (`AudioRecorder`), `VideoPlayer`, and `Camera` capture feeds that plug straight into your views.
+<Callout type="info" title="Audio, Video & Camera">
+  For audio playback/recording (`AudioPlayer`, `AudioStream`, `AudioRecorder`), video playback (`VideoPlayer`), and live camera capture (`Camera`), see the [Images, SVG & Media](../images-and-media/) guide.
 </Callout>
+
+<TopicList
+  heading="Canvas & wgpu APIs"
+  items={[
+    { name: 'Canvas', kind: 'struct', summary: 'Immediate-mode 2D vector drawing view backed by the GPU display list.' },
+    { name: 'GraphicsContext', kind: 'struct', summary: 'Drawing context inside Canvas supporting rects, paths, clips, transforms, and timing.' },
+    { name: 'Path', kind: 'struct', summary: 'Vector path builder with lines, Beziers, arcs, and 2D transforms.' },
+    { name: 'VideoFeed', kind: 'struct', summary: 'Thread-safe frame stream for pushing custom decoded frames into VideoFeedView.' },
+    { name: 'Bridge', kind: 'struct', summary: 'Zero-copy shared GPU texture bridge in eleganceui-wgpu.' },
+    { name: 'GpuImageView', kind: 'struct', summary: 'Displays a shared GpuImage from eleganceui-wgpu inside any Elegance layout.' },
+  ]}
+/>

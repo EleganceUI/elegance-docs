@@ -1,29 +1,30 @@
 ---
 title: The elg! DSL & Views
-description: Master the elg! macro syntax, leading-dot shorthand, reactive string interpolation, control flow, and custom components.
+description: Master elg! syntax, leading-dot shorthand, reactive interpolation, control flow, keyed ForEach, reusable components, custom DotValues, and #[elg_builder].
 ---
 
 import Callout from '../../../components/Callout.astro';
+import TopicList from '../../../components/TopicList.astro';
 
-The `elg!` macro gives Rust a clean, declarative syntax for composing UI trees while staying 100% type-checked at compile time.
+The `elg!` macro gives Rust a concise, declarative syntax for composing UI trees while staying 100% statically typed at compile time. Everything you write in `elg!` lowers directly to ordinary Rust trait and builder calls (`ElgNew`, `ElgChildren`, and inherent/extension methods).
 
 ## Syntax Quick Reference
 
-| Syntax inside `elg!` | Meaning |
+| Syntax inside `elg!` | What it expands to |
 | --- | --- |
-| `Name(a, b)` | Constructs a view via `Name::elg_new((a, b))` |
-| `Name(a, key: val)` | Constructs `Name(a)`, then calls builder method `.key(val)` |
-| `Name { child1 child2 }` | Passes child views to a container or label closure |
-| `ForEach(items, id: \|x\| x.id) { x in ... }` | Keyed reactive list with in-place updates & transitions |
-| `if cond { ... } else { ... }` | Reactive conditional view |
+| `Name(a, b)` | `Name::elg_new((a, b))` |
+| `Name(a, key: val)` | `Name::elg_new((a,)).key(val)` (positional args first, then named builder calls) |
+| `Name { child1 child2 }` | Passes child views to a container or content closure via `ElgChildren` |
+| `ForEach(items, id: \|x\| x.id) { x in ... }` | Keyed reactive list with in-place reconciliation and transitions |
+| `if cond { ... } else { ... }` | Reactive conditional branch (`If`) |
 | `match value { Pat => View(), ... }` | Reactive pattern-matched view |
-| `.leading`, `.large_title`, `.accent` | Leading-dot shorthand resolved against the parameter type |
-| `"{count} items"` | Reactive formatted string (`move \|\| format!(...)`) |
+| `.leading`, `.large_title`, `.accent` | Leading-dot shorthand resolved against the parameter's expected type |
+| `"{count} items"` | Reactive string closure (`move \|\| format!("{count} items")`) |
 | `{ expr }` | Escapes back to any Rust expression returning `impl IntoView` |
 
-## Leading-Dot Shorthand
+## Leading-Dot Shorthand & Custom `#[derive(DotValues)]`
 
-Whenever a constructor or modifier accepts a typed enum or token value, you can write `.variant` instead of spelling out the full module and enum name:
+Whenever a constructor or modifier accepts a typed enum or token namespace, you can write `.variant` instead of importing and repeating the full type name:
 
 ```rust
 elg! {
@@ -40,9 +41,42 @@ elg! {
 }
 ```
 
+### Adding Dot Shorthand to Your Own Enums
+Derive `DotValues` on any unit enum so callers can pass `.snake_case` variants directly inside `elg!`, and mark custom builder impls with `#[elg_builder]` so `elg!` knows the parameter types:
+
+```rust
+#[derive(Clone, Copy, PartialEq, Eq, DotValues)]
+pub enum BadgeTone {
+    Neutral,
+    Success,
+    Warning,
+    Danger,
+}
+
+pub struct StatusBadge {
+    label: String,
+    tone: BadgeTone,
+}
+
+#[elg_builder]
+impl StatusBadge {
+    pub fn new(label: impl Into<String>) -> Self {
+        Self { label: label.into(), tone: BadgeTone::Neutral }
+    }
+
+    pub fn tone(mut self, tone: BadgeTone) -> Self {
+        self.tone = tone;
+        self
+    }
+}
+
+// Now works inside `elg!` with named arguments and dot shorthand:
+// elg! { StatusBadge("Healthy", tone: .success) }
+```
+
 ## Reactive String Interpolation
 
-String literals containing `{...}` inside `elg!` automatically become reactive closures if they reference reactive state:
+String literals containing `{...}` inside `elg!` automatically become reactive closures when they reference reactive state (`State`, `Computed`, `Binding`, or `Signal`):
 
 ```rust
 let name = State::new(String::from("Elegance"));
@@ -53,15 +87,15 @@ elg! {
 }
 ```
 
-For computed formatting expressions, pass a closure directly:
+Standard Rust format specifiers work too (`Text("Progress: {pct:.1}%")`). For arbitrary expressions or multi-value formatting, pass a closure directly:
 
 ```rust
 Text(move || format!("{:.1}% complete", progress.get() * 100.0))
 ```
 
-## Conditional Views (`if` and `match`)
+## Conditional Views (`if`, `match`) & Escape Hatches (`{ expr }`)
 
-Both `if` and `match` inside `elg!` are automatically reactive:
+Both `if` and `match` inside `elg!` are reactive and only mount the active branch. If an `if` has no `else` branch, it renders `EmptyView` when false:
 
 ```rust
 elg! {
@@ -74,12 +108,39 @@ elg! {
 
         match status.get() {
             Status::Idle => Text("Idle").foreground_style(.secondary),
-            Status::Running => ProgressView(),
+            Status::Running => Progress(),
             Status::Done => Text("Finished").foreground_style(.success),
+        }
+
+        // Escape to any Rust expression returning impl IntoView:
+        { build_footer_view() }
+    }
+}
+```
+
+Use `Group { ... }` when you want to apply a shared modifier (like `.foreground_style(.secondary)` or `.font(.caption)`) to several sibling views without introducing a layout container, and `EmptyView` when a branch intentionally renders nothing.
+
+## Dynamic Lists with `ForEach`
+
+Always provide a **stable, unique key** (`id: |item| item.id`) to `ForEach`:
+
+```rust
+elg! {
+    VStack(alignment: .leading, spacing: 6) {
+        ForEach(tasks, id: |t| t.id) { task in
+            TaskRow(id: task.id, title: task.title.clone(), done: task.done)
+                .transition(Transition::opacity())
         }
     }
 }
 ```
+
+Stable keys allow Elegance to:
+- **Skip unchanged rows** when props implement `PartialEq`.
+- **Update changed rows in place** without destroying child `State` or losing text-field focus.
+- **Animate insertions, removals, and reorders** smoothly with `.transition(...)` and `with_animation(...)`.
+
+For hundreds or thousands of rows, put `ForEach` inside a `LazyVStack`, `LazyHStack`, `LazyVGrid`, or `LazyHGrid` inside a `ScrollView` so only visible rows are mounted.
 
 ## Reusable Components with `#[component]`
 
@@ -107,6 +168,36 @@ elg! {
 }
 ```
 
+Component parameters can be plain owned types (`String`, `u64`), `State<T>` / `Binding<T>` handles, `impl IntoProp<T>`, or callback closures.
+
+## Using Views Without `elg!`
+
+`elg!` is completely optional. Every view and modifier is normal Rust:
+
+```rust
+use eleganceui::prelude::*;
+
+fn plain_rust_counter(mut count: State<i32>) -> impl IntoView {
+    VStack::new()
+        .spacing(12.0)
+        .child(Text::new(move || format!("Count: {}", count.get())).font(Font::title()))
+        .child(Button::new("Increment", move || count += 1))
+        .padding(24.0)
+}
+```
+
 <Callout type="tip" title="In-place component updates">
   When a `ForEach` row updates, Elegance compares props via `PartialEq`. If your prop type derives `PartialEq` and has not changed, the row is skipped entirely; otherwise its component body updates in place while preserving existing `State::new` handles by source location.
 </Callout>
+
+<TopicList
+  heading="DSL & View Core APIs"
+  items={[
+    { name: 'elg', kind: 'macro', summary: 'Declarative UI macro expanding to ElgNew, ElgChildren, and chained builders.' },
+    { name: 'component', kind: 'macro', summary: 'Turns a function into a reusable Component with scoped state and prop diffing.' },
+    { name: 'DotValues', kind: 'macro', summary: 'Derive macro exposing unit enum variants as .snake_case shorthands in elg!.' },
+    { name: 'elg_builder', kind: 'macro', summary: 'Generates leading-dot helper methods for custom view builders.' },
+    { name: 'ForEach', kind: 'struct', summary: 'Keyed reactive list with in-place reconciliation and transitions.' },
+    { name: 'IntoView', kind: 'trait', summary: 'Core trait implemented by all views and components.' },
+  ]}
+/>

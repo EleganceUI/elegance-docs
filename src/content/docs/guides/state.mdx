@@ -1,6 +1,6 @@
 ---
-title: State & Reactivity
-description: Manage reactive data cleanly with scoped Copy handles (State, Binding, Computed, and effect) without manual Arc/Mutex boilerplate.
+title: State, Tasks, Timers & Environment
+description: Manage reactive state with scoped Copy handles, batch updates, run auto-cancelling timers and background tasks, and share values down the tree with EnvironmentKey.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
@@ -45,7 +45,7 @@ let add = move || todos.write().push(new_item());
     },
     {
       name: '.read()',
-      type: 'Ref<T>',
+      type: 'ReadRef<T>',
       description: 'Borrows the current value without cloning and subscribes to updates.',
     },
     {
@@ -60,7 +60,7 @@ let add = move || todos.write().push(new_item());
     },
     {
       name: '.write()',
-      type: 'WriteGuard<T>',
+      type: 'WriteRef<T>',
       description: 'Borrows the stored value mutably in place (e.g. todos.write().push(item)) and notifies subscribers when dropped.',
     },
     {
@@ -71,7 +71,7 @@ let add = move || todos.write().push(new_item());
   ]}
 />
 
-## Derived Values (`Computed<T>`)
+## Derived Values (`Computed<T>`) & Batching (`batch`)
 
 Use `State::map` for single-source derivations or `Computed::new` when combining multiple reactive sources. Computeds are lazy and cached, so downstream views only update when the computed result actually changes:
 
@@ -85,6 +85,16 @@ elg! {
         Text("Total: ${total:.2}")
     }
 }
+```
+
+When updating several states at once and you want downstream effects to see all changes together in one pass, wrap the writes in `batch(|| ...)`:
+
+```rust
+batch(move || {
+    first_name.set(new_first);
+    last_name.set(new_last);
+    dirty.set(false);
+});
 ```
 
 ## Two-Way `Binding<T>`
@@ -112,24 +122,112 @@ To read a handle inside an effect without subscribing to it, wrap the read in `u
 
 ```rust
 effect(move || {
-    let selected = selected_id.get();          // tracked
+    let selected = selected_id.get();            // tracked
     let label = untrack(|| current_label.get()); // not tracked
     log_selection(selected, &label);
 });
 ```
+
+When allocating long-lived reactive state outside any view (such as an application-wide cache), create it with `without_scope(|| State::new(...))` and dispose of it explicitly with `.dispose()` in `Drop`.
+
+## Scoped Timers (`after` & `Timer`)
+
+Schedule one-shot or repeating work tied to the active view's `Scope`. If the view unmounts before the timer fires, the timer is cancelled automatically:
+
+```rust
+let status = State::new(String::from("Saved!"));
+
+elg! {
+    Text("{status}")
+        .on_appear(move || {
+            after(2.5, move || status.set(String::new()));
+        })
+}
+```
+
+You can also store the returned `Timer` handle and call `timer.cancel()` manually.
+
+## Scoped Background & Async Tasks (`.task` & `.task_id`)
+
+Use `.task(|ctx| ...)` or `.task_id(key, |ctx| ...)` (`LifecycleExt`) to launch background work tied directly to a view's lifetime. When the view unmounts (or when `key` changes in `.task_id`), `ctx`'s `TaskToken` is cancelled automatically and stale callbacks are dropped instead of writing into a dead scope:
+
+```rust
+let profile = State::new(None::<Profile>);
+
+elg! {
+    VStack {
+        match profile.get() {
+            Some(p) => Text(p.display_name),
+            None => Progress(),
+        }
+    }
+    .task_id(user_id, move |ctx| {
+        ctx.spawn(
+            move |token| fetch_profile_blocking(user_id, &token),
+            move |loaded| profile.set(loaded),
+        );
+    })
+}
+```
+
+`TaskContext` also supports `ctx.spawn_future(async move { ... })` and `ctx.background(|token| ...)` when composing async workflows on the UI executor.
+
+## Sharing Data Down the Tree (`EnvironmentKey` & `Environment`)
+
+To pass shared services, settings, or theme-like flags down a deep view hierarchy without threading props through every intermediate component, define a typed `EnvironmentKey`:
+
+```rust
+struct CompactModeKey;
+
+impl EnvironmentKey for CompactModeKey {
+    type Value = bool;
+    const NAME: &'static str = "myapp.compact_mode";
+
+    fn default_value(_: &EnvironmentValues) -> bool {
+        false
+    }
+}
+
+// Provide it on an ancestor view (accepts static or reactive props):
+elg! {
+    MainContent()
+        .environment::<CompactModeKey>(is_compact)
+}
+
+// Read it inside any descendant component (automatically tracked):
+#[component]
+fn DensityAwareRow(title: String) -> impl IntoView {
+    let compact = Environment::<CompactModeKey>::new();
+
+    elg! {
+        Text(title)
+            .padding(vertical: move || if compact.get() { 4.0 } else { 10.0 })
+    }
+}
+```
+
+Built-in environment keys work the exact same way:
+- `Environment::<RouterKey>::new().get()` -> active `Navigator`
+- `Environment::<ClipboardKey>::new().get()` -> active `ClipboardHandle`
+- `Environment::<WindowKey>::new().get()` -> current `WindowRef`
+- `Environment::<AppKey>::new().get()` -> `AppHandle` for opening secondary windows or quitting
+- `Environment::<FocusKey>::new().get()` -> window `FocusManager`
 
 <Callout type="warning" title="Create reactive handles during view building">
   `State::new`, `Computed::new`, and `effect` must be called inside a reactive scope (such as a component body, `ForEach` row, or popup builder) so Elegance knows when to dispose them. Capture existing handles inside click callbacks rather than creating new effects inside event handlers.
 </Callout>
 
 <TopicList
-  heading="Reactivity APIs"
+  heading="State, Tasks & Environment APIs"
   items={[
     { name: 'State', kind: 'struct', summary: 'Scoped Copy handle to mutable reactive state.' },
     { name: 'Binding', kind: 'struct', summary: 'Two-way getter/setter handle accepted by interactive controls.' },
     { name: 'Computed', kind: 'struct', summary: 'Lazily evaluated, memoized derived reactive value.' },
     { name: 'effect', kind: 'fn', summary: 'Runs a closure immediately and re-runs it whenever tracked dependencies change.' },
-    { name: 'untrack', kind: 'fn', summary: 'Executes a closure without recording reactive reads as dependencies.' },
-    { name: 'Scope', kind: 'struct', summary: 'Ownership boundary that disposes reactive handles, effects, and timers together.' },
+    { name: 'batch', kind: 'fn', summary: 'Coalesces multiple state writes into a single reactive flush.' },
+    { name: 'after', kind: 'fn', summary: 'Schedules a scoped timer that cancels automatically on unmount.' },
+    { name: 'TaskContext', kind: 'struct', summary: 'Launches cancellable background threads and UI futures inside .task / .task_id.' },
+    { name: 'Environment', kind: 'struct', summary: 'Reads typed EnvironmentKey values reactively inside components.' },
+    { name: 'EnvironmentKey', kind: 'trait', summary: 'Defines a custom typed key propagated via .environment::<K>(val).' },
   ]}
 />

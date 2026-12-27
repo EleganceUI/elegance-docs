@@ -178,6 +178,68 @@ elg! {
 
 ## Text Input, Pickers, ComboBox & ColorPicker
 
+### `TextField` & `TextArea`
+
+`TextField` handles single-line text input (with password masking via `.secure(true)`, `.read_only(...)`, `.max_length(...)`, `.on_submit(...)`, input filtering via `.on_input_filter(...)`, and live syntax/span styling via `.styler(|text| Vec<TextSpan>)`). `TextArea` provides multi-line scrollable text editing with the same selection, clipboard, and styling support:
+
+```rust
+let email = State::new(String::new());
+let password = State::new(String::new());
+let notes = State::new(String::new());
+
+elg! {
+    VStack(alignment: .leading, spacing: 10) {
+        TextField("Email address", email)
+            .on_submit(submit_form)
+
+        TextField("Password", password)
+            .secure(true)
+            .max_length(128)
+
+        TextArea("Write release notes...", notes)
+            .frame(height: 120)
+    }
+}
+```
+
+### Progress Indicators (`Progress`)
+
+Display determinate progress (`0.0..=1.0`), indeterminate spinners (`Progress::indeterminate()` or `Progress()`), or reactive `Option<f32>` progress (`Progress::optional(progress)`):
+
+```rust
+let progress = State::new(0.65_f32);
+
+elg! {
+    VStack(alignment: .leading, spacing: 10) {
+        Progress(progress)
+        Progress::indeterminate()
+    }
+}
+```
+
+### Menus & `MenuButton`
+
+Compose dropdown menus with `Menu`, `MenuButton`, `MenuItem` (supporting `.shortcut(...)`, `.image(...)`, `.checked(...)`, `.destructive(true)`), `Submenu`, and `Separator()`. Both `MenuItem` and `Submenu` also accept arbitrary custom views inside their block (`MenuItem { HStack { ... } }`), where you can read `MenuItemHighlightedKey` and `MenuItemDestructiveKey` from `Environment` to stay consistent with menu selection state:
+
+```rust
+elg! {
+    MenuButton("File", move || elg! {
+        Menu {
+            MenuItem("New Document", new_doc).shortcut("Ctrl+N")
+            MenuItem("Open...", open_doc).image(Image("folder-open"))
+            Submenu("Export As", move || elg! {
+                Menu {
+                    MenuItem("PNG Image", export_png)
+                    MenuItem("SVG Vector", export_svg)
+                }
+            })
+            Separator()
+            MenuItem("Delete", delete_doc).destructive(true)
+        }
+    })
+}
+```
+
 ### Picker & Radio Groups
 
 `Picker` binds to any `Clone + PartialEq + 'static` enum or value and renders as a segmented control by default. Pass `.style(RadioPickerStyle::new())` (or `RadioPickerStyle::horizontal()`) for radio buttons:
@@ -256,11 +318,11 @@ elg! {
 }
 ```
 
-### Custom Menu Items & Field-Driven Selection
+### Field-Driven Selection (`SelectionController`) & Control Styling
 
-- **Custom-view menus:** `MenuItem` and `Submenu` accept any `IntoView` inside their block (`MenuItem { HStack { ... } }`). Read `MenuItemHighlightedKey` and `MenuItemDestructiveKey` from the environment inside custom rows to match highlight and destructive styling automatically.
-- **Field-driven selection (`SelectionController`):** Pair a `TextField` with a `.selection(..., controller)` list so Up/Down/Enter keys navigate and activate rows while keyboard focus stays in the search field (publishing the `active_descendant` accessibility relation automatically).
-- **Control styling:** Every control exposes `.style(...)` for per-instance overrides, while `.control_style(...)` (`ControlStyleExt`) sets defaults for an entire subtree. See [Styling & Design Tokens](../styling-and-tokens/).
+- **Field-driven selection (`SelectionController`):** Pair a `TextField` (via `.selection_controller(controller.clone())`) with a `.selection(..., controller)` list so Up/Down/Enter keys navigate and activate rows while keyboard focus remains in the input field (publishing the `active_descendant` accessibility relation automatically).
+- **Control styling:** Every control exposes `.style(...)` for per-instance overrides, while `.control_style(...)` (`ControlStyleExt`) sets defaults for an entire subtree. `MenuButton` exposes both `.button_style(...)` and `.menu_style(...)`. See [Styling & Design Tokens](../styling-and-tokens/).
+- **Labels & Window Controls:** Use `Label("Settings", "gear")` to align an icon and caption on the text baseline, and `WindowControls` when building custom integrated title bars (see [Windows & Desktop APIs](../windows-and-desktop/)).
 
 ### DisclosureGroup
 

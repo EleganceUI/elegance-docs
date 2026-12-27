@@ -1,9 +1,10 @@
 ---
-title: Styling & Design Tokens
-description: Use semantic theme colors, spacing, radii, and blur tokens, and customize styles cleanly through the environment.
+title: Styling, Themes & Design Tokens
+description: Use semantic theme tokens, override color schemes and tints, write custom ControlStyle implementations, render skeleton loading placeholders, and build reusable ViewModifiers.
 ---
 
 import Callout from '../../../components/Callout.astro';
+import TopicList from '../../../components/TopicList.astro';
 
 Elegance separates visual identity from layout structure using **design tokens** propagated down the view tree through `EnvironmentValues`. Controls automatically adapt between dark mode and light mode when you use semantic tokens instead of hard-coded RGB values.
 
@@ -31,9 +32,25 @@ elg! {
 }
 ```
 
+## Overriding Themes, Color Schemes, Tints & Tokens
+
+Scope visual overrides to an entire window or any subtree using `EnvironmentExt`, `TintExt`, and `TokensExt`:
+
+```rust
+elg! {
+    VStack(spacing: 12) {
+        PreviewCard()
+    }
+    .color_scheme(.dark)                 // Force dark or light mode on this subtree
+    .tint(Color::hex(0x10B981))          // Override the accent tint color
+}
+```
+
+To customize design tokens (spacing, radii, colors, blur, shadows), build a `TokenSet` or `Theme` and apply `.tokens(custom_tokens)` or `.theme(custom_theme)`.
+
 ## Reading the Environment Dynamically
 
-When a style depends on both reactive state and the current theme, use `Prop::from_environment`:
+When a visual property depends on both reactive state and the current theme, use `Prop::from_environment`:
 
 ```rust
 .background(Prop::from_environment(move |env| {
@@ -57,7 +74,7 @@ let custom = Color::new(0.42, 0.36, 0.96, 1.0);
 
 ## Styling Controls (`.style` & `.control_style`)
 
-Elegance uses two complementary styling layers so you can style either a single control or an entire subtree cleanly:
+Elegance uses two complementary styling layers:
 
 - **Per-instance `.style(...)`:** Every built-in control (`Button`, `Toggle`, `Checkbox`, `Picker`, `Slider`, `TextField`, `TabView`, `Link`, and more) provides an inherent `.style(...)` method for direct overrides:
 
@@ -85,10 +102,79 @@ elg! {
 
 Overlay options (`PopoverOptions`, `SheetOptions`, `AlertOptions`, `TooltipOptions`) and `Table` accept `.style(...)` / `.row_style(...)` directly on their options or builder.
 
-## Custom View Modifiers
+## Writing a Custom Control Style (`ButtonStyle`)
 
-Package recurring visual treatments as reusable helper functions or custom `ViewModifier` implementations so your screens stay clean and consistent across dark and light modes.
+Every control exposes a style trait (such as `ButtonStyle`, `ToggleStyle`, `CheckboxStyle`, `SliderStyle`, `TabViewStyle`, `TextFieldStyle`) that receives a typed configuration struct with the control's label and live interaction flags:
+
+```rust
+struct PillButtonStyle;
+
+impl ButtonStyle for PillButtonStyle {
+    fn make_body(&self, button: ButtonConfiguration) -> View {
+        let pressed = button.is_pressed();
+        let hovered = button.is_hovered();
+
+        elg! {
+            { button.label() }
+                .padding(horizontal: 18, vertical: 9)
+                .foreground_style(Color::WHITE)
+                .background_in(
+                    Prop::from_environment(move |env| {
+                        let base = env.color(ThemeColor::Accent);
+                        let color = if pressed.get() {
+                            base.with_opacity(0.75)
+                        } else if hovered.get() {
+                            base.with_opacity(0.9)
+                        } else {
+                            base
+                        };
+                        ShapeStyle::Color(color)
+                    }),
+                    Capsule(),
+                )
+        }
+        .into_view()
+    }
+}
+
+// Use per-instance or subtree-wide:
+// Button("Publish", publish).style(PillButtonStyle)
+```
+
+Implement `ControlStyle` (delegating to the corresponding `*StyleKey`) if you also want your custom style to work with `.control_style(...)`.
+
+## Skeleton Loading Placeholders (`.redacted` & `.unredacted`)
+
+Turn any real view layout into a shimmering skeleton placeholder while data is loading with `.redacted(is_loading)` (`RedactedExt`). Mark specific children that should remain visible with `.unredacted()`:
+
+```rust
+elg! {
+    VStack(alignment: .leading, spacing: 6) {
+        Text(user_name).font(.headline)
+        Text(user_bio).font(.body)
+        Button("Retry", reload).unredacted()
+    }
+    .redacted(is_loading)
+}
+```
+
+## Custom View Modifiers (`ViewModifier`)
+
+Package recurring visual treatments as reusable `ViewModifier` types and apply them via `.modifier(...)` so screens stay concise and consistent across dark and light modes.
 
 <Callout type="info" title="System color scheme sync">
   Elegance tracks the OS color scheme automatically (`Window::dark_mode` and `Event::DarkModeChanged`) on Windows, macOS, Linux, and the web (`prefers-color-scheme`).
 </Callout>
+
+<TopicList
+  heading="Styling & Theming APIs"
+  items={[
+    { name: 'ThemeColor', kind: 'enum', summary: 'Semantic colors adapting automatically to dark and light themes.' },
+    { name: 'Color', kind: 'struct', summary: 'RGBA color with hex, opacity, and color space helpers.' },
+    { name: 'ControlStyleExt', kind: 'trait', summary: 'Applies a ControlStyle to all matching controls in a subtree via .control_style().' },
+    { name: 'ButtonStyle', kind: 'trait', summary: 'Custom button look-and-feel protocol receiving ButtonConfiguration.' },
+    { name: 'RedactedExt', kind: 'trait', summary: 'Skeleton loading placeholders (.redacted, .unredacted, .redaction_style).' },
+    { name: 'TokensExt', kind: 'trait', summary: 'Overrides design tokens (.tokens) for a subtree.' },
+    { name: 'ViewModifier', kind: 'trait', summary: 'Composable custom view modifier trait applied via .modifier(...).' },
+  ]}
+/>

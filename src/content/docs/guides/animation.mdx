@@ -196,6 +196,63 @@ elg! {
 }
 ```
 
+## Layout Animations & Shared-Element Hero Transitions
+
+### Automatic Layout Animations (`.animates_layout`)
+Use `.animates_layout(true)` (`LayoutAnimationExt`) on a container or item so frame changes inside a `with_animation(...)` transaction interpolate smoothly between their previous and new target frames while keeping hit-testing aligned to the drawn frame.
+
+### Matched Geometry Transitions (`Namespace` & `.matched_geometry`)
+Animate a shared visual element (such as a selected tab indicator pill or an expanding card) smoothly between two positions in the view tree using a `Namespace` and `.matched_geometry(id, namespace)`:
+
+```rust
+let tabs_ns = Namespace::new();
+let selected = State::new(0_usize);
+
+elg! {
+    HStack(spacing: 8) {
+        ForEach(0..3_usize, id: |i| *i) { idx in
+            ZStack {
+                if selected.get() == idx {
+                    RoundedRectangle(8)
+                        .fill(.accent)
+                        .matched_geometry("active-pill", tabs_ns)
+                }
+                Text("Tab {idx}").padding(horizontal: 14, vertical: 8)
+            }
+            .on_click(move |_| {
+                with_animation(Animation::spring(0.32, 0.85), move || {
+                    selected.set(idx);
+                });
+            })
+        }
+    }
+}
+```
+
+## Phase & Frame-Clock Views (`PhaseAnimator` & `TimelineView`)
+
+- **`PhaseAnimator`:** Cycles through a sequence of discrete phase values (enum variants or numbers) with per-phase curves and dwell durations, passing a reactive `Signal<Phase>` to your builder:
+
+```rust
+elg! {
+    PhaseAnimator([false, true], |pulse| elg! {
+        Circle()
+            .fill(.accent)
+            .frame(48, 48)
+            .scale_effect(move || if pulse.get() { 1.15 } else { 1.0 })
+    })
+    .animation(Animation::spring(0.45, 0.7))
+    .dwell(0.6)
+    .repeating(true)
+}
+```
+
+- **`TimelineView`:** Drives continuous time-based UI (clocks, waveforms, procedural `Canvas` scenes) with `TimelineView::animation(|ctx| ...)` (every display frame) or `TimelineView::periodic(1.0, |ctx| ...)` (fixed interval), automatically respecting `.paused(...)` and `.reduced_motion(...)`.
+
+## Reduced Motion
+
+Elegance reads the OS reduced-motion accessibility preference automatically and lets you override or inspect it via `.reduced_motion(true)` (`EnvironmentExt`) or `ReducedMotionPolicy` on `TimelineView`.
+
 <TopicList
   heading="Animation APIs"
   items={[
@@ -205,10 +262,10 @@ elg! {
     { name: 'KeyframeTrack', kind: 'struct', summary: 'Sequential track of Linear, Cubic, Spring, and Move keyframes for one property.' },
     { name: 'Spring', kind: 'struct', summary: 'Damped spring parameters (.smooth, .snappy, .bouncy) for spring keyframes.' },
     { name: 'KeyframeAnimatorExt', kind: 'trait', summary: 'View modifiers .keyframe_animator, .keyframe_animator_on, and .keyframe_animator_when.' },
-    { name: 'ValueTimeline', kind: 'struct', summary: 'Generic keyframe timeline over any Interpolate type (Point, Color, Transform2D).' },
+    { name: 'PhaseAnimator', kind: 'struct', summary: 'Steps a view through discrete animation phases with per-phase curves and dwell times.' },
+    { name: 'TimelineView', kind: 'struct', summary: 'Evaluates time-driven views on display-frame or periodic schedules.' },
+    { name: 'MatchedGeometryExt', kind: 'trait', summary: 'Hero transitions matching geometry across views sharing a Namespace.' },
     { name: 'Transition', kind: 'struct', summary: 'Mount and unmount transition effects (opacity, scale, move, combined).' },
-    { name: 'ImplicitAnimationExt', kind: 'trait', summary: 'The .animation(curve, value) modifier for implicit property animations.' },
-    { name: 'TransitionExt', kind: 'trait', summary: 'The .transition(...) modifier for conditional and list views.' },
   ]}
 />
 

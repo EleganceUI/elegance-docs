@@ -1,6 +1,6 @@
 ---
 title: Layout & Containers
-description: Arrange views using constraint-based stacks, wrapping flows, adaptive and structured grids, virtualized scroll containers, and split views.
+description: Arrange views using stacks, wrapping flows, adaptive and structured grids, virtualized scroll views with snapping, split panes, GeometryReader, ViewThatFits, and custom ContainerLayout.
 ---
 
 import LiveDemo from '../../../components/LiveDemo.astro';
@@ -8,7 +8,7 @@ import Callout from '../../../components/Callout.astro';
 import ParamList from '../../../components/ParamList.astro';
 import TopicList from '../../../components/TopicList.astro';
 
-Elegance uses a single-pass constraint-based layout model: a parent proposes available dimensions, each child measures and returns the size it wants, and the parent places each child inside its coordinate space.
+Elegance uses a single-pass constraint-based layout model: a parent proposes available dimensions (`ProposedSize`), each child measures and returns the `Size` it wants, and the parent places each child inside its coordinate space.
 
 ## Live Demo: Adaptive `VGrid` and Structured `Grid`
 
@@ -20,9 +20,9 @@ Elegance uses a single-pass constraint-based layout model: a parent proposes ava
   caption="VGrid automatically calculates how many 150 pt columns fit; Grid aligns columns and supports spanning rows."
 />
 
-## Linear & Layered Stacks
+## Linear & Layered Stacks (`VStack`, `HStack`, `ZStack`)
 
-Use `VStack` for vertical columns, `HStack` for horizontal rows, and `ZStack` to layer views back-to-front. Insert `Spacer()` to push siblings apart along a stack's main axis.
+Use `VStack` for vertical columns, `HStack` for horizontal rows, and `ZStack` to layer views back-to-front. Insert `Spacer()` to push siblings apart along a stack's main axis, and `Separator()` for hairline dividers (or `.separators(...)` with `StackSeparators` to insert dividers between items automatically):
 
 ```rust
 elg! {
@@ -59,7 +59,7 @@ elg! {
 
 ## Wrapping Flow Layouts (`HFlow` & `VFlow`)
 
-`HFlow` arranges children left-to-right and wraps onto new rows whenever the proposed width fills up. `VFlow` arranges children top-to-bottom and wraps into columns when the proposed height fills up.
+`HFlow` arranges children left-to-right and wraps onto new rows whenever the proposed width fills up. `VFlow` arranges children top-to-bottom and wraps into columns when the proposed height fills up:
 
 ```rust
 elg! {
@@ -73,33 +73,9 @@ elg! {
 }
 ```
 
-<ParamList
-  heading="HFlow & VFlow Options"
-  items={[
-    {
-      name: 'spacing',
-      type: 'f32',
-      defaultVal: '8.0',
-      description: 'Gap between adjacent items within the same row (HFlow) or column (VFlow).',
-    },
-    {
-      name: 'line_spacing',
-      type: 'f32',
-      defaultVal: '8.0',
-      description: 'Gap between wrapped rows (HFlow) or wrapped columns (VFlow).',
-    },
-    {
-      name: 'line_alignment',
-      type: 'HorizontalAlignment | VerticalAlignment',
-      defaultVal: '.leading / .top',
-      description: 'Aligns each wrapped row or column inside the container bounds.',
-    },
-  ]}
-/>
+## Grids (`VGrid`, `HGrid`, `LazyVGrid`, `LazyHGrid`, and `Grid`)
 
-## Grids (`VGrid`, `HGrid`, and `Grid`)
-
-- **`VGrid` / `HGrid`** flow items automatically into tracks described by `GridItem::adaptive(min_width)`, `GridItem::flexible()`, or `GridItem::fixed(size)`.
+- **`VGrid` / `HGrid`** flow items automatically into tracks described by `GridItem::adaptive(min_width)`, `GridItem::flexible()`, or `GridItem::fixed(size)`. Use **`LazyVGrid` / `LazyHGrid`** inside a `ScrollView` when displaying hundreds or thousands of tiles.
 - **`Grid` + `GridRow`** align tabular columns to their widest cell and support column alignment (`.grid_column_alignment(.trailing)`) and multi-column spans (`.grid_cell_columns(3)`).
 
 ```rust
@@ -112,9 +88,12 @@ elg! {
 }
 ```
 
-## Scrolling & Lazy Virtualization
+## Scrolling, Virtualization & Scroll Snapping
 
-Wrap scrollable content in `ScrollView`. When rendering hundreds or thousands of items, put a single `ForEach` inside **`LazyVStack`** or **`LazyHStack`** so Elegance mounts only the rows near the visible viewport:
+Wrap scrollable content in `ScrollView`. By default `ScrollView` scrolls vertically (`ScrollAxes::VERTICAL`); pass `ScrollAxes::HORIZONTAL` or `ScrollAxes::BOTH` for horizontal or two-axis scrolling.
+
+### Lazy Virtualization (`LazyVStack`, `LazyHStack`, `LazyVGrid`, `LazyHGrid`)
+Put a single `ForEach` inside a lazy container so Elegance mounts only the items near the visible viewport:
 
 ```rust
 elg! {
@@ -129,11 +108,93 @@ elg! {
 }
 ```
 
+### Programmatic Scrolling (`ScrollPosition`) & Snapping (`ScrollSnapBehavior`)
+Attach a `ScrollPosition` handle to jump or smoothly scroll to the top, bottom, an exact offset, or any child tagged with `.scroll_target(key)`. Add `.snap_behavior(ScrollSnapBehavior::ViewAligned | Paging | Step(px))` for carousel or page-snapping scroll views:
+
+```rust
+let scroll = ScrollPosition::new();
+
+elg! {
+    VStack(spacing: 8) {
+        Button("Jump to #50", {
+            let s = scroll.clone();
+            move || s.scroll_to(50_usize)
+        })
+        ScrollView(ScrollAxes::HORIZONTAL)
+            .position(scroll)
+            .snap_behavior(ScrollSnapBehavior::ViewAligned) {
+                HStack(spacing: 12) {
+                    ForEach(cards, id: |c| c.id) { card in
+                        CardView(card: card.clone())
+                            .scroll_target(card.id)
+                    }
+                }
+            }
+    }
+}
+```
+
 ## Resizable Split Views (`HSplitView` & `VSplitView`)
 
-Divide a window into resizable panes with `HSplitView` or `VSplitView`. Attach `.pane_size(binding)` (`PaneExt`) to persist a pane's width or height, and `.pane_visible(binding)` to allow dragging a divider past the pane's minimum threshold to collapse or reopen it (double-clicking a divider resets the pane to its ideal size).
+Divide a window into resizable panes with `HSplitView` or `VSplitView`. Attach `.pane_size(binding)` (`PaneExt`) to persist a pane's width or height, and `.pane_visible(binding)` to let users drag a divider past the pane's minimum threshold to collapse or reopen it (double-clicking a divider resets the pane to its ideal size):
+
+```rust
+let sidebar_width = State::new(Some(240.0_f32));
+let sidebar_open = State::new(true);
+
+elg! {
+    HSplitView {
+        SidebarView()
+            .frame(min_width: 160, max_width: 360)
+            .pane_size(sidebar_width)
+            .pane_visible(sidebar_open)
+        DetailView()
+    }
+}
+```
 
 For typed URL routing (`Router`, `Slot`, `#[derive(Route)]`) and stack navigation (`NavigationStack`), see the [Routing & Navigation](../routing/) guide.
+
+## Responsive & Geometry-Aware Layouts
+
+### `ViewThatFits`
+`ViewThatFits` measures each child in order and renders the **first child whose ideal size fits** inside the proposed bounds (falling back to the last child if none fit). Use it to switch automatically between wide toolbars, compact strips, and icons as a window resizes:
+
+```rust
+elg! {
+    ViewThatFits(LayoutAxes::HORIZONTAL) {
+        HStack(spacing: 12) {
+            Button("New File", new_file)
+            Button("Open Project", open)
+            Button("Export PDF", export)
+        }
+        HStack(spacing: 6) {
+            Button(Image("plus"), new_file).accessibility_label("New File")
+            Button(Image("folder-open"), open).accessibility_label("Open Project")
+            Button(Image("export"), export).accessibility_label("Export PDF")
+        }
+    }
+}
+```
+
+### `GeometryReader`, `.on_size_change` & `.on_geometry_change`
+- Use **`GeometryReader`** when a child view's layout depends on the container's proposed size (`GeometryProxy`).
+- Use **`.on_size_change(|size| ...)`** (`SizeObserverExt`) or **`.on_geometry_change(...)`** (`GeometryExt`) with `.coordinate_space("name")` to observe an element's resolved dimensions or position without altering layout behavior.
+
+```rust
+elg! {
+    GeometryReader(|geo| {
+        let wide = geo.size().width >= 520.0;
+        elg! {
+            if wide {
+                HStack(spacing: 16) { LeftPane() RightPane() }
+            } else {
+                VStack(spacing: 12) { LeftPane() RightPane() }
+            }
+        }
+    })
+}
+```
 
 ## Sizing & Frame Modifiers
 
@@ -158,22 +219,71 @@ Every view supports layout modifiers from `ViewExt` and `DecorationExt` (browse 
       description: 'Expands the view to fill available parent space and positions its content using alignment.',
     },
     {
-      name: '.background_in(style, shape)',
-      type: 'ShapeStyle, Shape',
-      description: 'Paints a solid color, theme token, or gradient clipped to a shape behind the view.',
+      name: '.aspect_ratio(ratio, .fit | .fill) / .fixed_size()',
+      type: 'f32, ContentMode',
+      description: 'Constrains proportions or lets a view keep its ideal size instead of wrapping/compressing.',
     },
     {
-      name: '.overlay(view) / .overlay_with(view, |o| ...)',
-      type: 'impl IntoView',
-      description: 'Layers a view on top of the receiver using its measured bounds and optional alignment.',
+      name: '.layout_priority(p)',
+      type: 'f64',
+      description: 'Higher-priority siblings in a stack or split view receive space before lower-priority siblings.',
     },
     {
-      name: '.clipped() / .corner_radius(r)',
-      type: 'f32',
-      description: 'Clips overflow to the element bounds or a rounded rectangle of radius r.',
+      name: '.background_in(style, shape) / .overlay(view)',
+      type: 'ShapeStyle, Shape / impl IntoView',
+      description: 'Paints backgrounds behind or overlays on top of the view using its measured bounds.',
     },
   ]}
 />
+
+## Writing a Custom `ContainerLayout`
+
+When built-in stacks, flows, and grids do not match your geometry (such as a radial menu, timeline bar, or masonry board), implement `ContainerLayout` and invoke it directly in `elg!`:
+
+```rust
+struct DiagonalLayout {
+    step: f32,
+}
+
+impl ContainerLayout for DiagonalLayout {
+    fn size_that_fits(
+        &self,
+        layout: &mut Layout<'_>,
+        proposal: ProposedSize,
+        children: &[LayoutChild],
+    ) -> Size {
+        let mut max_x = 0.0_f32;
+        let mut max_y = 0.0_f32;
+        for (i, child) in children.iter().enumerate() {
+            let size = layout.measure(child.id, ProposedSize::UNSPECIFIED);
+            let offset = i as f32 * self.step;
+            max_x = max_x.max(offset + size.width);
+            max_y = max_y.max(offset + size.height);
+        }
+        Size::new(max_x.min(proposal.width.unwrap_or(max_x)), max_y)
+    }
+
+    fn place_children(
+        &self,
+        layout: &mut Layout<'_>,
+        bounds: Rect,
+        _proposal: ProposedSize,
+        children: &[LayoutChild],
+    ) {
+        for (i, child) in children.iter().enumerate() {
+            let size = layout.measure(child.id, ProposedSize::UNSPECIFIED);
+            let offset = i as f32 * self.step;
+            layout.place(
+                child.id,
+                Rect::new(bounds.x + offset, bounds.y + offset, size.width, size.height),
+            );
+        }
+    }
+}
+
+// Use directly inside `elg!`:
+// elg! { (DiagonalLayout { step: 24.0 }) { Badge("A") Badge("B") Badge("C") } }
+```
 
 <TopicList
   heading="Layout Container APIs"
@@ -182,15 +292,14 @@ Every view supports layout modifiers from `ViewExt` and `DecorationExt` (browse 
     { name: 'HStack', kind: 'struct', summary: 'Horizontal linear stack with spacing and vertical cross-axis alignment.' },
     { name: 'ZStack', kind: 'struct', summary: 'Overlapping container that layers children back-to-front.' },
     { name: 'HFlow', kind: 'struct', summary: 'Horizontal wrapping container that flows items into rows.' },
-    { name: 'VFlow', kind: 'struct', summary: 'Vertical wrapping container that flows items into columns.' },
     { name: 'VGrid', kind: 'struct', summary: 'Vertical grid with fixed, flexible, or adaptive column tracks.' },
     { name: 'Grid', kind: 'struct', summary: 'Structured row/column grid supporting alignment and cell spanning.' },
-    { name: 'ScrollView', kind: 'struct', summary: 'Scrollable viewport supporting vertical and horizontal scrolling.' },
+    { name: 'ScrollView', kind: 'struct', summary: 'Scrollable viewport supporting vertical, horizontal, and two-axis scrolling.' },
+    { name: 'ScrollPosition', kind: 'struct', summary: 'Programmatic scroll control and scroll-phase observation.' },
     { name: 'LazyVStack', kind: 'struct', summary: 'Virtualized vertical stack that mounts only visible ForEach items.' },
-    { name: 'ViewExt', kind: 'trait', summary: 'Core layout, framing, padding, clipping, and visibility modifiers on every view.' },
+    { name: 'HSplitView', kind: 'struct', summary: 'Resizable split pane container supporting .pane_size and .pane_visible.' },
+    { name: 'ViewThatFits', kind: 'struct', summary: 'Picks the first child view whose ideal size fits the available space.' },
+    { name: 'GeometryReader', kind: 'struct', summary: 'Exposes proposed parent size to child view builders.' },
+    { name: 'ContainerLayout', kind: 'trait', summary: 'Protocol for bespoke two-pass custom layout containers.' },
   ]}
 />
-
-<Callout type="tip" title="Custom layouts">
-  Need a bespoke layout algorithm (like a radial menu or masonry wall)? Implement `ContainerLayout` or `CachedLayout` and invoke it directly in `elg!` as `(MyLayout { .. }) { children }`.
-</Callout>

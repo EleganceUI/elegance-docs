@@ -1,45 +1,83 @@
 ---
 title: Core Concepts
-description: How Elegance mounts views, tracks reactive dependencies, animates layout, and renders frames on the GPU.
+description: Understand how Elegance mounts view trees, evaluates reactive properties, reconciles components in place, lays out and animates frames, and renders on the GPU.
 ---
 
 import Callout from '../../../components/Callout.astro';
+import TopicList from '../../../components/TopicList.astro';
 
-Understanding four core ideas makes everything in Elegance predictable and fast.
+Understanding how Elegance works under the hood makes every API predictable and helps you write idiomatic, fast interfaces on both desktop and web.
 
-## 1. Persistent View Trees
+## 1. Views vs. the Persistent Element Tree
 
-When you write `elg! { VStack { Text("Hi") } }`, you construct lightweight `View` descriptions that Elegance mounts into a persistent tree of UI elements.
+When you write `elg! { VStack { Text("Hi") } }`, you construct a lightweight, temporary **`View`** description (`impl IntoView`). When Elegance mounts that view into a window, it lowers each view into a persistent **element** stored in the window's element arena.
 
-Unlike immediate-mode or virtual-DOM frameworks, Elegance does **not** rebuild the entire tree on every state change. Instead:
+Unlike immediate-mode or virtual-DOM frameworks, Elegance does **not** rebuild the entire tree on every state change:
 
-- Reactive properties subscribe directly to the exact element property they drive (such as text content, opacity, color, or offset).
-- Structural changes (`if`, `match`, `ForEach`) mount, update in place, or smoothly animate out only the affected subtree.
+- **Fine-grained property subscriptions:** A reactive text string, opacity, color, or offset subscribes directly to the exact element property it drives. Changing a `State<i32>` updates only the text node that reads it.
+- **Targeted structural updates:** Only control-flow nodes (`if`, `match`, `ForEach`) add, remove, or reorder elements when their condition or list changes.
 
-## 2. Scopes Own Reactive Lifetime
+## 2. `Prop<T>` and `IntoProp<T>` (Static or Reactive Everywhere)
 
-Every mounted component, `if` branch, and `ForEach` row runs inside a reactive `Scope`. Any `State`, `Computed`, `effect`, or timer created inside that scope is automatically disposed when the scope ends.
+Most view builders and modifiers accept `impl IntoProp<T>` instead of a plain `T`. That means you can pass any of the following to the same parameter:
 
-- Handles (`State`, `Binding`, `Computed`, `Signal`) are **`Copy`**. You never wrap them in `Rc<RefCell<...>>` or call `.clone()`.
-- Reading a handle inside an effect, `Computed`, or reactive modifier closure automatically subscribes to updates.
-- To read without subscribing, use `.peek()` or `untrack(|| ...)`.
+- A **static value:** `.opacity(0.5)`, `Text("Hello")`, `.disabled(true)`
+- A **reactive handle (`State<T>`, `Computed<T>`, `Binding<T>`, `Signal<T>`):** `.disabled(is_saving)`
+- A **closure (`move || ...`):** `.opacity(move || if hovered.get() { 1.0 } else { 0.6 })`
+- An **environment-aware prop (`Prop::from_environment(|env| ...)`):** reacts to both state and dark/light theme changes
 
-## 3. Two Frames: Target vs. Drawn
+If you write a reusable component or modifier, accepting `impl IntoProp<T>` lets callers pass static or reactive values seamlessly.
 
-Every element tracks two rectangles:
+## 3. Scopes & In-Place Component Reconciliation
+
+Every mounted `#[component]`, `if` branch, `match` arm, `ForEach` row, and open popup runs inside a reactive **`Scope`**:
+
+- Any `State`, `Computed`, `effect`, `Timer`, or `.task` created inside a scope is automatically disposed when that scope unmounts.
+- Handles (`State`, `Binding`, `Computed`, `Signal`) are **`Copy`**. Capture them in closures with `move ||` without `.clone()` or `Rc<RefCell<...>>`.
+- Reading a handle inside an `effect`, `Computed`, or reactive prop subscribes automatically. Use `.peek()` or `untrack(|| ...)` to read without subscribing.
+- **In-place updates:** When a `ForEach` item changes under the same key, Elegance compares component props via `PartialEq` (when implemented). If props are equal, the component is skipped entirely. If props changed, the component updates in place: its body re-runs, `State::new` returns the existing state matched by source location (`KeptStates`), and elements rebind their props instead of tearing down and losing focus or animation state.
+
+## 4. Single-Pass Layout & Two Frames (Target vs. Drawn)
+
+Layout runs top-down and bottom-up in a single pass:
+
+1. A parent proposes an available size (`ProposedSize`) to each child.
+2. Each child measures and returns the `Size` it wants.
+3. The parent places each child inside its coordinate space.
+
+Every element tracks **two rectangles**:
+
 - **Target frame:** where layout placed the element.
 - **Drawn frame:** where the element currently appears on screen while a layout animation is in flight.
 
-Layout always operates on target frames, while painting and pointer hit-testing follow drawn frames so interactive controls remain clickable right where you see them, even mid-animation.
+Layout always operates on target frames, while painting and pointer hit-testing use drawn frames. Interactive buttons and sliders stay clickable right where you see them, even while moving across the screen. Exiting views (inside `if`, `ForEach`, or popups with `.transition(...)`) remain mounted under their parent until their exit animation completes, skipped by layout while still drawn.
 
-## 4. Damage-Tracked GPU Rendering
+## 5. Damage-Tracked GPU Rendering
 
-During each frame that changes, Elegance walks the element tree to produce a compact **display list**, diffs damage regions, and submits batched GPU commands via `wgpu`:
+When a frame changes, Elegance builds a compact vector **display list**, diffs the changed **damage rectangles**, and submits batched draw calls through `wgpu`:
 
-- **Zero idle CPU/GPU usage.** When nothing is animating and no state changes, Elegance sleeps until the next event.
-- **Anti-aliased vector paths & MSDF text.** Curves, rounded rectangles, icons, and text stay sharp at every DPI scale and rotation angle.
-- **Native & Web parity.** The same display list renders through DirectX 12, Vulkan, Metal, WebGPU, or WebGL2.
+- **Zero idle CPU/GPU usage:** When nothing changes and no animations are active, Elegance sleeps until the next OS or UI event.
+- **Resolution-independent rendering:** Curves, rounded rectangles, icons, and MSDF text stay sharp at every DPI scale, zoom level, and rotation angle.
+- **Native & Web parity:** The same display list renders through DirectX 12, Vulkan, Metal, WebGPU, or WebGL2.
 
-<Callout type="note" title="Main-thread rule">
-  <code>App::run()</code> must be called on the process's main thread. Background threads can safely schedule work back onto the UI thread using <code>post_to_ui_thread(|| ...)</code>.
+## 6. Threading, Errors & Panics
+
+- **UI thread:** `App::run()` must be called on the process's main thread. Background worker threads send results back safely via `post_to_ui_thread(move || ...)`, or by using scoped `.task(|ctx| ctx.spawn(...))`.
+- **Errors (`Error` & `ErrorKind`):** Fallible APIs (opening files, media devices, GPU initialization, invalid usage) return `Result<_, Error>` with typed `ErrorKind` categories rather than crashing.
+- **Panic boundary:** On desktop builds (`panic = "unwind"`), panics inside app callbacks are caught at the framework boundary and reported cleanly. On WebAssembly (`wasm32-unknown-unknown`), unwinding is unavailable so panics abort; validate untrusted inputs cleanly.
+
+<Callout type="tip" title="Next: learn the elg! DSL">
+  Continue to [The elg! DSL & Views](../../guides/dsl-and-views/) to see how views, named arguments, leading-dot shorthand, `#[component]`, `#[derive(DotValues)]`, and `#[elg_builder]` fit together.
 </Callout>
+
+<TopicList
+  heading="Core Architecture APIs"
+  items={[
+    { name: 'View', kind: 'struct', summary: 'Type-erased view value returned by modifiers and component bodies.' },
+    { name: 'IntoView', kind: 'trait', summary: 'Implemented by every view, control, layout, and component.' },
+    { name: 'Prop', kind: 'enum', summary: 'Static, reactive, or environment-dependent property value.' },
+    { name: 'Scope', kind: 'struct', summary: 'Lifetime owner for reactive State, Computed, effects, and timers.' },
+    { name: 'post_to_ui_thread', kind: 'fn', summary: 'Schedules a closure to run safely on the UI thread from any background thread.' },
+    { name: 'Error', kind: 'struct', summary: 'Structured framework error with ErrorKind.' },
+  ]}
+/>

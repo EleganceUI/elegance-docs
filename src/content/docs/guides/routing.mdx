@@ -80,12 +80,12 @@ fn SettingsLayout() -> impl IntoView {
 
 ## Navigating with `Link::to` and `Navigator`
 
-Use `Link::to("Label", route)` for declarative links that automatically handle click, `Ctrl`/`Cmd`+click (open in new target/window), and active-state styling. For programmatic navigation inside callbacks or effects, read `Navigator` from the environment:
+Use `Link::to("Label", route)` for declarative links that automatically handle click, `Ctrl`/`Cmd`+click (open in new target/window), and active-state styling. For programmatic navigation inside callbacks or effects, read `Navigator` from the environment using `Environment::<RouterKey>::new().get()`:
 
 ```rust
 #[component]
 fn NavBar() -> impl IntoView {
-    let nav = use_environment::<Navigator>();
+    let nav = Environment::<RouterKey>::new().get();
 
     elg! {
         HStack(spacing: 12) {

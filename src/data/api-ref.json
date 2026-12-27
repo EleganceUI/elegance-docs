@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T06:08:39.410Z",
+  "generatedAt": "2026-12-27T07:53:09.781Z",
   "symbolCount": 873,
   "categories": [
     {
@@ -71,6 +71,11 @@
       "id": "wgpu",
       "title": "Direct wgpu Integration",
       "description": "Zero-copy shared GPU textures between custom wgpu render threads and Elegance views."
+    },
+    {
+      "id": "internals",
+      "title": "Tree & Extension Internals",
+      "description": "Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends."
     }
   ],
   "byCategory": {
@@ -146,6 +151,13 @@
         "methodCount": 9
       },
       {
+        "name": "ColumnWidth",
+        "slug": "columnwidth",
+        "kind": "struct",
+        "summary": "How wide a column of a navigation split view is: at least min, at most max, and ideal before it is dragged.",
+        "methodCount": 1
+      },
+      {
         "name": "ComboBox",
         "slug": "combobox",
         "kind": "struct",
@@ -174,13 +186,6 @@
         "methodCount": 3
       },
       {
-        "name": "DeepLinkKey",
-        "slug": "deeplinkkey",
-        "kind": "struct",
-        "summary": "Environment key carrying the app's DeepLinkChannel for automatic App::on_open_urls handoff into mounted Router instances.",
-        "methodCount": 0
-      },
-      {
         "name": "DisclosureGroup",
         "slug": "disclosuregroup",
         "kind": "struct",
@@ -193,6 +198,13 @@
         "kind": "struct",
         "summary": "What a DisclosureGroupStyle draws a disclosure group from: its header label, lazily mounted content, expansion state, and toggle action.",
         "methodCount": 5
+      },
+      {
+        "name": "find_menu_item",
+        "slug": "find-menu-item",
+        "kind": "fn",
+        "summary": "The item of menus that has id.",
+        "methodCount": 0
       },
       {
         "name": "Label",
@@ -223,6 +235,13 @@
         "methodCount": 4
       },
       {
+        "name": "menu_bar_view",
+        "slug": "menu-bar-view",
+        "kind": "fn",
+        "summary": "The bar across the top of a window: a button for each menu, which opens it.",
+        "methodCount": 0
+      },
+      {
         "name": "MenuBar",
         "slug": "menubar",
         "kind": "struct",
@@ -242,13 +261,6 @@
         "kind": "struct",
         "summary": "An item of the menu bar: a menu, with items in it, or one of those, or a separator.",
         "methodCount": 11
-      },
-      {
-        "name": "MenuBarKey",
-        "slug": "menubarkey",
-        "kind": "struct",
-        "summary": "The menu bar that the views below are in the window of.",
-        "methodCount": 0
       },
       {
         "name": "MenuBarPlacement",
@@ -307,31 +319,10 @@
         "methodCount": 6
       },
       {
-        "name": "MenuItemDestructiveKey",
-        "slug": "menuitemdestructivekey",
-        "kind": "struct",
-        "summary": "Whether the menu item that a view is in is marked destructive.",
-        "methodCount": 0
-      },
-      {
-        "name": "MenuItemHighlightedKey",
-        "slug": "menuitemhighlightedkey",
-        "kind": "struct",
-        "summary": "Whether the menu item or submenu row that a view is in is highlighted (hovered or focused, while enabled).",
-        "methodCount": 0
-      },
-      {
         "name": "MenuItemShown",
         "slug": "menuitemshown",
         "kind": "struct",
         "summary": "An item as it is shown, with what the platform makes of it.",
-        "methodCount": 0
-      },
-      {
-        "name": "MenuLevelKey",
-        "slug": "menulevelkey",
-        "kind": "struct",
-        "summary": "How many menus are open around the views below, counting from 0 for the outermost; -1 where none is.",
         "methodCount": 0
       },
       {
@@ -361,6 +352,13 @@
         "kind": "struct",
         "summary": "A number that is typed, stepped with the arrows or Up and Down (Shift for ten steps), or scrubbed by dragging sideways on it while it is not being edited.",
         "methodCount": 14
+      },
+      {
+        "name": "NumberInputConfiguration",
+        "slug": "numberinputconfiguration",
+        "kind": "struct",
+        "summary": "What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.",
+        "methodCount": 9
       },
       {
         "name": "Picker",
@@ -417,6 +415,27 @@
         "kind": "struct",
         "summary": "What a RangeSliderStyle draws its track, active fill, and thumbs from.",
         "methodCount": 8
+      },
+      {
+        "name": "RangeThumb",
+        "slug": "rangethumb",
+        "kind": "enum",
+        "summary": "Which thumb of a RangeSlider is being interacted with.",
+        "methodCount": 0
+      },
+      {
+        "name": "resolve_menus",
+        "slug": "resolve-menus",
+        "kind": "fn",
+        "summary": "The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.",
+        "methodCount": 0
+      },
+      {
+        "name": "RowConfiguration",
+        "slug": "rowconfiguration",
+        "kind": "struct",
+        "summary": "What a style of rows draws a row from: its content, and its state.",
+        "methodCount": 6
       },
       {
         "name": "SelectionController",
@@ -610,6 +629,34 @@
     ],
     "layout": [
       {
+        "name": "aligned_position",
+        "slug": "aligned-position",
+        "kind": "fn",
+        "summary": "Where a view of size goes in container so that it is aligned there (left-to-right).",
+        "methodCount": 0
+      },
+      {
+        "name": "aligned_position_in",
+        "slug": "aligned-position-in",
+        "kind": "fn",
+        "summary": "Where a view of size goes in container so that it is aligned there for direction.",
+        "methodCount": 0
+      },
+      {
+        "name": "AspectRatioOptions",
+        "slug": "aspectratiooptions",
+        "kind": "struct",
+        "summary": "An aspect ratio and what fills the space with it: with no ratio, that of the view's ideal size.",
+        "methodCount": 2
+      },
+      {
+        "name": "bind_navigation_stack",
+        "slug": "bind-navigation-stack",
+        "kind": "fn",
+        "summary": "Bridges a URL Navigator with a NavigationStack's Binding<Vec<R>>.",
+        "methodCount": 0
+      },
+      {
         "name": "Cached",
         "slug": "cached",
         "kind": "struct",
@@ -631,11 +678,102 @@
         "methodCount": 9
       },
       {
+        "name": "ContainerRelativeFrameOptions",
+        "slug": "containerrelativeframeoptions",
+        "kind": "struct",
+        "summary": "Options for dividing a container (or scroll viewport) along axes into equal columns or rows: .container_relative_frame(.horizontal, count: 3, span: 1, spacing: 12).",
+        "methodCount": 4
+      },
+      {
+        "name": "CoordinateSpace",
+        "slug": "coordinatespace",
+        "kind": "enum",
+        "summary": "A coordinate space in which a view's logical geometry can be expressed, in points.",
+        "methodCount": 1
+      },
+      {
+        "name": "DEFAULT_STACK_SPACING",
+        "slug": "default-stack-spacing",
+        "kind": "constant",
+        "summary": "The space between the children of a stack, and between grid tracks, when none is given.",
+        "methodCount": 0
+      },
+      {
         "name": "EmptyView",
         "slug": "emptyview",
         "kind": "struct",
         "summary": "EmptyView() of the DSL: a view that shows nothing.",
         "methodCount": 0
+      },
+      {
+        "name": "FlexibleFrameOptions",
+        "slug": "flexibleframeoptions",
+        "kind": "struct",
+        "summary": "A frame whose size is a range: the offer clamped to the bounds, and a bound that is not set taken from the content.",
+        "methodCount": 7
+      },
+      {
+        "name": "FloatingAlignment",
+        "slug": "floatingalignment",
+        "kind": "enum",
+        "summary": "Where floating content is along the side of its anchor it is put on.",
+        "methodCount": 0
+      },
+      {
+        "name": "FloatingBoundary",
+        "slug": "floatingboundary",
+        "kind": "enum",
+        "summary": "Where floating content is drawn, and kept within.",
+        "methodCount": 0
+      },
+      {
+        "name": "FloatingDismiss",
+        "slug": "floatingdismiss",
+        "kind": "struct",
+        "summary": "What closes floating content.",
+        "methodCount": 0
+      },
+      {
+        "name": "FloatingEdge",
+        "slug": "floatingedge",
+        "kind": "enum",
+        "summary": "The side of its anchor that floating content is put on.",
+        "methodCount": 0
+      },
+      {
+        "name": "FloatingLayer",
+        "slug": "floatinglayer",
+        "kind": "struct",
+        "summary": "The layer of a window, as the views in it reach it.",
+        "methodCount": 4
+      },
+      {
+        "name": "FloatingOptions",
+        "slug": "floatingoptions",
+        "kind": "struct",
+        "summary": "How floating content is shown.",
+        "methodCount": 10
+      },
+      {
+        "name": "FloatingOverflow",
+        "slug": "floatingoverflow",
+        "kind": "enum",
+        "summary": "What floating content does while it is open and there is no room left for it on its side of the anchor, because the anchor moved or it grew.",
+        "methodCount": 0
+      },
+      {
+        "name": "FloatingPlacement",
+        "slug": "floatingplacement",
+        "kind": "struct",
+        "summary": "Where floating content goes.",
+        "methodCount": 6
+      },
+      {
+        "name": "FloatingSide",
+        "slug": "floatingside",
+        "kind": "struct",
+        "summary": "The side of its anchor that floating content is on while it is open.",
+        "methodCount": 1
       },
       {
         "name": "ForEach",
@@ -645,11 +783,39 @@
         "methodCount": 2
       },
       {
+        "name": "FrameOptions",
+        "slug": "frameoptions",
+        "kind": "struct",
+        "summary": "What a frame of fixed dimensions is made of: set dimensions are the frame's and what the content is offered, unset ones follow the content.",
+        "methodCount": 9
+      },
+      {
+        "name": "GeometryProxy",
+        "slug": "geometryproxy",
+        "kind": "struct",
+        "summary": "Reactive logical geometry handle for a view, given to GeometryReader and GeometryExt::on_geometry_change_of.",
+        "methodCount": 2
+      },
+      {
+        "name": "GeometryReader",
+        "slug": "geometryreader",
+        "kind": "struct",
+        "summary": "A container that reads its own offered logical geometry and exposes it reactively to its content via a GeometryProxy.",
+        "methodCount": 1
+      },
+      {
         "name": "Grid",
         "slug": "grid",
         "kind": "struct",
         "summary": "A table: its GridRows are rows, and a column is as wide as its widest cell.",
         "methodCount": 6
+      },
+      {
+        "name": "grid_tracks_length",
+        "slug": "grid-tracks-length",
+        "kind": "fn",
+        "summary": "The space all of tracks take, with the spacing between them.",
+        "methodCount": 0
       },
       {
         "name": "GridCell",
@@ -685,6 +851,20 @@
         "kind": "struct",
         "summary": "One resolved track: its size, the space after it, and the alignment of its cells if it has one.",
         "methodCount": 0
+      },
+      {
+        "name": "Group",
+        "slug": "group",
+        "kind": "struct",
+        "summary": "A view that holds others, in order: they are laid out as in a vertical stack.",
+        "methodCount": 1
+      },
+      {
+        "name": "GuardHandle",
+        "slug": "guardhandle",
+        "kind": "struct",
+        "summary": "Handle returned by Navigator::on_before_navigate that can explicitly unregister the guard.",
+        "methodCount": 1
       },
       {
         "name": "HFlow",
@@ -757,25 +937,11 @@
         "methodCount": 6
       },
       {
-        "name": "LayoutDirectionKey",
-        "slug": "layoutdirectionkey",
-        "kind": "struct",
-        "summary": "Horizontal layout and reading direction for views in this environment (defaults to LayoutDirection::LeftToRight).",
-        "methodCount": 0
-      },
-      {
         "name": "LayoutGuideKind",
         "slug": "layoutguidekind",
         "kind": "enum",
         "summary": "Container layout metadata used to draw live stack or grid guides over the inspected window.",
         "methodCount": 0
-      },
-      {
-        "name": "LayoutKey",
-        "slug": "layoutkey",
-        "kind": "trait",
-        "summary": "A kind of value that views say to their layout.",
-        "methodCount": 1
       },
       {
         "name": "LayoutLayer",
@@ -811,6 +977,41 @@
         "kind": "struct",
         "summary": "Like a vertical stack of a list, but only the views of the items in or near the visible part of the scroll view around are made; the sizes of the rest are estimated from those seen.",
         "methodCount": 5
+      },
+      {
+        "name": "MAX_PATH_SEGMENTS",
+        "slug": "max-path-segments",
+        "kind": "constant",
+        "summary": "Maximum number of path segments retained by UrlPath::parse.",
+        "methodCount": 0
+      },
+      {
+        "name": "MAX_QUERY_PARAMS",
+        "slug": "max-query-params",
+        "kind": "constant",
+        "summary": "Maximum number of query key-value pairs retained by UrlPath::parse.",
+        "methodCount": 0
+      },
+      {
+        "name": "MAX_URL_LENGTH",
+        "slug": "max-url-length",
+        "kind": "constant",
+        "summary": "Maximum input URL length accepted by UrlPath::parse (bytes).",
+        "methodCount": 0
+      },
+      {
+        "name": "NavigateAnswer",
+        "slug": "navigateanswer",
+        "kind": "enum",
+        "summary": "What a navigation guard returns from Navigator::on_before_navigate or Router::on_before_navigate.",
+        "methodCount": 1
+      },
+      {
+        "name": "NavigateRequest",
+        "slug": "navigaterequest",
+        "kind": "struct",
+        "summary": "Pending navigation passed to an on_before_navigate guard.",
+        "methodCount": 6
       },
       {
         "name": "NavigationDirection",
@@ -869,6 +1070,41 @@
         "methodCount": 28
       },
       {
+        "name": "PaddingOptions",
+        "slug": "paddingoptions",
+        "kind": "struct",
+        "summary": "How the padding of a view is made of its sides, for .padding(top: 8, horizontal: 12).",
+        "methodCount": 7
+      },
+      {
+        "name": "PageTransition",
+        "slug": "pagetransition",
+        "kind": "enum",
+        "summary": "How a page comes in and goes out.",
+        "methodCount": 0
+      },
+      {
+        "name": "place_floating",
+        "slug": "place-floating",
+        "kind": "fn",
+        "summary": "Where content of size goes by anchor, inside area.",
+        "methodCount": 0
+      },
+      {
+        "name": "RelativeFrameOptions",
+        "slug": "relativeframeoptions",
+        "kind": "struct",
+        "summary": "Options for fractional sizing relative to the offered container size: .relative_frame(width: 0.5, alignment: .leading).",
+        "methodCount": 3
+      },
+      {
+        "name": "resolve_grid_tracks",
+        "slug": "resolve-grid-tracks",
+        "kind": "fn",
+        "summary": "The tracks items make in length points.",
+        "methodCount": 0
+      },
+      {
         "name": "Routable",
         "slug": "routable",
         "kind": "trait",
@@ -876,11 +1112,32 @@
         "methodCount": 8
       },
       {
+        "name": "RouteParam",
+        "slug": "routeparam",
+        "kind": "trait",
+        "summary": "Single path-segment or query-value parameter codec used by #[derive(Route)].",
+        "methodCount": 2
+      },
+      {
         "name": "Router",
         "slug": "router",
         "kind": "struct",
         "summary": "Declarative URL-path router for a typed Routable route enum (or UntypedRoute).",
         "methodCount": 19
+      },
+      {
+        "name": "RouteRestParam",
+        "slug": "routerestparam",
+        "kind": "trait",
+        "summary": "Catch-all rest segment codec (/..rest) used by #[derive(Route)].",
+        "methodCount": 2
+      },
+      {
+        "name": "RouteTitle",
+        "slug": "routetitle",
+        "kind": "type",
+        "summary": "How the title of a page is made from its route.",
+        "methodCount": 0
       },
       {
         "name": "ScrollAxes",
@@ -932,6 +1189,13 @@
         "methodCount": 9
       },
       {
+        "name": "Section",
+        "slug": "section",
+        "kind": "struct",
+        "summary": "A grouped section of views with an optional header and footer.",
+        "methodCount": 10
+      },
+      {
         "name": "Separator",
         "slug": "separator",
         "kind": "struct",
@@ -967,6 +1231,13 @@
         "methodCount": 4
       },
       {
+        "name": "UntypedRoute",
+        "slug": "untypedroute",
+        "kind": "struct",
+        "summary": "Untyped Routable wrapper around a raw UrlPath for dynamic or ad-hoc routing without defining a typed route enum.",
+        "methodCount": 2
+      },
+      {
         "name": "UrlPath",
         "slug": "urlpath",
         "kind": "struct",
@@ -992,6 +1263,13 @@
         "slug": "vgrid",
         "kind": "struct",
         "summary": "Children in columns, a row after the other: the columns are the tracks, and the row is as tall as its tallest cell.",
+        "methodCount": 5
+      },
+      {
+        "name": "ViewThatFits",
+        "slug": "viewthatfits",
+        "kind": "struct",
+        "summary": "Displays the first child view whose ideal size fits within the offered space along axes.",
         "methodCount": 5
       },
       {
@@ -1328,6 +1606,13 @@
         "methodCount": 0
       },
       {
+        "name": "BackgroundFuture",
+        "slug": "backgroundfuture",
+        "kind": "struct",
+        "summary": "Future returned by TaskContext::background, resolving on the UI thread when background work completes.",
+        "methodCount": 0
+      },
+      {
         "name": "batch",
         "slug": "batch",
         "kind": "fn",
@@ -1461,6 +1746,13 @@
         "methodCount": 0
       },
       {
+        "name": "ItemKey",
+        "slug": "itemkey",
+        "kind": "enum",
+        "summary": "What names an item among the others: a number or a text.",
+        "methodCount": 0
+      },
+      {
         "name": "KeptStates",
         "slug": "keptstates",
         "kind": "struct",
@@ -1475,11 +1767,25 @@
         "methodCount": 0
       },
       {
+        "name": "ObservedValue",
+        "slug": "observedvalue",
+        "kind": "trait",
+        "summary": "A value or reactive source whose changes can be observed by LifecycleExt::on_change, LifecycleExt::task_id, and LifecycleExt::id.",
+        "methodCount": 1
+      },
+      {
         "name": "on_scope_end",
         "slug": "on-scope-end",
         "kind": "fn",
         "summary": "Registers cleanup with the current scope, if there is one.",
         "methodCount": 0
+      },
+      {
+        "name": "OnChangeOptions",
+        "slug": "onchangeoptions",
+        "kind": "struct",
+        "summary": "Options for LifecycleExt::on_change_with.",
+        "methodCount": 1
       },
       {
         "name": "queue_lifecycle_action",
@@ -1566,6 +1872,27 @@
         "methodCount": 0
       },
       {
+        "name": "TaskContext",
+        "slug": "taskcontext",
+        "kind": "struct",
+        "summary": "Context handed to a .task or .task_id closure when the task starts on the UI thread.",
+        "methodCount": 8
+      },
+      {
+        "name": "TaskHandle",
+        "slug": "taskhandle",
+        "kind": "struct",
+        "summary": "A UI-thread handle to one execution of a view task, allowing manual cancellation or inspection.",
+        "methodCount": 3
+      },
+      {
+        "name": "TaskToken",
+        "slug": "tasktoken",
+        "kind": "struct",
+        "summary": "A thread-safe cancellation token shared with background work started by a view task.",
+        "methodCount": 2
+      },
+      {
         "name": "Timer",
         "slug": "timer",
         "kind": "struct",
@@ -1598,6 +1925,20 @@
         "slug": "untrack",
         "kind": "fn",
         "summary": "Runs f without making the running effect or computed value depend on what f reads.",
+        "methodCount": 0
+      },
+      {
+        "name": "Watch",
+        "slug": "watch",
+        "kind": "struct",
+        "summary": "A value that a function gives.",
+        "methodCount": 0
+      },
+      {
+        "name": "when",
+        "slug": "when",
+        "kind": "fn",
+        "summary": "content while shown is true, and nothing while it is not.",
         "methodCount": 0
       },
       {
@@ -1752,6 +2093,13 @@
         "methodCount": 17
       },
       {
+        "name": "AnimationValue",
+        "slug": "animationvalue",
+        "kind": "trait",
+        "summary": "What an animation modifier watches: a state, a binding or a function of values.",
+        "methodCount": 1
+      },
+      {
         "name": "current_animation",
         "slug": "current-animation",
         "kind": "fn",
@@ -1785,6 +2133,13 @@
         "kind": "trait",
         "summary": "A value that can be blended between two states.",
         "methodCount": 1
+      },
+      {
+        "name": "keyframe_tracks_from_views",
+        "slug": "keyframe-tracks-from-views",
+        "kind": "fn",
+        "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
+        "methodCount": 0
       },
       {
         "name": "KeyframePlayback",
@@ -1836,11 +2191,46 @@
         "methodCount": 1
       },
       {
+        "name": "MatchedGeometryOptions",
+        "slug": "matchedgeometryoptions",
+        "kind": "struct",
+        "summary": "Configuration for MatchedGeometryExt::matched_geometry_with.",
+        "methodCount": 4
+      },
+      {
+        "name": "MatchedGeometryProperties",
+        "slug": "matchedgeometryproperties",
+        "kind": "enum",
+        "summary": "Which geometric properties a matched-geometry transition synchronizes.",
+        "methodCount": 2
+      },
+      {
         "name": "MIN_TIMELINE_INTERVAL",
         "slug": "min-timeline-interval",
         "kind": "constant",
         "summary": "Shortest fixed interval accepted by TimelineSchedule::periodic and ReducedMotionPolicy::Periodic, in seconds (1 millisecond).",
         "methodCount": 0
+      },
+      {
+        "name": "Namespace",
+        "slug": "namespace",
+        "kind": "struct",
+        "summary": "A scoped registry pairing views that participate in matched-geometry transitions.",
+        "methodCount": 2
+      },
+      {
+        "name": "NamespaceId",
+        "slug": "namespaceid",
+        "kind": "struct",
+        "summary": "Identifies a geometry matching Namespace.",
+        "methodCount": 0
+      },
+      {
+        "name": "PhaseAnimator",
+        "slug": "phaseanimator",
+        "kind": "struct",
+        "summary": "Declaratively cycles through a sequence of phases, handing a reactive Signal<P> to its content closure and wrapping each phase transition in with_animation.",
+        "methodCount": 13
       },
       {
         "name": "PhaseClock",
@@ -1899,6 +2289,20 @@
         "methodCount": 1
       },
       {
+        "name": "RING_PERIOD",
+        "slug": "ring-period",
+        "kind": "constant",
+        "summary": "How long the ring that shows activity takes to turn once, in seconds.",
+        "methodCount": 0
+      },
+      {
+        "name": "RING_SWEEP",
+        "slug": "ring-sweep",
+        "kind": "constant",
+        "summary": "Fraction of a full turn covered by the indeterminate spinning ring arc by default.",
+        "methodCount": 0
+      },
+      {
         "name": "rubber_band",
         "slug": "rubber-band",
         "kind": "fn",
@@ -1948,6 +2352,13 @@
         "methodCount": 6
       },
       {
+        "name": "TimelineContext",
+        "slug": "timelinecontext",
+        "kind": "struct",
+        "summary": "Reactive frame-clock context passed to a TimelineView content closure.",
+        "methodCount": 11
+      },
+      {
         "name": "TimelineSample",
         "slug": "timelinesample",
         "kind": "struct",
@@ -1960,6 +2371,13 @@
         "kind": "enum",
         "summary": "When a timeline advances its clock.",
         "methodCount": 4
+      },
+      {
+        "name": "TimelineView",
+        "slug": "timelineview",
+        "kind": "struct",
+        "summary": "A declarative view that drives time-based updates on a TimelineSchedule.",
+        "methodCount": 6
       },
       {
         "name": "TimelineWake",
@@ -2013,6 +2431,13 @@
         "methodCount": 1
       },
       {
+        "name": "AnchorOptions",
+        "slug": "anchoroptions",
+        "kind": "struct",
+        "summary": "Where a rotation or a scale is about, in unit coordinates of the view's frame.",
+        "methodCount": 2
+      },
+      {
         "name": "AngularGradient",
         "slug": "angulargradient",
         "kind": "struct",
@@ -2034,6 +2459,13 @@
         "methodCount": 0
       },
       {
+        "name": "BackdropOptions",
+        "slug": "backdropoptions",
+        "kind": "struct",
+        "summary": "How a backdrop blur adjusts what it blurs.",
+        "methodCount": 3
+      },
+      {
         "name": "BlendMode",
         "slug": "blendmode",
         "kind": "enum",
@@ -2041,11 +2473,32 @@
         "methodCount": 0
       },
       {
+        "name": "BlurOptions",
+        "slug": "bluroptions",
+        "kind": "struct",
+        "summary": "How a blur treats the edges of what it blurs.",
+        "methodCount": 1
+      },
+      {
+        "name": "BorderOptions",
+        "slug": "borderoptions",
+        "kind": "struct",
+        "summary": "Options for a styled border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) in elg!.",
+        "methodCount": 10
+      },
+      {
         "name": "BorderWidth",
         "slug": "borderwidth",
         "kind": "enum",
         "summary": "The thickness of a border or rule: a fixed number of logical points, or a single physical device pixel (Hairline) that resolves to 1.0 / scale at the display's scale factor.",
         "methodCount": 3
+      },
+      {
+        "name": "canvas",
+        "slug": "canvas-fn",
+        "kind": "fn",
+        "summary": "Immediate-mode drawing: draw runs each time the canvas is drawn, with its laid-out frame, and only then.",
+        "methodCount": 0
       },
       {
         "name": "Canvas",
@@ -2076,6 +2529,13 @@
         "methodCount": 11
       },
       {
+        "name": "ColorFilter",
+        "slug": "colorfilter",
+        "kind": "enum",
+        "summary": "A colour adjustment of what a view draws, on straight sRGB values as CSS filter functions are.",
+        "methodCount": 0
+      },
+      {
         "name": "ColorMatrix",
         "slug": "colormatrix",
         "kind": "struct",
@@ -2097,6 +2557,13 @@
         "methodCount": 2
       },
       {
+        "name": "CornerRadiiOptions",
+        "slug": "cornerradiioptions",
+        "kind": "struct",
+        "summary": "Per-corner radii built by naming the corners or edges to round: .corner_radii(top_left: 12, top_right: 12) or .corner_radii(top: 12).",
+        "methodCount": 9
+      },
+      {
         "name": "CornerStyle",
         "slug": "cornerstyle",
         "kind": "enum",
@@ -2108,6 +2575,27 @@
         "slug": "customshape",
         "kind": "struct",
         "summary": "CustomShape(draw, .non_zero) of the DSL: a shape whose path is made again for each size, which is a Shape.",
+        "methodCount": 0
+      },
+      {
+        "name": "DecorationModifier",
+        "slug": "decorationmodifier",
+        "kind": "trait",
+        "summary": "A modifier of an app's own that adds a second view, sized to the content: it is offered exactly the size of the content, and does not affect layout.",
+        "methodCount": 3
+      },
+      {
+        "name": "DecorationOptions",
+        "slug": "decorationoptions",
+        "kind": "struct",
+        "summary": "Where a view that is added to another is, in the space of it.",
+        "methodCount": 1
+      },
+      {
+        "name": "DecorationPlacement",
+        "slug": "decorationplacement",
+        "kind": "enum",
+        "summary": "Where the view of a DecorationModifier goes.",
         "methodCount": 0
       },
       {
@@ -2125,11 +2613,39 @@
         "methodCount": 1
       },
       {
+        "name": "EffectModifier",
+        "slug": "effectmodifier",
+        "kind": "trait",
+        "summary": "A modifier of an app's own that changes how its content is drawn and hit tested, and not its layout.",
+        "methodCount": 1
+      },
+      {
+        "name": "Effects",
+        "slug": "effects",
+        "kind": "struct",
+        "summary": "What one effect modifier asks for.",
+        "methodCount": 0
+      },
+      {
         "name": "EllipticalGradient",
         "slug": "ellipticalgradient",
         "kind": "struct",
         "summary": "Like RadialGradient, but the distances are fractions of the shape's width and height, so the rings are ellipses.",
         "methodCount": 4
+      },
+      {
+        "name": "FillLayer",
+        "slug": "filllayer",
+        "kind": "struct",
+        "summary": "One layer of a fill token: a colour drawn over the layers below it, at an opacity that multiplies the colour's own alpha.",
+        "methodCount": 1
+      },
+      {
+        "name": "FillMask",
+        "slug": "fillmask",
+        "kind": "struct",
+        "summary": "The kind of a mask that is a fill.",
+        "methodCount": 0
       },
       {
         "name": "FillRule",
@@ -2160,10 +2676,24 @@
         "methodCount": 1
       },
       {
+        "name": "IntoMask",
+        "slug": "intomask",
+        "kind": "trait",
+        "summary": "What can mask a view: a view, or a colour or gradient that fills the frame.",
+        "methodCount": 1
+      },
+      {
         "name": "IntoRadii",
         "slug": "intoradii",
         "kind": "trait",
         "summary": "What is a rounding of the corners of a rectangle: one radius for all of them, or the radius of each.",
+        "methodCount": 1
+      },
+      {
+        "name": "IntoShape",
+        "slug": "intoshape",
+        "kind": "trait",
+        "summary": "What can be made into a shape: shapes, and the plain ones named by a type.",
         "methodCount": 1
       },
       {
@@ -2216,6 +2746,13 @@
         "methodCount": 0
       },
       {
+        "name": "OutlineOptions",
+        "slug": "outlineoptions",
+        "kind": "struct",
+        "summary": "Options for an outline drawn outside a view's layout bounds without shifting layout: .outline(.accent, 2, offset: 4, corner_radius: 8) in elg!.",
+        "methodCount": 10
+      },
+      {
         "name": "Path",
         "slug": "path",
         "kind": "struct",
@@ -2227,6 +2764,13 @@
         "slug": "pathshape",
         "kind": "struct",
         "summary": "PathShape(path, options) of the DSL: a vector path, which is a Shape.",
+        "methodCount": 0
+      },
+      {
+        "name": "PathShapeOptions",
+        "slug": "pathshapeoptions",
+        "kind": "struct",
+        "summary": "Options of a shape made of a path.",
         "methodCount": 0
       },
       {
@@ -2307,6 +2851,13 @@
         "methodCount": 1
       },
       {
+        "name": "ShadowOptions",
+        "slug": "shadowoptions",
+        "kind": "struct",
+        "summary": "A shadow that is made by naming what is not the default.",
+        "methodCount": 5
+      },
+      {
         "name": "Shape",
         "slug": "shape",
         "kind": "struct",
@@ -2349,6 +2900,20 @@
         "methodCount": 0
       },
       {
+        "name": "StrokeOptions",
+        "slug": "strokeoptions",
+        "kind": "struct",
+        "summary": "Extra stroke settings passed by name in elg!: Circle().stroke(.accent, 4, alignment: .outside, paint_order: .below_fill, cap: .round).",
+        "methodCount": 8
+      },
+      {
+        "name": "StrokePaintOrder",
+        "slug": "strokepaintorder",
+        "kind": "enum",
+        "summary": "The order in which a shape's fill and stroke are painted, matching CSS paint-order.",
+        "methodCount": 0
+      },
+      {
         "name": "StrokeStyle",
         "slug": "strokestyle",
         "kind": "struct",
@@ -2361,6 +2926,13 @@
         "kind": "struct",
         "summary": "A shadow drawn behind glyphs of text.",
         "methodCount": 1
+      },
+      {
+        "name": "TextShadowOptions",
+        "slug": "textshadowoptions",
+        "kind": "struct",
+        "summary": "A text shadow made by naming what differs from the default.",
+        "methodCount": 4
       },
       {
         "name": "TextStroke",
@@ -2388,6 +2960,13 @@
         "slug": "verticalalignment",
         "kind": "enum",
         "summary": "A vertical position within a space.",
+        "methodCount": 0
+      },
+      {
+        "name": "ViewMask",
+        "slug": "viewmask",
+        "kind": "struct",
+        "summary": "The kind of a mask that is a view.",
         "methodCount": 0
       }
     ],
@@ -2512,6 +3091,13 @@
         "methodCount": 2
       },
       {
+        "name": "clear_image_cache",
+        "slug": "clear-image-cache",
+        "kind": "fn",
+        "summary": "Forgets what was fetched, in memory and on disk.",
+        "methodCount": 0
+      },
+      {
         "name": "decode_image",
         "slug": "decode-image",
         "kind": "fn",
@@ -2568,11 +3154,67 @@
         "methodCount": 6
       },
       {
+        "name": "icon",
+        "slug": "icon-fn",
+        "kind": "fn",
+        "summary": "The symbol at size points in weight.",
+        "methodCount": 0
+      },
+      {
+        "name": "Icon",
+        "slug": "icon",
+        "kind": "enum",
+        "summary": "A symbol of the built-in views.",
+        "methodCount": 0
+      },
+      {
+        "name": "IconFont",
+        "slug": "iconfont",
+        "kind": "enum",
+        "summary": "A font file for an icon set: the file, the bytes, or where to fetch them from.",
+        "methodCount": 0
+      },
+      {
+        "name": "IconFontDownloads",
+        "slug": "iconfontdownloads",
+        "kind": "struct",
+        "summary": "The faces of icon fonts that were registered in a library with no data, to be fetched when an icon of their family is first made.",
+        "methodCount": 1
+      },
+      {
+        "name": "IconNames",
+        "slug": "iconnames",
+        "kind": "enum",
+        "summary": "Where the names of the glyphs of a font are written.",
+        "methodCount": 0
+      },
+      {
+        "name": "IconSetOptions",
+        "slug": "iconsetoptions",
+        "kind": "struct",
+        "summary": "An icon set to register.",
+        "methodCount": 0
+      },
+      {
+        "name": "IconVariant",
+        "slug": "iconvariant",
+        "kind": "struct",
+        "summary": "A look of the icons of a set, with a font of its own: such as filled ones.",
+        "methodCount": 0
+      },
+      {
         "name": "Image",
         "slug": "image",
         "kind": "struct",
         "summary": "An image: an icon of an icon set, which is a glyph of the font of the set, or a picture from a file or from encoded data.",
         "methodCount": 19
+      },
+      {
+        "name": "ImageCacheOptions",
+        "slug": "imagecacheoptions",
+        "kind": "struct",
+        "summary": "Where fetched pictures are kept on disk.",
+        "methodCount": 0
       },
       {
         "name": "ImageInfo",
@@ -2596,11 +3238,25 @@
         "methodCount": 0
       },
       {
+        "name": "ImageRenderingMode",
+        "slug": "imagerenderingmode",
+        "kind": "enum",
+        "summary": "How a raster picture's colours are drawn.",
+        "methodCount": 0
+      },
+      {
         "name": "ImageSource",
         "slug": "imagesource",
         "kind": "enum",
         "summary": "Where an image comes from: a file, or encoded bytes.",
         "methodCount": 5
+      },
+      {
+        "name": "LineHeight",
+        "slug": "lineheight",
+        "kind": "enum",
+        "summary": "How the line box height of text is determined when overridden from the font's natural metrics.",
+        "methodCount": 0
       },
       {
         "name": "max_texture_side",
@@ -2621,6 +3277,69 @@
         "slug": "probe-image",
         "kind": "fn",
         "summary": "The size an image is shown at, read from its header.",
+        "methodCount": 0
+      },
+      {
+        "name": "register_emoji_font_data",
+        "slug": "register-emoji-font-data",
+        "kind": "fn",
+        "summary": "The same for a colour emoji font in data, such as one that the program includes.",
+        "methodCount": 0
+      },
+      {
+        "name": "register_emoji_font_file",
+        "slug": "register-emoji-font-file",
+        "kind": "fn",
+        "summary": "Has the app draw emoji with the colour font in path before it uses the system's: a COLR, CBDT or sbix font.",
+        "methodCount": 0
+      },
+      {
+        "name": "register_font_data",
+        "slug": "register-font-data",
+        "kind": "fn",
+        "summary": "Has the app use the font in data, such as one that the program includes.",
+        "methodCount": 0
+      },
+      {
+        "name": "register_font_file",
+        "slug": "register-font-file",
+        "kind": "fn",
+        "summary": "Has the app use the font in path.",
+        "methodCount": 0
+      },
+      {
+        "name": "register_font_url",
+        "slug": "register-font-url",
+        "kind": "fn",
+        "summary": "Has the app use the font at url: it is fetched (on the web by the browser, so the address is subject to its rules of origin), and what the file says it is names its family.",
+        "methodCount": 0
+      },
+      {
+        "name": "register_icon_fonts",
+        "slug": "register-icon-fonts",
+        "kind": "fn",
+        "summary": "Registers the fonts of the icon sets in library, so that text in them is drawn.",
+        "methodCount": 0
+      },
+      {
+        "name": "register_icon_set",
+        "slug": "register-icon-set",
+        "kind": "fn",
+        "summary": "Registers a set of icons: its fonts and the names of their glyphs.",
+        "methodCount": 0
+      },
+      {
+        "name": "set_default_icon_set",
+        "slug": "set-default-icon-set",
+        "kind": "fn",
+        "summary": "The set that names without a set in front of them are of.",
+        "methodCount": 0
+      },
+      {
+        "name": "set_image_cache",
+        "slug": "set-image-cache",
+        "kind": "fn",
+        "summary": "Changes where fetched pictures are kept on disk.",
         "methodCount": 0
       },
       {
@@ -2645,11 +3364,74 @@
         "methodCount": 1
       },
       {
+        "name": "StyledText",
+        "slug": "styledtext",
+        "kind": "struct",
+        "summary": "Runs of text, each with a style of its own, in the font and the foreground colour of the environment unless the style says otherwise.",
+        "methodCount": 22
+      },
+      {
+        "name": "Svg",
+        "slug": "svg",
+        "kind": "struct",
+        "summary": "A vector image rendered sharply as GPU paths at any size and display scale.",
+        "methodCount": 8
+      },
+      {
+        "name": "SvgDocument",
+        "slug": "svgdocument",
+        "kind": "struct",
+        "summary": "A parsed, immutable SVG vector document ready to render sharply at any size and DPI.",
+        "methodCount": 5
+      },
+      {
+        "name": "SvgSource",
+        "slug": "svgsource",
+        "kind": "enum",
+        "summary": "Where an Svg view gets its vector artwork from.",
+        "methodCount": 0
+      },
+      {
         "name": "Text",
         "slug": "text",
         "kind": "struct",
         "summary": "A run of text in the font and the foreground colour of its environment, unless it is given others.",
         "methodCount": 23
+      },
+      {
+        "name": "TextEdit",
+        "slug": "textedit",
+        "kind": "struct",
+        "summary": "A proposed edit to a TextField or TextArea, given to an input filter before committing to the editor buffer.",
+        "methodCount": 1
+      },
+      {
+        "name": "TextInputState",
+        "slug": "textinputstate",
+        "kind": "struct",
+        "summary": "What the platform's text input is told while an element takes text.",
+        "methodCount": 0
+      },
+      {
+        "name": "TextRun",
+        "slug": "textrun",
+        "kind": "struct",
+        "summary": "A stretch of a text with a style of its own.",
+        "methodCount": 5
+      },
+      {
+        "name": "TextSelection",
+        "slug": "textselection",
+        "kind": "struct",
+        "summary": "The caret and selection of a TextField or TextArea, as UTF-8 byte offsets into the text.",
+        "methodCount": 10
+      },
+      {
+        "name": "TextSpan",
+        "slug": "textspan",
+        "kind": "struct",
+        "summary": "A stretch of the text of a field with a style of its own, given by the styler of the field.",
+        "methodCount": 3
       },
       {
         "name": "VideoControls",
@@ -2685,16 +3467,16 @@
         "kind": "struct",
         "summary": "A video's picture, fitted into the view or filling it, on black.",
         "methodCount": 2
+      },
+      {
+        "name": "Weight",
+        "slug": "weight",
+        "kind": "struct",
+        "summary": "How heavy a font is: the named weights, and any between them, from 1 to 1000.",
+        "methodCount": 2
       }
     ],
     "styles-tokens": [
-      {
-        "name": "access_id",
-        "slug": "access-id",
-        "kind": "fn",
-        "summary": "A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.",
-        "methodCount": 0
-      },
       {
         "name": "AlertStyle",
         "slug": "alertstyle",
@@ -2708,34 +3490,6 @@
         "kind": "struct",
         "summary": "The style of the alerts below.",
         "methodCount": 0
-      },
-      {
-        "name": "aligned_position",
-        "slug": "aligned-position",
-        "kind": "fn",
-        "summary": "Where a view of size goes in container so that it is aligned there (left-to-right).",
-        "methodCount": 0
-      },
-      {
-        "name": "aligned_position_in",
-        "slug": "aligned-position-in",
-        "kind": "fn",
-        "summary": "Where a view of size goes in container so that it is aligned there for direction.",
-        "methodCount": 0
-      },
-      {
-        "name": "AnchorOptions",
-        "slug": "anchoroptions",
-        "kind": "struct",
-        "summary": "Where a rotation or a scale is about, in unit coordinates of the view's frame.",
-        "methodCount": 2
-      },
-      {
-        "name": "AnimationValue",
-        "slug": "animationvalue",
-        "kind": "trait",
-        "summary": "What an animation modifier watches: a state, a binding or a function of values.",
-        "methodCount": 1
       },
       {
         "name": "AnyAlertStyle",
@@ -2899,27 +3653,6 @@
         "methodCount": 1
       },
       {
-        "name": "AspectRatioOptions",
-        "slug": "aspectratiooptions",
-        "kind": "struct",
-        "summary": "An aspect ratio and what fills the space with it: with no ratio, that of the view's ideal size.",
-        "methodCount": 2
-      },
-      {
-        "name": "BackdropOptions",
-        "slug": "backdropoptions",
-        "kind": "struct",
-        "summary": "How a backdrop blur adjusts what it blurs.",
-        "methodCount": 3
-      },
-      {
-        "name": "BackgroundFuture",
-        "slug": "backgroundfuture",
-        "kind": "struct",
-        "summary": "Future returned by TaskContext::background, resolving on the UI thread when background work completes.",
-        "methodCount": 0
-      },
-      {
         "name": "BarNavigationStackStyle",
         "slug": "barnavigationstackstyle",
         "kind": "struct",
@@ -2932,20 +3665,6 @@
         "kind": "struct",
         "summary": "How a BarNavigationStackStyle looks.",
         "methodCount": 0
-      },
-      {
-        "name": "bind_navigation_stack",
-        "slug": "bind-navigation-stack",
-        "kind": "fn",
-        "summary": "Bridges a URL Navigator with a NavigationStack's Binding<Vec<R>>.",
-        "methodCount": 0
-      },
-      {
-        "name": "BlurOptions",
-        "slug": "bluroptions",
-        "kind": "struct",
-        "summary": "How a blur treats the edges of what it blurs.",
-        "methodCount": 1
       },
       {
         "name": "BlurTokens",
@@ -2962,13 +3681,6 @@
         "methodCount": 0
       },
       {
-        "name": "BorderOptions",
-        "slug": "borderoptions",
-        "kind": "struct",
-        "summary": "Options for a styled border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) in elg!.",
-        "methodCount": 10
-      },
-      {
         "name": "BoxCheckboxStyle",
         "slug": "boxcheckboxstyle",
         "kind": "struct",
@@ -2976,32 +3688,11 @@
         "methodCount": 13
       },
       {
-        "name": "BoxMetrics",
-        "slug": "boxmetrics",
-        "kind": "struct",
-        "summary": "Structured box-model and transform metrics reported by an element for the inspector's Layout and Properties panels.",
-        "methodCount": 0
-      },
-      {
         "name": "BoxNumberInputStyle",
         "slug": "boxnumberinputstyle",
         "kind": "struct",
         "summary": "A box of the raised surface with the field and the arrows in it, and an outline that is the tint while the field is being edited; faint while disabled.",
         "methodCount": 8
-      },
-      {
-        "name": "build_accessibility_tree",
-        "slug": "build-accessibility-tree",
-        "kind": "fn",
-        "summary": "The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.",
-        "methodCount": 0
-      },
-      {
-        "name": "build_frame",
-        "slug": "build-frame",
-        "kind": "fn",
-        "summary": "Lays out root in a window of size points, centred at the size it measured, and paints it at scale pixels to a point, on background.",
-        "methodCount": 0
       },
       {
         "name": "ButtonStyle",
@@ -3015,27 +3706,6 @@
         "slug": "buttonstylekey",
         "kind": "struct",
         "summary": "The style of the buttons below, which is read when a button is made.",
-        "methodCount": 0
-      },
-      {
-        "name": "cached_container",
-        "slug": "cached-container",
-        "kind": "fn",
-        "summary": "A view that arranges children with a layout that has a cache.",
-        "methodCount": 0
-      },
-      {
-        "name": "canvas",
-        "slug": "canvas-fn",
-        "kind": "fn",
-        "summary": "Immediate-mode drawing: draw runs each time the canvas is drawn, with its laid-out frame, and only then.",
-        "methodCount": 0
-      },
-      {
-        "name": "Change",
-        "slug": "change",
-        "kind": "enum",
-        "summary": "What changing a property of an element asks for.",
         "methodCount": 0
       },
       {
@@ -3060,38 +3730,10 @@
         "methodCount": 7
       },
       {
-        "name": "clear_image_cache",
-        "slug": "clear-image-cache",
-        "kind": "fn",
-        "summary": "Forgets what was fetched, in memory and on disk.",
-        "methodCount": 0
-      },
-      {
-        "name": "ClipboardBackend",
-        "slug": "clipboardbackend",
-        "kind": "trait",
-        "summary": "Where clipboard data is read from and put: the system clipboard of a window.",
-        "methodCount": 9
-      },
-      {
-        "name": "ClipboardHandle",
-        "slug": "clipboardhandle",
-        "kind": "struct",
-        "summary": "The clipboard of the window that the views below are in.",
-        "methodCount": 12
-      },
-      {
         "name": "ClipboardKey",
         "slug": "clipboardkey",
         "kind": "struct",
         "summary": "The clipboard of the window of the views below.",
-        "methodCount": 0
-      },
-      {
-        "name": "ColorFilter",
-        "slug": "colorfilter",
-        "kind": "enum",
-        "summary": "A colour adjustment of what a view draws, on straight sRGB values as CSS filter functions are.",
         "methodCount": 0
       },
       {
@@ -3109,25 +3751,11 @@
         "methodCount": 0
       },
       {
-        "name": "ColorScheme",
-        "slug": "colorscheme",
-        "kind": "enum",
-        "summary": "Whether colours come from the light or the dark set.",
-        "methodCount": 0
-      },
-      {
         "name": "ColorSchemeKey",
         "slug": "colorschemekey",
         "kind": "struct",
         "summary": "Whether the light or the dark colours are in use.",
         "methodCount": 0
-      },
-      {
-        "name": "ColumnWidth",
-        "slug": "columnwidth",
-        "kind": "struct",
-        "summary": "How wide a column of a navigation split view is: at least min, at most max, and ideal before it is dragged.",
-        "methodCount": 1
       },
       {
         "name": "ComboBoxStyle",
@@ -3144,25 +3772,11 @@
         "methodCount": 0
       },
       {
-        "name": "container",
-        "slug": "container",
-        "kind": "fn",
-        "summary": "A view that arranges children with layout.",
-        "methodCount": 0
-      },
-      {
         "name": "ContainerLayerKey",
         "slug": "containerlayerkey",
         "kind": "struct",
         "summary": "The layer of the container that the views below are in, if there is one: what is shown there is above what the container holds, under what is outside it, and kept within and cut to it.",
         "methodCount": 0
-      },
-      {
-        "name": "ContainerRelativeFrameOptions",
-        "slug": "containerrelativeframeoptions",
-        "kind": "struct",
-        "summary": "Options for dividing a container (or scroll viewport) along axes into equal columns or rows: .container_relative_frame(.horizontal, count: 3, span: 1, spacing: 12).",
-        "methodCount": 4
       },
       {
         "name": "ControlStyle",
@@ -3172,59 +3786,10 @@
         "methodCount": 1
       },
       {
-        "name": "CoordinateSpace",
-        "slug": "coordinatespace",
-        "kind": "enum",
-        "summary": "A coordinate space in which a view's logical geometry can be expressed, in points.",
-        "methodCount": 1
-      },
-      {
-        "name": "CornerRadiiOptions",
-        "slug": "cornerradiioptions",
+        "name": "DeepLinkKey",
+        "slug": "deeplinkkey",
         "kind": "struct",
-        "summary": "Per-corner radii built by naming the corners or edges to round: .corner_radii(top_left: 12, top_right: 12) or .corner_radii(top: 12).",
-        "methodCount": 9
-      },
-      {
-        "name": "DecorationModifier",
-        "slug": "decorationmodifier",
-        "kind": "trait",
-        "summary": "A modifier of an app's own that adds a second view, sized to the content: it is offered exactly the size of the content, and does not affect layout.",
-        "methodCount": 3
-      },
-      {
-        "name": "DecorationOptions",
-        "slug": "decorationoptions",
-        "kind": "struct",
-        "summary": "Where a view that is added to another is, in the space of it.",
-        "methodCount": 1
-      },
-      {
-        "name": "DecorationPlacement",
-        "slug": "decorationplacement",
-        "kind": "enum",
-        "summary": "Where the view of a DecorationModifier goes.",
-        "methodCount": 0
-      },
-      {
-        "name": "default_format",
-        "slug": "default-format",
-        "kind": "fn",
-        "summary": "The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.",
-        "methodCount": 0
-      },
-      {
-        "name": "default_parse",
-        "slug": "default-parse",
-        "kind": "fn",
-        "summary": "The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.",
-        "methodCount": 0
-      },
-      {
-        "name": "DEFAULT_STACK_SPACING",
-        "slug": "default-stack-spacing",
-        "kind": "constant",
-        "summary": "The space between the children of a stack, and between grid tracks, when none is given.",
+        "summary": "Environment key carrying the app's DeepLinkChannel for automatic App::on_open_urls handoff into mounted Router instances.",
         "methodCount": 0
       },
       {
@@ -3319,20 +3884,6 @@
         "methodCount": 0
       },
       {
-        "name": "DETAIL_LIMIT",
-        "slug": "detail-limit",
-        "kind": "constant",
-        "summary": "The longest detail a row has, in characters.",
-        "methodCount": 0
-      },
-      {
-        "name": "detail_of",
-        "slug": "detail-of",
-        "kind": "fn",
-        "summary": "text as a detail: up to DETAIL_LIMIT characters, with \"…\" where it was cut, and on one line.",
-        "methodCount": 0
-      },
-      {
         "name": "DisabledKey",
         "slug": "disabledkey",
         "kind": "struct",
@@ -3354,67 +3905,11 @@
         "methodCount": 0
       },
       {
-        "name": "DispatchGuard",
-        "slug": "dispatchguard",
-        "kind": "struct",
-        "summary": "While it lives, removals wait.",
-        "methodCount": 0
-      },
-      {
-        "name": "DisplayList",
-        "slug": "displaylist",
-        "kind": "struct",
-        "summary": "The commands of one frame, in logical points, and what is known about them while they are made.",
-        "methodCount": 2
-      },
-      {
         "name": "DynamicTypeScaleKey",
         "slug": "dynamictypescalekey",
         "kind": "struct",
         "summary": "Dynamic accessibility text scale multiplier applied to Text, StyledText, and TextField font sizes (defaults to 1.0).",
         "methodCount": 0
-      },
-      {
-        "name": "edit_key",
-        "slug": "edit-key",
-        "kind": "fn",
-        "summary": "The key that an item of a role gives the view with focus: what editing is done with.",
-        "methodCount": 0
-      },
-      {
-        "name": "EffectModifier",
-        "slug": "effectmodifier",
-        "kind": "trait",
-        "summary": "A modifier of an app's own that changes how its content is drawn and hit tested, and not its layout.",
-        "methodCount": 1
-      },
-      {
-        "name": "Effects",
-        "slug": "effects",
-        "kind": "struct",
-        "summary": "What one effect modifier asks for.",
-        "methodCount": 0
-      },
-      {
-        "name": "element_of_access_id",
-        "slug": "element-of-access-id",
-        "kind": "fn",
-        "summary": "The element a number names, if it is live and within root's subtree.",
-        "methodCount": 0
-      },
-      {
-        "name": "ElementId",
-        "slug": "elementid",
-        "kind": "struct",
-        "summary": "Names an element.",
-        "methodCount": 1
-      },
-      {
-        "name": "ElementKind",
-        "slug": "elementkind",
-        "kind": "trait",
-        "summary": "What an element is and does.",
-        "methodCount": 40
       },
       {
         "name": "Environment",
@@ -3459,102 +3954,11 @@
         "methodCount": 0
       },
       {
-        "name": "FillLayer",
-        "slug": "filllayer",
-        "kind": "struct",
-        "summary": "One layer of a fill token: a colour drawn over the layers below it, at an opacity that multiplies the colour's own alpha.",
-        "methodCount": 1
-      },
-      {
-        "name": "FillMask",
-        "slug": "fillmask",
-        "kind": "struct",
-        "summary": "The kind of a mask that is a fill.",
-        "methodCount": 0
-      },
-      {
-        "name": "find_menu_item",
-        "slug": "find-menu-item",
-        "kind": "fn",
-        "summary": "The item of menus that has id.",
-        "methodCount": 0
-      },
-      {
-        "name": "FlexibleFrameOptions",
-        "slug": "flexibleframeoptions",
-        "kind": "struct",
-        "summary": "A frame whose size is a range: the offer clamped to the bounds, and a bound that is not set taken from the content.",
-        "methodCount": 7
-      },
-      {
-        "name": "FloatingAlignment",
-        "slug": "floatingalignment",
-        "kind": "enum",
-        "summary": "Where floating content is along the side of its anchor it is put on.",
-        "methodCount": 0
-      },
-      {
-        "name": "FloatingBoundary",
-        "slug": "floatingboundary",
-        "kind": "enum",
-        "summary": "Where floating content is drawn, and kept within.",
-        "methodCount": 0
-      },
-      {
-        "name": "FloatingDismiss",
-        "slug": "floatingdismiss",
-        "kind": "struct",
-        "summary": "What closes floating content.",
-        "methodCount": 0
-      },
-      {
-        "name": "FloatingEdge",
-        "slug": "floatingedge",
-        "kind": "enum",
-        "summary": "The side of its anchor that floating content is put on.",
-        "methodCount": 0
-      },
-      {
-        "name": "FloatingLayer",
-        "slug": "floatinglayer",
-        "kind": "struct",
-        "summary": "The layer of a window, as the views in it reach it.",
-        "methodCount": 4
-      },
-      {
         "name": "FloatingLayerKey",
         "slug": "floatinglayerkey",
         "kind": "struct",
         "summary": "The layer of the window that the views below are in.",
         "methodCount": 0
-      },
-      {
-        "name": "FloatingOptions",
-        "slug": "floatingoptions",
-        "kind": "struct",
-        "summary": "How floating content is shown.",
-        "methodCount": 10
-      },
-      {
-        "name": "FloatingOverflow",
-        "slug": "floatingoverflow",
-        "kind": "enum",
-        "summary": "What floating content does while it is open and there is no room left for it on its side of the anchor, because the anchor moved or it grew.",
-        "methodCount": 0
-      },
-      {
-        "name": "FloatingPlacement",
-        "slug": "floatingplacement",
-        "kind": "struct",
-        "summary": "Where floating content goes.",
-        "methodCount": 6
-      },
-      {
-        "name": "FloatingSide",
-        "slug": "floatingside",
-        "kind": "struct",
-        "summary": "The side of its anchor that floating content is on while it is open.",
-        "methodCount": 1
       },
       {
         "name": "FocusKey",
@@ -3620,62 +4024,6 @@
         "methodCount": 0
       },
       {
-        "name": "Frame",
-        "slug": "frame",
-        "kind": "struct",
-        "summary": "What a frame made, and whether the window needs another one because something animates.",
-        "methodCount": 0
-      },
-      {
-        "name": "FrameOptions",
-        "slug": "frameoptions",
-        "kind": "struct",
-        "summary": "What a frame of fixed dimensions is made of: set dimensions are the frame's and what the content is offered, unset ones follow the content.",
-        "methodCount": 9
-      },
-      {
-        "name": "GeometryProxy",
-        "slug": "geometryproxy",
-        "kind": "struct",
-        "summary": "Reactive logical geometry handle for a view, given to GeometryReader and GeometryExt::on_geometry_change_of.",
-        "methodCount": 2
-      },
-      {
-        "name": "GeometryReader",
-        "slug": "geometryreader",
-        "kind": "struct",
-        "summary": "A container that reads its own offered logical geometry and exposes it reactively to its content via a GeometryProxy.",
-        "methodCount": 1
-      },
-      {
-        "name": "grid_tracks_length",
-        "slug": "grid-tracks-length",
-        "kind": "fn",
-        "summary": "The space all of tracks take, with the spacing between them.",
-        "methodCount": 0
-      },
-      {
-        "name": "Group",
-        "slug": "group",
-        "kind": "struct",
-        "summary": "A view that holds others, in order: they are laid out as in a vertical stack.",
-        "methodCount": 1
-      },
-      {
-        "name": "GuardHandle",
-        "slug": "guardhandle",
-        "kind": "struct",
-        "summary": "Handle returned by Navigator::on_before_navigate that can explicitly unregister the guard.",
-        "methodCount": 1
-      },
-      {
-        "name": "Handler",
-        "slug": "handler",
-        "kind": "struct",
-        "summary": "The handler that an EventModifier makes for one mounted view.",
-        "methodCount": 1
-      },
-      {
         "name": "HighlightRowStyle",
         "slug": "highlightrowstyle",
         "kind": "struct",
@@ -3697,118 +4045,6 @@
         "methodCount": 0
       },
       {
-        "name": "icon",
-        "slug": "icon-fn",
-        "kind": "fn",
-        "summary": "The symbol at size points in weight.",
-        "methodCount": 0
-      },
-      {
-        "name": "Icon",
-        "slug": "icon",
-        "kind": "enum",
-        "summary": "A symbol of the built-in views.",
-        "methodCount": 0
-      },
-      {
-        "name": "IconFont",
-        "slug": "iconfont",
-        "kind": "enum",
-        "summary": "A font file for an icon set: the file, the bytes, or where to fetch them from.",
-        "methodCount": 0
-      },
-      {
-        "name": "IconFontDownloads",
-        "slug": "iconfontdownloads",
-        "kind": "struct",
-        "summary": "The faces of icon fonts that were registered in a library with no data, to be fetched when an icon of their family is first made.",
-        "methodCount": 1
-      },
-      {
-        "name": "IconNames",
-        "slug": "iconnames",
-        "kind": "enum",
-        "summary": "Where the names of the glyphs of a font are written.",
-        "methodCount": 0
-      },
-      {
-        "name": "IconSetOptions",
-        "slug": "iconsetoptions",
-        "kind": "struct",
-        "summary": "An icon set to register.",
-        "methodCount": 0
-      },
-      {
-        "name": "IconVariant",
-        "slug": "iconvariant",
-        "kind": "struct",
-        "summary": "A look of the icons of a set, with a font of its own: such as filled ones.",
-        "methodCount": 0
-      },
-      {
-        "name": "ImageCacheOptions",
-        "slug": "imagecacheoptions",
-        "kind": "struct",
-        "summary": "Where fetched pictures are kept on disk.",
-        "methodCount": 0
-      },
-      {
-        "name": "ImageRenderingMode",
-        "slug": "imagerenderingmode",
-        "kind": "enum",
-        "summary": "How a raster picture's colours are drawn.",
-        "methodCount": 0
-      },
-      {
-        "name": "Inlay",
-        "slug": "inlay",
-        "kind": "struct",
-        "summary": "What the layer of a window draws that is not in its tree: content with a window of its own, while it is shown in this one.",
-        "methodCount": 1
-      },
-      {
-        "name": "InspectBadges",
-        "slug": "inspectbadges",
-        "kind": "struct",
-        "summary": "Category badges shown on rows in the inspector tree and usable as quick filters.",
-        "methodCount": 0
-      },
-      {
-        "name": "InspectedTree",
-        "slug": "inspectedtree",
-        "kind": "struct",
-        "summary": "A tree that is looked at: it is not kept alive by it.",
-        "methodCount": 12
-      },
-      {
-        "name": "Inspection",
-        "slug": "inspection",
-        "kind": "struct",
-        "summary": "What an element says of itself.",
-        "methodCount": 2
-      },
-      {
-        "name": "InspectRow",
-        "slug": "inspectrow",
-        "kind": "struct",
-        "summary": "One element of an inspected tree, in the order a tree is read: an element, then what is in it.",
-        "methodCount": 0
-      },
-      {
-        "name": "IntoMask",
-        "slug": "intomask",
-        "kind": "trait",
-        "summary": "What can mask a view: a view, or a colour or gradient that fills the frame.",
-        "methodCount": 1
-      },
-      {
-        "name": "IntoShape",
-        "slug": "intoshape",
-        "kind": "trait",
-        "summary": "What can be made into a shape: shapes, and the plain ones named by a type.",
-        "methodCount": 1
-      },
-      {
         "name": "ItalicKey",
         "slug": "italickey",
         "kind": "struct",
@@ -3816,24 +4052,10 @@
         "methodCount": 0
       },
       {
-        "name": "ItemKey",
-        "slug": "itemkey",
-        "kind": "enum",
-        "summary": "What names an item among the others: a number or a text.",
-        "methodCount": 0
-      },
-      {
         "name": "Key",
         "slug": "key",
         "kind": "enum",
         "summary": "A key by what it means in the layout the user has, without the modifiers: Shift+1 is Digit(1), and Shift+/ is Symbol('/').",
-        "methodCount": 0
-      },
-      {
-        "name": "keyframe_tracks_from_views",
-        "slug": "keyframe-tracks-from-views",
-        "kind": "fn",
-        "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
         "methodCount": 0
       },
       {
@@ -3851,18 +4073,25 @@
         "methodCount": 5
       },
       {
+        "name": "LayoutDirectionKey",
+        "slug": "layoutdirectionkey",
+        "kind": "struct",
+        "summary": "Horizontal layout and reading direction for views in this environment (defaults to LayoutDirection::LeftToRight).",
+        "methodCount": 0
+      },
+      {
+        "name": "LayoutKey",
+        "slug": "layoutkey",
+        "kind": "trait",
+        "summary": "A kind of value that views say to their layout.",
+        "methodCount": 1
+      },
+      {
         "name": "LinearProgressStyle",
         "slug": "linearprogressstyle",
         "kind": "struct",
         "summary": "A bar as wide as it is offered, filled to the fraction; while busy, with a segment sweeping across it.",
         "methodCount": 4
-      },
-      {
-        "name": "LineHeight",
-        "slug": "lineheight",
-        "kind": "enum",
-        "summary": "How the line box height of text is determined when overridden from the font's natural metrics.",
-        "methodCount": 0
       },
       {
         "name": "LineHeightKey",
@@ -3900,66 +4129,10 @@
         "methodCount": 0
       },
       {
-        "name": "LongPressOptions",
-        "slug": "longpressoptions",
+        "name": "MenuBarKey",
+        "slug": "menubarkey",
         "kind": "struct",
-        "summary": "How long a long press is held, and what may happen meanwhile.",
-        "methodCount": 0
-      },
-      {
-        "name": "LowerContext",
-        "slug": "lowercontext",
-        "kind": "struct",
-        "summary": "What mounting a view needs to know: the tree it goes into and the environment where it is placed.",
-        "methodCount": 11
-      },
-      {
-        "name": "match_shortcut",
-        "slug": "match-shortcut",
-        "kind": "fn",
-        "summary": "The id of the first item with an action that shortcut is the shortcut of; 0 for none.",
-        "methodCount": 0
-      },
-      {
-        "name": "MatchedGeometryOptions",
-        "slug": "matchedgeometryoptions",
-        "kind": "struct",
-        "summary": "Configuration for MatchedGeometryExt::matched_geometry_with.",
-        "methodCount": 4
-      },
-      {
-        "name": "MatchedGeometryProperties",
-        "slug": "matchedgeometryproperties",
-        "kind": "enum",
-        "summary": "Which geometric properties a matched-geometry transition synchronizes.",
-        "methodCount": 2
-      },
-      {
-        "name": "MAX_PATH_SEGMENTS",
-        "slug": "max-path-segments",
-        "kind": "constant",
-        "summary": "Maximum number of path segments retained by UrlPath::parse.",
-        "methodCount": 0
-      },
-      {
-        "name": "MAX_QUERY_PARAMS",
-        "slug": "max-query-params",
-        "kind": "constant",
-        "summary": "Maximum number of query key-value pairs retained by UrlPath::parse.",
-        "methodCount": 0
-      },
-      {
-        "name": "MAX_URL_LENGTH",
-        "slug": "max-url-length",
-        "kind": "constant",
-        "summary": "Maximum input URL length accepted by UrlPath::parse (bytes).",
-        "methodCount": 0
-      },
-      {
-        "name": "menu_bar_view",
-        "slug": "menu-bar-view",
-        "kind": "fn",
-        "summary": "The bar across the top of a window: a button for each menu, which opens it.",
+        "summary": "The menu bar that the views below are in the window of.",
         "methodCount": 0
       },
       {
@@ -3968,6 +4141,27 @@
         "kind": "trait",
         "summary": "How a menu bar looks that is drawn in a window.",
         "methodCount": 2
+      },
+      {
+        "name": "MenuItemDestructiveKey",
+        "slug": "menuitemdestructivekey",
+        "kind": "struct",
+        "summary": "Whether the menu item that a view is in is marked destructive.",
+        "methodCount": 0
+      },
+      {
+        "name": "MenuItemHighlightedKey",
+        "slug": "menuitemhighlightedkey",
+        "kind": "struct",
+        "summary": "Whether the menu item or submenu row that a view is in is highlighted (hovered or focused, while enabled).",
+        "methodCount": 0
+      },
+      {
+        "name": "MenuLevelKey",
+        "slug": "menulevelkey",
+        "kind": "struct",
+        "summary": "How many menus are open around the views below, counting from 0 for the outermost; -1 where none is.",
+        "methodCount": 0
       },
       {
         "name": "MenuPickerStyle",
@@ -3991,41 +4185,6 @@
         "methodCount": 0
       },
       {
-        "name": "Mount",
-        "slug": "mount",
-        "kind": "struct",
-        "summary": "A view mounted in a tree.",
-        "methodCount": 2
-      },
-      {
-        "name": "Namespace",
-        "slug": "namespace",
-        "kind": "struct",
-        "summary": "A scoped registry pairing views that participate in matched-geometry transitions.",
-        "methodCount": 2
-      },
-      {
-        "name": "NamespaceId",
-        "slug": "namespaceid",
-        "kind": "struct",
-        "summary": "Identifies a geometry matching Namespace.",
-        "methodCount": 0
-      },
-      {
-        "name": "NavigateAnswer",
-        "slug": "navigateanswer",
-        "kind": "enum",
-        "summary": "What a navigation guard returns from Navigator::on_before_navigate or Router::on_before_navigate.",
-        "methodCount": 1
-      },
-      {
-        "name": "NavigateRequest",
-        "slug": "navigaterequest",
-        "kind": "struct",
-        "summary": "Pending navigation passed to an on_before_navigate guard.",
-        "methodCount": 6
-      },
-      {
         "name": "NavigationStackStyle",
         "slug": "navigationstackstyle",
         "kind": "trait",
@@ -4038,13 +4197,6 @@
         "kind": "struct",
         "summary": "The style of the navigation stacks below.",
         "methodCount": 0
-      },
-      {
-        "name": "NumberInputConfiguration",
-        "slug": "numberinputconfiguration",
-        "kind": "struct",
-        "summary": "What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.",
-        "methodCount": 9
       },
       {
         "name": "NumberInputStyle",
@@ -4061,38 +4213,10 @@
         "methodCount": 0
       },
       {
-        "name": "ObservedValue",
-        "slug": "observedvalue",
-        "kind": "trait",
-        "summary": "A value or reactive source whose changes can be observed by LifecycleExt::on_change, LifecycleExt::task_id, and LifecycleExt::id.",
-        "methodCount": 1
-      },
-      {
-        "name": "OnChangeOptions",
-        "slug": "onchangeoptions",
-        "kind": "struct",
-        "summary": "Options for LifecycleExt::on_change_with.",
-        "methodCount": 1
-      },
-      {
-        "name": "OpenedFrom",
-        "slug": "openedfrom",
-        "kind": "struct",
-        "summary": "The view that opened a popup.",
-        "methodCount": 0
-      },
-      {
         "name": "OpenedFromKey",
         "slug": "openedfromkey",
         "kind": "struct",
         "summary": "What the popup that a view is in was opened from: none in the other windows.",
-        "methodCount": 0
-      },
-      {
-        "name": "OpenInNewWindowHandler",
-        "slug": "openinnewwindowhandler",
-        "kind": "type",
-        "summary": "Environment key providing a custom handler for opening a route URL in a new window on Desktop (triggered by Cmd/Ctrl+click or middle-click on Link::to).",
         "methodCount": 0
       },
       {
@@ -4103,60 +4227,11 @@
         "methodCount": 0
       },
       {
-        "name": "OpenUrlHandler",
-        "slug": "openurlhandler",
-        "kind": "type",
-        "summary": "Custom URL opener installed via OpenUrlKey or LinkExt::open_url_handler.",
-        "methodCount": 0
-      },
-      {
         "name": "OpenUrlKey",
         "slug": "openurlkey",
         "kind": "struct",
         "summary": "Environment key overriding how Link::url opens URLs in a view subtree.",
         "methodCount": 0
-      },
-      {
-        "name": "OutlineOptions",
-        "slug": "outlineoptions",
-        "kind": "struct",
-        "summary": "Options for an outline drawn outside a view's layout bounds without shifting layout: .outline(.accent, 2, offset: 4, corner_radius: 8) in elg!.",
-        "methodCount": 10
-      },
-      {
-        "name": "PaddingOptions",
-        "slug": "paddingoptions",
-        "kind": "struct",
-        "summary": "How the padding of a view is made of its sides, for .padding(top: 8, horizontal: 12).",
-        "methodCount": 7
-      },
-      {
-        "name": "PageTransition",
-        "slug": "pagetransition",
-        "kind": "enum",
-        "summary": "How a page comes in and goes out.",
-        "methodCount": 0
-      },
-      {
-        "name": "PathShapeOptions",
-        "slug": "pathshapeoptions",
-        "kind": "struct",
-        "summary": "Options of a shape made of a path.",
-        "methodCount": 0
-      },
-      {
-        "name": "perform_access_request",
-        "slug": "perform-access-request",
-        "kind": "fn",
-        "summary": "Does what a screen reader asked of a node of tree, which was built from the elements under root.",
-        "methodCount": 0
-      },
-      {
-        "name": "PhaseAnimator",
-        "slug": "phaseanimator",
-        "kind": "struct",
-        "summary": "Declaratively cycles through a sequence of phases, handing a reactive Signal<P> to its content closure and wrapping each phase transition in with_animation.",
-        "methodCount": 13
       },
       {
         "name": "PickerStyle",
@@ -4170,13 +4245,6 @@
         "slug": "pickerstylekey",
         "kind": "struct",
         "summary": "The style of the pickers below, which is read when a picker is made.",
-        "methodCount": 0
-      },
-      {
-        "name": "place_floating",
-        "slug": "place-floating",
-        "kind": "fn",
-        "summary": "Where content of size goes by anchor, inside area.",
         "methodCount": 0
       },
       {
@@ -4264,31 +4332,10 @@
         "methodCount": 0
       },
       {
-        "name": "PopupHost",
-        "slug": "popuphost",
-        "kind": "trait",
-        "summary": "What hosts floating content in windows of its own: the app.",
-        "methodCount": 4
-      },
-      {
         "name": "PopupHostKey",
         "slug": "popuphostkey",
         "kind": "struct",
         "summary": "The host of the windows below, if there is one: windows that are not on a window system that has popups, and trees with no app, have none, and then floating content is drawn in the window.",
-        "methodCount": 0
-      },
-      {
-        "name": "PopupMotion",
-        "slug": "popupmotion",
-        "kind": "struct",
-        "summary": "How floating content comes in and goes out: what it does, and how long it takes.",
-        "methodCount": 3
-      },
-      {
-        "name": "PopupRequest",
-        "slug": "popuprequest",
-        "kind": "struct",
-        "summary": "Content that is to float in a window of its own.",
         "methodCount": 0
       },
       {
@@ -4334,13 +4381,6 @@
         "methodCount": 0
       },
       {
-        "name": "RangeThumb",
-        "slug": "rangethumb",
-        "kind": "enum",
-        "summary": "Which thumb of a RangeSlider is being interacted with.",
-        "methodCount": 0
-      },
-      {
         "name": "RedactedKey",
         "slug": "redactedkey",
         "kind": "struct",
@@ -4362,90 +4402,6 @@
         "methodCount": 0
       },
       {
-        "name": "register_emoji_font_data",
-        "slug": "register-emoji-font-data",
-        "kind": "fn",
-        "summary": "The same for a colour emoji font in data, such as one that the program includes.",
-        "methodCount": 0
-      },
-      {
-        "name": "register_emoji_font_file",
-        "slug": "register-emoji-font-file",
-        "kind": "fn",
-        "summary": "Has the app draw emoji with the colour font in path before it uses the system's: a COLR, CBDT or sbix font.",
-        "methodCount": 0
-      },
-      {
-        "name": "register_font_data",
-        "slug": "register-font-data",
-        "kind": "fn",
-        "summary": "Has the app use the font in data, such as one that the program includes.",
-        "methodCount": 0
-      },
-      {
-        "name": "register_font_file",
-        "slug": "register-font-file",
-        "kind": "fn",
-        "summary": "Has the app use the font in path.",
-        "methodCount": 0
-      },
-      {
-        "name": "register_font_url",
-        "slug": "register-font-url",
-        "kind": "fn",
-        "summary": "Has the app use the font at url: it is fetched (on the web by the browser, so the address is subject to its rules of origin), and what the file says it is names its family.",
-        "methodCount": 0
-      },
-      {
-        "name": "register_icon_fonts",
-        "slug": "register-icon-fonts",
-        "kind": "fn",
-        "summary": "Registers the fonts of the icon sets in library, so that text in them is drawn.",
-        "methodCount": 0
-      },
-      {
-        "name": "register_icon_set",
-        "slug": "register-icon-set",
-        "kind": "fn",
-        "summary": "Registers a set of icons: its fonts and the names of their glyphs.",
-        "methodCount": 0
-      },
-      {
-        "name": "RelativeFrameOptions",
-        "slug": "relativeframeoptions",
-        "kind": "struct",
-        "summary": "Options for fractional sizing relative to the offered container size: .relative_frame(width: 0.5, alignment: .leading).",
-        "methodCount": 3
-      },
-      {
-        "name": "resolve_grid_tracks",
-        "slug": "resolve-grid-tracks",
-        "kind": "fn",
-        "summary": "The tracks items make in length points.",
-        "methodCount": 0
-      },
-      {
-        "name": "resolve_menus",
-        "slug": "resolve-menus",
-        "kind": "fn",
-        "summary": "The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.",
-        "methodCount": 0
-      },
-      {
-        "name": "RING_PERIOD",
-        "slug": "ring-period",
-        "kind": "constant",
-        "summary": "How long the ring that shows activity takes to turn once, in seconds.",
-        "methodCount": 0
-      },
-      {
-        "name": "RING_SWEEP",
-        "slug": "ring-sweep",
-        "kind": "constant",
-        "summary": "Fraction of a full turn covered by the indeterminate spinning ring arc by default.",
-        "methodCount": 0
-      },
-      {
         "name": "RoundedBorderTextFieldStyle",
         "slug": "roundedbordertextfieldstyle",
         "kind": "struct",
@@ -4453,39 +4409,11 @@
         "methodCount": 0
       },
       {
-        "name": "RouteParam",
-        "slug": "routeparam",
-        "kind": "trait",
-        "summary": "Single path-segment or query-value parameter codec used by #[derive(Route)].",
-        "methodCount": 2
-      },
-      {
-        "name": "RouteRestParam",
-        "slug": "routerestparam",
-        "kind": "trait",
-        "summary": "Catch-all rest segment codec (/..rest) used by #[derive(Route)].",
-        "methodCount": 2
-      },
-      {
         "name": "RouterKey",
         "slug": "routerkey",
         "kind": "struct",
         "summary": "Environment key providing the active Navigator inside a Router.",
         "methodCount": 0
-      },
-      {
-        "name": "RouteTitle",
-        "slug": "routetitle",
-        "kind": "type",
-        "summary": "How the title of a page is made from its route.",
-        "methodCount": 0
-      },
-      {
-        "name": "RowConfiguration",
-        "slug": "rowconfiguration",
-        "kind": "struct",
-        "summary": "What a style of rows draws a row from: its content, and its state.",
-        "methodCount": 6
       },
       {
         "name": "RowSelectedKey",
@@ -4523,13 +4451,6 @@
         "methodCount": 0
       },
       {
-        "name": "Section",
-        "slug": "section",
-        "kind": "struct",
-        "summary": "A grouped section of views with an optional header and footer.",
-        "methodCount": 10
-      },
-      {
         "name": "SegmentedPickerStyle",
         "slug": "segmentedpickerstyle",
         "kind": "struct",
@@ -4537,53 +4458,11 @@
         "methodCount": 0
       },
       {
-        "name": "Selection",
-        "slug": "selection",
-        "kind": "trait",
-        "summary": "What holds which rows are selected: the key of one row or none, or a set of keys.",
-        "methodCount": 2
-      },
-      {
         "name": "SelectionKey",
         "slug": "selectionkey",
         "kind": "trait",
         "summary": "What can be the key of a selectable row: what keys a ForEach, and can be made from the key again.",
         "methodCount": 1
-      },
-      {
-        "name": "SelectionOptions",
-        "slug": "selectionoptions",
-        "kind": "struct",
-        "summary": "What a selection does besides selecting.",
-        "methodCount": 3
-      },
-      {
-        "name": "SelectionSlot",
-        "slug": "selectionslot",
-        "kind": "struct",
-        "summary": "Which text of a window is selected.",
-        "methodCount": 4
-      },
-      {
-        "name": "set_default_icon_set",
-        "slug": "set-default-icon-set",
-        "kind": "fn",
-        "summary": "The set that names without a set in front of them are of.",
-        "methodCount": 0
-      },
-      {
-        "name": "set_image_cache",
-        "slug": "set-image-cache",
-        "kind": "fn",
-        "summary": "Changes where fetched pictures are kept on disk.",
-        "methodCount": 0
-      },
-      {
-        "name": "ShadowOptions",
-        "slug": "shadowoptions",
-        "kind": "struct",
-        "summary": "A shadow that is made by naming what is not the default.",
-        "methodCount": 5
       },
       {
         "name": "ShadowToken",
@@ -4607,13 +4486,6 @@
         "methodCount": 0
       },
       {
-        "name": "shortcut_text",
-        "slug": "shortcut-text",
-        "kind": "fn",
-        "summary": "A shortcut as it is written next to an item: Ctrl+Shift+Z, and ⇧⌘Z with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).",
-        "methodCount": 0
-      },
-      {
         "name": "SliderStyle",
         "slug": "sliderstyle",
         "kind": "trait",
@@ -4625,13 +4497,6 @@
         "slug": "sliderstylekey",
         "kind": "struct",
         "summary": "The style of the sliders below, which is read when a slider is made.",
-        "methodCount": 0
-      },
-      {
-        "name": "standard_shortcut",
-        "slug": "standard-shortcut",
-        "kind": "fn",
-        "summary": "The shortcut that a role has where the item has none of its own.",
         "methodCount": 0
       },
       {
@@ -4653,48 +4518,6 @@
         "slug": "strikethroughkey",
         "kind": "struct",
         "summary": "Whether text views below draw a strikethrough line.",
-        "methodCount": 0
-      },
-      {
-        "name": "StrokeOptions",
-        "slug": "strokeoptions",
-        "kind": "struct",
-        "summary": "Extra stroke settings passed by name in elg!: Circle().stroke(.accent, 4, alignment: .outside, paint_order: .below_fill, cap: .round).",
-        "methodCount": 8
-      },
-      {
-        "name": "StrokePaintOrder",
-        "slug": "strokepaintorder",
-        "kind": "enum",
-        "summary": "The order in which a shape's fill and stroke are painted, matching CSS paint-order.",
-        "methodCount": 0
-      },
-      {
-        "name": "StyledText",
-        "slug": "styledtext",
-        "kind": "struct",
-        "summary": "Runs of text, each with a style of its own, in the font and the foreground colour of the environment unless the style says otherwise.",
-        "methodCount": 22
-      },
-      {
-        "name": "Svg",
-        "slug": "svg",
-        "kind": "struct",
-        "summary": "A vector image rendered sharply as GPU paths at any size and display scale.",
-        "methodCount": 8
-      },
-      {
-        "name": "SvgDocument",
-        "slug": "svgdocument",
-        "kind": "struct",
-        "summary": "A parsed, immutable SVG vector document ready to render sharply at any size and DPI.",
-        "methodCount": 5
-      },
-      {
-        "name": "SvgSource",
-        "slug": "svgsource",
-        "kind": "enum",
-        "summary": "Where an Svg view gets its vector artwork from.",
         "methodCount": 0
       },
       {
@@ -4733,39 +4556,11 @@
         "methodCount": 0
       },
       {
-        "name": "TaskContext",
-        "slug": "taskcontext",
-        "kind": "struct",
-        "summary": "Context handed to a .task or .task_id closure when the task starts on the UI thread.",
-        "methodCount": 8
-      },
-      {
-        "name": "TaskHandle",
-        "slug": "taskhandle",
-        "kind": "struct",
-        "summary": "A UI-thread handle to one execution of a view task, allowing manual cancellation or inspection.",
-        "methodCount": 3
-      },
-      {
-        "name": "TaskToken",
-        "slug": "tasktoken",
-        "kind": "struct",
-        "summary": "A thread-safe cancellation token shared with background work started by a view task.",
-        "methodCount": 2
-      },
-      {
         "name": "TextAlignmentKey",
         "slug": "textalignmentkey",
         "kind": "struct",
         "summary": "Horizontal alignment of lines within multi-line text views below.",
         "methodCount": 0
-      },
-      {
-        "name": "TextEdit",
-        "slug": "textedit",
-        "kind": "struct",
-        "summary": "A proposed edit to a TextField or TextArea, given to an input filter before committing to the editor buffer.",
-        "methodCount": 1
       },
       {
         "name": "TextFieldStyle",
@@ -4782,20 +4577,6 @@
         "methodCount": 0
       },
       {
-        "name": "TextInputState",
-        "slug": "textinputstate",
-        "kind": "struct",
-        "summary": "What the platform's text input is told while an element takes text.",
-        "methodCount": 0
-      },
-      {
-        "name": "TextRun",
-        "slug": "textrun",
-        "kind": "struct",
-        "summary": "A stretch of a text with a style of its own.",
-        "methodCount": 5
-      },
-      {
         "name": "TextScaleKey",
         "slug": "textscalekey",
         "kind": "type",
@@ -4803,32 +4584,11 @@
         "methodCount": 0
       },
       {
-        "name": "TextSelection",
-        "slug": "textselection",
-        "kind": "struct",
-        "summary": "The caret and selection of a TextField or TextArea, as UTF-8 byte offsets into the text.",
-        "methodCount": 10
-      },
-      {
         "name": "TextShadowKey",
         "slug": "textshadowkey",
         "kind": "struct",
         "summary": "Optional shadow drawn behind text views below.",
         "methodCount": 0
-      },
-      {
-        "name": "TextShadowOptions",
-        "slug": "textshadowoptions",
-        "kind": "struct",
-        "summary": "A text shadow made by naming what differs from the default.",
-        "methodCount": 4
-      },
-      {
-        "name": "TextSpan",
-        "slug": "textspan",
-        "kind": "struct",
-        "summary": "A stretch of the text of a field with a style of its own, given by the styler of the field.",
-        "methodCount": 3
       },
       {
         "name": "TextStrokeKey",
@@ -4871,20 +4631,6 @@
         "kind": "struct",
         "summary": "The colours and blurs in use.",
         "methodCount": 0
-      },
-      {
-        "name": "TimelineContext",
-        "slug": "timelinecontext",
-        "kind": "struct",
-        "summary": "Reactive frame-clock context passed to a TimelineView content closure.",
-        "methodCount": 11
-      },
-      {
-        "name": "TimelineView",
-        "slug": "timelineview",
-        "kind": "struct",
-        "summary": "A declarative view that drives time-based updates on a TimelineSchedule.",
-        "methodCount": 6
       },
       {
         "name": "TintKey",
@@ -4971,20 +4717,6 @@
         "methodCount": 0
       },
       {
-        "name": "Tree",
-        "slug": "tree",
-        "kind": "struct",
-        "summary": "The arena.",
-        "methodCount": 0
-      },
-      {
-        "name": "TreeRef",
-        "slug": "treeref",
-        "kind": "struct",
-        "summary": "The tree of a window, shared by what mounts into it and what acts on it.",
-        "methodCount": 40
-      },
-      {
         "name": "TruncationModeKey",
         "slug": "truncationmodekey",
         "kind": "struct",
@@ -5006,69 +4738,6 @@
         "methodCount": 0
       },
       {
-        "name": "UntypedRoute",
-        "slug": "untypedroute",
-        "kind": "struct",
-        "summary": "Untyped Routable wrapper around a raw UrlPath for dynamic or ad-hoc routing without defining a typed route enum.",
-        "methodCount": 2
-      },
-      {
-        "name": "ViewMask",
-        "slug": "viewmask",
-        "kind": "struct",
-        "summary": "The kind of a mask that is a view.",
-        "methodCount": 0
-      },
-      {
-        "name": "ViewNode",
-        "slug": "viewnode",
-        "kind": "trait",
-        "summary": "How a view is mounted.",
-        "methodCount": 7
-      },
-      {
-        "name": "ViewThatFits",
-        "slug": "viewthatfits",
-        "kind": "struct",
-        "summary": "Displays the first child view whose ideal size fits within the offered space along axes.",
-        "methodCount": 5
-      },
-      {
-        "name": "Watch",
-        "slug": "watch",
-        "kind": "struct",
-        "summary": "A value that a function gives.",
-        "methodCount": 0
-      },
-      {
-        "name": "WeakTreeRef",
-        "slug": "weaktreeref",
-        "kind": "struct",
-        "summary": "A tree that does not keep it alive.",
-        "methodCount": 1
-      },
-      {
-        "name": "Weight",
-        "slug": "weight",
-        "kind": "struct",
-        "summary": "How heavy a font is: the named weights, and any between them, from 1 to 1000.",
-        "methodCount": 2
-      },
-      {
-        "name": "when",
-        "slug": "when",
-        "kind": "fn",
-        "summary": "content while shown is true, and nothing while it is not.",
-        "methodCount": 0
-      },
-      {
-        "name": "window_layer",
-        "slug": "window-layer",
-        "kind": "fn",
-        "summary": "content with a layer over it, where the views inside show what floats.",
-        "methodCount": 0
-      },
-      {
         "name": "WindowControlsStyle",
         "slug": "windowcontrolsstyle",
         "kind": "enum",
@@ -5076,28 +4745,21 @@
         "methodCount": 0
       },
       {
-        "name": "WindowHost",
-        "slug": "windowhost",
-        "kind": "trait",
-        "summary": "What a window does for the views in it.",
-        "methodCount": 11
-      },
-      {
         "name": "WindowKey",
         "slug": "windowkey",
         "kind": "struct",
         "summary": "The window the views are in, set by the window.",
         "methodCount": 0
-      },
-      {
-        "name": "WindowRef",
-        "slug": "windowref",
-        "kind": "struct",
-        "summary": "The window that a view is in: a handle that does nothing for a view outside any window, and for a window that has closed.",
-        "methodCount": 13
       }
     ],
     "events-a11y": [
+      {
+        "name": "access_id",
+        "slug": "access-id",
+        "kind": "fn",
+        "summary": "A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.",
+        "methodCount": 0
+      },
       {
         "name": "AccessibilityAction",
         "slug": "accessibilityaction",
@@ -5155,6 +4817,13 @@
         "methodCount": 1
       },
       {
+        "name": "build_accessibility_tree",
+        "slug": "build-accessibility-tree",
+        "kind": "fn",
+        "summary": "The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.",
+        "methodCount": 0
+      },
+      {
         "name": "ClickEvent",
         "slug": "clickevent",
         "kind": "struct",
@@ -5169,6 +4838,20 @@
         "methodCount": 2
       },
       {
+        "name": "ClipboardBackend",
+        "slug": "clipboardbackend",
+        "kind": "trait",
+        "summary": "Where clipboard data is read from and put: the system clipboard of a window.",
+        "methodCount": 9
+      },
+      {
+        "name": "ClipboardHandle",
+        "slug": "clipboardhandle",
+        "kind": "struct",
+        "summary": "The clipboard of the window that the views below are in.",
+        "methodCount": 12
+      },
+      {
         "name": "ClipboardImage",
         "slug": "clipboardimage",
         "kind": "struct",
@@ -5181,6 +4864,27 @@
         "kind": "struct",
         "summary": "A smooth cubic-spline keyframe moving to target over duration seconds.",
         "methodCount": 2
+      },
+      {
+        "name": "default_format",
+        "slug": "default-format",
+        "kind": "fn",
+        "summary": "The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.",
+        "methodCount": 0
+      },
+      {
+        "name": "default_parse",
+        "slug": "default-parse",
+        "kind": "fn",
+        "summary": "The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.",
+        "methodCount": 0
+      },
+      {
+        "name": "DispatchGuard",
+        "slug": "dispatchguard",
+        "kind": "struct",
+        "summary": "While it lives, removals wait.",
+        "methodCount": 0
       },
       {
         "name": "DragActivation",
@@ -5244,6 +4948,20 @@
         "kind": "struct",
         "summary": "What a view does with what is dropped on it.",
         "methodCount": 7
+      },
+      {
+        "name": "edit_key",
+        "slug": "edit-key",
+        "kind": "fn",
+        "summary": "The key that an item of a role gives the view with focus: what editing is done with.",
+        "methodCount": 0
+      },
+      {
+        "name": "element_of_access_id",
+        "slug": "element-of-access-id",
+        "kind": "fn",
+        "summary": "The element a number names, if it is live and within root's subtree.",
+        "methodCount": 0
       },
       {
         "name": "EventBinding",
@@ -5377,6 +5095,13 @@
         "kind": "trait",
         "summary": "A pointer gesture: it watches presses on its view without taking them, until it recognizes one and takes it over.",
         "methodCount": 5
+      },
+      {
+        "name": "Handler",
+        "slug": "handler",
+        "kind": "struct",
+        "summary": "The handler that an EventModifier makes for one mounted view.",
+        "methodCount": 1
       },
       {
         "name": "HistoryBackend",
@@ -5519,6 +5244,13 @@
         "methodCount": 2
       },
       {
+        "name": "LongPressOptions",
+        "slug": "longpressoptions",
+        "kind": "struct",
+        "summary": "How long a long press is held, and what may happen meanwhile.",
+        "methodCount": 0
+      },
+      {
         "name": "MagnifyEvent",
         "slug": "magnifyevent",
         "kind": "struct",
@@ -5530,6 +5262,13 @@
         "slug": "magnifygesture",
         "kind": "type",
         "summary": "",
+        "methodCount": 0
+      },
+      {
+        "name": "match_shortcut",
+        "slug": "match-shortcut",
+        "kind": "fn",
+        "summary": "The id of the first item with an action that shortcut is the shortcut of; 0 for none.",
         "methodCount": 0
       },
       {
@@ -5572,6 +5311,13 @@
         "slug": "open-url",
         "kind": "fn",
         "summary": "Opens url in the system's default browser or handler (or a new browser tab on the web).",
+        "methodCount": 0
+      },
+      {
+        "name": "perform_access_request",
+        "slug": "perform-access-request",
+        "kind": "fn",
+        "summary": "Does what a screen reader asked of a node of tree, which was built from the elements under root.",
         "methodCount": 0
       },
       {
@@ -5652,11 +5398,46 @@
         "methodCount": 1
       },
       {
+        "name": "Selection",
+        "slug": "selection",
+        "kind": "trait",
+        "summary": "What holds which rows are selected: the key of one row or none, or a set of keys.",
+        "methodCount": 2
+      },
+      {
+        "name": "SelectionOptions",
+        "slug": "selectionoptions",
+        "kind": "struct",
+        "summary": "What a selection does besides selecting.",
+        "methodCount": 3
+      },
+      {
+        "name": "SelectionSlot",
+        "slug": "selectionslot",
+        "kind": "struct",
+        "summary": "Which text of a window is selected.",
+        "methodCount": 4
+      },
+      {
+        "name": "shortcut_text",
+        "slug": "shortcut-text",
+        "kind": "fn",
+        "summary": "A shortcut as it is written next to an item: Ctrl+Shift+Z, and ⇧⌘Z with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).",
+        "methodCount": 0
+      },
+      {
         "name": "SpringKeyframe",
         "slug": "springkeyframe",
         "kind": "struct",
         "summary": "A spring-driven keyframe moving toward target over duration seconds with velocity continuity.",
         "methodCount": 3
+      },
+      {
+        "name": "standard_shortcut",
+        "slug": "standard-shortcut",
+        "kind": "fn",
+        "summary": "The shortcut that a role has where the item has none of its own.",
+        "methodCount": 0
       },
       {
         "name": "TextInputEvent",
@@ -6212,6 +5993,232 @@
         "summary": "Attachments for a pass rendering into the bridge's private output texture.",
         "methodCount": 0
       }
+    ],
+    "internals": [
+      {
+        "name": "BoxMetrics",
+        "slug": "boxmetrics",
+        "kind": "struct",
+        "summary": "Structured box-model and transform metrics reported by an element for the inspector's Layout and Properties panels.",
+        "methodCount": 0
+      },
+      {
+        "name": "build_frame",
+        "slug": "build-frame",
+        "kind": "fn",
+        "summary": "Lays out root in a window of size points, centred at the size it measured, and paints it at scale pixels to a point, on background.",
+        "methodCount": 0
+      },
+      {
+        "name": "cached_container",
+        "slug": "cached-container",
+        "kind": "fn",
+        "summary": "A view that arranges children with a layout that has a cache.",
+        "methodCount": 0
+      },
+      {
+        "name": "Change",
+        "slug": "change",
+        "kind": "enum",
+        "summary": "What changing a property of an element asks for.",
+        "methodCount": 0
+      },
+      {
+        "name": "ColorScheme",
+        "slug": "colorscheme",
+        "kind": "enum",
+        "summary": "Whether colours come from the light or the dark set.",
+        "methodCount": 0
+      },
+      {
+        "name": "container",
+        "slug": "container",
+        "kind": "fn",
+        "summary": "A view that arranges children with layout.",
+        "methodCount": 0
+      },
+      {
+        "name": "DETAIL_LIMIT",
+        "slug": "detail-limit",
+        "kind": "constant",
+        "summary": "The longest detail a row has, in characters.",
+        "methodCount": 0
+      },
+      {
+        "name": "detail_of",
+        "slug": "detail-of",
+        "kind": "fn",
+        "summary": "text as a detail: up to DETAIL_LIMIT characters, with \"…\" where it was cut, and on one line.",
+        "methodCount": 0
+      },
+      {
+        "name": "DisplayList",
+        "slug": "displaylist",
+        "kind": "struct",
+        "summary": "The commands of one frame, in logical points, and what is known about them while they are made.",
+        "methodCount": 2
+      },
+      {
+        "name": "ElementId",
+        "slug": "elementid",
+        "kind": "struct",
+        "summary": "Names an element.",
+        "methodCount": 1
+      },
+      {
+        "name": "ElementKind",
+        "slug": "elementkind",
+        "kind": "trait",
+        "summary": "What an element is and does.",
+        "methodCount": 40
+      },
+      {
+        "name": "Frame",
+        "slug": "frame",
+        "kind": "struct",
+        "summary": "What a frame made, and whether the window needs another one because something animates.",
+        "methodCount": 0
+      },
+      {
+        "name": "Inlay",
+        "slug": "inlay",
+        "kind": "struct",
+        "summary": "What the layer of a window draws that is not in its tree: content with a window of its own, while it is shown in this one.",
+        "methodCount": 1
+      },
+      {
+        "name": "InspectBadges",
+        "slug": "inspectbadges",
+        "kind": "struct",
+        "summary": "Category badges shown on rows in the inspector tree and usable as quick filters.",
+        "methodCount": 0
+      },
+      {
+        "name": "InspectedTree",
+        "slug": "inspectedtree",
+        "kind": "struct",
+        "summary": "A tree that is looked at: it is not kept alive by it.",
+        "methodCount": 12
+      },
+      {
+        "name": "Inspection",
+        "slug": "inspection",
+        "kind": "struct",
+        "summary": "What an element says of itself.",
+        "methodCount": 2
+      },
+      {
+        "name": "InspectRow",
+        "slug": "inspectrow",
+        "kind": "struct",
+        "summary": "One element of an inspected tree, in the order a tree is read: an element, then what is in it.",
+        "methodCount": 0
+      },
+      {
+        "name": "LowerContext",
+        "slug": "lowercontext",
+        "kind": "struct",
+        "summary": "What mounting a view needs to know: the tree it goes into and the environment where it is placed.",
+        "methodCount": 11
+      },
+      {
+        "name": "Mount",
+        "slug": "mount",
+        "kind": "struct",
+        "summary": "A view mounted in a tree.",
+        "methodCount": 2
+      },
+      {
+        "name": "OpenedFrom",
+        "slug": "openedfrom",
+        "kind": "struct",
+        "summary": "The view that opened a popup.",
+        "methodCount": 0
+      },
+      {
+        "name": "OpenInNewWindowHandler",
+        "slug": "openinnewwindowhandler",
+        "kind": "type",
+        "summary": "Environment key providing a custom handler for opening a route URL in a new window on Desktop (triggered by Cmd/Ctrl+click or middle-click on Link::to).",
+        "methodCount": 0
+      },
+      {
+        "name": "OpenUrlHandler",
+        "slug": "openurlhandler",
+        "kind": "type",
+        "summary": "Custom URL opener installed via OpenUrlKey or LinkExt::open_url_handler.",
+        "methodCount": 0
+      },
+      {
+        "name": "PopupHost",
+        "slug": "popuphost",
+        "kind": "trait",
+        "summary": "What hosts floating content in windows of its own: the app.",
+        "methodCount": 4
+      },
+      {
+        "name": "PopupMotion",
+        "slug": "popupmotion",
+        "kind": "struct",
+        "summary": "How floating content comes in and goes out: what it does, and how long it takes.",
+        "methodCount": 3
+      },
+      {
+        "name": "PopupRequest",
+        "slug": "popuprequest",
+        "kind": "struct",
+        "summary": "Content that is to float in a window of its own.",
+        "methodCount": 0
+      },
+      {
+        "name": "Tree",
+        "slug": "tree",
+        "kind": "struct",
+        "summary": "The arena.",
+        "methodCount": 0
+      },
+      {
+        "name": "TreeRef",
+        "slug": "treeref",
+        "kind": "struct",
+        "summary": "The tree of a window, shared by what mounts into it and what acts on it.",
+        "methodCount": 40
+      },
+      {
+        "name": "ViewNode",
+        "slug": "viewnode",
+        "kind": "trait",
+        "summary": "How a view is mounted.",
+        "methodCount": 7
+      },
+      {
+        "name": "WeakTreeRef",
+        "slug": "weaktreeref",
+        "kind": "struct",
+        "summary": "A tree that does not keep it alive.",
+        "methodCount": 1
+      },
+      {
+        "name": "window_layer",
+        "slug": "window-layer",
+        "kind": "fn",
+        "summary": "content with a layer over it, where the views inside show what floats.",
+        "methodCount": 0
+      },
+      {
+        "name": "WindowHost",
+        "slug": "windowhost",
+        "kind": "trait",
+        "summary": "What a window does for the views in it.",
+        "methodCount": 11
+      },
+      {
+        "name": "WindowRef",
+        "slug": "windowref",
+        "kind": "struct",
+        "summary": "The window that a view is in: a handle that does nothing for a view outside any window, and for a window that has closed.",
+        "methodCount": 13
+      }
     ]
   },
   "symbols": [
@@ -6219,7 +6226,7 @@
       "name": "access_id",
       "slug": "access-id",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::access_id",
       "summary": "A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.",
@@ -7460,7 +7467,7 @@
       "name": "aligned_position",
       "slug": "aligned-position",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::aligned_position",
       "summary": "Where a view of size goes in container so that it is aligned there (left-to-right).",
@@ -7492,7 +7499,7 @@
       "name": "aligned_position_in",
       "slug": "aligned-position-in",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::aligned_position_in",
       "summary": "Where a view of size goes in container so that it is aligned there for direction.",
@@ -7581,7 +7588,7 @@
       "name": "AnchorOptions",
       "slug": "anchoroptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::AnchorOptions",
       "summary": "Where a rotation or a scale is about, in unit coordinates of the view's frame.",
@@ -8115,7 +8122,7 @@
       "name": "AnimationValue",
       "slug": "animationvalue",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::AnimationValue",
       "summary": "What an animation modifier watches: a state, a binding or a function of values.",
@@ -9315,7 +9322,7 @@
       "name": "AspectRatioOptions",
       "slug": "aspectratiooptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::AspectRatioOptions",
       "summary": "An aspect ratio and what fills the space with it: with no ratio, that of the view's ideal size.",
@@ -10286,7 +10293,7 @@
       "name": "BackdropOptions",
       "slug": "backdropoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::BackdropOptions",
       "summary": "How a backdrop blur adjusts what it blurs.",
@@ -10361,7 +10368,7 @@
       "name": "BackgroundFuture",
       "slug": "backgroundfuture",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::BackgroundFuture",
       "summary": "Future returned by TaskContext::background, resolving on the UI thread when background work completes.",
@@ -10502,7 +10509,7 @@
       "name": "bind_navigation_stack",
       "slug": "bind-navigation-stack",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::bind_navigation_stack",
       "summary": "Bridges a URL Navigator with a NavigationStack's Binding<Vec<R>>.",
@@ -10764,7 +10771,7 @@
       "name": "BlurOptions",
       "slug": "bluroptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::BlurOptions",
       "summary": "How a blur treats the edges of what it blurs.",
@@ -10900,7 +10907,7 @@
       "name": "BorderOptions",
       "slug": "borderoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::BorderOptions",
       "summary": "Options for a styled border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) in elg!.",
@@ -11345,7 +11352,7 @@
       "name": "BoxMetrics",
       "slug": "boxmetrics",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::BoxMetrics",
       "summary": "Structured box-model and transform metrics reported by an element for the inspector's Layout and Properties panels.",
@@ -11685,7 +11692,7 @@
       "name": "build_accessibility_tree",
       "slug": "build-accessibility-tree",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::build_accessibility_tree",
       "summary": "The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.",
@@ -11727,7 +11734,7 @@
       "name": "build_frame",
       "slug": "build-frame",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::build_frame",
       "summary": "Lays out root in a window of size points, centred at the size it measured, and paints it at scale pixels to a point, on background.",
@@ -12005,7 +12012,7 @@
       "name": "cached_container",
       "slug": "cached-container",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::cached_container",
       "summary": "A view that arranges children with a layout that has a cache.",
@@ -12501,7 +12508,7 @@
       "name": "canvas",
       "slug": "canvas-fn",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::canvas",
       "summary": "Immediate-mode drawing: draw runs each time the canvas is drawn, with its laid-out frame, and only then.",
@@ -12568,7 +12575,7 @@
       "name": "Change",
       "slug": "change",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Change",
       "summary": "What changing a property of an element asks for.",
@@ -13075,7 +13082,7 @@
       "name": "clear_image_cache",
       "slug": "clear-image-cache",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::clear_image_cache",
       "summary": "Forgets what was fetched, in memory and on disk.",
@@ -13216,7 +13223,7 @@
       "name": "ClipboardBackend",
       "slug": "clipboardbackend",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ClipboardBackend",
       "summary": "Where clipboard data is read from and put: the system clipboard of a window.",
@@ -13329,7 +13336,7 @@
       "name": "ClipboardHandle",
       "slug": "clipboardhandle",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ClipboardHandle",
       "summary": "The clipboard of the window that the views below are in.",
@@ -13845,7 +13852,7 @@
       "name": "ColorFilter",
       "slug": "colorfilter",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ColorFilter",
       "summary": "A colour adjustment of what a view draws, on straight sRGB values as CSS filter functions are.",
@@ -14283,7 +14290,7 @@
       "name": "ColorScheme",
       "slug": "colorscheme",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ColorScheme",
       "summary": "Whether colours come from the light or the dark set.",
@@ -14375,7 +14382,7 @@
       "name": "ColumnWidth",
       "slug": "columnwidth",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ColumnWidth",
       "summary": "How wide a column of a navigation split view is: at least min, at most max, and ideal before it is dragged.",
@@ -14883,7 +14890,7 @@
       "name": "container",
       "slug": "container",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::container",
       "summary": "A view that arranges children with layout.",
@@ -15079,7 +15086,7 @@
       "name": "ContainerRelativeFrameOptions",
       "slug": "containerrelativeframeoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ContainerRelativeFrameOptions",
       "summary": "Options for dividing a container (or scroll viewport) along axes into equal columns or rows: .container_relative_frame(.horizontal, count: 3, span: 1, spacing: 12).",
@@ -15659,7 +15666,7 @@
       "name": "CoordinateSpace",
       "slug": "coordinatespace",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::CoordinateSpace",
       "summary": "A coordinate space in which a view's logical geometry can be expressed, in points.",
@@ -15794,7 +15801,7 @@
       "name": "CornerRadiiOptions",
       "slug": "cornerradiioptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::CornerRadiiOptions",
       "summary": "Per-corner radii built by naming the corners or edges to round: .corner_radii(top_left: 12, top_right: 12) or .corner_radii(top: 12).",
@@ -16768,7 +16775,7 @@
       "name": "DecorationModifier",
       "slug": "decorationmodifier",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DecorationModifier",
       "summary": "A modifier of an app's own that adds a second view, sized to the content: it is offered exactly the size of the content, and does not affect layout.",
@@ -16809,7 +16816,7 @@
       "name": "DecorationOptions",
       "slug": "decorationoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DecorationOptions",
       "summary": "Where a view that is added to another is, in the space of it.",
@@ -16851,7 +16858,7 @@
       "name": "DecorationPlacement",
       "slug": "decorationplacement",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DecorationPlacement",
       "summary": "Where the view of a DecorationModifier goes.",
@@ -16943,7 +16950,7 @@
       "name": "DeepLinkKey",
       "slug": "deeplinkkey",
       "kind": "struct",
-      "category": "controls",
+      "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DeepLinkKey",
       "summary": "Environment key carrying the app's DeepLinkChannel for automatic App::on_open_urls handoff into mounted Router instances.",
@@ -16977,7 +16984,7 @@
       "name": "default_format",
       "slug": "default-format",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::default_format",
       "summary": "The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.",
@@ -17020,7 +17027,7 @@
       "name": "default_parse",
       "slug": "default-parse",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::default_parse",
       "summary": "The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.",
@@ -17042,7 +17049,7 @@
       "name": "DEFAULT_STACK_SPACING",
       "slug": "default-stack-spacing",
       "kind": "constant",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DEFAULT_STACK_SPACING",
       "summary": "The space between the children of a stack, and between grid tracks, when none is given.",
@@ -17448,7 +17455,7 @@
       "name": "DETAIL_LIMIT",
       "slug": "detail-limit",
       "kind": "constant",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DETAIL_LIMIT",
       "summary": "The longest detail a row has, in characters.",
@@ -17464,7 +17471,7 @@
       "name": "detail_of",
       "slug": "detail-of",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::detail_of",
       "summary": "text as a detail: up to DETAIL_LIMIT characters, with \"…\" where it was cut, and on one line.",
@@ -17711,7 +17718,7 @@
       "name": "DispatchGuard",
       "slug": "dispatchguard",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DispatchGuard",
       "summary": "While it lives, removals wait.",
@@ -17729,7 +17736,7 @@
       "name": "DisplayList",
       "slug": "displaylist",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DisplayList",
       "summary": "The commands of one frame, in logical points, and what is known about them while they are made.",
@@ -18840,7 +18847,7 @@
       "name": "edit_key",
       "slug": "edit-key",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::edit_key",
       "summary": "The key that an item of a role gives the view with focus: what editing is done with.",
@@ -18884,7 +18891,7 @@
       "name": "EffectModifier",
       "slug": "effectmodifier",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::EffectModifier",
       "summary": "A modifier of an app's own that changes how its content is drawn and hit tested, and not its layout.",
@@ -18914,7 +18921,7 @@
       "name": "Effects",
       "slug": "effects",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Effects",
       "summary": "What one effect modifier asks for.",
@@ -19644,7 +19651,7 @@
       "name": "element_of_access_id",
       "slug": "element-of-access-id",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::element_of_access_id",
       "summary": "The element a number names, if it is live and within root's subtree.",
@@ -19676,7 +19683,7 @@
       "name": "ElementId",
       "slug": "elementid",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ElementId",
       "summary": "Names an element.",
@@ -19709,7 +19716,7 @@
       "name": "ElementKind",
       "slug": "elementkind",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ElementKind",
       "summary": "What an element is and does.",
@@ -23334,7 +23341,7 @@
       "name": "FillLayer",
       "slug": "filllayer",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FillLayer",
       "summary": "One layer of a fill token: a colour drawn over the layers below it, at an opacity that multiplies the colour's own alpha.",
@@ -23384,7 +23391,7 @@
       "name": "FillMask",
       "slug": "fillmask",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FillMask",
       "summary": "The kind of a mask that is a fill.",
@@ -23434,7 +23441,7 @@
       "name": "find_menu_item",
       "slug": "find-menu-item",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::find_menu_item",
       "summary": "The item of menus that has id.",
@@ -23461,7 +23468,7 @@
       "name": "FlexibleFrameOptions",
       "slug": "flexibleframeoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FlexibleFrameOptions",
       "summary": "A frame whose size is a range: the offer clamped to the bounds, and a bound that is not set taken from the content.",
@@ -23610,7 +23617,7 @@
       "name": "FloatingAlignment",
       "slug": "floatingalignment",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingAlignment",
       "summary": "Where floating content is along the side of its anchor it is put on.",
@@ -23649,7 +23656,7 @@
       "name": "FloatingBoundary",
       "slug": "floatingboundary",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingBoundary",
       "summary": "Where floating content is drawn, and kept within.",
@@ -23713,7 +23720,7 @@
       "name": "FloatingDismiss",
       "slug": "floatingdismiss",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingDismiss",
       "summary": "What closes floating content.",
@@ -23752,7 +23759,7 @@
       "name": "FloatingEdge",
       "slug": "floatingedge",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingEdge",
       "summary": "The side of its anchor that floating content is put on.",
@@ -23855,7 +23862,7 @@
       "name": "FloatingLayer",
       "slug": "floatinglayer",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingLayer",
       "summary": "The layer of a window, as the views in it reach it.",
@@ -23943,7 +23950,7 @@
       "name": "FloatingOptions",
       "slug": "floatingoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingOptions",
       "summary": "How floating content is shown.",
@@ -24114,7 +24121,7 @@
       "name": "FloatingOverflow",
       "slug": "floatingoverflow",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingOverflow",
       "summary": "What floating content does while it is open and there is no room left for it on its side of the anchor, because the anchor moved or it grew.",
@@ -24148,7 +24155,7 @@
       "name": "FloatingPlacement",
       "slug": "floatingplacement",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingPlacement",
       "summary": "Where floating content goes.",
@@ -24280,7 +24287,7 @@
       "name": "FloatingSide",
       "slug": "floatingside",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FloatingSide",
       "summary": "The side of its anchor that floating content is on while it is open.",
@@ -26126,7 +26133,7 @@
       "name": "Frame",
       "slug": "frame",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Frame",
       "summary": "What a frame made, and whether the window needs another one because something animates.",
@@ -26174,7 +26181,7 @@
       "name": "FrameOptions",
       "slug": "frameoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FrameOptions",
       "summary": "What a frame of fixed dimensions is made of: set dimensions are the frame's and what the content is offered, unset ones follow the content.",
@@ -26423,7 +26430,7 @@
       "name": "GeometryProxy",
       "slug": "geometryproxy",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::GeometryProxy",
       "summary": "Reactive logical geometry handle for a view, given to GeometryReader and GeometryExt::on_geometry_change_of.",
@@ -26464,7 +26471,7 @@
       "name": "GeometryReader",
       "slug": "geometryreader",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::GeometryReader",
       "summary": "A container that reads its own offered logical geometry and exposes it reactively to its content via a GeometryProxy.",
@@ -27394,7 +27401,7 @@
       "name": "grid_tracks_length",
       "slug": "grid-tracks-length",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::grid_tracks_length",
       "summary": "The space all of tracks take, with the spacing between them.",
@@ -27824,7 +27831,7 @@
       "name": "Group",
       "slug": "group",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Group",
       "summary": "A view that holds others, in order: they are laid out as in a vertical stack.",
@@ -27854,7 +27861,7 @@
       "name": "GuardHandle",
       "slug": "guardhandle",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::GuardHandle",
       "summary": "Handle returned by Navigator::on_before_navigate that can explicitly unregister the guard.",
@@ -27881,7 +27888,7 @@
       "name": "Handler",
       "slug": "handler",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Handler",
       "summary": "The handler that an EventModifier makes for one mounted view.",
@@ -29033,7 +29040,7 @@
       "name": "icon",
       "slug": "icon-fn",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::icon",
       "summary": "The symbol at size points in weight.",
@@ -29065,7 +29072,7 @@
       "name": "Icon",
       "slug": "icon",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Icon",
       "summary": "A symbol of the built-in views.",
@@ -29133,7 +29140,7 @@
       "name": "IconFont",
       "slug": "iconfont",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IconFont",
       "summary": "A font file for an icon set: the file, the bytes, or where to fetch them from.",
@@ -29167,7 +29174,7 @@
       "name": "IconFontDownloads",
       "slug": "iconfontdownloads",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IconFontDownloads",
       "summary": "The faces of icon fonts that were registered in a library with no data, to be fetched when an icon of their family is first made.",
@@ -29197,7 +29204,7 @@
       "name": "IconNames",
       "slug": "iconnames",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IconNames",
       "summary": "Where the names of the glyphs of a font are written.",
@@ -29232,7 +29239,7 @@
       "name": "IconSetOptions",
       "slug": "iconsetoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IconSetOptions",
       "summary": "An icon set to register.",
@@ -29277,7 +29284,7 @@
       "name": "IconVariant",
       "slug": "iconvariant",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IconVariant",
       "summary": "A look of the icons of a set, with a font of its own: such as filled ones.",
@@ -29631,7 +29638,7 @@
       "name": "ImageCacheOptions",
       "slug": "imagecacheoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ImageCacheOptions",
       "summary": "Where fetched pictures are kept on disk.",
@@ -29787,7 +29794,7 @@
       "name": "ImageRenderingMode",
       "slug": "imagerenderingmode",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ImageRenderingMode",
       "summary": "How a raster picture's colours are drawn.",
@@ -30030,7 +30037,7 @@
       "name": "Inlay",
       "slug": "inlay",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Inlay",
       "summary": "What the layer of a window draws that is not in its tree: content with a window of its own, while it is shown in this one.",
@@ -30083,7 +30090,7 @@
       "name": "InspectBadges",
       "slug": "inspectbadges",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::InspectBadges",
       "summary": "Category badges shown on rows in the inspector tree and usable as quick filters.",
@@ -30147,7 +30154,7 @@
       "name": "InspectedTree",
       "slug": "inspectedtree",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::InspectedTree",
       "summary": "A tree that is looked at: it is not kept alive by it.",
@@ -30305,7 +30312,7 @@
       "name": "Inspection",
       "slug": "inspection",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Inspection",
       "summary": "What an element says of itself.",
@@ -30392,7 +30399,7 @@
       "name": "InspectRow",
       "slug": "inspectrow",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::InspectRow",
       "summary": "One element of an inspected tree, in the order a tree is read: an element, then what is in it.",
@@ -30587,7 +30594,7 @@
       "name": "IntoMask",
       "slug": "intomask",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IntoMask",
       "summary": "What can mask a view: a view, or a colour or gradient that fills the frame.",
@@ -30662,7 +30669,7 @@
       "name": "IntoShape",
       "slug": "intoshape",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IntoShape",
       "summary": "What can be made into a shape: shapes, and the plain ones named by a type.",
@@ -30730,7 +30737,7 @@
       "name": "ItemKey",
       "slug": "itemkey",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ItemKey",
       "summary": "What names an item among the others: a number or a text.",
@@ -31172,7 +31179,7 @@
       "name": "keyframe_tracks_from_views",
       "slug": "keyframe-tracks-from-views",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::keyframe_tracks_from_views",
       "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
@@ -33144,7 +33151,7 @@
       "name": "LayoutDirectionKey",
       "slug": "layoutdirectionkey",
       "kind": "struct",
-      "category": "layout",
+      "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::LayoutDirectionKey",
       "summary": "Horizontal layout and reading direction for views in this environment (defaults to LayoutDirection::LeftToRight).",
@@ -33194,7 +33201,7 @@
       "name": "LayoutKey",
       "slug": "layoutkey",
       "kind": "trait",
-      "category": "layout",
+      "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::LayoutKey",
       "summary": "A kind of value that views say to their layout.",
@@ -34183,7 +34190,7 @@
       "name": "LineHeight",
       "slug": "lineheight",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::LineHeight",
       "summary": "How the line box height of text is determined when overridden from the font's natural metrics.",
@@ -34734,7 +34741,7 @@
       "name": "LongPressOptions",
       "slug": "longpressoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::LongPressOptions",
       "summary": "How long a long press is held, and what may happen meanwhile.",
@@ -34774,7 +34781,7 @@
       "name": "LowerContext",
       "slug": "lowercontext",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::LowerContext",
       "summary": "What mounting a view needs to know: the tree it goes into and the environment where it is placed.",
@@ -35031,7 +35038,7 @@
       "name": "match_shortcut",
       "slug": "match-shortcut",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::match_shortcut",
       "summary": "The id of the first item with an action that shortcut is the shortcut of; 0 for none.",
@@ -35113,7 +35120,7 @@
       "name": "MatchedGeometryOptions",
       "slug": "matchedgeometryoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MatchedGeometryOptions",
       "summary": "Configuration for MatchedGeometryExt::matched_geometry_with.",
@@ -35199,7 +35206,7 @@
       "name": "MatchedGeometryProperties",
       "slug": "matchedgeometryproperties",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MatchedGeometryProperties",
       "summary": "Which geometric properties a matched-geometry transition synchronizes.",
@@ -35255,7 +35262,7 @@
       "name": "MAX_PATH_SEGMENTS",
       "slug": "max-path-segments",
       "kind": "constant",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MAX_PATH_SEGMENTS",
       "summary": "Maximum number of path segments retained by UrlPath::parse.",
@@ -35271,7 +35278,7 @@
       "name": "MAX_QUERY_PARAMS",
       "slug": "max-query-params",
       "kind": "constant",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MAX_QUERY_PARAMS",
       "summary": "Maximum number of query key-value pairs retained by UrlPath::parse.",
@@ -35303,7 +35310,7 @@
       "name": "MAX_URL_LENGTH",
       "slug": "max-url-length",
       "kind": "constant",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MAX_URL_LENGTH",
       "summary": "Maximum input URL length accepted by UrlPath::parse (bytes).",
@@ -35482,7 +35489,7 @@
       "name": "menu_bar_view",
       "slug": "menu-bar-view",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::menu_bar_view",
       "summary": "The bar across the top of a window: a button for each menu, which opens it.",
@@ -35950,7 +35957,7 @@
       "name": "MenuBarKey",
       "slug": "menubarkey",
       "kind": "struct",
-      "category": "controls",
+      "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MenuBarKey",
       "summary": "The menu bar that the views below are in the window of.",
@@ -36480,7 +36487,7 @@
       "name": "MenuItemDestructiveKey",
       "slug": "menuitemdestructivekey",
       "kind": "struct",
-      "category": "controls",
+      "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MenuItemDestructiveKey",
       "summary": "Whether the menu item that a view is in is marked destructive.",
@@ -36498,7 +36505,7 @@
       "name": "MenuItemHighlightedKey",
       "slug": "menuitemhighlightedkey",
       "kind": "struct",
-      "category": "controls",
+      "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MenuItemHighlightedKey",
       "summary": "Whether the menu item or submenu row that a view is in is highlighted (hovered or focused, while enabled).",
@@ -36591,7 +36598,7 @@
       "name": "MenuLevelKey",
       "slug": "menulevelkey",
       "kind": "struct",
-      "category": "controls",
+      "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::MenuLevelKey",
       "summary": "How many menus are open around the views below, counting from 0 for the outermost; -1 where none is.",
@@ -37087,7 +37094,7 @@
       "name": "Mount",
       "slug": "mount",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Mount",
       "summary": "A view mounted in a tree.",
@@ -37173,7 +37180,7 @@
       "name": "Namespace",
       "slug": "namespace",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Namespace",
       "summary": "A scoped registry pairing views that participate in matched-geometry transitions.",
@@ -37213,7 +37220,7 @@
       "name": "NamespaceId",
       "slug": "namespaceid",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::NamespaceId",
       "summary": "Identifies a geometry matching Namespace.",
@@ -37236,7 +37243,7 @@
       "name": "NavigateAnswer",
       "slug": "navigateanswer",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::NavigateAnswer",
       "summary": "What a navigation guard returns from Navigator::on_before_navigate or Router::on_before_navigate.",
@@ -37287,7 +37294,7 @@
       "name": "NavigateRequest",
       "slug": "navigaterequest",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::NavigateRequest",
       "summary": "Pending navigation passed to an on_before_navigate guard.",
@@ -38651,7 +38658,7 @@
       "name": "NumberInputConfiguration",
       "slug": "numberinputconfiguration",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::NumberInputConfiguration",
       "summary": "What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.",
@@ -38790,7 +38797,7 @@
       "name": "ObservedValue",
       "slug": "observedvalue",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ObservedValue",
       "summary": "A value or reactive source whose changes can be observed by LifecycleExt::on_change, LifecycleExt::task_id, and LifecycleExt::id.",
@@ -38853,7 +38860,7 @@
       "name": "OnChangeOptions",
       "slug": "onchangeoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::OnChangeOptions",
       "summary": "Options for LifecycleExt::on_change_with.",
@@ -38956,7 +38963,7 @@
       "name": "OpenedFrom",
       "slug": "openedfrom",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::OpenedFrom",
       "summary": "The view that opened a popup.",
@@ -39030,7 +39037,7 @@
       "name": "OpenInNewWindowHandler",
       "slug": "openinnewwindowhandler",
       "kind": "type",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::OpenInNewWindowHandler",
       "summary": "Environment key providing a custom handler for opening a route URL in a new window on Desktop (triggered by Cmd/Ctrl+click or middle-click on Link::to).",
@@ -39064,7 +39071,7 @@
       "name": "OpenUrlHandler",
       "slug": "openurlhandler",
       "kind": "type",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::OpenUrlHandler",
       "summary": "Custom URL opener installed via OpenUrlKey or LinkExt::open_url_handler.",
@@ -39145,7 +39152,7 @@
       "name": "OutlineOptions",
       "slug": "outlineoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::OutlineOptions",
       "summary": "Options for an outline drawn outside a view's layout bounds without shifting layout: .outline(.accent, 2, offset: 4, corner_radius: 8) in elg!.",
@@ -39341,7 +39348,7 @@
       "name": "PaddingOptions",
       "slug": "paddingoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::PaddingOptions",
       "summary": "How the padding of a view is made of its sides, for .padding(top: 8, horizontal: 12).",
@@ -39461,7 +39468,7 @@
       "name": "PageTransition",
       "slug": "pagetransition",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::PageTransition",
       "summary": "How a page comes in and goes out.",
@@ -39964,7 +39971,7 @@
       "name": "PathShapeOptions",
       "slug": "pathshapeoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::PathShapeOptions",
       "summary": "Options of a shape made of a path.",
@@ -39997,7 +40004,7 @@
       "name": "perform_access_request",
       "slug": "perform-access-request",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::perform_access_request",
       "summary": "Does what a screen reader asked of a node of tree, which was built from the elements under root.",
@@ -40044,7 +40051,7 @@
       "name": "PhaseAnimator",
       "slug": "phaseanimator",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::PhaseAnimator",
       "summary": "Declaratively cycles through a sequence of phases, handing a reactive Signal<P> to its content closure and wrapping each phase transition in with_animation.",
@@ -40765,7 +40772,7 @@
       "name": "place_floating",
       "slug": "place-floating",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::place_floating",
       "summary": "Where content of size goes by anchor, inside area.",
@@ -41870,7 +41877,7 @@
       "name": "PopupHost",
       "slug": "popuphost",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::PopupHost",
       "summary": "What hosts floating content in windows of its own: the app.",
@@ -41961,7 +41968,7 @@
       "name": "PopupMotion",
       "slug": "popupmotion",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::PopupMotion",
       "summary": "How floating content comes in and goes out: what it does, and how long it takes.",
@@ -42024,7 +42031,7 @@
       "name": "PopupRequest",
       "slug": "popuprequest",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::PopupRequest",
       "summary": "Content that is to float in a window of its own.",
@@ -43221,7 +43228,7 @@
       "name": "RangeThumb",
       "slug": "rangethumb",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RangeThumb",
       "summary": "Which thumb of a RangeSlider is being interacted with.",
@@ -43748,7 +43755,7 @@
       "name": "register_emoji_font_data",
       "slug": "register-emoji-font-data",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::register_emoji_font_data",
       "summary": "The same for a colour emoji font in data, such as one that the program includes.",
@@ -43770,7 +43777,7 @@
       "name": "register_emoji_font_file",
       "slug": "register-emoji-font-file",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::register_emoji_font_file",
       "summary": "Has the app draw emoji with the colour font in path before it uses the system's: a COLR, CBDT or sbix font.",
@@ -43792,7 +43799,7 @@
       "name": "register_font_data",
       "slug": "register-font-data",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::register_font_data",
       "summary": "Has the app use the font in data, such as one that the program includes.",
@@ -43814,7 +43821,7 @@
       "name": "register_font_file",
       "slug": "register-font-file",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::register_font_file",
       "summary": "Has the app use the font in path.",
@@ -43836,7 +43843,7 @@
       "name": "register_font_url",
       "slug": "register-font-url",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::register_font_url",
       "summary": "Has the app use the font at url: it is fetched (on the web by the browser, so the address is subject to its rules of origin), and what the file says it is names its family.",
@@ -43858,7 +43865,7 @@
       "name": "register_icon_fonts",
       "slug": "register-icon-fonts",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::register_icon_fonts",
       "summary": "Registers the fonts of the icon sets in library, so that text in them is drawn.",
@@ -43880,7 +43887,7 @@
       "name": "register_icon_set",
       "slug": "register-icon-set",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::register_icon_set",
       "summary": "Registers a set of icons: its fonts and the names of their glyphs.",
@@ -43907,7 +43914,7 @@
       "name": "RelativeFrameOptions",
       "slug": "relativeframeoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RelativeFrameOptions",
       "summary": "Options for fractional sizing relative to the offered container size: .relative_frame(width: 0.5, alignment: .leading).",
@@ -44195,7 +44202,7 @@
       "name": "resolve_grid_tracks",
       "slug": "resolve-grid-tracks",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::resolve_grid_tracks",
       "summary": "The tracks items make in length points.",
@@ -44227,7 +44234,7 @@
       "name": "resolve_menus",
       "slug": "resolve-menus",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::resolve_menus",
       "summary": "The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.",
@@ -44276,7 +44283,7 @@
       "name": "RING_PERIOD",
       "slug": "ring-period",
       "kind": "constant",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RING_PERIOD",
       "summary": "How long the ring that shows activity takes to turn once, in seconds.",
@@ -44292,7 +44299,7 @@
       "name": "RING_SWEEP",
       "slug": "ring-sweep",
       "kind": "constant",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RING_SWEEP",
       "summary": "Fraction of a full turn covered by the indeterminate spinning ring arc by default.",
@@ -44517,7 +44524,7 @@
       "name": "RouteParam",
       "slug": "routeparam",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RouteParam",
       "summary": "Single path-segment or query-value parameter codec used by #[derive(Route)].",
@@ -44809,7 +44816,7 @@
       "name": "RouteRestParam",
       "slug": "routerestparam",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RouteRestParam",
       "summary": "Catch-all rest segment codec (/..rest) used by #[derive(Route)].",
@@ -44865,7 +44872,7 @@
       "name": "RouteTitle",
       "slug": "routetitle",
       "kind": "type",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RouteTitle",
       "summary": "How the title of a page is made from its route.",
@@ -44881,7 +44888,7 @@
       "name": "RowConfiguration",
       "slug": "rowconfiguration",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RowConfiguration",
       "summary": "What a style of rows draws a row from: its content, and its state.",
@@ -46434,7 +46441,7 @@
       "name": "Section",
       "slug": "section",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Section",
       "summary": "A grouped section of views with an optional header and footer.",
@@ -46697,7 +46704,7 @@
       "name": "Selection",
       "slug": "selection",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Selection",
       "summary": "What holds which rows are selected: the key of one row or none, or a set of keys.",
@@ -46869,7 +46876,7 @@
       "name": "SelectionOptions",
       "slug": "selectionoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::SelectionOptions",
       "summary": "What a selection does besides selecting.",
@@ -46927,7 +46934,7 @@
       "name": "SelectionSlot",
       "slug": "selectionslot",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::SelectionSlot",
       "summary": "Which text of a window is selected.",
@@ -47079,7 +47086,7 @@
       "name": "set_default_icon_set",
       "slug": "set-default-icon-set",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::set_default_icon_set",
       "summary": "The set that names without a set in front of them are of.",
@@ -47145,7 +47152,7 @@
       "name": "set_image_cache",
       "slug": "set-image-cache",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::set_image_cache",
       "summary": "Changes where fetched pictures are kept on disk.",
@@ -47295,7 +47302,7 @@
       "name": "ShadowOptions",
       "slug": "shadowoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ShadowOptions",
       "summary": "A shadow that is made by naming what is not the default.",
@@ -48331,7 +48338,7 @@
       "name": "shortcut_text",
       "slug": "shortcut-text",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::shortcut_text",
       "summary": "A shortcut as it is written next to an item: Ctrl+Shift+Z, and ⇧⌘Z with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).",
@@ -49371,7 +49378,7 @@
       "name": "standard_shortcut",
       "slug": "standard-shortcut",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::standard_shortcut",
       "summary": "The shortcut that a role has where the item has none of its own.",
@@ -50047,7 +50054,7 @@
       "name": "StrokeOptions",
       "slug": "strokeoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::StrokeOptions",
       "summary": "Extra stroke settings passed by name in elg!: Circle().stroke(.accent, 4, alignment: .outside, paint_order: .below_fill, cap: .round).",
@@ -50212,7 +50219,7 @@
       "name": "StrokePaintOrder",
       "slug": "strokepaintorder",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::StrokePaintOrder",
       "summary": "The order in which a shape's fill and stroke are painted, matching CSS paint-order.",
@@ -50477,7 +50484,7 @@
       "name": "StyledText",
       "slug": "styledtext",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::StyledText",
       "summary": "Runs of text, each with a style of its own, in the font and the foreground colour of the environment unless the style says otherwise.",
@@ -50822,7 +50829,7 @@
       "name": "Svg",
       "slug": "svg",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Svg",
       "summary": "A vector image rendered sharply as GPU paths at any size and display scale.",
@@ -50945,7 +50952,7 @@
       "name": "SvgDocument",
       "slug": "svgdocument",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::SvgDocument",
       "summary": "A parsed, immutable SVG vector document ready to render sharply at any size and DPI.",
@@ -51032,7 +51039,7 @@
       "name": "SvgSource",
       "slug": "svgsource",
       "kind": "enum",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::SvgSource",
       "summary": "Where an Svg view gets its vector artwork from.",
@@ -51983,7 +51990,7 @@
       "name": "TaskContext",
       "slug": "taskcontext",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TaskContext",
       "summary": "Context handed to a .task or .task_id closure when the task starts on the UI thread.",
@@ -52090,7 +52097,7 @@
       "name": "TaskHandle",
       "slug": "taskhandle",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TaskHandle",
       "summary": "A UI-thread handle to one execution of a view task, allowing manual cancellation or inspection.",
@@ -52133,7 +52140,7 @@
       "name": "TaskToken",
       "slug": "tasktoken",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TaskToken",
       "summary": "A thread-safe cancellation token shared with background work started by a view task.",
@@ -53833,7 +53840,7 @@
       "name": "TextEdit",
       "slug": "textedit",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextEdit",
       "summary": "A proposed edit to a TextField or TextArea, given to an input filter before committing to the editor buffer.",
@@ -54419,7 +54426,7 @@
       "name": "TextInputState",
       "slug": "textinputstate",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextInputState",
       "summary": "What the platform's text input is told while an element takes text.",
@@ -54451,7 +54458,7 @@
       "name": "TextRun",
       "slug": "textrun",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextRun",
       "summary": "A stretch of a text with a style of its own.",
@@ -54566,7 +54573,7 @@
       "name": "TextSelection",
       "slug": "textselection",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextSelection",
       "summary": "The caret and selection of a TextField or TextArea, as UTF-8 byte offsets into the text.",
@@ -54811,7 +54818,7 @@
       "name": "TextShadowOptions",
       "slug": "textshadowoptions",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextShadowOptions",
       "summary": "A text shadow made by naming what differs from the default.",
@@ -54892,7 +54899,7 @@
       "name": "TextSpan",
       "slug": "textspan",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextSpan",
       "summary": "A stretch of the text of a field with a style of its own, given by the styler of the field.",
@@ -55591,7 +55598,7 @@
       "name": "TimelineContext",
       "slug": "timelinecontext",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TimelineContext",
       "summary": "Reactive frame-clock context passed to a TimelineView content closure.",
@@ -55827,7 +55834,7 @@
       "name": "TimelineView",
       "slug": "timelineview",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "animation",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TimelineView",
       "summary": "A declarative view that drives time-based updates on a TimelineSchedule.",
@@ -58199,7 +58206,7 @@
       "name": "Tree",
       "slug": "tree",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Tree",
       "summary": "The arena.",
@@ -58217,7 +58224,7 @@
       "name": "TreeRef",
       "slug": "treeref",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TreeRef",
       "summary": "The tree of a window, shared by what mounts into it and what acts on it.",
@@ -58973,7 +58980,7 @@
       "name": "UntypedRoute",
       "slug": "untypedroute",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::UntypedRoute",
       "summary": "Untyped Routable wrapper around a raw UrlPath for dynamic or ad-hoc routing without defining a typed route enum.",
@@ -60999,7 +61006,7 @@
       "name": "ViewMask",
       "slug": "viewmask",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ViewMask",
       "summary": "The kind of a mask that is a view.",
@@ -61075,7 +61082,7 @@
       "name": "ViewNode",
       "slug": "viewnode",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ViewNode",
       "summary": "How a view is mounted.",
@@ -61175,7 +61182,7 @@
       "name": "ViewThatFits",
       "slug": "viewthatfits",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ViewThatFits",
       "summary": "Displays the first child view whose ideal size fits within the offered space along axes.",
@@ -61447,7 +61454,7 @@
       "name": "Watch",
       "slug": "watch",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Watch",
       "summary": "A value that a function gives.",
@@ -61467,7 +61474,7 @@
       "name": "WeakTreeRef",
       "slug": "weaktreeref",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::WeakTreeRef",
       "summary": "A tree that does not keep it alive.",
@@ -61494,7 +61501,7 @@
       "name": "Weight",
       "slug": "weight",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Weight",
       "summary": "How heavy a font is: the named weights, and any between them, from 1 to 1000.",
@@ -61543,7 +61550,7 @@
       "name": "when",
       "slug": "when",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "state",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::when",
       "summary": "content while shown is true, and nothing while it is not.",
@@ -61570,7 +61577,7 @@
       "name": "window_layer",
       "slug": "window-layer",
       "kind": "fn",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::window_layer",
       "summary": "content with a layer over it, where the views inside show what floats.",
@@ -62313,7 +62320,7 @@
       "name": "WindowHost",
       "slug": "windowhost",
       "kind": "trait",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::WindowHost",
       "summary": "What a window does for the views in it.",
@@ -62649,7 +62656,7 @@
       "name": "WindowRef",
       "slug": "windowref",
       "kind": "struct",
-      "category": "styles-tokens",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::WindowRef",
       "summary": "The window that a view is in: a handle that does nothing for a view outside any window, and for a window that has closed.",

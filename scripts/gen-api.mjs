@@ -513,6 +513,11 @@ const CATEGORIES = [
     title: 'Direct wgpu Integration',
     description: 'Zero-copy shared GPU textures between custom wgpu render threads and Elegance views.',
   },
+  {
+    id: 'internals',
+    title: 'Tree & Extension Internals',
+    description: 'Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.',
+  },
 ];
 
 const CONTROL_NAMES = new Set([
@@ -521,7 +526,10 @@ const CONTROL_NAMES = new Set([
   'Tab', 'TabPlacement', 'Table', 'TableColumn', 'TableSort', 'TableWidth', 'SortOrder',
   'Progress', 'ProgressView', 'Menu', 'MenuItem', 'MenuButton', 'Submenu', 'Label',
   'AlertAction', 'AlertOptions', 'SheetOptions', 'PopoverOptions', 'TooltipOptions',
-  'WindowControls', 'MenuBar', 'MenuBarItem', 'StandardMenu', 'SelectionController',
+  'WindowControls', 'MenuBar', 'MenuBarItem', 'MenuBarPlacement', 'MenuBarView', 'MenuRole',
+  'MenuSource', 'MenuRequest', 'MenuItemShown', 'RangeThumb', 'SelectionController',
+  'NumberInputConfiguration', 'RowConfiguration', 'ColumnWidth', 'menu_bar_view', 'find_menu_item',
+  'resolve_menus',
 ]);
 
 const LAYOUT_NAMES = new Set([
@@ -531,7 +539,62 @@ const LAYOUT_NAMES = new Set([
   'VSplitView', 'Spacer', 'Separator', 'ForEach', 'If', 'EmptyView', 'Cached',
   'ContainerLayout', 'CachedLayout', 'LayoutProposal', 'StackSeparators',
   'Router', 'Slot', 'Navigator', 'Routable', 'UrlPath', 'HistoryBackend', 'HistoryMode',
-  'MemoryHistory', 'RouteError', 'NavigationDirection',
+  'MemoryHistory', 'RouteError', 'NavigationDirection', 'NavigateAnswer', 'NavigateRequest',
+  'RouteParam', 'RouteRestParam', 'RouteTitle', 'UntypedRoute', 'PageTransition', 'GuardHandle',
+  'bind_navigation_stack', 'GeometryReader', 'GeometryProxy', 'ViewThatFits', 'Group', 'Section',
+  'CoordinateSpace', 'FrameOptions', 'FlexibleFrameOptions', 'PaddingOptions', 'AspectRatioOptions',
+  'RelativeFrameOptions', 'ContainerRelativeFrameOptions', 'FloatingLayer', 'FloatingOptions',
+  'FloatingAlignment', 'FloatingBoundary', 'FloatingDismiss', 'FloatingEdge', 'FloatingOverflow',
+  'FloatingPlacement', 'FloatingSide', 'place_floating', 'aligned_position', 'aligned_position_in',
+  'grid_tracks_length', 'resolve_grid_tracks', 'DEFAULT_STACK_SPACING', 'MAX_PATH_SEGMENTS',
+  'MAX_QUERY_PARAMS', 'MAX_URL_LENGTH',
+]);
+
+const STATE_NAMES = new Set([
+  'TaskContext', 'TaskHandle', 'TaskToken', 'BackgroundFuture', 'OnChangeOptions',
+  'Watch', 'when', 'ObservedValue', 'ItemKey',
+]);
+
+const ANIMATION_NAMES = new Set([
+  'TimelineView', 'TimelineContext', 'PhaseAnimator', 'Namespace', 'NamespaceId',
+  'MatchedGeometryOptions', 'MatchedGeometryProperties', 'AnimationValue',
+  'keyframe_tracks_from_views', 'RING_PERIOD', 'RING_SWEEP',
+]);
+
+const TEXT_MEDIA_NAMES = new Set([
+  'Text', 'Font', 'FontWeight', 'FontStyle', 'Fonts', 'Image', 'ImageSource', 'ImageRenderingMode',
+  'ImageCacheOptions', 'clear_image_cache', 'set_image_cache', 'TextAlignment', 'LineLimit',
+  'LineHeight', 'TruncationMode', 'Weight', 'StyledText', 'TextSpan', 'TextRun', 'TextEdit',
+  'TextInputState', 'TextSelection', 'Svg', 'SvgDocument', 'SvgSource', 'Icon', 'icon', 'IconFont',
+  'IconFontDownloads', 'IconNames', 'IconSetOptions', 'IconVariant', 'register_font_data',
+  'register_font_file', 'register_font_url', 'register_emoji_font_data', 'register_emoji_font_file',
+  'register_icon_fonts', 'register_icon_set', 'set_default_icon_set', 'CameraView', 'VideoView',
+  'VideoControls', 'VideoFeedView', 'AsyncImageOptions', 'AsyncImagePhase', 'async_image',
+  'async_image_with',
+]);
+
+const PAINT_SHAPE_NAMES = new Set([
+  'Rectangle', 'RoundedRectangle', 'Circle', 'Capsule', 'PathShape', 'PathShapeOptions',
+  'CustomShape', 'Canvas', 'canvas', 'Shape', 'ShapeExt', 'GraphicsContext', 'CornerRadii',
+  'CornerRadiiOptions', 'IntoRadii', 'IntoShape', 'IntoMask', 'ViewMask', 'FillLayer', 'FillMask',
+  'BackdropOptions', 'BlurOptions', 'BorderOptions', 'OutlineOptions', 'ShadowOptions',
+  'StrokeOptions', 'StrokePaintOrder', 'TextShadowOptions', 'AnchorOptions', 'ColorFilter',
+  'DecorationModifier', 'DecorationOptions', 'DecorationPlacement', 'EffectModifier', 'Effects',
+]);
+
+const EVENTS_A11Y_NAMES = new Set([
+  'LiveRegion', 'ClipboardBackend', 'ClipboardHandle', 'Key', 'match_shortcut', 'shortcut_text',
+  'standard_shortcut', 'LongPressOptions', 'Selection', 'SelectionOptions', 'SelectionSlot',
+  'access_id', 'build_accessibility_tree', 'element_of_access_id', 'perform_access_request',
+  'DispatchGuard', 'edit_key', 'default_format', 'default_parse', 'Handler',
+]);
+
+const INTERNAL_NAMES = new Set([
+  'Tree', 'TreeRef', 'WeakTreeRef', 'ElementId', 'ElementKind', 'LowerContext', 'ViewNode',
+  'Mount', 'Frame', 'Change', 'BoxMetrics', 'DisplayList', 'Inspection', 'InspectedTree',
+  'InspectRow', 'InspectBadges', 'Inlay', 'DETAIL_LIMIT', 'detail_of', 'build_frame',
+  'cached_container', 'container', 'WindowHost', 'WindowRef', 'PopupHost', 'PopupMotion',
+  'PopupRequest', 'OpenedFrom', 'OpenUrlHandler', 'OpenInNewWindowHandler', 'window_layer',
 ]);
 
 const DSL_NAMES = new Set([
@@ -560,30 +623,31 @@ function categorize(name, crateName, kind, importPath) {
     return 'app-windows';
   }
   if (kind === 'trait' && name.endsWith('Ext')) return 'modifiers';
-  if (crateName === 'elg_reactive') return 'state';
-  if (crateName === 'elg_animation') return 'animation';
-  if (crateName === 'elg_platform' || name === 'LiveRegion' || name.includes('Event') || name.includes('Access') || name.includes('Focus') || name.includes('Pointer') || name.includes('Key') || name.includes('Gesture') || name.includes('Drag') || name.includes('Drop') || name.includes('Hover') || name.includes('Click')) {
+  if (INTERNAL_NAMES.has(name)) return 'internals';
+  if (crateName === 'elg_reactive' || STATE_NAMES.has(name)) return 'state';
+  if (crateName === 'elg_animation' || ANIMATION_NAMES.has(name)) return 'animation';
+  if (EVENTS_A11Y_NAMES.has(name) || crateName === 'elg_platform' || name.includes('Event') || name.includes('Access') || name.includes('Focus') || name.includes('Pointer') || name.includes('Key') || name.includes('Gesture') || name.includes('Drag') || name.includes('Drop') || name.includes('Hover') || name.includes('Click')) {
     if (!name.endsWith('Key')) return 'events-a11y';
   }
-  if (crateName === 'elg_media' || ['Text', 'Font', 'FontWeight', 'FontStyle', 'Fonts', 'Image', 'ImageSource', 'TextAlignment', 'LineLimit', 'TruncationMode', 'CameraView', 'VideoView', 'VideoControls', 'VideoFeedView', 'AsyncImageOptions', 'AsyncImagePhase', 'async_image', 'async_image_with'].includes(name)) {
+  if (crateName === 'elg_media' || TEXT_MEDIA_NAMES.has(name)) {
     return 'text-media';
   }
-  if (crateName === 'elg_paint' || crateName === 'elg_geometry' || ['Rectangle', 'RoundedRectangle', 'Circle', 'Capsule', 'PathShape', 'CustomShape', 'Canvas', 'Shape', 'ShapeExt', 'GraphicsContext', 'CornerRadii', 'IntoRadii'].includes(name)) {
+  if (crateName === 'elg_paint' || crateName === 'elg_geometry' || PAINT_SHAPE_NAMES.has(name)) {
     return 'paint-shapes';
   }
   if (DSL_NAMES.has(name) || crateName === 'eleganceui_macros') return 'dsl';
   if (CONTROL_NAMES.has(name)) return 'controls';
   if (LAYOUT_NAMES.has(name)) return 'layout';
-  if (name.includes('Style') || name.includes('Theme') || name.includes('Token') || name.includes('Environment') || name.includes('Accessibility')) {
+  if (name.includes('Style') || name.includes('Theme') || name.includes('Token') || name.includes('Environment') || name.endsWith('Key')) {
     return 'styles-tokens';
   }
   if (name.includes('Alert') || name.includes('Sheet') || name.includes('Popover') || name.includes('Tooltip') || name.includes('Menu') || name.includes('Tab') || name.includes('Table') || name.includes('Slider') || name.includes('Picker') || name.includes('Button') || name.includes('Stepper') || name.includes('ComboBox') || name.includes('ColorPicker') || name.includes('Disclosure') || name.includes('TextField') || name.includes('TextArea') || name.includes('Checkbox') || name.includes('Toggle') || name.includes('Link') || name.includes('Progress')) {
     return 'controls';
   }
-  if (name.includes('Grid') || name.includes('Stack') || name.includes('Flow') || name.includes('Scroll') || name.includes('Split') || name.includes('Layout') || name.includes('Navigation')) {
+  if (name.includes('Grid') || name.includes('Stack') || name.includes('Flow') || name.includes('Scroll') || name.includes('Split') || name.includes('Layout') || name.includes('Navigation') || name.includes('Route')) {
     return 'layout';
   }
-  return 'styles-tokens';
+  return 'internals';
 }
 
 // ── Build full detailed records for every exported symbol ────────────────────

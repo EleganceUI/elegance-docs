@@ -1,0 +1,206 @@
+---
+title: Images, SVG, Audio, Video & Camera
+description: Display icons, raster images, SVGs, and remote async images, and work with audio playback, microphone recording, video players, and live camera feeds.
+---
+
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+Elegance includes GPU-accelerated image, SVG, and media primitives in `eleganceui::prelude::*`. Images decode off the UI thread, support animated formats, and share a single ergonomic `Image(...)` entry point in `elg!`.
+
+## How `Image(...)` Knows an Icon from an Image (`IntoImage`)
+
+Inside `elg!`, `Image(arg)` dispatches **purely on the Rust type of `arg`** via the `IntoImage` trait (there is no runtime string sniffing):
+
+| What you pass to `Image(...)` | Resolves to | Meaning |
+| --- | --- | --- |
+| `&str`, `String`, `&String` | `Image::system(name)` | **Built-in icon** (e.g. `Image("star")`, `Image("heart.fill")`, `Image("phosphor.gear")`) |
+| `asset!("path")` (`ImageSource`) | `Image::source(src)` | **Compile-time embedded image** from `<crate>/assets/<path>` |
+| `&Path`, `PathBuf` | `Image::file(path)` | **Image file on disk** (e.g. `Image(Path::new("photo.png"))`) |
+| `Arc<[u8]>`, `Vec<u8>` | `Image::data(bytes)` | **Encoded image bytes** in memory |
+| `Image::file(...)`, `Image::svg(...)`, etc. | pass-through | Explicit constructor (use this when you have a file path as a `&str` or an SVG string) |
+
+<Callout type="warning" title="Passing a file path as a string">
+  Writing `Image("logo.png")` treats `"logo.png"` as an icon name, not a file path! For files on disk, pass `Path::new("logo.png")` or call `Image::file("logo.png")`. For bundled app assets, use `Image(asset!("images/logo.png"))`.
+</Callout>
+
+## Raster Images: Sizing, Fit/Fill, Cropping & Animation
+
+Elegance supports PNG (including animated APNG), JPEG, GIF (including animated GIF), WebP (including animated WebP), BMP, TIFF, and ICO with automatic EXIF orientation. PNG is always built in; enable `image-formats` (on by default on desktop) or individual `image-*` features for other formats.
+
+By default, a raster `Image` measures to its intrinsic pixel size (divided by `.scale(...)`). Call `.resizable()` and `.content_mode(...)` to fit or fill a `.frame(...)`:
+
+```rust
+let playing = State::new(true);
+
+elg! {
+    HStack(spacing: 16) {
+        // Fit an embedded banner inside a rounded frame
+        Image(asset!("images/banner.png"))
+            .resizable()
+            .content_mode(.fill)
+            .frame(width: 240, height: 140)
+            .corner_radius(12)
+
+        // Tint a monochrome PNG mask with the current foreground color
+        Image(asset!("images/mark.png"))
+            .resizable()
+            .rendering_mode(.template)
+            .foreground_style(.accent)
+            .frame(width: 32, height: 32)
+
+        // Pause or resume an animated GIF / APNG / WebP
+        Image(asset!("images/spinner.webp"))
+            .playing(playing)
+            .frame(width: 48, height: 48)
+    }
+}
+```
+
+<ParamList
+  heading="Image Builders"
+  items={[
+    {
+      name: '.resizable()',
+      type: 'Image',
+      description: 'Allows the image to scale up or down to match the proposed frame instead of staying at its intrinsic pixel dimensions.',
+    },
+    {
+      name: '.content_mode(.fit | .fill)',
+      type: 'ContentMode',
+      description: 'Preserves aspect ratio when scaling inside a frame. Pair with .content_position(UnitPoint) to control crop anchor.',
+    },
+    {
+      name: '.rendering_mode(.original | .template)',
+      type: 'ImageRenderingMode',
+      description: 'Template mode uses the image alpha channel tinted by the environment foreground color.',
+    },
+    {
+      name: '.crop(rect)',
+      type: 'impl IntoProp<Rect>',
+      description: 'Crops using normalized UV coordinates (0.0..=1.0).',
+    },
+    {
+      name: '.interpolation(.linear | .nearest)',
+      type: 'ImageInterpolation',
+      description: 'Switches between smooth bilinear filtering and crisp nearest-neighbor scaling (ideal for pixel art).',
+    },
+    {
+      name: '.playing(bool)',
+      type: 'impl IntoProp<bool>',
+      description: 'Controls playback of animated GIF, APNG, and WebP images.',
+    },
+  ]}
+/>
+
+## Vector SVG Rendering (`Svg` & `Image::svg`)
+
+Render crisp vector SVGs from inline markup, embedded bytes, disk files, or a pre-parsed `Arc<SvgDocument>`:
+
+```rust
+let badge_svg = r#"<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>"#;
+
+elg! {
+    HStack(spacing: 12) {
+        Svg::parse(badge_svg)
+            .resizable()
+            .content_mode(.fit)
+            .tint_color(Color::hex(0x38BDF8))
+            .frame(width: 36, height: 36)
+
+        Image::svg_file("assets/diagram.svg")
+            .resizable()
+            .frame(width: 240, height: 160)
+    }
+}
+```
+
+When reusing the same complex SVG across many rows, parse once with `SvgDocument::parse(...)` into an `Arc<SvgDocument>` and pass it to `Svg::document(doc)` or `Image::svg_document(doc)`.
+
+## Remote Images (`async_image` & `async_image_with`)
+
+Fetch remote HTTP/HTTPS images with automatic in-memory caching and reactive loading phases (`AsyncImagePhase::Loading`, `AsyncImagePhase::Success(Image)`, `AsyncImagePhase::Failure(String)`):
+
+```rust
+elg! {
+    { async_image_with(
+        "https://example.com/avatar.png",
+        AsyncImageOptions::default(),
+        |phase| match phase {
+            AsyncImagePhase::Loading => elg! {
+                Progress().frame(width: 48, height: 48)
+            }.into_view(),
+            AsyncImagePhase::Success(image) => elg! {
+                { image }
+                    .resizable()
+                    .content_mode(.fill)
+                    .frame(width: 64, height: 64)
+                    .clip_shape(Circle())
+            }.into_view(),
+            AsyncImagePhase::Failure(_err) => elg! {
+                Image("warning").foreground_style(.danger)
+            }.into_view(),
+        },
+    ) }
+}
+```
+
+Configure or clear the shared decoded image cache globally with `set_image_cache(ImageCacheOptions)` and `clear_image_cache()`.
+
+## Audio Playback, Streaming & Recording
+
+Elegance's audio stack runs mixing and decoding on dedicated audio threads while exposing reactive playback state:
+
+- **File playback (`AudioPlayer`):** Load an audio file with `AudioPlayer::new(path)?`, then call `.play()`, `.pause()`, `.toggle()`, `.stop()`, `.seek(seconds)`, `.set_volume(0.0..=1.0)`, and `.set_looping(bool)`. Read reactive `.is_playing()`, `.time()`, and `.duration()` directly inside `elg!` views.
+- **Real-time PCM streaming (`AudioStream`):** Create an `AudioStream::new(AudioStreamOptions::default())`, grab a thread-safe `StreamWriter` via `.writer()`, push interleaved `f32` samples from any thread, and call `.start()`.
+- **Microphone capture (`AudioRecorder`):** Record PCM samples with `AudioRecorder::new(AudioRecorderOptions::default())`, read live input meter `.level()`, `.duration()`, and `.samples()`, and export WAV bytes with `encode_wav(...)`. Enumerate devices with `audio_input_devices()` and `audio_output_devices()`.
+
+```rust
+let player = AudioPlayer::new("assets/theme.ogg")?;
+
+elg! {
+    HStack(spacing: 12) {
+        Button(move || if player.is_playing() { "Pause" } else { "Play" }, {
+            let p = player.clone();
+            move || p.toggle()
+        })
+        Text(move || format!("{:.1}s / {:.1}s", player.time(), player.duration()))
+    }
+}
+```
+
+## Video Playback, Camera Capture & Custom Video Feeds
+
+- **Video playback (`VideoPlayer` + `VideoView` + `VideoControls`):**
+
+```rust
+let player = VideoPlayer::file("assets/clip.mp4");
+
+elg! {
+    VStack(spacing: 8) {
+        VideoView(&player)
+            .mode(.fit)
+            .frame(width: 480, height: 270)
+        VideoControls(&player)
+    }
+}
+```
+
+- **Live camera (`Camera` + `CameraView`):** List available cameras with `camera_devices()`, construct `Camera::new(CameraOptions::default())`, call `camera.start()`, and display it with `CameraView(&camera).mode(.fill)`.
+- **Custom frame feeds (`VideoFeed` + `FeedSender` + `VideoFeedView`):** Push RGBA or YUV frames from a decoder, simulation, or network thread into `feed.sender()` and display them reactively in `VideoFeedView(&feed)`.
+
+<TopicList
+  heading="Images & Media APIs"
+  items={[
+    { name: 'Image', kind: 'struct', summary: 'Displays icons, raster images (including animated GIF/APNG/WebP), and SVGs.' },
+    { name: 'IntoImage', kind: 'trait', summary: 'Type-based conversion powering Image(...) and Label(...) in elg!.' },
+    { name: 'Svg', kind: 'struct', summary: 'Vector SVG view with resizable, content_mode, and tint_color support.' },
+    { name: 'async_image_with', kind: 'fn', summary: 'Loads remote images with Loading, Success, and Failure phases.' },
+    { name: 'AudioPlayer', kind: 'struct', summary: 'Audio file playback with reactive time, duration, volume, and looping.' },
+    { name: 'AudioRecorder', kind: 'struct', summary: 'Microphone capture with live input level metering and WAV export.' },
+    { name: 'VideoPlayer', kind: 'struct', summary: 'Video decoding and playback controller paired with VideoView and VideoControls.' },
+    { name: 'Camera', kind: 'struct', summary: 'Live camera capture paired with CameraView.' },
+    { name: 'VideoFeed', kind: 'struct', summary: 'Thread-safe frame queue for pushing custom video frames into VideoFeedView.' },
+  ]}
+/>

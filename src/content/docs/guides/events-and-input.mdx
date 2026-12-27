@@ -1,0 +1,260 @@
+---
+title: Events, Input, Focus & Drag-and-Drop
+description: Handle pointer and keyboard events, compose gestures and keymaps, control focus scopes and traps, read the clipboard, and implement in-app or OS drag-and-drop.
+---
+
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+Elegance delivers pointer, scroll, keyboard, text, gesture, and drag-and-drop events through composable view modifiers from `EventExt`, `FocusExt`, `DraggableExt`, `DropDestinationExt`, and `DropExt`, all re-exported in `eleganceui::prelude::*`.
+
+## Pointer, Click & Hover Events
+
+Attach click, hover, pointer, or scroll handlers to any view. Callbacks receive typed event structs (`ClickEvent`, `PointerEvent`, `ScrollEvent`). Low-level handlers like `.on_pointer`, `.on_scroll`, and `.on_key` return `bool` (`true` to consume the event and stop bubbling, `false` to let parent views handle it):
+
+```rust
+let hovered = State::new(false);
+let clicks = State::new(0);
+
+elg! {
+    VStack(spacing: 6) {
+        Text("Clicked {clicks} times")
+        Text(move || if hovered.get() { "Hovering" } else { "Move pointer here" })
+            .font(.caption)
+            .foreground_style(.secondary)
+    }
+    .padding(16)
+    .background_in(.surface, RoundedRectangle(10))
+    .hovered(hovered)
+    .pointer_style(.pointing_hand)
+    .on_click(move |_event| clicks += 1)
+    .on_double_click(move |_event| clicks.set(0))
+}
+```
+
+Use `_capture` variants (`.on_pointer_capture`, `.on_scroll_capture`, `.on_key_capture`, `.on_key_press_capture`) when a parent container needs to intercept an event before its children receive it.
+
+<ParamList
+  heading="Common Pointer & Interaction Modifiers"
+  items={[
+    {
+      name: '.on_click(cb) / .on_double_click(cb)',
+      type: 'impl FnMut(&ClickEvent)',
+      description: 'Fires on primary click or double-click. Use .on_click_with(cb, |o| ...) to configure pointer button or click count.',
+    },
+    {
+      name: '.on_activate(cb)',
+      type: 'impl FnMut()',
+      description: 'Unified activation callback triggered by click, keyboard Space/Enter when focused, or assistive technology press.',
+    },
+    {
+      name: '.hovered(binding) / .on_hover_change(cb)',
+      type: 'impl IntoBinding<bool> / impl FnMut(bool)',
+      description: 'Tracks whether the pointer is inside the view. Pair with .hover_delay(...) to debounce rapid hover changes.',
+    },
+    {
+      name: '.on_pointer(cb) / .on_scroll(cb)',
+      type: 'impl FnMut(&PointerEvent | &ScrollEvent) -> bool',
+      description: 'Raw pointer press/move/release and scroll wheel events. Return true to consume the event.',
+    },
+    {
+      name: '.pointer_style(style)',
+      type: 'impl IntoProp<PointerStyle>',
+      description: 'Changes the mouse cursor (.default, .pointing_hand, .ibeam, .grab, .grabbing, .resize_ew, .resize_ns, etc.).',
+    },
+    {
+      name: '.disabled(cond) / .allows_hit_testing(cond)',
+      type: 'impl IntoProp<bool>',
+      description: 'Disables interaction and applies disabled styling, or lets pointer events pass straight through to views behind.',
+    },
+  ]}
+/>
+
+## Gestures (`DragGesture`, `LongPressGesture`, Pinch & Rotate)
+
+Elegance provides both shorthand modifiers (`.on_drag`, `.on_long_press`, `.on_magnify`, `.on_rotate`, `.on_two_finger_double_tap`) and full gesture recognizers passed to `.recognize(...)` or `.recognize_with(..., |o| ...)` when you need drag thresholds, axis locks, phases, or gesture priorities (`GesturePriority`):
+
+```rust
+let offset = State::new(Point::ZERO);
+
+let drag = DragGesture::new()
+    .minimum_distance(4.0)
+    .on_changed(move |event| {
+        offset.set(event.translation);
+    })
+    .on_ended(move |_event| {
+        with_animation(Animation::spring(0.35, 0.8), move || {
+            offset.set(Point::ZERO);
+        });
+    });
+
+elg! {
+    RoundedRectangle(14)
+        .fill(.accent)
+        .frame(100, 100)
+        .offset(move || offset.get().x, move || offset.get().y)
+        .recognize(drag)
+}
+```
+
+## Keyboard Events, Shortcuts & Keymaps
+
+### Handling Individual Keys
+Use `.on_key_press(Key::Escape, || ...)` for simple key presses, or `.on_key(|event| ...)` for full modifier and repeat inspection:
+
+```rust
+elg! {
+    VStack {
+        // ...
+    }
+    .focusable(true)
+    .on_key_press(Key::Escape, move || close_panel())
+    .on_key(move |event| {
+        if event.modifiers.primary() && event.key == Key::Character("s".into()) {
+            save();
+            return true;
+        }
+        false
+    })
+}
+```
+
+### Commands & Keymaps (`Keymap`, `KeyBinding`, `.on_command`)
+For applications with configurable shortcuts or menu bars that display shortcut labels, decouple key bindings from action handlers using `Keymap`, `KeyBinding`, `.key_context(...)`, and `.on_command(...)`:
+
+```rust
+let keymap = Keymap::new();
+keymap.set_defaults(vec![
+    KeyBinding::new(KeyboardShortcut::primary(Key::Character("s".into())), "file.save"),
+    KeyBinding::new(KeyboardShortcut::primary(Key::Character("k".into())), "palette.open"),
+]);
+
+elg! {
+    WorkspaceView()
+        .key_context("editor")
+        .on_command("file.save", move || save_document())
+        .on_command("palette.open", move || show_palette.set(true))
+}
+```
+
+`KeyboardShortcut::primary(...)` maps automatically to `Cmd` on macOS and `Ctrl` on Windows, Linux, and the web.
+
+## Focus Management (`FocusHandle`, `.focus_scope`, `.focus_trap`)
+
+Elegance tracks keyboard focus across the window tree automatically. When you need custom focusable widgets, reactive focus state, or modal focus containment:
+
+- **`.focusable(true)`:** Lets a custom view receive keyboard focus via `Tab` or pointer click.
+- **`.focused(binding)`:** Two-way `Binding<bool>` reflecting and controlling whether the view is focused.
+- **`.focus_visible(binding)` / `.focus_ring(style)`:** Shows focus rings only on keyboard navigation or customizes ring appearance.
+- **`.focus_scope()` / `.focus_trap(active)`:** Groups focus traversal inside a container or traps `Tab`/`Shift+Tab` inside a modal dialog while `active` is `true`.
+- **`FocusHandle`:** Move focus programmatically (`handle.focus()`, `handle.focus_next()`, `handle.focus_previous()`, `handle.clear()`) or inspect the active window's focus manager from `Environment::<FocusKey>::new().get()`.
+
+```rust
+let search_focused = State::new(false);
+
+elg! {
+    TextField("Search...", query)
+        .focused(search_focused.binding())
+        .focus_ring(.accent)
+}
+```
+
+## Drag-and-Drop (In-App & OS Files)
+
+### In-App Typed Drag-and-Drop (`.draggable` & `.drop_destination`)
+Drag any `Clone + 'static` Rust value between views with optional custom drag previews and drop validation:
+
+```rust
+let drop_over = State::new(false);
+
+elg! {
+    HStack(spacing: 24) {
+        Text("Task #42")
+            .padding(12)
+            .background_in(.surface, RoundedRectangle(8))
+            .draggable_with(42_u64, |opts| {
+                opts.preview(|| elg! { Text("Moving Task #42").padding(8) })
+            })
+
+        VStack {
+            Text("Done Column")
+        }
+        .frame(width: 200, height: 140)
+        .background_in(
+            move || if drop_over.get() { ThemeColor::Accent } else { ThemeColor::Surface },
+            RoundedRectangle(12),
+        )
+        .drop_destination_with(
+            move |task_id: u64, _pos| {
+                mark_done(task_id);
+                true
+            },
+            |opts| opts.is_targeted(drop_over),
+        )
+    }
+}
+```
+
+### OS File & Text Drag-and-Drop (`.on_drop_with`)
+Accept files or text dragged from Finder, File Explorer, or Linux file managers (works on Windows, macOS, X11, Wayland, and the web):
+
+```rust
+let targeted = State::new(false);
+
+elg! {
+    VStack(spacing: 8) {
+        Text("Drop files here")
+    }
+    .padding(24)
+    .on_drop_with(|opts| {
+        opts.is_targeted(targeted)
+            .files(move |paths, _pos| {
+                for path in paths {
+                    if let Ok(bytes) = eleganceui::desktop::read_file(path) {
+                        import_bytes(path, bytes);
+                    }
+                }
+            })
+            .text(move |dropped_text, _pos| {
+                handle_text(dropped_text);
+            })
+    })
+}
+```
+
+<Callout type="tip" title="Cross-platform dropped file reading">
+  Use `eleganceui::desktop::read_file(path)` rather than `std::fs::read` when opening dropped files so your drop handler works identically on both desktop and WebAssembly.
+</Callout>
+
+## Clipboard (`ClipboardHandle` & `ClipboardKey`)
+
+Read the active window's `ClipboardHandle` from the environment with `Environment::<ClipboardKey>::new().get()` to read or write text, HTML, images (`ClipboardImage`), or file paths:
+
+```rust
+#[component]
+fn CopyButton(text: String) -> impl IntoView {
+    let clipboard = Environment::<ClipboardKey>::new().get();
+
+    elg! {
+        Button("Copy", move || {
+            clipboard.set_text(&text);
+        })
+    }
+}
+```
+
+<TopicList
+  heading="Events, Input & Focus APIs"
+  items={[
+    { name: 'EventExt', kind: 'trait', summary: 'Click, hover, pointer, scroll, key, command, gesture, and disabled modifiers.' },
+    { name: 'FocusExt', kind: 'trait', summary: 'Focus scopes, focus traps, focus visibility, and custom focus rings.' },
+    { name: 'FocusHandle', kind: 'struct', summary: 'Programmatic focus control for moving or clearing focus.' },
+    { name: 'DragGesture', kind: 'struct', summary: 'Configurable pointer drag gesture with minimum distance, axis lock, and phases.' },
+    { name: 'Keymap', kind: 'struct', summary: 'Maps KeyboardShortcut sequences to named commands.' },
+    { name: 'DraggableExt', kind: 'trait', summary: 'In-app drag sources (.draggable, .draggable_with, .draggable_from).' },
+    { name: 'DropDestinationExt', kind: 'trait', summary: 'Typed in-app drop targets (.drop_destination, .drop_destination_with).' },
+    { name: 'DropExt', kind: 'trait', summary: 'OS file and text drop targets (.on_drop, .on_drop_with).' },
+    { name: 'ClipboardHandle', kind: 'struct', summary: 'Read and write text, HTML, images, and files on the system clipboard.' },
+  ]}
+/>

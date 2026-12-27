@@ -275,12 +275,9 @@ pre.astro-code {
 :root[data-theme='dark'] .astro-code,
 :root[data-theme='dark'] .astro-code span {
   color: var(--shiki-dark) !important;
-  background-color: transparent !important;
 }
 
-:root[data-theme='light'] .astro-code,
-:root[data-theme='light'] .astro-code span {
-  color: var(--shiki-light) !important;
+.astro-code span {
   background-color: transparent !important;
 }
 

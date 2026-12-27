@@ -1,0 +1,249 @@
+---
+title: Buttons, Links, Toggles & Progress
+description: Trigger actions with Button and Link, bind boolean flags with Toggle and Checkbox, pair icons with Label, and display task status with Progress.
+---
+
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+Every interactive form or toolbar starts with the same core building blocks: triggering commands (`Button`), navigating or opening URLs (`Link`), flipping binary choices (`Toggle` and `Checkbox`), aligning captions with icons (`Label`), and showing ongoing work (`Progress`). All of these controls live in `eleganceui::prelude::*`, support keyboard activation (`Space` and `Enter` when focused), and publish native accessibility roles automatically.
+
+## Interactive Showcase
+
+<LiveDemo
+  example="core-elements"
+  title="Core Elements"
+  height={540}
+  autoload={false}
+  caption="Explore controls across all five tabs, including Link styles, Toggles, Steppers, Pickers, DisclosureGroups, Tables, and Modals."
+/>
+
+## Triggering Actions with `Button`
+
+`Button` accepts any label (a string, a reactive string closure, an `Image`, a `Label`, or a custom view block) and an `FnMut()` action closure.
+
+```rust
+use eleganceui::prelude::*;
+
+#[component]
+fn PublishBar(is_saving: State<bool>, on_publish: impl FnMut() + 'static) -> impl IntoView {
+    elg! {
+        HStack(spacing: 10) {
+            // Primary action button (default filled style)
+            Button("Publish Release", on_publish)
+                .disabled(is_saving)
+
+            // Secondary raised bordered button
+            Button("Save Draft", move || { /* save draft */ })
+                .style(BorderedButtonStyle)
+
+            // Subtle icon-only button with an accessible name
+            Button(Image("gear"), move || { /* open settings */ })
+                .style(PlainButtonStyle)
+                .accessibility_label("Release settings")
+
+            // Custom label block
+            Button(action: move || { /* open preview */ }) {
+                HStack(spacing: 6) {
+                    Image("eye")
+                    Text("Live Preview")
+                }
+            }
+            .style(BorderedButtonStyle)
+        }
+    }
+}
+```
+
+Choose the button style that matches visual hierarchy:
+- **Default button style:** High-emphasis accent button for the primary action in a dialog or toolbar.
+- **`BorderedButtonStyle`:** Raised surface with an outline for secondary actions alongside a primary button.
+- **`PlainButtonStyle`:** Unframed label that dims while pressed or disabled, ideal for icon buttons and inline toolbar actions.
+
+## Navigating and Opening Destinations with `Link`
+
+Use `Link` instead of a plain-styled `Button` whenever clicking opens a URL or moves to another screen. `Link` renders with a pointing-hand cursor and hover underline by default, and reports `AccessRole::Link` to screen readers.
+
+`Link` supports four entry points depending on what it targets:
+- `Link::to("Project 42", AppRoute::Project { id: 42 })` (or `Link("Project 42", to: route)` in `elg!`): pushes a typed route onto the nearest `Router` (use `.replace(true)` to replace instead of pushing).
+- `Link::to_path("Docs", "/docs/getting-started")`: navigates to a raw `UrlPath` inside the router.
+- `Link::url("Elegance Website", "https://example.com")`: opens an external web URL in the system browser or browser tab.
+- `Link("Show details", move || open_details())`: runs a custom closure with link semantics and styling.
+
+```rust
+elg! {
+    HStack(spacing: 16) {
+        Link::to("Workspace Settings", AppRoute::Settings)
+        Link::url("Release Notes", "https://example.com/releases")
+        Link("Inspect logs", move || show_logs.set(true))
+            .style(PlainLinkStyle)
+    }
+}
+```
+
+## Boolean Controls: `Toggle` vs. `Checkbox`
+
+Both `Toggle` and `Checkbox` bind directly to `State<bool>` or `Binding<bool>`, and both come in labeled and unlabeled forms. Pick between them based on user expectation:
+
+- **Use `Toggle`** for immediate on/off settings that take effect as soon as the switch flips (such as "Dark mode", "Auto-save", or "Notifications").
+- **Use `Checkbox`** for selections, agreements, or options submitted with a form (such as "Remember me", selecting rows in a batch action, or tri-state parent checkboxes).
+
+### Tri-State Checkboxes with `.mixed(...)`
+
+When a parent checkbox controls a group of child items, pass `.mixed(impl IntoProp<bool>)` to show an indeterminate dash whenever some (but not all) children are selected. Clicking a mixed checkbox checks it:
+
+```rust
+#[component]
+fn NotificationPrefs() -> impl IntoView {
+    let email_alerts = State::new(true);
+    let push_alerts = State::new(false);
+    let dark_mode = State::new(true);
+
+    let all_alerts = Binding::new(
+        move || email_alerts.get() && push_alerts.get(),
+        move |checked| {
+            email_alerts.set(checked);
+            push_alerts.set(checked);
+        },
+    );
+    let some_alerts = Computed::new(move || email_alerts.get() != push_alerts.get());
+
+    elg! {
+        VStack(alignment: .leading, spacing: 12) {
+            Toggle("Dark mode", dark_mode)
+                .style(SwitchToggleStyle::new().fills_width(true))
+
+            Separator()
+
+            Checkbox("All notifications", all_alerts)
+                .mixed(some_alerts)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Checkbox("Email summaries", email_alerts)
+                Checkbox("Desktop push alerts", push_alerts)
+            }
+            .padding(leading: 22)
+        }
+        .padding(16)
+    }
+}
+```
+
+When placing a switch or checkbox inside a compact table cell, use the unlabeled constructor (`Toggle(is_on)` or `Checkbox::unlabeled(is_checked)`) and attach `.accessibility_label(...)` so assistive tools still announce what it controls.
+
+## Pairing Icons and Titles with `Label`
+
+`Label` lays out an `Image` icon beside a title aligned cleanly on the text baseline. Many controls (`Button`, `Toggle`, `Tab`, `MenuItem`, `DisclosureGroup`) accept `Label` directly because it implements `IntoLabel`:
+
+```rust
+elg! {
+    VStack(alignment: .leading, spacing: 8) {
+        Label("Build Succeeded", Image::system("check"))
+        Button(Label("Export Archive", Image::system("download")), move || export())
+            .style(BorderedButtonStyle)
+    }
+}
+```
+
+## Communicating Progress with `Progress`
+
+Use `Progress` to show either determinate completion (`0.0..=1.0`) or indeterminate activity while a task runs:
+
+```rust
+#[component]
+fn UploadStatus(fraction: State<Option<f32>>) -> impl IntoView {
+    elg! {
+        VStack(alignment: .leading, spacing: 12) {
+            // Determinate bar (0.0..=1.0)
+            Progress(0.65_f32)
+                .style(LinearProgressStyle::new().thickness(6.0))
+
+            // Indeterminate busy ring
+            HStack(spacing: 8) {
+                Progress::indeterminate()
+                    .style(CircularProgressStyle::new().size(18.0).line_width(2.5))
+                Text("Indexing workspace...").foreground_style(.secondary)
+            }
+
+            // Reactive Option<f32>: None renders indeterminate, Some(f) renders determinate
+            Progress::optional(fraction)
+        }
+    }
+}
+```
+
+## Concrete `.style(...)` vs. Subtree `.control_style(...)`
+
+Every control in Elegance takes its concrete style via `.style(...)`, for example `Button(...).style(BorderedButtonStyle)` or `Progress(...).style(CircularProgressStyle::new())`. To apply a default style to every control of that kind inside a panel or window, use `.control_style(...)` (`ControlStyleExt`) on a parent container:
+
+```rust
+elg! {
+    HStack(spacing: 8) {
+        Button("Cut", cut)
+        Button("Copy", copy)
+        Button("Paste", paste)
+    }
+    .control_style(PlainButtonStyle)
+}
+```
+
+<Callout type="warning" title="Use .style(...), not .button_style(...)">
+  `Button`, `Link`, `Toggle`, `Checkbox`, and `Progress` all use `.style(...)` for per-control styling and `.control_style(...)` on an ancestor for subtree defaults. `Button` does not have a `.button_style(...)` method. The one control with two style slots is `MenuButton`, which exposes `.button_style(...)` for its trigger and `.menu_style(...)` for its dropdown (see [Menus & Context Menus](../menus/)).
+</Callout>
+
+<ParamList
+  heading="Core Control Constructors & Styles"
+  items={[
+    {
+      name: 'Button(label, action)',
+      type: 'impl IntoLabel, impl FnMut() + \'static',
+      description: 'Push button supporting PlainButtonStyle, BorderedButtonStyle, or custom ButtonStyle via .style(...).',
+    },
+    {
+      name: 'Link::to(label, route) / Link::url(label, url)',
+      type: 'impl IntoLabel, R: Routable | impl Into<String>',
+      description: 'Route or external link with AccessRole::Link semantics and PlainLinkStyle option.',
+    },
+    {
+      name: 'Toggle(label, is_on) / Toggle(is_on)',
+      type: 'impl IntoLabel, impl IntoBinding<bool>',
+      description: 'On/off switch customizable with SwitchToggleStyle (on/off colors, knob, fills_width, animation).',
+    },
+    {
+      name: 'Checkbox(label, is_checked).mixed(prop)',
+      type: 'impl IntoLabel, impl IntoBinding<bool>',
+      description: 'Two- or three-state check box for forms and multi-select hierarchies.',
+    },
+    {
+      name: 'Progress(fraction) / Progress::indeterminate() / Progress::optional(opt)',
+      type: 'impl IntoProp<f32> | impl IntoProp<Option<f32>>',
+      description: 'Determinate or busy indicator styled with LinearProgressStyle or CircularProgressStyle.',
+    },
+    {
+      name: '.control_style(style)',
+      type: 'impl ControlStyle',
+      description: 'Sets the default style for all matching controls inside a subtree.',
+    },
+  ]}
+/>
+
+<TopicList
+  heading="Related APIs & Guides"
+  items={[
+    { name: 'Button', kind: 'struct', summary: 'Action button with text, icon, Label, or custom view block.' },
+    { name: 'Link', kind: 'struct', summary: 'Clickable route, external URL, or action link control.' },
+    { name: 'Toggle', kind: 'struct', summary: 'Two-state switch bound to boolean state.' },
+    { name: 'Checkbox', kind: 'struct', summary: 'Check box with optional tri-state .mixed(...) support.' },
+    { name: 'Progress', kind: 'struct', summary: 'Linear or circular determinate and indeterminate progress indicator.' },
+    { name: 'Label', kind: 'struct', summary: 'Baseline-aligned icon and text pair implementing IntoLabel.' },
+    { name: 'ControlStyleExt', kind: 'trait', summary: 'Subtree-wide .control_style(...) modifier for controls and floating surfaces.' },
+    {
+      name: 'Custom Control Styles',
+      kind: 'article',
+      href: 'visuals/custom-control-styles/',
+      summary: 'Implement ButtonStyle, ToggleStyle, and other style traits to match your brand.',
+    },
+  ]}
+/>

@@ -16,25 +16,18 @@ interface Props {
 }
 
 const { title, description, slug, headings } = Astro.props;
-const { prev, next, section, articleKind } = getPageMeta(slug);
+const { prev, next, section, tone: bandTone, articleKind } = getPageMeta(slug);
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
-
-const bandTone =
-  section === 'Start here'
-    ? 'start'
-    : section === 'Essentials'
-      ? 'essentials'
-      : section === 'Visuals & motion'
-        ? 'visuals'
-        : 'platform';
 ---
 
 <BaseLayout title={title} description={description} activeNav="docs" hasSidebar={true}>
   <div class="docs-shell">
     <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigator">
-      {DOC_NAV.map((group) => (
+      {DOC_NAV.map((group) => {
+        const isOpen = group.title === section;
+        return (
         <div class="sidebar-section">
-          <details class="sidebar-section-details" open>
+          <details class="sidebar-section-details" open={isOpen}>
             <summary class="sidebar-section-summary">
               <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 4l4 4-4 4" />
@@ -113,7 +106,8 @@ const bandTone =
             </ul>
           </details>
         </div>
-      ))}
+        );
+      })}
 
       <div class="sidebar-section" style="padding-top:0.6rem;border-top:1px solid var(--border-subtle);">
         <ul class="sidebar-list">

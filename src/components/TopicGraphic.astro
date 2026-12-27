@@ -33,16 +33,26 @@ const motifMap: Record<string, Motif> = {
   'start/installation': 'start',
   'start/first-app': 'start',
   'start/concepts': 'start',
+  'controls/overlays-and-modals': 'modals',
+  'media/typography-and-fonts': 'text',
+  'media/icons-and-svg': 'effects',
+  'media/images-and-async': 'effects',
+  'media/audio-video-and-camera': 'canvas',
+  'visuals/themes-and-tokens': 'tokens',
+  'visuals/custom-control-styles': 'tokens',
+  'visuals/shapes-and-effects': 'effects',
+  'visuals/animations-and-transitions': 'animation',
+  'visuals/keyframes-phases-and-hero': 'animation',
+  'visuals/canvas-and-wgpu': 'canvas',
+  'platform/web-and-wasm': 'web',
+  'platform/headless-testing': 'inspector',
+  'platform/inspector-and-debugging': 'inspector',
   'guides/dsl-and-views': 'dsl',
-  'guides/modifiers': 'dsl',
   'guides/layout': 'layout',
-  'guides/routing': 'layout',
   'guides/state': 'state',
   'guides/controls': 'controls',
   'guides/modals-and-overlays': 'modals',
-  'guides/events-and-input': 'a11y',
   'guides/text-and-icons': 'text',
-  'guides/images-and-media': 'effects',
   'guides/styling-and-tokens': 'tokens',
   'guides/shapes-and-effects': 'effects',
   'guides/animation': 'animation',
@@ -51,11 +61,24 @@ const motifMap: Record<string, Motif> = {
   'guides/web': 'web',
   'guides/inspector-and-debugging': 'inspector',
   'guides/accessibility': 'a11y',
-  'guides/testing': 'inspector',
   'demos': 'demos',
 };
 
-const motif: Motif = motifMap[slug] || 'start';
+function resolveMotif(s: string): Motif {
+  if (motifMap[s]) return motifMap[s];
+  if (s.startsWith('start/')) return 'start';
+  if (s.startsWith('views/')) return 'dsl';
+  if (s.startsWith('state/')) return 'state';
+  if (s.startsWith('layout/') || s.startsWith('navigation/')) return 'layout';
+  if (s.startsWith('controls/')) return 'controls';
+  if (s.startsWith('media/')) return 'text';
+  if (s.startsWith('visuals/')) return 'effects';
+  if (s.startsWith('input/')) return 'a11y';
+  if (s.startsWith('platform/')) return 'platform';
+  return 'start';
+}
+
+const motif: Motif = resolveMotif(slug);
 ---
 
 <svg

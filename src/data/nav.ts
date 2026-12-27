@@ -16,12 +16,14 @@ export interface NavItem {
 
 export interface NavSection {
   title: string;
+  tone?: 'start' | 'essentials' | 'visuals' | 'platform';
   items: NavItem[];
 }
 
 export const DOC_NAV: NavSection[] = [
   {
-    title: 'Start here',
+    title: 'Getting Started',
+    tone: 'start',
     items: [
       {
         title: 'Introduction',
@@ -30,271 +32,591 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Article',
       },
       {
-        title: 'Installation',
+        title: 'Installation & Project Setup',
         slug: 'start/installation',
         kind: 'article',
         articleKind: 'Article',
       },
       {
-        title: 'Your first app',
+        title: 'Your First App',
         slug: 'start/first-app',
         kind: 'demo',
         articleKind: 'Tutorial',
         symbols: [
-          { name: 'App', kind: 'struct', anchor: '5-opening-a-window-and-running' },
-          { name: 'WindowDesc', kind: 'struct', anchor: '5-opening-a-window-and-running' },
-          { name: '#[component]', kind: 'macro', anchor: '2-defining-a-component' },
+          { name: 'App', kind: 'struct' },
+          { name: 'WindowDesc', kind: 'struct' },
+          { name: '#[component]', kind: 'macro' },
         ],
       },
       {
-        title: 'Core concepts',
+        title: 'How Elegance Works',
         slug: 'start/concepts',
         kind: 'article',
         articleKind: 'Article',
         symbols: [
-          { name: 'Scope', kind: 'struct', anchor: '2-scopes-own-reactive-lifetime' },
-          { name: 'post_to_ui_thread', kind: 'fn', anchor: '4-damage-tracked-gpu-rendering' },
+          { name: 'View', kind: 'struct' },
+          { name: 'Prop', kind: 'enum' },
+          { name: 'Scope', kind: 'struct' },
+          { name: 'post_to_ui_thread', kind: 'fn' },
         ],
       },
     ],
   },
   {
-    title: 'Essentials',
+    title: 'Views & the elg! DSL',
+    tone: 'essentials',
     items: [
       {
-        title: 'The elg! DSL & views',
-        slug: 'guides/dsl-and-views',
+        title: 'Writing Views with elg!',
+        slug: 'views/elg-dsl',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'elg!', kind: 'macro', anchor: 'syntax-quick-reference' },
-          { name: '#[component]', kind: 'macro', anchor: 'reusable-components-with-component' },
-          { name: 'IntoView', kind: 'trait', anchor: 'syntax-quick-reference' },
-          { name: 'ForEach', kind: 'struct', anchor: 'syntax-quick-reference' },
+          { name: 'elg!', kind: 'macro' },
+          { name: 'IntoView', kind: 'trait' },
         ],
       },
       {
-        title: 'View modifiers',
-        slug: 'guides/modifiers',
+        title: 'Components & In-Place Updates',
+        slug: 'views/components',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'ViewExt', kind: 'trait', anchor: 'finding-modifiers-by-task' },
-          { name: 'LifecycleExt', kind: 'trait', anchor: 'lifecycle--reactive-side-effects' },
-          { name: 'ControlStyleExt', kind: 'trait', anchor: 'concrete-style-vs-subtree-control_style' },
-          { name: 'ViewModifier', kind: 'trait', anchor: 'reusable-custom-modifiers' },
+          { name: '#[component]', kind: 'macro' },
+          { name: 'Component', kind: 'trait' },
         ],
       },
       {
-        title: 'Layout & containers',
-        slug: 'guides/layout',
+        title: 'Conditional Views & Lists',
+        slug: 'views/control-flow-and-lists',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'VStack', kind: 'struct', anchor: 'stacks-vstack-hstack-zstack' },
-          { name: 'HFlow', kind: 'struct', anchor: 'flow-layouts-hflow--vflow' },
-          { name: 'VGrid', kind: 'struct', anchor: 'adaptive-grids-vgrid--hgrid--structured-grid' },
-          { name: 'Grid', kind: 'struct', anchor: 'adaptive-grids-vgrid--hgrid--structured-grid' },
-          { name: 'ScrollView', kind: 'struct', anchor: 'scrolling--lazy-virtualization' },
+          { name: 'ForEach', kind: 'struct' },
+          { name: 'If', kind: 'struct' },
+          { name: 'Group', kind: 'struct' },
+          { name: 'EmptyView', kind: 'struct' },
         ],
       },
       {
-        title: 'Routing & navigation',
-        slug: 'guides/routing',
+        title: 'View Modifiers & Chaining',
+        slug: 'views/modifiers',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'Router', kind: 'struct', anchor: 'rendering-routes-with-router-and-slot' },
-          { name: 'Route', kind: 'macro', anchor: 'defining-typed-routes-with-driveroute' },
-          { name: 'Slot', kind: 'struct', anchor: 'rendering-routes-with-router-and-slot' },
-          { name: 'Navigator', kind: 'struct', anchor: 'navigating-with-linkto-and-navigator' },
+          { name: 'ViewExt', kind: 'trait' },
+          { name: 'LifecycleExt', kind: 'trait' },
+          { name: 'ViewModifier', kind: 'trait' },
         ],
       },
       {
-        title: 'State & reactivity',
-        slug: 'guides/state',
+        title: 'Custom Builders & Dot Shorthands',
+        slug: 'views/custom-dsl-builders',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'State', kind: 'struct', anchor: 'statet' },
-          { name: 'Computed', kind: 'struct', anchor: 'derived-values-statemap-and-computedt' },
-          { name: 'Binding', kind: 'struct', anchor: 'two-way-bindingt' },
-          { name: 'effect', kind: 'fn', anchor: 'side-effects--scopes' },
-          { name: 'untrack', kind: 'fn', anchor: 'reading-without-subscribing' },
-        ],
-      },
-      {
-        title: 'Controls & tables',
-        slug: 'guides/controls',
-        kind: 'article',
-        articleKind: 'Guide',
-        symbols: [
-          { name: 'Button', kind: 'struct', anchor: 'buttons-links--toggles' },
-          { name: 'RangeSlider', kind: 'struct', anchor: 'numeric--range-controls' },
-          { name: 'Stepper', kind: 'struct', anchor: 'numeric--range-controls' },
-          { name: 'ComboBox', kind: 'struct', anchor: 'pickers-combobox--colorpicker' },
-          { name: 'ColorPicker', kind: 'struct', anchor: 'pickers-combobox--colorpicker' },
-          { name: 'TabView', kind: 'struct', anchor: 'organization-tabview--disclosuregroup' },
-          { name: 'Table', kind: 'struct', anchor: 'virtualized-table' },
-        ],
-      },
-      {
-        title: 'Modals & overlays',
-        slug: 'guides/modals-and-overlays',
-        kind: 'article',
-        articleKind: 'Guide',
-        symbols: [
-          { name: 'popover', kind: 'fn', anchor: 'popovers-popover' },
-          { name: 'sheet', kind: 'fn', anchor: 'modal-sheets-sheet' },
-          { name: 'alert', kind: 'fn', anchor: 'confirmation-alerts-alert' },
-          { name: 'AlertAction', kind: 'struct', anchor: 'confirmation-alerts-alert' },
-        ],
-      },
-      {
-        title: 'Events, input & focus',
-        slug: 'guides/events-and-input',
-        kind: 'article',
-        articleKind: 'Guide',
-        symbols: [
-          { name: 'EventExt', kind: 'trait', anchor: 'pointer-click--hover-events' },
-          { name: 'DragGesture', kind: 'struct', anchor: 'gestures-draggesture-longpressgesture-pinch--rotate' },
-          { name: 'Keymap', kind: 'struct', anchor: 'keyboard-events-shortcuts--keymaps' },
-          { name: 'FocusHandle', kind: 'struct', anchor: 'focus-management-focushandle-focus_scope-focus_trap' },
-          { name: 'ClipboardHandle', kind: 'struct', anchor: 'clipboard-clipboardhandle--clipboardkey' },
-        ],
-      },
-      {
-        title: 'Text, fonts & icons',
-        slug: 'guides/text-and-icons',
-        kind: 'article',
-        articleKind: 'Guide',
-        symbols: [
-          { name: 'Text', kind: 'struct', anchor: 'semantic-text-styles' },
-          { name: 'StyledText', kind: 'struct', anchor: 'rich-multi-run-text-styledtext' },
-          { name: 'Font', kind: 'struct', anchor: 'custom-fonts--weights' },
-          { name: 'Image', kind: 'struct', anchor: 'built-in-icons' },
-        ],
-      },
-      {
-        title: 'Images, SVG & media',
-        slug: 'guides/images-and-media',
-        kind: 'article',
-        articleKind: 'Guide',
-        symbols: [
-          { name: 'Image', kind: 'struct', anchor: 'how-image-knows-an-icon-from-an-image-intoimage' },
-          { name: 'Svg', kind: 'struct', anchor: 'vector-svg-rendering-svg--imagesvg' },
-          { name: 'async_image_with', kind: 'fn', anchor: 'remote-images-async_image--async_image_with' },
-          { name: 'AudioPlayer', kind: 'struct', anchor: 'audio-playback-streaming--recording' },
-          { name: 'VideoPlayer', kind: 'struct', anchor: 'video-playback-camera-capture--custom-video-feeds' },
+          { name: 'DotValues', kind: 'macro' },
+          { name: 'elg_builder', kind: 'macro' },
         ],
       },
     ],
   },
   {
-    title: 'Visuals & motion',
+    title: 'State & Data Flow',
+    tone: 'essentials',
     items: [
       {
-        title: 'Styling & tokens',
-        slug: 'guides/styling-and-tokens',
+        title: 'Managing Local State',
+        slug: 'state/local-state',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'ThemeColor', kind: 'enum', anchor: 'semantic-colors-themecolor' },
-          { name: 'Color', kind: 'struct', anchor: 'colors--color-spaces' },
-          { name: 'ViewModifier', kind: 'trait', anchor: 'custom-view-modifiers' },
+          { name: 'State', kind: 'struct' },
+          { name: 'batch', kind: 'fn' },
         ],
       },
       {
-        title: 'Shapes, blur & effects',
-        slug: 'guides/shapes-and-effects',
+        title: 'Derived State & Bindings',
+        slug: 'state/derived-and-bindings',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'RoundedRectangle', kind: 'struct', anchor: 'shapes--gradients' },
-          { name: 'Transform2D', kind: 'struct', anchor: '2d-transforms-rotation-scale-skew-flip--transform2d' },
-          { name: 'BlendMode', kind: 'enum', anchor: 'transforms-color-filters-blend-modes--masks' },
+          { name: 'Computed', kind: 'struct' },
+          { name: 'Binding', kind: 'struct' },
+          { name: 'Signal', kind: 'struct' },
         ],
       },
       {
-        title: 'Animation & transitions',
-        slug: 'guides/animation',
+        title: 'Effects, Timers & Async Tasks',
+        slug: 'state/effects-timers-and-tasks',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'Animation', kind: 'struct', anchor: 'built-in-curves--springs' },
-          { name: 'KeyframeTimeline', kind: 'struct', anchor: 'keyframe-animations-keyframetimeline--keyframe_animator' },
-          { name: 'with_animation', kind: 'fn', anchor: 'explicit-transactions-with_animation' },
-          { name: 'Transition', kind: 'struct', anchor: 'mount--unmount-transitions-transition' },
+          { name: 'effect', kind: 'fn' },
+          { name: 'untrack', kind: 'fn' },
+          { name: 'after', kind: 'fn' },
+          { name: 'TaskContext', kind: 'struct' },
         ],
       },
       {
-        title: 'Canvas & direct wgpu',
-        slug: 'guides/canvas-and-wgpu',
+        title: 'Passing Data with the Environment',
+        slug: 'state/environment',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'Canvas', kind: 'struct', anchor: '1-custom-2d-vector-drawing-canvas' },
-          { name: 'VideoFeed', kind: 'struct', anchor: '2-streaming-frames-videofeed' },
-          { name: 'GpuImageView', kind: 'struct', anchor: '3-zero-copy-shared-textures-eleganceui-wgpu--gpuimageview' },
+          { name: 'Environment', kind: 'struct' },
+          { name: 'EnvironmentKey', kind: 'trait' },
+          { name: 'EnvironmentValues', kind: 'struct' },
         ],
       },
     ],
   },
   {
-    title: 'Platform & tooling',
+    title: 'Layout & Containers',
+    tone: 'essentials',
     items: [
       {
-        title: 'Windows & desktop',
-        slug: 'guides/windows-and-desktop',
+        title: 'Understanding the Layout System',
+        slug: 'layout/layout-system',
         kind: 'article',
-        articleKind: 'Guide',
+        articleKind: 'Article',
         symbols: [
-          { name: 'WindowDesc', kind: 'struct', anchor: 'configuring-windows-windowdesc' },
-          { name: 'CloseRequest', kind: 'struct', anchor: 'asking-before-closing-or-quitting-appon_close_request' },
-          { name: 'TrayIcon', kind: 'struct', anchor: 'desktop-services-eleganceuidesktop' },
-          { name: 'Os', kind: 'enum', anchor: 'safe-background-threading' },
+          { name: 'ViewExt', kind: 'trait' },
+          { name: 'ProposedSize', kind: 'struct' },
         ],
       },
       {
-        title: 'Web & WebAssembly',
-        slug: 'guides/web',
-        kind: 'article',
-        articleKind: 'Guide',
-      },
-      {
-        title: 'Inspector & performance',
-        slug: 'guides/inspector-and-debugging',
-        kind: 'article',
-        articleKind: 'Guide',
-      },
-      {
-        title: 'Accessibility',
-        slug: 'guides/accessibility',
+        title: 'Stacks, Spacers & Flows',
+        slug: 'layout/stacks-and-flows',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'LiveRegion', kind: 'enum', anchor: 'live-regions-liveregion' },
-          { name: 'AccessibilityExt', kind: 'trait', anchor: 'accessibility-modifiers' },
+          { name: 'VStack', kind: 'struct' },
+          { name: 'HStack', kind: 'struct' },
+          { name: 'ZStack', kind: 'struct' },
+          { name: 'HFlow', kind: 'struct' },
+          { name: 'VFlow', kind: 'struct' },
         ],
       },
       {
-        title: 'Headless testing',
-        slug: 'guides/testing',
+        title: 'Adaptive & Structured Grids',
+        slug: 'layout/grids',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'TestWindow', kind: 'struct', anchor: 'testing-a-component-with-testwindow' },
-          { name: 'TestClock', kind: 'struct', anchor: 'deterministic-animation-timing-testclock' },
-          { name: 'AppHarness', kind: 'struct', anchor: 'full-app-integration-tests-appharness' },
+          { name: 'VGrid', kind: 'struct' },
+          { name: 'HGrid', kind: 'struct' },
+          { name: 'Grid', kind: 'struct' },
+          { name: 'GridRow', kind: 'struct' },
         ],
+      },
+      {
+        title: 'Scrolling, Virtualization & Snapping',
+        slug: 'layout/scrolling-and-virtualization',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'ScrollView', kind: 'struct' },
+          { name: 'LazyVStack', kind: 'struct' },
+          { name: 'ScrollPosition', kind: 'struct' },
+          { name: 'ScrollSnapBehavior', kind: 'enum' },
+        ],
+      },
+      {
+        title: 'Adaptive & Custom Layouts',
+        slug: 'layout/adaptive-and-custom-layouts',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'ViewThatFits', kind: 'struct' },
+          { name: 'GeometryReader', kind: 'struct' },
+          { name: 'ContainerLayout', kind: 'trait' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Navigation & Routing',
+    tone: 'essentials',
+    items: [
+      {
+        title: 'Choosing a Navigation Pattern',
+        slug: 'navigation/choosing-navigation',
+        kind: 'article',
+        articleKind: 'Article',
+      },
+      {
+        title: 'URL-Path Routing',
+        slug: 'navigation/url-routing',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Router', kind: 'struct' },
+          { name: 'Route', kind: 'macro' },
+          { name: 'Slot', kind: 'struct' },
+          { name: 'Navigator', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Stacks & Split Views',
+        slug: 'navigation/stacks-and-split-views',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'NavigationStack', kind: 'struct' },
+          { name: 'NavigationSplitView', kind: 'struct' },
+          { name: 'HSplitView', kind: 'struct' },
+          { name: 'PaneExt', kind: 'trait' },
+        ],
+      },
+      {
+        title: 'Tabs & Disclosure Groups',
+        slug: 'navigation/tabs-and-disclosure',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'TabView', kind: 'struct' },
+          { name: 'Tab', kind: 'struct' },
+          { name: 'DisclosureGroup', kind: 'struct' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Controls & Forms',
+    tone: 'essentials',
+    items: [
+      {
+        title: 'Buttons, Links, Toggles & Progress',
+        slug: 'controls/buttons-toggles-and-progress',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Button', kind: 'struct' },
+          { name: 'Link', kind: 'struct' },
+          { name: 'Toggle', kind: 'struct' },
+          { name: 'Checkbox', kind: 'struct' },
+          { name: 'Progress', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Text Input & Rich Editing',
+        slug: 'controls/text-input',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'TextField', kind: 'struct' },
+          { name: 'TextArea', kind: 'struct' },
+          { name: 'SelectionController', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Sliders, Steppers & Number Input',
+        slug: 'controls/sliders-and-numbers',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Slider', kind: 'struct' },
+          { name: 'RangeSlider', kind: 'struct' },
+          { name: 'Stepper', kind: 'struct' },
+          { name: 'NumberInput', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Pickers, ComboBox & ColorPicker',
+        slug: 'controls/pickers-and-color',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Picker', kind: 'struct' },
+          { name: 'ComboBox', kind: 'struct' },
+          { name: 'ColorPicker', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Menus & Context Menus',
+        slug: 'controls/menus',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Menu', kind: 'struct' },
+          { name: 'MenuButton', kind: 'struct' },
+          { name: 'MenuItem', kind: 'struct' },
+          { name: 'Submenu', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Virtualized Data Tables',
+        slug: 'controls/tables',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Table', kind: 'struct' },
+          { name: 'TableColumn', kind: 'struct' },
+          { name: 'TableSort', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Popovers, Sheets, Alerts & Tooltips',
+        slug: 'controls/overlays-and-modals',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'PopoverExt', kind: 'trait' },
+          { name: 'SheetExt', kind: 'trait' },
+          { name: 'AlertExt', kind: 'trait' },
+          { name: 'TooltipExt', kind: 'trait' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Text, Images & Media',
+    tone: 'visuals',
+    items: [
+      {
+        title: 'Typography & Fonts',
+        slug: 'media/typography-and-fonts',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Text', kind: 'struct' },
+          { name: 'StyledText', kind: 'struct' },
+          { name: 'Font', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Icons & Vector SVGs',
+        slug: 'media/icons-and-svg',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Image', kind: 'struct' },
+          { name: 'Label', kind: 'struct' },
+          { name: 'Svg', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Raster & Remote Images',
+        slug: 'media/images-and-async',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'IntoImage', kind: 'trait' },
+          { name: 'asset!', kind: 'macro' },
+          { name: 'async_image_with', kind: 'fn' },
+        ],
+      },
+      {
+        title: 'Audio, Video & Camera',
+        slug: 'media/audio-video-and-camera',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'AudioPlayer', kind: 'struct' },
+          { name: 'AudioRecorder', kind: 'struct' },
+          { name: 'VideoPlayer', kind: 'struct' },
+          { name: 'Camera', kind: 'struct' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Styling, Graphics & Animation',
+    tone: 'visuals',
+    items: [
+      {
+        title: 'Themes, Colors & Design Tokens',
+        slug: 'visuals/themes-and-tokens',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'ThemeColor', kind: 'enum' },
+          { name: 'Color', kind: 'struct' },
+          { name: 'RedactedExt', kind: 'trait' },
+        ],
+      },
+      {
+        title: 'Custom Control Styles',
+        slug: 'visuals/custom-control-styles',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'ControlStyleExt', kind: 'trait' },
+          { name: 'ButtonStyle', kind: 'trait' },
+          { name: 'ControlStyle', kind: 'trait' },
+        ],
+      },
+      {
+        title: 'Shapes, Gradients & Visual Effects',
+        slug: 'visuals/shapes-and-effects',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'RoundedRectangle', kind: 'struct' },
+          { name: 'Transform2D', kind: 'struct' },
+          { name: 'BlendMode', kind: 'enum' },
+        ],
+      },
+      {
+        title: 'Implicit & Explicit Animations',
+        slug: 'visuals/animations-and-transitions',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Animation', kind: 'struct' },
+          { name: 'with_animation', kind: 'fn' },
+          { name: 'Transition', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Keyframes, Phases & Hero Transitions',
+        slug: 'visuals/keyframes-phases-and-hero',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'KeyframeTimeline', kind: 'struct' },
+          { name: 'PhaseAnimator', kind: 'struct' },
+          { name: 'TimelineView', kind: 'struct' },
+          { name: 'Namespace', kind: 'struct' },
+        ],
+      },
+      {
+        title: '2D Canvas & Direct wgpu',
+        slug: 'visuals/canvas-and-wgpu',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'Canvas', kind: 'struct' },
+          { name: 'VideoFeed', kind: 'struct' },
+          { name: 'Bridge', kind: 'struct' },
+          { name: 'GpuImageView', kind: 'struct' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Input, Focus & Accessibility',
+    tone: 'platform',
+    items: [
+      {
+        title: 'Pointer Events & Gestures',
+        slug: 'input/pointer-and-gestures',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'EventExt', kind: 'trait' },
+          { name: 'DragGesture', kind: 'struct' },
+          { name: 'LongPressGesture', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Keyboard, Shortcuts & Keymaps',
+        slug: 'input/keyboard-and-keymaps',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'KeyboardShortcut', kind: 'struct' },
+          { name: 'Keymap', kind: 'struct' },
+          { name: 'KeyBinding', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Focus Management & Clipboard',
+        slug: 'input/focus-and-clipboard',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'FocusExt', kind: 'trait' },
+          { name: 'FocusHandle', kind: 'struct' },
+          { name: 'ClipboardHandle', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Drag-and-Drop',
+        slug: 'input/drag-and-drop',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'DraggableExt', kind: 'trait' },
+          { name: 'DropDestinationExt', kind: 'trait' },
+          { name: 'DropExt', kind: 'trait' },
+        ],
+      },
+      {
+        title: 'Accessibility & Live Regions',
+        slug: 'input/accessibility-and-live-regions',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'AccessibilityExt', kind: 'trait' },
+          { name: 'LiveRegion', kind: 'enum' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Platform, Testing & Tooling',
+    tone: 'platform',
+    items: [
+      {
+        title: 'Windows, Title Bars & Multi-Window Apps',
+        slug: 'platform/windows-and-multi-window',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'WindowDesc', kind: 'struct' },
+          { name: 'TitleBar', kind: 'enum' },
+          { name: 'AppHandle', kind: 'struct' },
+          { name: 'CloseRequest', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Menu Bars & Desktop Services',
+        slug: 'platform/menus-and-desktop-services',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'MenuBar', kind: 'struct' },
+          { name: 'TrayIcon', kind: 'struct' },
+          { name: 'choose_files', kind: 'fn' },
+          { name: 'Os', kind: 'enum' },
+        ],
+      },
+      {
+        title: 'Deploying to the Web',
+        slug: 'platform/web-and-wasm',
+        kind: 'article',
+        articleKind: 'Guide',
+      },
+      {
+        title: 'Headless Testing',
+        slug: 'platform/headless-testing',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'TestWindow', kind: 'struct' },
+          { name: 'TestClock', kind: 'struct' },
+          { name: 'AppHarness', kind: 'struct' },
+        ],
+      },
+      {
+        title: 'Inspector, Performance & Hot Patching',
+        slug: 'platform/inspector-and-debugging',
+        kind: 'article',
+        articleKind: 'Guide',
       },
     ],
   },
 ];
 
-export function flattenNav(): Array<NavItem & { section: string }> {
+export function flattenNav(): Array<NavItem & { section: string; tone: 'start' | 'essentials' | 'visuals' | 'platform' }> {
   return DOC_NAV.flatMap((section) =>
-    section.items.map((item) => ({ ...item, section: section.title })),
+    section.items.map((item) => ({
+      ...item,
+      section: section.title,
+      tone: section.tone ?? 'essentials',
+    })),
   );
 }
 
@@ -306,6 +628,7 @@ export function getPageMeta(currentSlug: string) {
     prev: idx > 0 ? flat[idx - 1] : null,
     next: idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null,
     section: current?.section ?? 'Documentation',
+    tone: current?.tone ?? 'essentials',
     articleKind: current?.articleKind ?? 'Article',
     kind: current?.kind ?? 'article',
   };
@@ -357,7 +680,7 @@ fn Counter() -> impl IntoView {
       'Add, check off, and remove items with animated row transitions, custom hover surfaces, derived counts, and an empty-state popover.',
     height: 400,
     tags: ['ForEach', 'Binding', 'Transition'],
-    guideSlug: 'guides/state',
+    guideSlug: 'state/local-state',
     sourceSnippet: `ForEach(todos, id: |t| t.id) { todo in
     TodoRow(id: todo.id, title: todo.title.clone(), todos: todos)
         .transition(Transition::opacity())
@@ -372,7 +695,7 @@ fn Counter() -> impl IntoView {
     height: 540,
     tags: ['TabView', 'Table', 'ColorPicker', 'HFlow', 'Sheet'],
     wide: true,
-    guideSlug: 'guides/controls',
+    guideSlug: 'controls/buttons-toggles-and-progress',
     sourceSnippet: `TabView(tab, [
     Tab(DemoTab::Controls, "Controls", || elg! { ControlsTab() }),
     Tab(DemoTab::Pickers, "Pickers", || elg! { PickersTab() }),
@@ -390,7 +713,7 @@ fn Counter() -> impl IntoView {
     height: 560,
     tags: ['Backdrop Blur', 'Transform2D', 'BlendMode', 'Shadows', 'Masks'],
     wide: true,
-    guideSlug: 'guides/shapes-and-effects',
+    guideSlug: 'visuals/shapes-and-effects',
     sourceSnippet: `RoundedRectangle(12)
     .fill(LinearGradient::colors([Color::hex(0x3EA6FF), Color::hex(0x7B5BFF)]))
     .frame(150, 96)
@@ -408,7 +731,7 @@ fn Counter() -> impl IntoView {
       'Implicit property animations alongside multi-track keyframe bounce, toggleable pulse, and tap-to-shake timelines driven by the frame clock.',
     height: 360,
     tags: ['Animation', 'KeyframeTimeline', 'Spring'],
-    guideSlug: 'guides/animation',
+    guideSlug: 'visuals/keyframes-phases-and-hero',
     sourceSnippet: `let bounce = elg! {
     KeyframeTimeline {
         KeyframeTrack(.offset_y) {
@@ -430,7 +753,7 @@ fn Counter() -> impl IntoView {
       'Popovers anchor to any view edge, rebuild on open, and stay synchronized with parent reactive state across desktop and web.',
     height: 350,
     tags: ['Popover', 'Binding', 'Focus'],
-    guideSlug: 'guides/modals-and-overlays',
+    guideSlug: 'controls/overlays-and-modals',
     sourceSnippet: `Button("Edit…", move || editing.set(true))
     .popover(editing, move || elg! {
         Editor(name: name, shared: shared, editing: editing)
@@ -445,7 +768,7 @@ fn Counter() -> impl IntoView {
     height: 460,
     tags: ['VGrid', 'Grid', 'GridRow'],
     wide: true,
-    guideSlug: 'guides/layout',
+    guideSlug: 'layout/grids',
     sourceSnippet: `VGrid([GridItem::adaptive(150)], spacing: 12) {
     ForEach(games(), id: |g| g.id) { game in
         Card(game: game.clone())

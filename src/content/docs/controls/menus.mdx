@@ -1,0 +1,226 @@
+---
+title: Menus & Context Menus
+description: Compose dropdown menus, nested submenus, rich custom menu rows, MenuButton triggers, and right-click context menus with full keyboard navigation.
+---
+
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+Menus keep secondary commands out of the primary layout while staying fast to reach with either pointer or keyboard. In Elegance, the same declarative `Menu` block powers both toolbar dropdowns (`MenuButton`) and right-click menus (`.context_menu` and `.context_menu_with`).
+
+On desktop platforms with popup window support, menus open in lightweight non-activating native popup windows so they can extend beyond the parent window's edges without stealing focus. On the web and non-composited environments, they render cleanly in the window's floating layer.
+
+## Building a Dropdown Menu with `MenuButton` and `Menu`
+
+Pass a label and a builder closure to `MenuButton`. The closure runs lazily each time the menu opens, so menu items always reflect the latest reactive state (such as checkmarks, enabled status, or dynamic recent files):
+
+```rust
+use eleganceui::prelude::*;
+
+#[component]
+fn DocumentToolbar(
+    word_wrap: State<bool>,
+    can_undo: State<bool>,
+) -> impl IntoView {
+    elg! {
+        HStack(spacing: 8) {
+            MenuButton("File", move || elg! {
+                Menu {
+                    MenuItem("New Document", move || { /* create */ })
+                        .shortcut("Ctrl+N")
+                        .image(Image::system("file-plus"))
+
+                    MenuItem("Open...", move || { /* open */ })
+                        .shortcut("Ctrl+O")
+                        .image(Image::system("folder-open"))
+
+                    Submenu("Export As", move || elg! {
+                        Menu {
+                            MenuItem("PNG Image", move || { /* export png */ })
+                            MenuItem("SVG Vector", move || { /* export svg */ })
+                            MenuItem("PDF Document", move || { /* export pdf */ })
+                        }
+                    })
+
+                    Separator()
+
+                    MenuItem("Word Wrap", move || word_wrap.toggle())
+                        .checked(word_wrap)
+
+                    MenuItem("Undo", move || { /* undo */ })
+                        .shortcut("Ctrl+Z")
+                        .disabled(move || !can_undo.get())
+
+                    Separator()
+
+                    MenuItem("Delete Document", move || { /* delete */ })
+                        .destructive(true)
+                }
+            })
+            .button_style(BorderedButtonStyle)
+        }
+    }
+}
+```
+
+### Keyboard Navigation Built In
+
+Every open `Menu` automatically routes keyboard input without taking window activation:
+- `Down` and `Up` move highlight across enabled rows and wrap around at the ends.
+- `Right`, `Enter`, or `Space` opens a highlighted `Submenu` (hovering also opens it after a short rest delay).
+- `Left` or `Escape` closes the deepest open submenu one level at a time, and a final `Escape` closes the root menu.
+- Clicking or pressing `Enter`/`Space` on a `MenuItem` runs its action and closes the entire menu hierarchy.
+
+### Styling `MenuButton`
+
+Because `MenuButton` consists of two distinct surfaces (the trigger button and the dropdown panel), it is the one control that provides two concrete style setters:
+- **`.button_style(impl ButtonStyle)`:** Styles the trigger button (for example, `PlainButtonStyle` or `BorderedButtonStyle`).
+- **`.menu_style(impl MenuStyle)`:** Styles the opened `Menu` panel and its item rows.
+- **`.options(MenuButtonOptions)`:** Adjusts placement, popup motion, or whether the trailing chevron indicator is shown (`shows_indicator`).
+
+## Custom Views Inside `MenuItem` and `Submenu`
+
+Sometimes a plain text row is not enough: you might want a color swatch, an avatar with a subtitle, a badge count, or a custom two-column layout inside a menu. Both `MenuItem` and `Submenu` accept arbitrary views directly inside their block (`MenuItem(action: ...) { ... }` or `MenuItem(elg! { ... }, action)`).
+
+To make custom menu rows adapt visually when hovered, keyboard-focused, or marked `.destructive(true)`, read `MenuItemHighlightedKey` and `MenuItemDestructiveKey` from the environment inside `Prop::from_environment(...)`:
+
+```rust
+#[component]
+fn WorkspaceMenuRow(
+    name: String,
+    badge: String,
+) -> impl IntoView {
+    elg! {
+        HStack(spacing: 10) {
+            Text(name)
+            Spacer()
+            Text(badge)
+                .font(.caption)
+                .foreground_style(Prop::from_environment(|env| {
+                    let highlighted = env.get::<MenuItemHighlightedKey>();
+                    let destructive = env.get::<MenuItemDestructiveKey>();
+
+                    let color = if highlighted {
+                        env.color(ThemeColor::OnAccent)
+                    } else if destructive {
+                        env.color(ThemeColor::Destructive)
+                    } else {
+                        env.color(ThemeColor::Secondary)
+                    };
+                    ShapeStyle::Color(color)
+                }))
+        }
+    }
+}
+
+#[component]
+fn AccountMenu() -> impl IntoView {
+    elg! {
+        MenuButton("Workspace", move || elg! {
+            Menu {
+                MenuItem(action: move || { /* switch workspace */ }) {
+                    WorkspaceMenuRow(name: "Acme Core".into(), badge: "12".into())
+                }
+                Separator()
+                MenuItem(action: move || { /* leave workspace */ }) {
+                    WorkspaceMenuRow(name: "Leave Workspace".into(), badge: "Danger".into())
+                }
+                .destructive(true)
+            }
+        })
+    }
+}
+```
+
+## Right-Click Menus with `.context_menu` and `.context_menu_with`
+
+Attach `.context_menu(builder)` to any view (a list row, canvas item, tab header, or document surface) to open a menu at the pointer on secondary click (or keyboard context-menu key):
+
+```rust
+#[component]
+fn FileRowItem(file: FileEntry, on_rename: impl FnMut() + Clone + 'static, on_delete: impl FnMut() + Clone + 'static) -> impl IntoView {
+    let path = file.path.clone();
+
+    elg! {
+        HStack(spacing: 8) {
+            Image("file")
+            Text(file.name.clone())
+            Spacer()
+        }
+        .padding(horizontal: 10, vertical: 6)
+        .content_shape(Rectangle())
+        .context_menu(move || {
+            let path = path.clone();
+            let mut on_rename = on_rename.clone();
+            let mut on_delete = on_delete.clone();
+
+            elg! {
+                Menu {
+                    MenuItem("Rename", move || on_rename())
+                        .shortcut("F2")
+                    MenuItem("Copy Path", move || { let _ = &path; })
+                    Separator()
+                    MenuItem("Delete", move || on_delete())
+                        .destructive(true)
+                }
+            }
+        })
+    }
+}
+```
+
+Use `.context_menu_with(builder, |options| ...)` when you want to customize the menu's `MenuStyle` (`.style(...)`) or track a moving anchor inside a scrollable canvas (`.follow(|opened_at| ...)`). When the view that opened a context menu scrolls out of sight, Elegance automatically closes the menu so it never floats detached in space.
+
+<Callout type="tip" title="Give clickable rows a full hit shape">
+  If a context menu is attached to an `HStack` containing text and a `Spacer()`, add `.content_shape(Rectangle())` so right-clicking anywhere across the row width opens the menu, not just over the text glyphs.
+</Callout>
+
+<Callout type="info" title="Context menus vs. the application menu bar">
+  `Menu`, `MenuButton`, and `.context_menu` build in-window and popup dropdown menus. For top-level application menus (`File`, `Edit`, `View`, `Window`) integrated into the macOS screen menu bar or Windows window bar, configure `App::menu_bar` with `MenuBar` and `MenuBarItem`.
+</Callout>
+
+<ParamList
+  heading="Menu & Context Menu Builders"
+  items={[
+    {
+      name: 'MenuButton(label, builder)',
+      type: 'impl IntoLabel, impl Fn() -> View + \'static',
+      description: 'Button that opens a Menu below it. Style independently with .button_style(...) and .menu_style(...).',
+    },
+    {
+      name: 'MenuItem(label, action)',
+      type: 'impl IntoLabel, impl FnMut() + \'static',
+      description: 'Action row supporting .shortcut(...), .image(...), .checked(...), .destructive(...), and custom view blocks.',
+    },
+    {
+      name: 'Submenu(label, builder)',
+      type: 'impl IntoLabel, impl Fn() -> View + \'static',
+      description: 'Cascading menu row opening a child Menu beside it on hover, click, or Right arrow.',
+    },
+    {
+      name: '.context_menu(builder)',
+      type: 'impl Fn() -> View + \'static',
+      description: 'ContextMenuExt modifier opening a Menu anchored to the secondary-click position.',
+    },
+    {
+      name: '.context_menu_with(builder, configure)',
+      type: 'impl FnOnce(ContextMenuOptions) -> ContextMenuOptions',
+      description: 'Configures custom MenuStyle or dynamic anchor tracking (.follow(...)) for a context menu.',
+    },
+  ]}
+/>
+
+<TopicList
+  heading="Menu APIs"
+  items={[
+    { name: 'Menu', kind: 'struct', summary: 'Vertical panel of menu items, submenus, and separators.' },
+    { name: 'MenuButton', kind: 'struct', summary: 'Trigger button opening a dropdown Menu with separate button and menu style slots.' },
+    { name: 'MenuItem', kind: 'struct', summary: 'Standard or custom-view menu row with shortcuts, icons, checkmarks, and destructive styling.' },
+    { name: 'MenuItemHighlightedKey', kind: 'struct', summary: 'Environment key reporting whether a custom menu row is currently highlighted.' },
+    { name: 'MenuItemDestructiveKey', kind: 'struct', summary: 'Environment key reporting whether a custom menu row is marked destructive.' },
+    { name: 'Submenu', kind: 'struct', summary: 'Nested menu trigger supporting keyboard and hover cascade.' },
+    { name: 'ContextMenuExt', kind: 'trait', summary: 'View modifiers .context_menu and .context_menu_with.' },
+    { name: 'Separator', kind: 'struct', summary: 'Hairline divider separating logical groups inside menus and stacks.' },
+  ]}
+/>

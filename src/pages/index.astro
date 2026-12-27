@@ -54,8 +54,8 @@ interface TopicCardItem {
 
 const topics: TopicCardItem[] = [
   {
-    title: 'The elg! DSL & views',
-    href: 'docs/guides/dsl-and-views/',
+    title: 'Views & the elg! DSL',
+    href: 'docs/views/elg-dsl/',
     kind: 'macro',
     desc: 'Compose declarative view trees with named arguments, dot shorthand, reactive interpolation, and reusable components.',
     symbols: [
@@ -66,9 +66,9 @@ const topics: TopicCardItem[] = [
   },
   {
     title: 'View modifiers',
-    href: 'docs/guides/modifiers/',
+    href: 'docs/views/modifiers/',
     kind: 'trait',
-    desc: 'Browse all 251 chained modifiers for layout, styling, lifecycle (.on_appear), overlays, focus, and accessibility.',
+    desc: 'Learn how modifier chaining works and browse all 251 modifiers for layout, styling, lifecycle (.on_appear), and overlays.',
     symbols: [
       { name: 'ViewExt', kind: 'trait' },
       { name: 'LifecycleExt', kind: 'trait' },
@@ -76,54 +76,54 @@ const topics: TopicCardItem[] = [
     ],
   },
   {
-    title: 'Layout & routing',
-    href: 'docs/guides/routing/',
-    kind: 'struct',
-    desc: 'Stacks, flows, adaptive grids, split panes, GeometryReader, ViewThatFits, and typed URL-path routing.',
-    symbols: [
-      { name: 'Router', kind: 'struct' },
-      { name: 'VGrid', kind: 'struct' },
-      { name: 'ViewThatFits', kind: 'struct' },
-    ],
-  },
-  {
-    title: 'State, tasks & environment',
-    href: 'docs/guides/state/',
+    title: 'State & data flow',
+    href: 'docs/state/local-state/',
     kind: 'fn',
     desc: 'Scoped Copy handles, two-way bindings, auto-cancelling timers and .task workers, and typed EnvironmentKey injection.',
     symbols: [
       { name: 'State', kind: 'struct' },
-      { name: 'TaskContext', kind: 'struct' },
+      { name: 'Binding', kind: 'struct' },
       { name: 'Environment', kind: 'struct' },
     ],
   },
   {
-    title: 'Controls & tables',
-    href: 'docs/guides/controls/',
+    title: 'Layout & containers',
+    href: 'docs/layout/layout-system/',
     kind: 'struct',
-    desc: 'Keyboard-accessible controls: text fields, tabs, steppers, range sliders, pickers, menus, color pickers, and virtualized tables.',
+    desc: 'Stacks, wrapping flows, adaptive grids, virtualized scroll views with snapping, ViewThatFits, and custom layouts.',
     symbols: [
+      { name: 'VStack', kind: 'struct' },
+      { name: 'VGrid', kind: 'struct' },
+      { name: 'ScrollView', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'Navigation & routing',
+    href: 'docs/navigation/choosing-navigation/',
+    kind: 'struct',
+    desc: 'Typed URL-path routing with Router and Slot, push/pop NavigationStack, resizable split views, and TabView.',
+    symbols: [
+      { name: 'Router', kind: 'struct' },
+      { name: 'NavigationStack', kind: 'struct' },
       { name: 'TabView', kind: 'struct' },
+    ],
+  },
+  {
+    title: 'Controls & forms',
+    href: 'docs/controls/buttons-toggles-and-progress/',
+    kind: 'struct',
+    desc: 'Accessible buttons, text inputs, sliders, pickers, color pickers, custom-view menus, virtualized tables, and modals.',
+    symbols: [
+      { name: 'TextField', kind: 'struct' },
       { name: 'Table', kind: 'struct' },
       { name: 'MenuButton', kind: 'struct' },
     ],
   },
   {
-    title: 'Events, gestures & focus',
-    href: 'docs/guides/events-and-input/',
-    kind: 'trait',
-    desc: 'Pointer and keyboard events, gestures, keymaps, focus scopes and traps, clipboard, and in-app or OS drag-and-drop.',
-    symbols: [
-      { name: 'DragGesture', kind: 'struct' },
-      { name: 'Keymap', kind: 'struct' },
-      { name: 'FocusHandle', kind: 'struct' },
-    ],
-  },
-  {
-    title: 'Images, SVG & media',
-    href: 'docs/guides/images-and-media/',
+    title: 'Text, images & media',
+    href: 'docs/media/typography-and-fonts/',
     kind: 'struct',
-    desc: 'Icons, raster images, vector SVGs, remote async images, audio playback/recording, video players, and camera feeds.',
+    desc: 'MSDF typography, StyledText runs, icons, vector SVGs, raster and remote images, audio, video, and live camera feeds.',
     symbols: [
       { name: 'Image', kind: 'struct' },
       { name: 'Svg', kind: 'struct' },
@@ -131,25 +131,25 @@ const topics: TopicCardItem[] = [
     ],
   },
   {
-    title: 'Animation & transitions',
-    href: 'docs/guides/animation/',
+    title: 'Styling, effects & animation',
+    href: 'docs/visuals/themes-and-tokens/',
     kind: 'fn',
-    desc: 'Interruptible springs, multi-track keyframe timelines, PhaseAnimator, TimelineView, and matched-geometry hero transitions.',
+    desc: 'Design tokens, custom control styles, frosted glass blur, springs, keyframe timelines, hero transitions, Canvas, and wgpu.',
     symbols: [
       { name: 'KeyframeTimeline', kind: 'struct' },
-      { name: 'PhaseAnimator', kind: 'struct' },
-      { name: 'Transition', kind: 'struct' },
+      { name: 'ButtonStyle', kind: 'trait' },
+      { name: 'Canvas', kind: 'struct' },
     ],
   },
   {
-    title: 'Testing & desktop APIs',
-    href: 'docs/guides/testing/',
+    title: 'Input, desktop & testing',
+    href: 'docs/input/pointer-and-gestures/',
     kind: 'struct',
-    desc: 'Headless TestWindow & AppHarness testing, custom title bars, multi-window apps, system trays, file dialogs, and WebAssembly.',
+    desc: 'Gestures, keymaps, focus traps, drag-and-drop, accessibility live regions, multi-window desktop apps, WebAssembly, and TestWindow.',
     symbols: [
+      { name: 'DragGesture', kind: 'struct' },
       { name: 'TestWindow', kind: 'struct' },
       { name: 'AppHandle', kind: 'struct' },
-      { name: 'TrayIcon', kind: 'struct' },
     ],
   },
 ];

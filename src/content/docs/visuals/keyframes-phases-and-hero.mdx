@@ -1,0 +1,261 @@
+---
+title: Keyframes, Phases & Hero Transitions
+description: Choreograph multi-track KeyframeTimelines, sample custom ValueTimelines, cycle states with PhaseAnimator, drive frame-clock TimelineViews, and connect views across the tree with matched_geometry.
+---
+
+import LiveDemo from '../../../components/LiveDemo.astro';
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+When a single A-to-B curve is not expressive enough (for example a squash-and-stretch bounce, a multi-beat error shake, a continuous clock, or an active tab indicator gliding across siblings), Elegance provides four purpose-built motion primitives:
+
+- **`KeyframeTimeline`:** Parallel per-property keyframe tracks evaluated on the frame clock.
+- **`PhaseAnimator`:** Discrete multi-step state loops with per-phase curves and dwell times.
+- **`TimelineView`:** Direct display-frame or periodic time callbacks for procedural visuals and clocks.
+- **`Namespace` + `.matched_geometry`:** Shared-element hero transitions across separate branches of the view tree.
+
+## Live Demo: Implicit & Keyframe Animations
+
+<LiveDemo
+  example="animation"
+  title="Animations"
+  height={360}
+  autoload={false}
+  caption="Implicit repeating motion alongside bouncing, pulsing, and tap-to-shake multi-track keyframe timelines."
+/>
+
+## Multi-Track Keyframes (`KeyframeTimeline` & `KeyframeTrack`)
+
+Compose parallel `KeyframeTrack` blocks inside `elg! { KeyframeTimeline { ... } }`. Each track targets one `KeyframeProperty` and strings together duration-based segments (`LinearKeyframe`, `CubicKeyframe`, `SpringKeyframe`, or instantaneous `MoveKeyframe`), carrying velocity cleanly from one segment to the next:
+
+```rust
+let bounce = elg! {
+    KeyframeTimeline {
+        KeyframeTrack(.offset_y) {
+            LinearKeyframe(0.0, duration: 0.08)
+            SpringKeyframe(-28.0, duration: 0.36, spring: .bouncy)
+            SpringKeyframe(0.0, duration: 0.44, spring: .smooth)
+        }
+        KeyframeTrack(.scale_y) {
+            SpringKeyframe(0.86, duration: 0.1, spring: .snappy)
+            SpringKeyframe(1.14, duration: 0.28, spring: .bouncy)
+            SpringKeyframe(1.0, duration: 0.42, spring: .smooth)
+        }
+        KeyframeTrack(.rotation) {
+            CubicKeyframe(-6.0, duration: 0.26)
+            CubicKeyframe(6.0, duration: 0.26)
+            CubicKeyframe(0.0, duration: 0.36)
+        }
+    }
+};
+
+elg! {
+    RoundedRectangle(16.0)
+        .fill(.accent)
+        .frame(84, 84)
+        .keyframe_animator(bounce, repeating: true, anchor: .bottom)
+}
+```
+
+Notice `anchor: .bottom` above: anchoring the squash-and-stretch to the bottom edge makes the card compress against the floor before launching upward.
+
+### Playback Modes (`KeyframeAnimatorExt`)
+
+Attach any `KeyframeTimeline` with the playback mode that fits your interaction:
+
+- **`.keyframe_animator(timeline, ...)`:** Starts automatically on mount. Supports `repeating: true`, `repeat_count: n`, `autoreverses: true`, `delay: secs`, and `anchor: UnitPoint`.
+- **`.keyframe_animator_on(timeline, trigger, ...)`:** Replays from time `0.0` each time a `State` or `Binding` changes. Ideal for shaking an invalid password field or popping a "Like" icon on click.
+- **`.keyframe_animator_when(timeline, active, ...)`:** Plays while a reactive `bool` is `true` and returns cleanly to neutral values when `false`.
+
+```rust
+let mut invalid_attempts = State::new(0_i32);
+
+let shake = elg! {
+    KeyframeTimeline {
+        KeyframeTrack(.offset_x) {
+            SpringKeyframe(-14.0, duration: 0.07, spring: .snappy)
+            SpringKeyframe(14.0, duration: 0.07, spring: .snappy)
+            SpringKeyframe(-8.0, duration: 0.07, spring: .snappy)
+            SpringKeyframe(0.0, duration: 0.12, spring: .smooth)
+        }
+        KeyframeTrack(.skew_x) {
+            LinearKeyframe(-8.0, duration: 0.07)
+            LinearKeyframe(8.0, duration: 0.07)
+            LinearKeyframe(0.0, duration: 0.19)
+        }
+    }
+};
+
+elg! {
+    Button("Submit", move || invalid_attempts += 1)
+        .keyframe_animator_on(shake, invalid_attempts)
+}
+```
+
+<ParamList
+  heading="Keyframe Segments, Springs & Tracks"
+  items={[
+    {
+      name: 'LinearKeyframe(target, duration: secs)',
+      type: 'Number, Number',
+      description: 'Interpolates linearly to target over duration seconds.',
+    },
+    {
+      name: 'CubicKeyframe(target, duration: secs)',
+      type: 'Number, Number',
+      description: 'Catmull-Rom cubic spline passing smoothly through neighboring keyframes with continuous velocity.',
+    },
+    {
+      name: 'SpringKeyframe(target, duration: secs, spring: ...)',
+      type: 'Number, Number, Spring',
+      description: 'Damped spring toward target. Built-in Spring presets: .smooth, .snappy, .bouncy, or Spring::new(response, damping).',
+    },
+    {
+      name: 'MoveKeyframe(target)',
+      type: 'Number',
+      description: 'Jumps immediately to target with zero elapsed duration.',
+    },
+    {
+      name: 'KeyframeTrack(.property)',
+      type: 'KeyframeProperty',
+      description: 'Targets .opacity, .offset_x, .offset_y, .scale, .scale_x, .scale_y, .rotation, .skew_x, .skew_y, or .blur.',
+    },
+  ]}
+/>
+
+### Sampling Custom Types with `ValueTimeline<T>`
+
+When animating custom geometry inside a `Canvas` (such as a `Point`, `Color`, or `Transform2D`), build a generic `ValueTimeline<T>` for any `T: Interpolate` and sample it with `.value(elapsed)`:
+
+```rust
+let path_motion = ValueTimeline::new(Point::new(0.0, 0.0))
+    .cubic(Point::new(120.0, -40.0), 0.45)
+    .spring(Point::new(240.0, 0.0), 0.55, Spring::bouncy());
+
+let pos_at_half = path_motion.value(0.5);
+```
+
+## Discrete Multi-Step Loops (`PhaseAnimator`)
+
+When an animation steps through named visual states (for example idle, charging, and launching) where multiple styling properties change together at each step, `PhaseAnimator` is often cleaner than hand-authoring separate numeric tracks.
+
+Pass an iterable of phases and a builder receiving a reactive `Signal<P>`:
+
+```rust
+#[derive(Clone, Copy, PartialEq)]
+enum PulsePhase {
+    Rest,
+    Expand,
+    Glow,
+}
+
+elg! {
+    PhaseAnimator([PulsePhase::Rest, PulsePhase::Expand, PulsePhase::Glow], |phase| {
+        elg! {
+            Circle()
+                .fill(move || match phase.get() {
+                    PulsePhase::Glow => Color::hex(0x38BDF8),
+                    _ => Color::hex(0x6366F1),
+                })
+                .frame(52, 52)
+                .scale_effect(move || match phase.get() {
+                    PulsePhase::Rest => 1.0,
+                    PulsePhase::Expand => 1.18,
+                    PulsePhase::Glow => 1.08,
+                })
+                .opacity(move || if phase.get() == PulsePhase::Glow { 0.75 } else { 1.0 })
+        }
+    })
+    .animation_for(|phase| match phase {
+        PulsePhase::Expand => Animation::spring(0.35, 0.68),
+        _ => Animation::smooth(0.45),
+    })
+    .dwell(0.5)
+    .repeating(true)
+}
+```
+
+Use `.trigger(state)` on `PhaseAnimator` to run through the phase list once whenever a trigger value changes, or `.paused(bool)` / `.active(bool)` to pause and resume cleanly.
+
+## Frame-Clock & Periodic Views (`TimelineView`)
+
+For live clocks, audio spectrums, or procedural `Canvas` scenes driven directly by elapsed time, wrap your content in `TimelineView`:
+
+- `TimelineView::animation(|ctx| ...)` evaluates on every display frame while mounted and unpaused.
+- `TimelineView::periodic(1.0, |ctx| ...)` wakes on a fixed interval (in seconds), avoiding unnecessary redraws for second-ticking clocks or countdowns.
+
+Inside the closure, `TimelineContext` provides `ctx.time()`, `ctx.elapsed()`, `ctx.delta()`, `ctx.tick()`, and `ctx.is_paused()`. Always pair continuous animations with a `.reduced_motion(ReducedMotionPolicy::...)` policy (`PauseAnimation`, `PauseAll`, `Periodic(secs)`, or `RunNormally`):
+
+```rust
+elg! {
+    TimelineView::periodic(1.0, |ctx| elg! {
+        Text(move || format!("Elapsed: {:.0}s", ctx.elapsed()))
+            .font(Font::mono(16.0, .semibold))
+            .monospaced_digits()
+    })
+    .reduced_motion(ReducedMotionPolicy::RunNormally)
+}
+```
+
+## Shared-Element Hero Transitions (`Namespace` & `.matched_geometry`)
+
+To animate a single visual element smoothly from one location in the view tree to another (such as an active tab pill, a selected filter chip, or a thumbnail expanding into a header), create a shared `Namespace` and tag both views with `.matched_geometry(id, namespace)`:
+
+```rust
+let tabs_ns = Namespace::new();
+let selected = State::new(0_usize);
+let labels = ["Overview", "Activity", "Settings"];
+
+elg! {
+    HStack(spacing: 6) {
+        ForEach(0..labels.len(), id: |i| *i) { idx in
+            ZStack {
+                if selected.get() == idx {
+                    RoundedRectangle(8)
+                        .fill(.accent)
+                        .matched_geometry("tab-pill", tabs_ns)
+                }
+                Text(labels[idx])
+                    .font(Font::platform(14.0, .semibold))
+                    .foreground_style(move || {
+                        if selected.get() == idx {
+                            ShapeStyle::Color(Color::WHITE)
+                        } else {
+                            ShapeStyle::Color(Color::hex(0x94A3B8))
+                        }
+                    })
+                    .padding(horizontal: 14, vertical: 8)
+            }
+            .on_click(move |_| {
+                with_animation(Animation::spring(0.32, 0.84), move || {
+                    selected.set(idx);
+                });
+            })
+        }
+    }
+    .padding(4)
+    .background_in(.surface, RoundedRectangle(12))
+}
+```
+
+For finer control, use `.matched_geometry_with(id, namespace, |o| ...)` to match only `MatchedGeometryProperties::Position` or `MatchedGeometryProperties::Size` instead of the full `Frame`, adjust the `anchor`, or designate the layout authority with `is_source(bool)`.
+
+<Callout type="warning" title="Keep Namespace stable across re-renders and wrap swaps in with_animation">
+  Two common gotchas with `.matched_geometry`: first, construct `Namespace::new()` inside component state (or once outside the changing branch) so both the outgoing and incoming views reference the exact same namespace ID. Second, mutate the state that swaps views inside `with_animation(...)`; without an active animation transaction, the new view snaps straight to its destination.
+</Callout>
+
+<TopicList
+  heading="Keyframe, Phase & Hero APIs"
+  items={[
+    { name: 'KeyframeTimeline', kind: 'struct', summary: 'Parallel per-property keyframe tracks evaluated on the frame clock.' },
+    { name: 'KeyframeTrack', kind: 'struct', summary: 'Sequential track of Linear, Cubic, Spring, and Move keyframes for one property.' },
+    { name: 'Spring', kind: 'struct', summary: 'Damped spring presets (.smooth, .snappy, .bouncy) and custom Spring::new(response, damping).' },
+    { name: 'KeyframeAnimatorExt', kind: 'trait', summary: 'Modifiers .keyframe_animator, .keyframe_animator_on, and .keyframe_animator_when.' },
+    { name: 'ValueTimeline', kind: 'struct', summary: 'Generic keyframe timeline sampling custom Interpolate types.' },
+    { name: 'PhaseAnimator', kind: 'struct', summary: 'Cycles a view through discrete phases with per-phase curves and dwell times.' },
+    { name: 'TimelineView', kind: 'struct', summary: 'Drives frame-rate or periodic time-based views with reduced-motion policies.' },
+    { name: 'Namespace', kind: 'struct', summary: 'Shared identifier scope connecting matched_geometry hero views.' },
+    { name: 'MatchedGeometryExt', kind: 'trait', summary: 'Provides .matched_geometry and .matched_geometry_with hero transitions.' },
+  ]}
+/>

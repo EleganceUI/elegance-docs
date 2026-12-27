@@ -1,0 +1,251 @@
+---
+title: Sliders, Steppers & Number Input
+description: Choose the right numeric control and bind continuous values, intervals, discrete steps, and formatted keyboard/scrub inputs with Slider, RangeSlider, Stepper, and NumberInput.
+---
+
+import Callout from '../../../components/Callout.astro';
+import ParamList from '../../../components/ParamList.astro';
+import TopicList from '../../../components/TopicList.astro';
+
+Numeric values show up everywhere in desktop and creative tools, from audio gain and price filters to pixel dimensions and copy counts. Elegance provides four specialized controls so users get the exact interaction model each parameter deserves:
+
+| Control | Value Type | Best Interaction |
+| --- | --- | --- |
+| **`Slider`** | `f32` | Scrubbing a single value along a visual min/max track |
+| **`RangeSlider`** | `RangeInclusive<f32>` or `(f32, f32)` | Selecting a lower and upper bound on the same track |
+| **`Stepper`** | `i32`, `f32`, or `f64` | Small discrete increments (`-` / `+`) with optional wrap-around |
+| **`NumberInput`** | `i32`, `f32`, or `f64` | Typing exact values, stepping with arrows, or dragging sideways to scrub |
+
+## Continuous and Stepped Values with `Slider`
+
+`Slider` binds to a `State<f32>` or `Binding<f32>`. Users can drag the thumb, click anywhere along the track, or adjust the value with the keyboard (`Left`/`Right` arrows, `PageUp`/`PageDown`, `Home`, and `End`) while focused.
+
+```rust
+use eleganceui::prelude::*;
+
+#[component]
+fn AudioMixerStrip() -> impl IntoView {
+    let gain = State::new(0.75_f32);
+    let is_scrubbing = State::new(false);
+
+    let db_label = Computed::new(move || {
+        let pct = (gain.get() * 100.0).round() as i32;
+        if is_scrubbing.get() {
+            format!("{pct}% (adjusting...)")
+        } else {
+            format!("{pct}%")
+        }
+    });
+
+    elg! {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Master Gain").font(.headline)
+                Spacer()
+                Text("{db_label}").foreground_style(.secondary)
+            }
+            Slider(gain)
+                .min(0.0)
+                .max(1.0)
+                .step(0.05)
+                .on_editing_changed(move |editing| {
+                    is_scrubbing.set(editing);
+                    if !editing {
+                        // Persist or push undo snapshot once dragging finishes.
+                    }
+                })
+        }
+        .padding(16)
+    }
+}
+```
+
+Using `.on_editing_changed(...)` is especially useful when an undo stack or network save should run once the user releases the thumb rather than on every intermediate drag frame.
+
+## Interval Selection with `RangeSlider`
+
+When users filter between a minimum and maximum bound (price ranges, audio trim points, date windows), use `RangeSlider`. It binds directly to `State<RangeInclusive<f32>>` (like `20.0..=80.0_f32`) or to a tuple via `RangeSlider::tuple(State<(f32, f32)>)`.
+
+Set `.min_distance(...)` to guarantee that the start and end thumbs stay separated by at least that span:
+
+```rust
+#[component]
+fn PriceFilter() -> impl IntoView {
+    let range = State::new(25.0..=150.0_f32);
+    let summary = Computed::new(move || {
+        let r = range.get();
+        format!("${:.0} to ${:.0}", r.start(), r.end())
+    });
+
+    elg! {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Price Range").font(.headline)
+                Spacer()
+                Text("{summary}").foreground_style(.secondary)
+            }
+            RangeSlider(range)
+                .min(0.0)
+                .max(250.0)
+                .step(5.0)
+                .min_distance(20.0)
+        }
+        .padding(16)
+    }
+}
+```
+
+Both thumbs are individually focusable and support arrow-key nudging while keeping `start <= end - min_distance` clamped within `[min, max]`.
+
+## Discrete Adjustments with `Stepper`
+
+`Stepper` presents an optional label beside a compact `-` / `+` segmented pill. Inside `elg!`, it automatically accepts `State` or `Binding` of `i32`, `f32`, or `f64` (in Rust builder code outside `elg!`, use `Stepper::new(f64)`, `Stepper::float(f32)`, or `Stepper::integer(i32)`).
+
+At `min` or `max`, the corresponding button automatically disables unless `.wrap(true)` is enabled, in which case stepping past `max` wraps around to `min` (and vice versa):
+
+```rust
+#[component]
+fn PrintOptions() -> impl IntoView {
+    let copies = State::new(2_i32);
+    let rotation_slot = State::new(1_i32);
+
+    elg! {
+        VStack(alignment: .leading, spacing: 12) {
+            Stepper("Copies", copies)
+                .min(1)
+                .max(99)
+                .step(1)
+
+            Stepper("Preset slot (wraps 1..=4)", rotation_slot)
+                .min(1)
+                .max(4)
+                .step(1)
+                .wrap(true)
+        }
+        .padding(16)
+    }
+}
+```
+
+## Precision Editing and Scrubbing with `NumberInput`
+
+When users need exact numeric entry (canvas coordinates, stroke widths, percentages, timeouts) alongside fast nudging, reach for `NumberInput`. Like `Stepper`, `NumberInput` accepts `i32`, `f32`, or `f64` bindings inside `elg!` (or `NumberInput::new(f64)`, `NumberInput::float(f32)`, and `NumberInput::integer(i32)`).
+
+`NumberInput` combines three input styles in one compact control:
+1. **Direct typing:** Click and type a value, validated and clamped to `.min(...)` / `.max(...)` on commit (or continuously while typing if `.live(true)` is enabled).
+2. **Keyboard and button stepping:** Click the increment/decrement arrows (toggleable via `.shows_buttons(bool)`) or press `Up` / `Down`. Hold `Shift` while pressing `Up` / `Down` to jump by 10x `.step(...)`.
+3. **Sideways drag scrubbing:** Drag horizontally across the control while not editing text to scrub smoothly (toggleable via `.scrubs(bool)`).
+
+### Custom Units with `.format(format, parse)`
+
+Add suffixes like `px`, `%`, or `deg` while keeping the underlying state a clean number by passing matching formatter and parser closures:
+
+```rust
+#[component]
+fn TransformInspector() -> impl IntoView {
+    let width_px = State::new(640.0_f32);
+    let opacity_pct = State::new(85.0_f64);
+    let corner_radius = State::new(8_i32);
+
+    elg! {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Text("Width").frame(width: 90, alignment: .leading)
+                NumberInput(width_px)
+                    .min(16.0)
+                    .max(4096.0)
+                    .step(1.0)
+                    .decimals(0)
+                    .format(
+                        |v| format!("{v:.0} px"),
+                        |s| s.trim().trim_end_matches("px").trim().parse::<f64>().ok(),
+                    )
+                    .frame(width: 140)
+            }
+
+            HStack(spacing: 10) {
+                Text("Opacity").frame(width: 90, alignment: .leading)
+                NumberInput(opacity_pct)
+                    .min(0.0)
+                    .max(100.0)
+                    .step(1.0)
+                    .decimals(1)
+                    .live(true)
+                    .format(
+                        |v| format!("{v:.1}%"),
+                        |s| s.trim().trim_end_matches('%').trim().parse::<f64>().ok(),
+                    )
+                    .frame(width: 140)
+            }
+
+            HStack(spacing: 10) {
+                Text("Radius").frame(width: 90, alignment: .leading)
+                NumberInput(corner_radius)
+                    .min(0)
+                    .max(64)
+                    .step(2)
+                    .shows_buttons(true)
+                    .scrubs(true)
+                    .frame(width: 140)
+            }
+        }
+        .padding(16)
+    }
+}
+```
+
+<Callout type="tip" title="Pair Slider and NumberInput on the same State">
+  Because both controls accept a `State<f32>`, you can place a `Slider(val)` beside a `NumberInput(val)` bound to the exact same handle. Scrubbing either control updates the other immediately with zero glue code.
+</Callout>
+
+<Callout type="warning" title="Keep .format and .parse inverse to each other">
+  If you set a custom `.formatter(...)` that appends a unit like `" ms"`, always provide a `.parser(...)` (or use `.format(fmt, parse)`) that strips that unit back out. Otherwise, committing text that still contains the formatted suffix will fail to parse and revert to the previous value.
+</Callout>
+
+<ParamList
+  heading="Numeric Control Modifiers"
+  items={[
+    {
+      name: '.min(v) / .max(v)',
+      type: 'impl IntoProp<f32> | impl IntoProp<f64> | impl Number',
+      description: 'Clamps the editable range on Slider, RangeSlider, Stepper, and NumberInput.',
+    },
+    {
+      name: '.step(delta)',
+      type: 'impl IntoProp<f32> | impl IntoProp<f64> | impl Number',
+      description: 'Snaps Slider/RangeSlider values when > 0.0; sets button/arrow increment on Stepper and NumberInput.',
+    },
+    {
+      name: '.min_distance(gap)',
+      type: 'impl IntoProp<f32>',
+      defaultVal: '0.0',
+      description: 'RangeSlider only. Enforces a minimum separation between start and end thumbs.',
+    },
+    {
+      name: '.wrap(bool)',
+      type: 'bool',
+      defaultVal: 'false',
+      description: 'Stepper only. Wraps from max back to min and vice versa instead of disabling at the bounds.',
+    },
+    {
+      name: '.decimals(n) / .format(fmt, parse)',
+      type: 'impl IntoProp<i32>, Fn(f64) -> String, Fn(&str) -> Option<f64>',
+      description: 'NumberInput only. Controls decimal precision and custom unit formatting/parsing.',
+    },
+    {
+      name: '.live(bool) / .shows_buttons(bool) / .scrubs(bool)',
+      type: 'impl IntoProp<bool>',
+      description: 'NumberInput only. Toggles live updates while typing, +/- step buttons, and horizontal drag scrubbing.',
+    },
+  ]}
+/>
+
+<TopicList
+  heading="Numeric Control APIs"
+  items={[
+    { name: 'Slider', kind: 'struct', summary: 'Single-thumb continuous or stepped f32 slider.' },
+    { name: 'RangeSlider', kind: 'struct', summary: 'Dual-thumb interval slider for RangeInclusive<f32> or (f32, f32).' },
+    { name: 'Stepper', kind: 'struct', summary: 'Discrete - / + increment control with optional wrap-around.' },
+    { name: 'NumberInput', kind: 'struct', summary: 'Validated numeric entry with formatting, arrow stepping, and drag scrubbing.' },
+  ]}
+/>

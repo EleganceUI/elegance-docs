@@ -117,7 +117,7 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'DotValues', kind: 'macro' },
-          { name: 'elg_builder', kind: 'macro' },
+          { name: 'component(constructor)', kind: 'macro', anchor: 'building-a-struct-component-with-children-card' },
         ],
       },
     ],

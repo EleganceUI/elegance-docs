@@ -615,7 +615,7 @@ const INTERNAL_NAMES = new Set([
 ]);
 
 const DSL_NAMES = new Set([
-  'elg', 'component', 'asset', 'DotValues', 'Route', 'elg_builder', 'View', 'IntoView', 'Prop',
+  'elg', 'component', 'asset', 'DotValues', 'Route', 'View', 'IntoView', 'Prop',
   'IntoProp', 'ViewModifier', 'ViewModifiers', 'ModifierFn', 'BasicView', 'Children', 'ChildrenExt', 'Component', 'IntoLabel', 'IntoItemKey', 'IntoBinding',
   'IntoImage', 'Number', 'NumberSource', 'StepperSource', 'RangeSliderSource',
 ]);

@@ -1,7 +1,7 @@
 # Elegance API Reference: Macros & View Core
 
 > The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
-> 22 public symbols.
+> 21 public symbols.
 
 ## asset
 
@@ -54,7 +54,7 @@ pub trait ChildrenExt<Out = Self>: Sized
 ## component
 
 - **Kind:** `macro` | **Import:** `use eleganceui::prelude::component;` | **Crate:** `eleganceui-macros`
-- **Summary:** Makes a component from a function: its parameters become props, set by name in elg! (TodoRow(id: 1, title: t)).
+- **Summary:** Makes a component from a function, or lets elg! call the methods of one that is a struct.
 
 ```rust
 #[component]
@@ -89,15 +89,6 @@ pub trait Component: 'static
 
 ```rust
 elg!(...)
-```
-
-## elg_builder
-
-- **Kind:** `macro` | **Import:** `use eleganceui::prelude::elg_builder;` | **Crate:** `eleganceui-macros`
-- **Summary:** Adds typed leading-dot helpers to public methods, so .name arguments are looked up in the parameter type's DotValues (completion, and parameters of exactly that type).
-
-```rust
-#[elg_builder]
 ```
 
 ## IntoBinding

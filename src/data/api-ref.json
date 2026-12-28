@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T11:34:49.880Z",
-  "symbolCount": 847,
+  "generatedAt": "2026-12-28T11:41:48.234Z",
+  "symbolCount": 846,
   "categories": [
     {
       "id": "controls",
@@ -1597,7 +1597,7 @@
         "name": "component",
         "slug": "component",
         "kind": "macro",
-        "summary": "Makes a component from a function: its parameters become props, set by name in elg! (TodoRow(id: 1, title: t)).",
+        "summary": "Makes a component from a function, or lets elg! call the methods of one that is a struct.",
         "methodCount": 0
       },
       {
@@ -1619,13 +1619,6 @@
         "slug": "elg",
         "kind": "macro",
         "summary": "Builds a view from a SwiftUI-style description.",
-        "methodCount": 0
-      },
-      {
-        "name": "elg_builder",
-        "slug": "elg-builder",
-        "kind": "macro",
-        "summary": "Adds typed leading-dot helpers to public methods, so .name arguments are looked up in the parameter type's DotValues (completion, and parameters of exactly that type).",
         "methodCount": 0
       },
       {
@@ -14685,8 +14678,8 @@
       "category": "dsl",
       "crate": "eleganceui-macros",
       "importPath": "eleganceui::prelude::component",
-      "summary": "Makes a component from a function: its parameters become props, set by name in elg! (TodoRow(id: 1, title: t)).",
-      "docs": "Makes a component from a function: its parameters become props, set by name in `elg!`\n(`TodoRow(id: 1, title: t)`). Props must be `Clone + 'static`; mark optional ones\n`#[prop(default)]` or `#[prop(default = expr)]` (an `Option<T>` prop defaults to `None`);\n`expr` may be a leading-dot name, `#[prop(default = .compact)]`. A prop `children: Children` takes the\nblock of the component, and is empty without one. A `#[derive(..)]` under `#[component]` is on the struct that\nthe component is: `#[derive(ViewExt)]` gives it the modifiers of views. A `Prop<T>` prop is\nreactive: its setter takes `impl IntoProp<T>` (a value, State, closure, `\"{text}\"`). Leading-dot names in\n`elg!` are looked up in each prop's type (`#[derive(DotValues)]` enums, Elegance's types).",
+      "summary": "Makes a component from a function, or lets elg! call the methods of one that is a struct.",
+      "docs": "Makes a component from a function, or lets `elg!` call the methods of one that is a struct.\n\n# On a function\n\nIts parameters become props, set by name in `elg!`\n(`TodoRow(id: 1, title: t)`). Props must be `Clone + 'static`; mark optional ones\n`#[prop(default)]` or `#[prop(default = expr)]` (an `Option<T>` prop defaults to `None`);\n`expr` may be a leading-dot name, `#[prop(default = .compact)]`. A prop `children: Children` takes the\nblock of the component, and is empty without one. A `#[derive(..)]` under `#[component]` is on the struct that\nthe component is: `#[derive(ViewExt)]` gives it the modifiers of views. A `Prop<T>` prop is\nreactive: its setter takes `impl IntoProp<T>` (a value, State, closure, `\"{text}\"`). Leading-dot names in\n`elg!` are looked up in each prop's type (`#[derive(DotValues)]` enums, Elegance's types).\n\n# On the methods of a struct\n\n`#[component(constructor)]` goes on the impl with the methods of a struct that implements `Component` itself. `elg!`\nmakes the struct with its `pub fn new() -> Self`, and the methods are its named arguments:\n\n```rust\n#[component(constructor)]\nimpl Card {\n    pub fn new() -> Self { Self::default() }\n\n    pub fn density(mut self, density: Density) -> Self { .. }\n}\n\nelg! { Card(density: .compact) }\n```\n\nLeading-dot names are looked up in the types of the parameters of the public methods. Without `constructor` that is\nall it does, which is what the options of a modifier need, and a trait that adds modifiers of an app: neither is made\nby its name in `elg!`.",
       "declaration": "#[component]",
       "dslOverloads": [],
       "fields": [],
@@ -19005,22 +18998,6 @@
       "summary": "Builds a view from a SwiftUI-style description.",
       "docs": "Builds a view from a SwiftUI-style description. The example is the syntax of the bindings that\nthis was made for; not every view in it is made for the DSL yet (see the `eleganceui` crate):\n\n```rust\nelg! {\n    VStack(alignment: .leading, spacing: 12) {\n        Text(\"Todos\").font(.large_title)\n        HStack {\n            TextField(\"What needs doing?\", draft, on_submit: add)\n            Button(\"Add\", add).disabled(draft.map(String::is_empty))\n        }\n        if todos.read().is_empty() {\n            Text(\"Nothing left to do.\").foreground_style(.secondary)\n        } else {\n            ScrollView { LazyVStack { ForEach(todos, id: |t| t.id) { todo in TodoRow(todo: todo.clone(), todos: todos) } } }\n        }\n    }\n    .padding(24)\n}\n```",
       "declaration": "elg!(...)",
-      "dslOverloads": [],
-      "fields": [],
-      "variants": [],
-      "methods": [],
-      "traits": []
-    },
-    {
-      "name": "elg_builder",
-      "slug": "elg-builder",
-      "kind": "macro",
-      "category": "dsl",
-      "crate": "eleganceui-macros",
-      "importPath": "eleganceui::prelude::elg_builder",
-      "summary": "Adds typed leading-dot helpers to public methods, so .name arguments are looked up in the parameter type's DotValues (completion, and parameters of exactly that type).",
-      "docs": "Adds typed leading-dot helpers to public methods, so `.name` arguments are looked up in\nthe parameter type's `DotValues` (completion, and parameters of exactly that type). Bare\n`#[elg_builder]` does not register a constructor.\n\n`#[elg_builder(constructor)]` also implements `ElgNew<()>` for an inherent impl with\na safe, synchronous, nongeneric `fn new() -> Self` taking no arguments. This enables\n`elg!(Name())` and named properties, but does not implement `Component` or `IntoView`.\nDo not use it if `ElgNew<()>` is already implemented.",
-      "declaration": "#[elg_builder]",
       "dslOverloads": [],
       "fields": [],
       "variants": [],

@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Key Facts for Agents',
     '',
-    '- Import everything via `use eleganceui::prelude::*;` (includes `elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `#[elg_builder]`, `asset!`, all views, controls, state handles, and the ten families of view modifiers: `LayoutExt`, `StyleExt`, `TextExt`, `EventExt`, `OverlayExt`, `AnimationExt`, `EnvironmentExt`, `LifecycleExt`, `AccessibilityExt`, `ModifierExt`).',
+    '- Import everything via `use eleganceui::prelude::*;` (includes `elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `asset!`, all views, controls, state handles, and the ten families of view modifiers: `LayoutExt`, `StyleExt`, `TextExt`, `EventExt`, `OverlayExt`, `AnimationExt`, `EnvironmentExt`, `LifecycleExt`, `AccessibilityExt`, `ModifierExt`).',
     '- Built-in views have every modifier. A component has only the ones it derives: write `#[derive(ViewExt)]` under `#[component]` (or on a struct implementing `Component`) for all of them, or name families, as in `#[derive(LayoutExt, EventExt)]`. `Placement` (`.id`, `.transition`, `.grid_cell_columns`, `.layout_priority`, `.pane_size`, `.z_index`) is on every component without a derive.',
     '- A helper function whose callers put modifiers on its result returns `View` (end it with `.into_view()`), not `impl IntoView`.',
     '- A component takes a trailing `{ ... }` block with a `children: Children` prop, and a struct with a `children: Children` field and `#[derive(ChildrenExt)]`.',

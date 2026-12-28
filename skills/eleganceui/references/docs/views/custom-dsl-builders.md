@@ -30,9 +30,9 @@ A few rules to keep in mind:
 - The enum must implement `Clone` and have no generic parameters.
 - Two variants must not convert to the same snake_case name, and path keywords (`self`, `Self`, `super`, `crate`) cannot be shorthand names. Rust keywords like `Move` work as `.move`.
 
-## Typed Dot Shorthands with `#[elg_builder]`
+## Typed Dot Shorthands with `#[component]`
 
-When you write a manual struct builder instead of a `#[component]` function, annotate its inherent `impl` block (or extension trait) with `#[elg_builder]`:
+`#[component]` goes on methods as well as on functions. Put it on a struct's own `impl` block, or on an extension trait, and `elg!` knows what each method takes. Here it is on the options of a modifier, which the `Card` below uses:
 
 ```rust
 use eleganceui::prelude::*;
@@ -52,7 +52,7 @@ impl Default for Highlight {
     }
 }
 
-#[elg_builder]
+#[component]
 impl Highlight {
     pub fn color(mut self, color: ThemeColor) -> Self {
         self.color = color;
@@ -66,17 +66,19 @@ impl Highlight {
 }
 ```
 
-Why does `#[elg_builder]` matter? For every public method in the `impl`, `#[elg_builder]` generates hidden metadata helpers that tell `elg!` the exact parameter type of each argument (and the options type of any `*_with` method). That gives you two things:
+For every public method in the `impl`, the attribute generates hidden metadata helpers that tell `elg!` the exact parameter type of each argument (and the options type of any `*_with` method). That gives you two things:
 
 1. Leading-dot shorthands like `.accent` work even when a method takes a concrete type (`color: ThemeColor`) rather than `impl Into<ThemeColor>`.
 2. Editors like `rust-analyzer` know which `.name` values are valid right after you type the dot.
 
-> **WARNING: Always add #[elg_builder] if a method shares a modifier name**
-> If your custom builder defines a method with the same name as a built-in view modifier (for example `.padding(...)` or `.border(...)`), annotate its `impl` block with `#[elg_builder]`. Otherwise `elg!` will fall back to the built-in modifier's parameter type when resolving leading-dot shorthands.
+On methods, plain `#[component]` does nothing else: `Highlight` does not become a component, and `elg!` cannot make one by its name. Use it for what is never written as `Name(...)`, which is the options of a modifier and [the trait that adds the modifier](modifiers.md#turning-a-viewmodifier-into-an-extension-trait). A struct that callers do write that way takes `#[component(constructor)]`, as the next section shows.
+
+> **WARNING: Always add #[component] if a method shares a modifier name**
+> If your struct defines a method with the same name as a built-in view modifier (for example `.padding(...)` or `.border(...)`), annotate its `impl` block with `#[component]` or `#[component(constructor)]`. Otherwise `elg!` will fall back to the built-in modifier's parameter type when resolving leading-dot shorthands.
 
 ## Building a Struct Component with Children: `Card`
 
-When you want a reusable container component that accepts named props, a trailing `{ ... }` block of child views, and its own component-specific modifier, combine `#[elg_builder(constructor)]`, `#[derive(ChildrenExt)]`, and `Component`. Derive the families of built-in modifiers that callers may use as well:
+A component that has methods of its own is a struct that implements `Component`. Put `#[component(constructor)]` on the `impl` block with those methods, and `elg!` makes the struct by its name and takes the methods as named arguments. Add `#[derive(ChildrenExt)]` for a trailing `{ ... }` block of child views, and derive the families of built-in modifiers that callers may use as well:
 
 ```rust
 use eleganceui::prelude::*;
@@ -89,7 +91,7 @@ pub struct Card {
     children: Children,
 }
 
-#[elg_builder(constructor)]
+#[component(constructor)]
 impl Card {
     pub fn new() -> Self {
         Self {
@@ -168,9 +170,10 @@ elg! {
 }
 ```
 
-Notice three subtle details in that usage:
+Notice four subtle details in that usage:
 
-- `#[elg_builder(constructor)]` automatically implements `ElgNew<()>` by delegating to `pub fn new() -> Self` (the `new` method must be safe, synchronous, non-generic, take zero arguments, and return `Self`).
+- `#[component(constructor)]` makes `Card(...)` call `pub fn new() -> Self`, by implementing `ElgNew<()>`. The `new` method must be safe, synchronous, and non-generic, take zero arguments, and return `Self`.
+- It does not implement `Component`. On a function, `#[component]` writes the struct and its `Component` implementation for you. For a struct you write both yourself.
 - `#[derive(ChildrenExt)]` puts the views of the block into the field `children: Children`. The field must have that name and type.
 - `.highlighted(...)` is an inherent method on `Card`, so call it **before** modifiers like `.padding(16)` or `.clipped()`. Those go around the card and return a wrapper that has the card's modifier families but not its own methods.
 
@@ -191,7 +194,7 @@ pub struct SearchBox {
     field: ViewModifiers,
 }
 
-#[elg_builder(constructor)]
+#[component(constructor)]
 impl SearchBox {
     pub fn new() -> Self {
         Self::default()
@@ -314,7 +317,7 @@ impl Component for Metric {
 }
 ```
 
-Now `Metric("Active Users", "{active_count}")` works right inside `elg!`. Do not combine `#[elg_builder(constructor)]` with a manual `ElgNew<()>` impl on the same type, since both would implement `ElgNew<()>`.
+Now `Metric("Active Users", "{active_count}")` works right inside `elg!`. Do not combine `#[component(constructor)]` with a manual `ElgNew<()>` impl on the same type, since both would implement `ElgNew<()>`. Plain `#[component]` on its methods is fine.
 
 ## Supporting Content Closures (`{ item in ... }`)
 
@@ -338,8 +341,8 @@ Whenever `elg!` parses `DataBox(value) { item in Text("{item}") }`, it expands t
 | Option | Type | Description |
 | --- | --- | --- |
 | `#[derive(DotValues)]` | `derive macro` | Exposes unit variants of a Clone enum as .snake_case shorthands for T, Into<T>, and Prop<T>. |
-| `#[elg_builder]` | `attribute macro` | Generates dot-shorthand and *_with option metadata for public methods on an impl block or trait. |
-| `#[elg_builder(constructor)]` | `attribute macro` | Same as #[elg_builder], plus implements ElgNew<()> using a zero-arg pub fn new() -> Self. |
+| `#[component(constructor)]` | `attribute macro` | On the impl block of a struct: elg! makes the struct by its name with a zero-arg pub fn new() -> Self, and its public methods are named arguments with dot shorthands. |
+| `#[component]` | `attribute macro` | On an impl block or trait: dot shorthands and *_with options for its methods, and nothing else. |
 | `ElgNew<Args>` | `trait` | Enables Name(a, b) positional construction in elg! (one impl per argument tuple overload). |
 | `#[derive(ViewExt)]` | `derive macro` | Gives a component every built-in modifier, or those chosen with #[ext(except(...))] or #[ext(only(...))]. Derive LayoutExt, StyleExt, and the others for single families. |
 | `#[ext(Family)]` | `field attribute` | On a ViewModifiers field or prop: the families whose modifiers it takes. The component must have them, derived or written by hand. |
@@ -348,11 +351,11 @@ Whenever `elg!` parses `DataBox(value) { item in Text("{item}") }`, it expands t
 ### Custom Builder APIs
 
 - [`#[derive(DotValues)]`](../../reference/dsl.md) (macro): Derive macro turning enum unit variants into typed leading-dot shorthands.
-- [`#[elg_builder]`](../../reference/dsl.md) (macro): Attribute macro adding dot-shorthand lookup and optional constructor registration.
+- [`#[component(constructor)]`](../../reference/dsl.md) (macro): On the methods of a struct: named arguments, dot shorthands, and making the struct by its name.
 - [`Component`](../../reference/dsl.md) (trait): Trait implemented by custom struct views to define body() and same_as().
 - [`ViewModifiers`](../../reference/dsl.md) (struct): Modifiers as a value, collected by a component and put on a view with .modifiers(...).
 - [`ModifierFn`](../../reference/dsl.md) (trait): A function from a View to a View with a modifier, taken by the add_* method of each family.
-- [`ViewModifier`](../../reference/dsl.md) (trait): Protocol for reusable modifier structs paired with #[elg_builder] extension traits.
+- [`ViewModifier`](../../reference/dsl.md) (trait): Protocol for reusable modifier structs paired with #[component] extension traits.
 
 ## Where to Go Next
 

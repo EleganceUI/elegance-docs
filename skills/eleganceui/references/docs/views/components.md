@@ -390,7 +390,7 @@ When a `ForEach` item updates under the same key, or an enclosing view rebuilds 
 
 ## When to Write a Struct Implementing `Component`
 
-`#[component]` covers most UI building blocks, and you can also implement the `Component` trait directly on a Rust struct whenever you need:
+A `#[component]` function covers most UI building blocks, and you can also implement the `Component` trait directly on a Rust struct whenever you need:
 
 - **Generic components** (`struct MetricCard<T> { ... }`), since `#[component]` functions cannot take generic type parameters.
 - **Component-specific modifiers**, like `Card(...).highlighted(color: .accent)`.
@@ -428,11 +428,11 @@ impl Component for SectionHeader {
 }
 ```
 
-A struct takes the same derives as a function, written on the struct: `#[derive(ViewExt)]` or single families for modifiers, with any `ViewModifiers` in its fields, and `#[derive(ChildrenExt)]` with a field `children: Children` for a trailing block. To give it named arguments and leading-dot shorthands inside `elg!` as well, add `#[elg_builder(constructor)]`. [Custom Builders & Dot Shorthands](custom-dsl-builders.md) puts all of these together.
+A struct takes the same derives as a function, written on the struct: `#[derive(ViewExt)]` or single families for modifiers, with any `ViewModifiers` in its fields, and `#[derive(ChildrenExt)]` with a field `children: Children` for a trailing block. To write it as `Name(...)` inside `elg!`, with its methods as named arguments and leading-dot shorthands for them, put `#[component(constructor)]` on the `impl` block that has those methods and `pub fn new() -> Self`. [Custom Builders & Dot Shorthands](custom-dsl-builders.md) puts all of these together.
 
 ### Component APIs
 
-- [`#[component]`](../../reference/dsl.md) (macro): Generates a typed component struct, prop builders, dot helpers, and Component impl.
+- [`#[component]`](../../reference/dsl.md) (macro): On a function, generates a typed component struct, prop builders, dot helpers, and Component impl. On the methods of a struct, lets elg! call them.
 - [`Component`](../../reference/dsl.md) (trait): Core trait defining body(&self) and optional same_as(&self, other) equality.
 - [`IntoView`](../../reference/dsl.md) (trait): Automatically implemented for every Component.
 - [`#[derive(ViewExt)]`](../../reference/modifiers.md) (trait): Gives a component every family of modifiers, or those that #[ext(...)] chooses.

@@ -13,10 +13,11 @@ Elegance is a declarative, fine-grained reactive, GPU-rendered UI framework for 
 
 ## Key Facts
 
-- Import everything via `use eleganceui::prelude::*;` (`elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `#[elg_builder]`, `asset!`, all views, controls, state handles, and the ten families of view modifiers: `LayoutExt`, `StyleExt`, `TextExt`, `EventExt`, `OverlayExt`, `AnimationExt`, `EnvironmentExt`, `LifecycleExt`, `AccessibilityExt`, `ModifierExt`).
+- Import everything via `use eleganceui::prelude::*;` (`elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `asset!`, all views, controls, state handles, and the ten families of view modifiers: `LayoutExt`, `StyleExt`, `TextExt`, `EventExt`, `OverlayExt`, `AnimationExt`, `EnvironmentExt`, `LifecycleExt`, `AccessibilityExt`, `ModifierExt`).
 - Built-in views have every modifier. A component has only the ones it derives: write `#[derive(ViewExt)]` under `#[component]` (or on a struct implementing `Component`) for all of them, or name families, as in `#[derive(LayoutExt, EventExt)]`. `Placement` (`.id`, `.transition`, `.grid_cell_columns`, `.layout_priority`, `.pane_size`, `.z_index`) is on every component without a derive.
 - A helper function whose callers put modifiers on its result returns `View` (end it with `.into_view()`), not `impl IntoView`.
 - A component takes a trailing `{ ... }` block with a `children: Children` prop, and a struct with a `children: Children` field and `#[derive(ChildrenExt)]`.
+- To write a struct implementing `Component` as `Name(...)` in `elg!`, put `#[component(constructor)]` on its inherent `impl` with `pub fn new() -> Self`; its public methods are the named arguments. Without `constructor`, on an `impl` or a trait, the attribute only makes leading-dot shorthands work in the methods.
 - `App::run()` must run on the main thread; calling it off the main thread returns `Error::Usage`.
 - Reactive handles (`State<T>`, `Binding<T>`, `Computed<T>`, `Signal<T>`) are scoped `Copy` handles—never `.clone()` them or wrap them in `Rc<RefCell<_>>`.
 - `State` is not `Send`; run background work with `.task` / `.task_id` (`ctx.spawn`), never `std::thread::spawn` capturing `State`.
@@ -61,7 +62,7 @@ Load only the specific guide(s) relevant to the current task:
 - **[Controls & Inputs (75)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
 - **[Layout, Navigation & Routing (92)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, navigation stacks, and URL-path routing.
 - **[State & Reactivity (31)](references/reference/state.md):** Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
-- **[Macros & View Core (22)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
+- **[Macros & View Core (21)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
 - **[Animation & Transitions (42)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
 - **[Shapes, Paint & Geometry (76)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
 - **[Text, Fonts & Media (70)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.

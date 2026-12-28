@@ -227,7 +227,7 @@ impl ViewModifier for CardSurface {
 
 ### Turning a `ViewModifier` into an Extension Trait
 
-To call `.card_surface()` or `.outlined(color: .accent, radius: 10, width: 2)` directly on any view just like built-in modifiers, wrap it in an extension trait annotated with `#[elg_builder]`:
+To call `.card_surface()` or `.outlined(color: .accent, radius: 10, width: 2)` directly on any view just like built-in modifiers, wrap it in an extension trait. `#[component]` on the trait and on the options lets `elg!` look up shorthands like `.accent` in the types that their methods take:
 
 ```rust
 use eleganceui::prelude::*;
@@ -245,7 +245,7 @@ impl Default for Outline {
     }
 }
 
-#[elg_builder]
+#[component]
 impl Outline {
     pub fn color(mut self, color: ThemeColor) -> Self { self.color = color; self }
     pub fn radius(mut self, radius: impl Number) -> Self { self.radius = radius.to_f32(); self }
@@ -258,7 +258,7 @@ impl ViewModifier for Outline {
     }
 }
 
-#[elg_builder]
+#[component]
 pub trait Outlined: IntoView + Sized {
     fn outlined_with(self, options: impl FnOnce(Outline) -> Outline) -> View {
         self.into_view().modifier(options(Outline::default()))
@@ -303,4 +303,4 @@ When composing existing modifiers is not enough, Elegance also exposes four low-
 
 ## Where to Go Next
 
-Continue to [Custom Builders & Dot Shorthands](custom-dsl-builders.md) to learn how `#[derive(DotValues)]`, `#[elg_builder]`, `ElgNew`, and `ChildrenExt` let your own components support child blocks and leading-dot enums.
+Continue to [Custom Builders & Dot Shorthands](custom-dsl-builders.md) to learn how `#[derive(DotValues)]`, `#[component(constructor)]`, `ElgNew`, and `ChildrenExt` let your own components support child blocks and leading-dot enums.

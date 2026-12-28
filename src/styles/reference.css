@@ -267,6 +267,16 @@
   margin-top: 0.75rem;
 }
 
+/* A table wider than the screen scrolls by itself, and the page does not. */
+.ref-doc-table {
+  overflow-x: auto;
+  margin: 1.75rem 0;
+}
+
+.ref-doc-table table {
+  margin: 0;
+}
+
 .ref-inline-code {
   font-family: var(--font-mono);
   font-size: 0.85em;

@@ -81,6 +81,26 @@ function renderInline(raw: string): string {
     .join('');
 }
 
+/** Renders a paragraph of the overview, which may be a list or a table. */
+function renderParagraph(paragraph: string): string {
+  if (paragraph.startsWith('- ')) {
+    const items = paragraph.split(/^- /m).slice(1);
+    return `<ul>${items.map((item) => `<li>${renderInline(item.trim())}</li>`).join('')}</ul>`;
+  }
+
+  if (paragraph.startsWith('|')) {
+    const row = (line: string, cell: 'th' | 'td') => {
+      const cells = line.trim().split('|').slice(1, -1);
+      return `<tr>${cells.map((text) => `<${cell}>${renderInline(text.trim())}</${cell}>`).join('')}</tr>`;
+    };
+    const [head, , ...body] = paragraph.split('\n');
+    const rows = body.map((line) => row(line, 'td')).join('');
+    return `<div class="ref-doc-table"><table><thead>${row(head, 'th')}</thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  return `<p>${renderInline(paragraph)}</p>`;
+}
+
 /**
  * Renders the docs of a symbol, or of one of its members in a card. A card keeps its text in one paragraph, whose line
  * breaks its style shows.
@@ -91,10 +111,7 @@ function renderDocs(docs: string, place: 'overview' | 'card'): string {
       if (kind === 'code') return `<pre class="ref-decl-box"><code>${escapeHtml(text)}</code></pre>`;
       if (kind === 'heading') return `<h3>${renderInline(text)}</h3>`;
       if (place === 'card') return `<p class="ref-method-docs">${renderInline(text)}</p>`;
-      return text
-        .split(/\n\s*\n/)
-        .map((paragraph) => `<p>${renderInline(paragraph)}</p>`)
-        .join('');
+      return text.split(/\n\s*\n/).map(renderParagraph).join('');
     })
     .join('');
 }

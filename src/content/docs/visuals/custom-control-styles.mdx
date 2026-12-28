@@ -129,7 +129,7 @@ Your `PillButtonStyle` already works per-instance via `Button("Publish", publish
    }
    ```
 
-The same pattern applies to every other control family (`AnyToggleStyle`, `AnyCheckboxStyle`, `AnySliderStyle`, `AnyTextFieldStyle`, `AnyPickerStyle`, `AnyTabViewStyle`, and overlay styles like `AnyPopoverStyle` and `AnySheetStyle`).
+The same pattern applies to every other control family (`AnyToggleStyle`, `AnyCheckboxStyle`, `AnySliderStyle`, `AnyTextFieldStyle`, `AnyPickerStyle`, `AnyTabStyle`, and overlay styles like `AnyPopoverStyle` and `AnySheetStyle`).
 
 ## Other Control Style Traits
 
@@ -162,9 +162,14 @@ The same pattern applies to every other control family (`AnyToggleStyle`, `AnyCh
       description: 'Wraps field() with custom chrome reacting to is_focused(), is_hovered(), is_enabled(), and is_read_only().',
     },
     {
-      name: 'TabViewStyle (TabViewConfiguration)',
-      type: 'make_body(&self, tabs) -> View',
-      description: 'Customizes the tab bar layout, selection indicator, and content pane presentation.',
+      name: 'TabStyle (TabConfiguration, TabBarConfiguration)',
+      type: 'make_body(&self, tab) / make_bar(&self, bar)',
+      description: 'Draws one tab from label(), is_selected(), is_closable(), close(), and the interaction flags, and optionally what is around all tabs.',
+    },
+    {
+      name: 'LinkStyle (LinkConfiguration)',
+      type: 'make_body(&self, link) -> View',
+      description: 'Accesses label(), url(), and is_active(), which says whether the page of a router link is shown, plus the interaction flags.',
     },
   ]}
 />

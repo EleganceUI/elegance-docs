@@ -67,7 +67,7 @@ Choose the button style that matches visual hierarchy:
 Use `Link` instead of a plain-styled `Button` whenever clicking opens a URL or moves to another screen. `Link` renders with a pointing-hand cursor and hover underline by default, and reports `AccessRole::Link` to screen readers.
 
 `Link` supports four entry points depending on what it targets:
-- `Link::to("Project 42", AppRoute::Project { id: 42 })` (or `Link("Project 42", to: route)` in `elg!`): pushes a typed route onto the nearest `Router` (use `.replace(true)` to replace instead of pushing).
+- `Link::to("Project 42", AppRoute::Project { id: 42 })` (or `Link("Project 42", to: route)` in `elg!`): goes to a typed route of the nearest `Router` (use `.replace(true)` to take the place of the current history entry). It can show that its page is the current one, or with `section: true` one of the pages below: see [Mark Active Links](../../navigation/url-routing/#mark-active-links).
 - `Link::to_path("Docs", "/docs/getting-started")`: navigates to a raw `UrlPath` inside the router.
 - `Link::url("Elegance Website", "https://example.com")`: opens an external web URL in the system browser or browser tab.
 - `Link("Show details", move || open_details())`: runs a custom closure with link semantics and styling.

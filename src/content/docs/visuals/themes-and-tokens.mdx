@@ -128,7 +128,7 @@ Because `Prop::from_environment` runs inside Elegance's reactive tracking scope,
 
 ## Skeleton Loading Placeholders (`.redacted` & `.unredacted`)
 
-Instead of maintaining separate skeleton layouts that drift out of sync with your real screens, attach `.redacted(is_loading)` (`RedactedExt`) to the actual component. Elegance replaces text lines and content blocks with rounded placeholder bars that preserve your exact spacing and metrics.
+Instead of maintaining separate skeleton layouts that drift out of sync with your real screens, attach `.redacted(is_loading)` (`StyleExt`) to the actual view. Elegance replaces text lines and content blocks with rounded placeholder bars that preserve your exact spacing and metrics.
 
 Use `.unredacted()` on any child that should stay interactive and legible during loading (such as a section heading or cancel button), and customize the placeholder fill with `.redaction_style(...)`:
 
@@ -200,10 +200,8 @@ Ready to customize how buttons, toggles, sliders, and text fields look across yo
     { name: 'Color', kind: 'struct', summary: 'RGBA color with hex constructors, opacity helpers, and Oklab/Oklch mixing.' },
     { name: 'Theme', kind: 'struct', summary: 'Complete light/dark ThemeColors and BlurTokens palette.' },
     { name: 'TokenSet', kind: 'struct', summary: 'Builder for overriding named design tokens per color scheme.' },
-    { name: 'EnvironmentExt', kind: 'trait', summary: 'Provides .color_scheme, .theme, .reduced_motion, and custom environment keys.' },
-    { name: 'TintExt', kind: 'trait', summary: 'Overrides the inherited accent tint color via .tint(...).' },
-    { name: 'TokensExt', kind: 'trait', summary: 'Overlays a TokenSet onto a view subtree via .tokens(...).' },
+    { name: 'EnvironmentExt', kind: 'trait', summary: 'Provides .color_scheme, .theme, .tokens, .reduced_motion, and custom environment keys.' },
     { name: 'Prop', kind: 'enum', summary: 'Static, reactive, or environment-aware view property (Prop::from_environment).' },
-    { name: 'RedactedExt', kind: 'trait', summary: 'Skeleton loading placeholders (.redacted, .unredacted, .redaction_style).' },
+    { name: 'StyleExt', kind: 'trait', summary: 'The family with .tint(...) and the skeleton placeholders (.redacted, .unredacted, .redaction_style).' },
   ]}
 />

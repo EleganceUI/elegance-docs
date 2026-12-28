@@ -1,6 +1,6 @@
 ---
 title: Stacks & Split Views
-description: Build drill-down navigation with NavigationStack and resizable multi-pane desktop layouts with NavigationSplitView, HSplitView, VSplitView, and PaneExt.
+description: Build drill-down navigation with NavigationStack and resizable multi-pane desktop layouts with NavigationSplitView, HSplitView, and VSplitView.
 ---
 
 import Callout from '../../../components/Callout.astro';
@@ -120,7 +120,7 @@ When `sidebar_visible` is bound to a writable `State<bool>` or `Binding<bool>`, 
 
 ## Custom Multi-Pane Workspaces with `HSplitView` and `VSplitView`
 
-For IDEs, audio workstations, or dashboards where you want nested horizontal and vertical splits with full control over each pane's size and visibility, compose `HSplitView` and `VSplitView` with the `PaneExt` modifiers:
+For IDEs, audio workstations, or dashboards where you want nested horizontal and vertical splits with full control over each pane's size and visibility, compose `HSplitView` and `VSplitView` with the pane modifiers, which are in `Placement` and so on every view and component:
 
 - **`.pane_size(State<Option<f32>>)`:** Reads and writes a pane's explicit size in logical points. When `None`, the pane starts at its ideal size; dragging a divider writes the new `Some(points)` value back so you can persist user layout preferences.
 - **`.pane_visible(State<bool>)`:** Controls whether a pane is shown or collapsed.
@@ -133,6 +133,7 @@ fn CodeWorkbench() -> impl IntoView {
     let terminal_height = State::new(Some(180.0_f32));
     let terminal_open = State::new(true);
 
+    // The panes derive LayoutExt for .frame. Every component has .pane_size and .pane_visible.
     elg! {
         HSplitView(dividers: |o| o.thickness(1).active_thickness(3)) {
             FileExplorer()
@@ -202,12 +203,12 @@ Split views ship with desktop-grade divider interactions out of the box:
     {
       name: '.pane_size(size)',
       type: 'impl IntoBinding<Option<f32>>',
-      description: 'PaneExt modifier binding a split pane width or height in points. None falls back to ideal size.',
+      description: 'Placement modifier binding a split pane width or height in points. None falls back to ideal size.',
     },
     {
       name: '.pane_visible(visible)',
       type: 'impl IntoBinding<bool>',
-      description: 'PaneExt modifier controlling visibility and enabling drag-to-close/reopen when writable.',
+      description: 'Placement modifier controlling visibility and enabling drag-to-close/reopen when writable.',
     },
   ]}
 />
@@ -221,7 +222,7 @@ Split views ship with desktop-grade divider interactions out of the box:
     { name: 'ColumnWidth', kind: 'struct', summary: 'Minimum, ideal, and maximum column width bounds for NavigationSplitView.' },
     { name: 'HSplitView', kind: 'struct', summary: 'Horizontal resizable multi-pane container with draggable dividers.' },
     { name: 'VSplitView', kind: 'struct', summary: 'Vertical resizable multi-pane container with draggable dividers.' },
-    { name: 'PaneExt', kind: 'trait', summary: 'View modifiers .pane_size and .pane_visible for split view panes.' },
+    { name: 'Placement', kind: 'trait', summary: 'Has .pane_size and .pane_visible for split view panes.' },
     { name: 'SplitViewOptions', kind: 'struct', summary: 'Divider color and thickness configuration for split containers.' },
   ]}
 />

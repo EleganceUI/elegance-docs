@@ -123,7 +123,7 @@ Springs are usually the best default for interactive UI because they inherit vel
 
 ## Layout Animations (`.animates_layout`)
 
-Layout changes (adding an item to a stack, changing padding, or resizing a panel) normally apply immediately so text and scroll views stay rock-steady. Opt a container or element into smooth frame interpolation with `.animates_layout(true)` (`LayoutAnimationExt`):
+Layout changes (adding an item to a stack, changing padding, or resizing a panel) normally apply immediately so text and scroll views stay rock-steady. Opt a container or element into smooth frame interpolation with `.animates_layout(true)` (`AnimationExt`):
 
 ```rust
 let wide = State::new(false);
@@ -209,9 +209,8 @@ Ready for multi-stage choreographies, phase loops, frame-clock scenes, and share
   items={[
     { name: 'Animation', kind: 'struct', summary: 'Timing curve or spring physics with delay, repeat, and reduced-motion support.' },
     { name: 'with_animation', kind: 'fn', summary: 'Runs state mutations inside an explicit animation transaction.' },
-    { name: 'ImplicitAnimationExt', kind: 'trait', summary: 'Attaches .animation(curve, watching) to animate visual modifiers.' },
-    { name: 'LayoutAnimationExt', kind: 'trait', summary: 'Enables smooth frame interpolation via .animates_layout(true).' },
+    { name: 'AnimationExt', kind: 'trait', summary: 'The family with .animation(curve, watching) for visual modifiers and .animates_layout(true) for frames.' },
     { name: 'Transition', kind: 'struct', summary: 'Composable mount/unmount entrance and exit effects.' },
-    { name: 'TransitionExt', kind: 'trait', summary: 'Applies .transition(...) to conditional and list views.' },
+    { name: 'Placement', kind: 'trait', summary: 'Has .transition(...), which every view and component can take in a condition or a list.' },
   ]}
 />

@@ -70,7 +70,7 @@ Every `Shape` exposes fine-grained stroke builders via `ShapeExt`:
 - `.stroke_alignment(StrokeAlignment::Inside | Center | Outside)` and `.stroke_width(width)` adjust an existing stroke (supporting reactive widths and `BorderWidth::Hairline` for crisp 1-physical-pixel strokes).
 - `.paint_order(StrokePaintOrder::BelowFill)` paints the stroke behind the fill so thick outlines never encroach on the shape's interior.
 
-For arbitrary views (not just `Shape`), `DecorationExt` offers matching border, outline, background, overlay, and mask helpers:
+For arbitrary views (not just `Shape`), `StyleExt` offers matching border, outline, background, overlay, and mask helpers:
 
 - **Per-edge & styled borders:** `.border_edges(edges, style, width)`, `.hairline_border_edges(edges, style)`, `.border_with(style, width, |o| ...)`, `.border_styled(style, stroke)`, `.border_styled_in(style, stroke, shape)`, `.border_styled_with(style, stroke, |o| ...)`, plus outer outlines with `.outline_styled(style, stroke)` and `.outline_styled_with(style, stroke, |o| ...)`.
 - **Aligned layers & masks:** `.background_aligned(view, alignment)`, `.background_view_with(view, |o| ...)`, `.overlay_aligned(view, alignment)`, `.mask_aligned(view, alignment)`, and `.mask_with(mask, |o| ...)`.
@@ -266,8 +266,7 @@ When adjusting `.opacity(...)` on a group of overlapping children, add `.composi
     { name: 'AngularGradient', kind: 'struct', summary: 'Conic sweep gradient around a center UnitPoint.' },
     { name: 'EllipticalGradient', kind: 'struct', summary: 'Fractional-radius elliptical gradient around a center UnitPoint.' },
     { name: 'ColorFilter', kind: 'enum', summary: 'Custom GPU color filter including ColorMatrix transforms.' },
-    { name: 'BackdropExt', kind: 'trait', summary: 'Frosted glass backdrop blur modifiers.' },
-    { name: 'EffectsExt', kind: 'trait', summary: 'Transforms, shadows, Gaussian blur, blend modes, and color filters.' },
+    { name: 'StyleExt', kind: 'trait', summary: 'The family with transforms, shadows, Gaussian and backdrop blur, blend modes, and color filters.' },
     { name: 'Transform2D', kind: 'struct', summary: 'Composable 2D affine matrix with inversion and path transformation.' },
     { name: 'BlendMode', kind: 'enum', summary: 'Porter-Duff and separable GPU compositing blend modes.' },
   ]}

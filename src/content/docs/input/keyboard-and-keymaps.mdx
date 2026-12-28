@@ -105,6 +105,7 @@ Views declare what mode or region they represent with `.key_context(...)`, and r
 fn EditorWorkspace(readonly: State<bool>, show_palette: State<bool>) -> impl IntoView {
     elg! {
         VStack(spacing: 0) {
+            // EditorBuffer derives EventExt
             EditorBuffer()
                 .key_context(move || {
                     if readonly.get() { "editor readonly" } else { "editor" }

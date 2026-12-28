@@ -7,7 +7,7 @@ import Callout from '../../../components/Callout.astro';
 import ParamList from '../../../components/ParamList.astro';
 import TopicList from '../../../components/TopicList.astro';
 
-Reliable keyboard navigation and clean clipboard integration are what make a desktop or web app feel responsive to power users and accessible to everyone. Elegance manages keyboard focus across the entire window tree automatically, while giving you fine-grained tools (`FocusExt`, `FocusHandle`, and `ClipboardHandle`) whenever you need to move focus programmatically, contain focus inside a modal, or exchange rich data with other apps.
+Reliable keyboard navigation and clean clipboard integration are what make a desktop or web app feel responsive to power users and accessible to everyone. Elegance manages keyboard focus across the entire window tree automatically, while giving you fine-grained tools (the focus modifiers of `EventExt`, `FocusHandle`, and `ClipboardHandle`) whenever you need to move focus programmatically, contain focus inside a modal, or exchange rich data with other apps.
 
 ## Tracking & Controlling Focus on Views
 
@@ -54,7 +54,7 @@ Use `.focus_ring(FocusRingStyle)` or `.focus_ring_with(|style| ...)` to adjust r
 
 When a dialog, command palette, or drawer opens, pressing `Tab` should cycle through the controls inside that overlay rather than leaking into dimmed views behind it. When the overlay closes, focus should return to the button that opened it.
 
-Elegance provides two container modifiers from `FocusExt`:
+Elegance provides two container modifiers, both in `EventExt`:
 
 - **`.focus_scope()` / `.focus_scope_with(|o| ...)`** creates a named focus boundary that can be driven with a `FocusHandle` without necessarily trapping `Tab`.
 - **`.focus_trap(active)` / `.focus_trap_with(active, |o| ...)`** wraps `Tab` and `Shift+Tab` inside the container while `active` is `true`, and can automatically focus the first control on entry and restore previous focus on exit.
@@ -216,7 +216,7 @@ Beyond plain text, `ClipboardHandle` supports three additional payload formats:
 <TopicList
   heading="Focus & Clipboard APIs"
   items={[
-    { name: 'FocusExt', kind: 'trait', summary: 'Modifiers for .focus_scope, .focus_trap, .focus_visible, and .focus_ring.' },
+    { name: 'EventExt', kind: 'trait', summary: 'The family with .focused, .focus_scope, .focus_trap, .focus_visible, and .focus_ring.' },
     { name: 'FocusHandle', kind: 'struct', summary: 'Programmatic focus traversal, containment queries, and save/restore.' },
     { name: 'FocusKey', kind: 'struct', summary: 'Environment key providing Option<FocusManager> for the active window.' },
     { name: 'FocusRingStyle', kind: 'struct', summary: 'Configures focus ring color, stroke width, offset, and corner radius.' },

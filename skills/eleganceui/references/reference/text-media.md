@@ -1017,6 +1017,7 @@ pub struct TextFormat { /* private fields */ }
 **Methods:**
 - `pub fn style(&self, range: impl RangeBounds<usize>, style: impl FnOnce(Text) -> Text)` - Shows the text in `range` in another style: `style` is given a `Text`, and what it sets on it is what is different. Styles of ranges that overlap add up, and where they say different things about the same, the later one wins.
 - `pub fn replace(&self, range: impl RangeBounds<usize>, view: impl IntoView)` - Shows `view` in the place of the text in `range`, which stays what the text is: what is copied, and what the binding of an input holds. In an input the range is one piece, that the caret goes around and Backspace deletes whole.
+- `pub fn hang(&self, range: impl RangeBounds<usize>)` - Has the lines that the paragraph of `range` wraps to begin where `range` ends, and not where the paragraph does: the lines of an item in a list are below its words, and not below its bullet.
 
 ## TextInputState
 

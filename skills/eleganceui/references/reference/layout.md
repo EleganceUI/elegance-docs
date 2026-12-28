@@ -1,7 +1,7 @@
 # Elegance API Reference: Layout, Navigation & Routing
 
-> Stacks, wrapping flows, grids, scroll views, lazy containers, split views, navigation stacks, and URL-path routing.
-> 92 public symbols.
+> Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
+> 84 public symbols.
 
 ## AspectRatioOptions
 
@@ -22,19 +22,6 @@ pub struct AspectRatioOptions {
 **Methods:**
 - `pub fn ratio(self, ratio: impl Number) -> Self` - Width divided by height.
 - `pub fn mode(self, mode: impl Into<ContentMode>) -> Self`
-
-## bind_navigation_stack
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::bind_navigation_stack;` | **Crate:** `elg-ui`
-- **Summary:** Bridges a URL Navigator with a NavigationStack's Binding<Vec<R>>.
-
-```rust
-pub fn bind_navigation_stack<R: Routable>(
-    navigator: Navigator,
-    root: R,
-    path: impl IntoBinding<Vec<R>>,
-)
-```
 
 ## Cached
 
@@ -996,115 +983,6 @@ pub enum NavigationDirection {
 pub type NavigationGuard = Rc<dyn Fn(&NavigateRequest) -> NavigateAnswer>;
 ```
 
-## NavigationSplitView
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationSplitView;` | **Crate:** `elg-ui`
-- **Summary:** A sidebar and a detail side by side, or a sidebar, a content column and a detail, in resizable columns.
-- **`elg!` DSL:** `NavigationSplitView { children... }`, `NavigationSplitView()`
-
-```rust
-pub struct NavigationSplitView { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn new(sidebar: impl IntoView, detail: impl IntoView) -> Self` - A sidebar and a detail.
-- `pub fn three_column( sidebar: impl IntoView, content: impl IntoView, detail: impl IntoView, ) -> Self` - A sidebar, a content column and a detail.
-- `pub fn columns(self, columns: Vec<View>) -> Self` - The columns, from the sidebar: two or three, or showing it is a usage error.
-- `pub fn options(self, options: NavigationSplitViewOptions) -> Self` - All the options at once.
-- `pub fn sidebar_visible(self, visible: impl IntoBinding<bool>) -> Self` - Shows the sidebar while `visible` is true and hides it, with the other columns taking its width, while it is false. Dragging the sidebar divider well below its least width closes the sidebar and writes `visible`; reopening restores its previous width.
-- `pub fn sidebar_transition(self, transition: impl Into<Transition>) -> Self` - How the sidebar comes and goes: by default it slides out to the leading edge and the other columns take its width.
-- `pub fn sidebar_background(self, style: impl IntoProp<ShapeStyle>) -> Self` - What is behind the sidebar; clear for nothing.
-- `pub fn sidebar_width(self, width: ColumnWidth) -> Self`
-- `pub fn content_width(self, width: ColumnWidth) -> Self` - For the form with three columns only.
-- `pub fn detail_width(self, width: ColumnWidth) -> Self` - An ideal width of 0 is the rest of the width.
-- `pub fn dividers( self, options: impl FnOnce(SplitViewOptions) -> SplitViewOptions, ) -> Self` - How the dividers look: `.dividers(|o| o.divider(Color::CLEAR).thickness(0))`.
-
-## NavigationSplitViewOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationSplitViewOptions;` | **Crate:** `elg-ui`
-- **Summary:** How a navigation split view is made.
-
-```rust
-pub struct NavigationSplitViewOptions {
-    pub sidebar_visible: Option<Binding<bool>>,
-    pub sidebar_transition: Transition,
-    pub sidebar_background: Prop<ShapeStyle>,
-    pub sidebar_width: ColumnWidth,
-    pub content_width: ColumnWidth,
-    pub detail_width: ColumnWidth,
-    pub dividers: SplitViewOptions,
-}
-```
-
-**Fields:**
-- `sidebar_visible: Option<Binding<bool>>`: Whether the sidebar shows; unset, it always does. When set, dragging the sidebar divider well below the sidebar's least width closes it, dragging back opens it again, and reopening restores its previous width.
-- `sidebar_transition: Transition`: How the sidebar comes and goes, when `sidebar_visible` changes inside `with_animation`: by default it slides out to the leading edge and in from it.
-- `sidebar_background: Prop<ShapeStyle>`: What is behind the sidebar; clear for nothing.
-- `sidebar_width: ColumnWidth`
-- `content_width: ColumnWidth`: Only for the form with three columns.
-- `detail_width: ColumnWidth`: An ideal width of 0 is the rest of the width.
-- `dividers: SplitViewOptions`
-
-## NavigationStack
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationStack;` | **Crate:** `elg-ui`
-- **Summary:** A root view and the pages that a path of routes puts on it.
-- **`elg!` DSL:** `NavigationStack { children... }`, `NavigationStack(impl IntoBinding<Vec<R>>, impl IntoView, impl Fn(&R) -> W + 'static)`, `NavigationStack(impl IntoBinding<Vec<R>>)`
-
-```rust
-pub struct NavigationStack<Route: 'static> { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn new<V: IntoView>( path: impl IntoBinding<Vec<Route>>, root: impl IntoView, destination: impl Fn(&Route) -> V + 'static, ) -> Self`
-- `pub fn with_path(path: impl IntoBinding<Vec<Route>>) -> Self` - A stack with an empty root and no pages yet: `root` and `destination` give them, and showing it without a destination is a usage error.
-- `pub fn root(self, root: impl IntoView) -> Self`
-- `pub fn destination<V: IntoView>( self, destination: impl Fn(&Route) -> V + 'static, ) -> Self` - The page for a route.
-- `pub fn root_title(self, title: impl IntoProp<String>) -> Self` - The title of the root, for the style: a bar shows it, and on the back button once a page is pushed. Static or reactive.
-- `pub fn title(self, title: impl Fn(&Route) -> String + 'static) -> Self` - The title of a pushed page, by its route.
-- `pub fn transition(self, transition: impl Into<PageTransition>) -> Self`
-- `pub fn animation(self, animation: Option<Animation>) -> Self` - For pushes and pops that are not made inside `with_animation`; `None` for at once.
-- `pub fn back_gestures(self, enabled: bool) -> Self` - Whether Alt+Left, and a swipe of two fingers to the right on a touch pad, go back.
-- `pub fn options(self, options: NavigationStackOptions<Route>) -> Self`
-- `pub fn style(self, style: impl NavigationStackStyle) -> Self` - Overrides the style of this navigation stack.
-
-## NavigationStackConfiguration
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationStackConfiguration;` | **Crate:** `elg-ui`
-- **Summary:** What a NavigationStackStyle draws a navigation stack from.
-
-```rust
-pub struct NavigationStackConfiguration { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn pages(&self) -> View` - The pages, the one that shows being the top.
-- `pub fn titles(&self) -> Vec<String>` - The title of the root, and then of each page that is pushed.
-- `pub fn can_go_back(&self) -> bool` - Whether there is a page to go back from.
-- `pub fn back(&self)` - Goes back one page.
-
-## NavigationStackOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationStackOptions;` | **Crate:** `elg-ui`
-- **Summary:** How a navigation stack is made.
-
-```rust
-pub struct NavigationStackOptions<Route> {
-    pub root_title: Prop<String>,
-    pub title: Option<RouteTitle<Route>>,
-    pub transition: PageTransition,
-    pub animation: Option<Animation>,
-    pub back_gestures: bool,
-}
-```
-
-**Fields:**
-- `root_title: Prop<String>`: The title of the root.
-- `title: Option<RouteTitle<Route>>`: The title of a page by its route; without it the titles of pages are empty.
-- `transition: PageTransition`
-- `animation: Option<Animation>`: How pages come and go, unless the change is made inside `with_animation`; `None` for at once.
-- `back_gestures: bool`: Alt+Left goes back, and so does a swipe of two fingers to the right on a touch pad.
-
 ## Navigator
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Navigator;` | **Crate:** `elg-ui`
@@ -1116,6 +994,7 @@ pub struct Navigator { /* private fields */ }
 
 **Methods:**
 - `pub fn none() -> Self` - A disconnected navigator whose methods are safe no-ops.
+- `pub fn is_page_shown(&self) -> bool` - Whether the page that this navigator was read in is shown, and not covered by one that Back returns from. For what is to rest meanwhile, such as a video. Outside a page it is true. Tracked reactive read.
 - `pub fn is_connected(&self) -> bool` - Whether this navigator is attached to a live `Router`.
 - `pub fn push<R: Routable>(&self, route: R)` - Pushes a typed route onto the history stack.
 - `pub fn replace<R: Routable>(&self, route: R)` - Replaces the current history entry with `route` without adding a Back step.
@@ -1124,13 +1003,15 @@ pub struct Navigator { /* private fields */ }
 - `pub fn back(&self) -> bool` - Steps backward one entry in history if possible.
 - `pub fn forward(&self) -> bool` - Steps forward one entry in history if possible.
 - `pub fn current_url(&self) -> UrlPath` - The current `UrlPath`. This is a tracked reactive read.
+- `pub fn title(&self) -> Option<String>` - The title of the current route, which the window has too unless `Router::sync_title` is off: for a title bar of the app's own. Tracked reactive read.
 - `pub fn current<R: Routable>(&self) -> Option<R>` - The current URL parsed as typed route `R`. This is a tracked reactive read.
 - `pub fn can_go_back(&self) -> bool` - Whether `back` can step backward. Tracked reactive read.
 - `pub fn can_go_forward(&self) -> bool` - Whether `forward` can step forward. Tracked reactive read.
 - `pub fn direction(&self) -> NavigationDirection` - Direction of the most recent navigation.
-- `pub fn is_active<R: Routable>(&self, route: &R) -> bool` - Whether `route` matches the currently active route. Tracked reactive read.
-- `pub fn is_path_active<R: Routable>(&self, route: &R) -> bool` - Whether the current URL has the same path segments as `route` (ignoring query and hash). Tracked reactive read.
-- `pub fn is_url_active(&self, url: &UrlPath) -> bool` - Whether the current URL matches `url` (same path segments, and any query parameters specified in `url` match). Tracked reactive read.
+- `pub fn is_active<R: Routable>(&self, route: &R) -> bool` - Whether the current route is at `route`: it has the same path, and what `route` names of the query and the hash. Tracked reactive read.
+- `pub fn is_path_active<R: Routable>(&self, route: &R) -> bool` - Whether the current route is at `route`, whatever the query and the hash of the two are. Tracked reactive read.
+- `pub fn is_section_active<R: Routable>(&self, route: &R) -> bool` - Whether the current route is at `route`, or on a page below it. Tracked reactive read.
+- `pub fn is_url_active(&self, url: &UrlPath) -> bool` - `is_active` for a URL. Tracked reactive read.
 - `pub fn query(&self, key: &str) -> Option<String>` - Reads the first value of query parameter `key` on the current URL. Tracked reactive read.
 - `pub fn query_all(&self, key: &str) -> Vec<String>` - Reads all values of query parameter `key` on the current URL. Tracked reactive read.
 - `pub fn replace_query(&self, key: impl Into<String>, value: impl Into<String>)` - Replaces query parameter `key` with `value` in place without adding a Back history entry and without remounting the active view.
@@ -1139,10 +1020,11 @@ pub struct Navigator { /* private fields */ }
 - `pub fn push_query_all<I, S>(&self, key: impl Into<String>, values: I) where I: IntoIterator<Item = S>, S: Into<String>,` - Replaces all occurrences of query parameter `key` with `values` and pushes a new history entry.
 - `pub fn remove_query(&self, key: &str)` - Removes all occurrences of query parameter `key` in place without adding a Back history entry.
 - `pub fn push_remove_query(&self, key: &str)` - Removes all occurrences of query parameter `key` and pushes a new history entry.
-- `pub fn on_before_navigate( &self, guard: impl Fn(&NavigateRequest) -> NavigateAnswer + 'static, ) -> GuardHandle` - Registers a navigation guard invoked before navigations commit.
+- `pub fn query_binding<T: RouteParam + Default + 'static>( &self, key: impl Into<String>, ) -> Binding<T>` - A binding of the query parameter `key`, for a control: what it is set to is written in the URL, and the control follows the URL.
+- `pub fn push_query_binding<T: RouteParam + Default + 'static>( &self, key: impl Into<String>, ) -> Binding<T>` - `query_binding` that adds a history entry each time it is set to another value.
+- `pub fn on_before_navigate( &self, guard: impl Fn(&NavigateRequest) -> NavigateAnswer + 'static, ) -> GuardHandle` - Registers a navigation guard invoked before navigations to another path commit. A change of only the query or the hash leaves the page where it is, and asks no guard.
 - `pub fn external_url(&self, app_url: &str) -> String` - Resolves an application-relative URL into its external URL (including `base_path` or `#` prefix in hash mode).
 - `pub fn open_in_new_target(&self, app_url: &str)` - Opens an application-relative URL in a new target (new tab on Web, or the router's new-window handler on Desktop).
-- `pub fn sync_stack<R: Routable>(&self, root: R, path: impl IntoBinding<Vec<R>>)` - Bridges this router with a `NavigationStack`'s `Binding<Vec<R>>` so pushes, pops, and swipe-back gestures stay synchronized with URLs.
 
 ## PaddingOptions
 
@@ -1166,24 +1048,6 @@ pub struct PaddingOptions {
 - `pub fn horizontal(self, length: impl Number) -> Self` - Leading and trailing.
 - `pub fn vertical(self, length: impl Number) -> Self` - Top and bottom.
 - `pub fn all(self, length: impl Number) -> Self` - Every side.
-
-## PageTransition
-
-- **Kind:** `enum` | **Import:** `use eleganceui::prelude::PageTransition;` | **Crate:** `elg-ui`
-- **Summary:** How a page comes in and goes out.
-
-```rust
-pub enum PageTransition {
-    Slide,
-    Fade,
-    None,
-}
-```
-
-**Variants:**
-- `Slide`: A page slides in from the trailing edge over the one below, which moves a little.
-- `Fade`
-- `None`: At once.
 
 ## RelativeFrameOptions
 
@@ -1225,12 +1089,12 @@ pub trait Routable: Clone + PartialEq + 'static
 - `fn title(&self) -> Option<String>` - Optional window or browser tab title for this route.
 - `fn redirect(&self) -> Option<UrlPath>` - Optional redirect target URL. When `Some`, `Router` redirects to the returned URL (up to a safety hop limit to prevent redirect loops).
 - `fn route_key(&self) -> &'static str` - Stable screen identifier for the matched route variant (used to distinguish in-place query/hash updates on the same route from screen swaps).
-- `fn is_active_for(&self, current: &Self) -> bool` - Whether `self` should be considered active when `current` is the active route (used by `Navigator::is_active` and `LinkConfiguration::is_active`).
+- `fn is_active_for(&self, current: &Self) -> bool` - Whether a link to `self` is active while `current` is the route that is shown (used by `Navigator::is_active` and `LinkConfiguration::is_active`): `current` has the same path, and what `self` names of the query and the hash.
 
 ## RouteParam
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::RouteParam;` | **Crate:** `elg-ui`
-- **Summary:** Single path-segment or query-value parameter codec used by #[derive(Route)].
+- **Summary:** How a value is written in a URL: as a segment of the path or the value of a query parameter.
 
 ```rust
 pub trait RouteParam: Sized
@@ -1253,6 +1117,7 @@ pub struct Router<R: Routable = UntypedRoute> { /* private fields */ }
 **Methods:**
 - `pub fn untyped() -> Self` - Creates an untyped router backed directly by `UntypedRoute` / `UrlPath`.
 - `pub fn new() -> Self` - Creates a router for route type `R` using `HistoryMode::Path` by default.
+- `pub fn local(initial_url: impl Into<String>) -> Self` - Creates a router for the steps inside a part of a window, such as a sheet or an inspector, which starts at `initial_url`. Its history is its own and ends with it: it is not in the address bar of a browser, it does not set the title of the window, and it takes no deep links. A link that is clicked with a modifier goes to its route here, as nothing else can show it.
 - `pub fn mode(self, mode: HistoryMode) -> Self` - Sets the `HistoryMode` (`Path` with optional `base_path`, or `Hash`).
 - `pub fn base_path(self, base_path: impl Into<String>) -> Self` - Configures `HistoryMode::Path` rooted under `base_path` (for subpath web deployments).
 - `pub fn hash_mode(self) -> Self` - Configures `HistoryMode::Hash` (`#/...`) for static hosts without SPA fallback.
@@ -1260,12 +1125,15 @@ pub struct Router<R: Routable = UntypedRoute> { /* private fields */ }
 - `pub fn history(self, backend: Rc<dyn HistoryBackend>) -> Self` - Injects an explicit `HistoryBackend` (for example a seeded `MemoryHistory` in tests or a shared backend driven from `App::on_open_urls`).
 - `pub fn render<V: IntoView>(self, render: impl Fn(&R) -> V + 'static) -> Self` - Overrides leaf view rendering with a custom closure (useful when closing over local parent state or when routes omit `view:` in `#[derive(Route)]`).
 - `pub fn fallback<V: IntoView>(self, fallback: impl Fn(&UrlPath) -> V + 'static) -> Self` - Sets the fallback view shown when an incoming URL does not match any variant of `R`.
-- `pub fn on_before_navigate( self, guard: impl Fn(&NavigateRequest) -> NavigateAnswer + 'static, ) -> Self` - Registers a router-level navigation guard invoked before navigations commit.
+- `pub fn on_before_navigate( self, guard: impl Fn(&NavigateRequest) -> NavigateAnswer + 'static, ) -> Self` - Registers a router-level navigation guard invoked before navigations to another path commit (see `Navigator::on_before_navigate`).
 - `pub fn sync_title(self, sync: bool) -> Self` - Controls whether route titles (`Routable::title`) automatically sync with the window / browser tab title (default `true`).
 - `pub fn title_template(self, template: impl Fn(&str) -> String + 'static) -> Self` - Formats route titles before applying them to the window (for example `|title| format!("{title} - Elegance")`).
 - `pub fn keyboard_shortcuts(self, enabled: bool) -> Self` - Enables or disables OS Back/Forward keyboard shortcuts (`Alt+Left`/`Alt+Right`, and `Cmd+[/]` on Apple platforms). Default `true`.
 - `pub fn mouse_navigation(self, enabled: bool) -> Self` - Enables or disables mouse Back/Forward buttons (`PointerButton::Back`/`Forward`). Default `true`.
 - `pub fn deep_links(self, enabled: bool) -> Self` - Controls whether incoming OS deep-link URLs (`App::on_open_urls` via `DeepLinkKey`) are automatically routed when this window is active (default `true`).
+- `pub fn keep_pages(self, count: usize) -> Self` - Sets how many pages each slot of the router keeps alive for Back, with their state and scroll position (default 10). A page further back is made again when Back comes to it; with 0 every page is.
+- `pub fn swipe_back(self, enabled: bool) -> Self` - Enables or disables going back with a swipe of two fingers to the right on a touch pad, under which the page follows the fingers (default `true`). It needs the page before to be kept (`keep_pages`).
+- `pub fn page_slide(self) -> Self` - Slides pages in and out on the router's root `Slot` (depth 0): see `Slot::page_slide`.
 - `pub fn transition(self, transition: impl Into<Transition>) -> Self` - Sets the default `Transition` on the router's root `Slot` (depth 0).
 - `pub fn transition_for( self, builder: impl Fn(NavigationDirection) -> Transition + 'static, ) -> Self` - Sets a direction-aware transition builder on the router's root `Slot` (depth 0).
 - `pub fn animation(self, animation: impl Into<Animation>) -> Self` - Sets the default `Animation` on the router's root `Slot` (depth 0).
@@ -1283,15 +1151,6 @@ pub trait RouteRestParam: Sized
 **Methods:**
 - `fn from_rest(segments: &[String]) -> Option<Self>`
 - `fn to_rest(&self) -> Vec<String>`
-
-## RouteTitle
-
-- **Kind:** `type` | **Import:** `use eleganceui::prelude::RouteTitle;` | **Crate:** `elg-ui`
-- **Summary:** How the title of a page is made from its route.
-
-```rust
-pub type RouteTitle<Route> = Rc<dyn Fn(&Route) -> String>;
-```
 
 ## ScrollAxes
 
@@ -1494,6 +1353,7 @@ pub struct Slot { /* private fields */ }
 - `pub fn new() -> Self` - Creates a route outlet with no default transition (views swap immediately unless a view sets `.transition(...)` inside `with_animation(...)`).
 - `pub fn transition(self, transition: impl Into<Transition>) -> Self` - Sets the default `Transition` for routes swapping inside this slot.
 - `pub fn transition_for( self, builder: impl Fn(NavigationDirection) -> Transition + 'static, ) -> Self` - Sets a direction-aware transition builder called with `NavigationDirection` on each swap.
+- `pub fn page_slide(self) -> Self` - Slides a page in from the trailing edge over the one before, which moves a little and dims, and back out on `NavigationDirection::Back`. A page with a `.transition(...)` of its own comes in over the one before and goes out as that says. Under reduced motion pages change at once.
 - `pub fn animation(self, animation: impl Into<Animation>) -> Self` - Sets the default `Animation` used when routes swap inside this slot (overridden by an active `with_animation(...)` transaction).
 
 ## Spacer
@@ -1586,6 +1446,9 @@ pub struct UrlPath { /* private fields */ }
 - `pub fn has_query(&self, key: &str) -> bool` - Whether query parameter `key` is present.
 - `pub fn hash(&self) -> Option<&str>` - Decoded hash fragment (without the leading `#`), if present.
 - `pub fn same_path(&self, other: &Self) -> bool` - Whether `self` and `other` have identical path segments (ignoring query and hash).
+- `pub fn matches(&self, target: &Self) -> bool` - Whether this URL is at `target`: it has the same path, and what `target` names of the query and the hash. What else this URL has does not count.
+- `pub fn is_below(&self, section: &Self) -> bool` - Whether the path of this URL is that of `section` with more after it.
+- `pub fn is_within(&self, section: &Self) -> bool` - Whether this URL is at `section` (`matches`) or `below` it.
 - `pub fn with_query(self, key: impl Into<String>, value: impl Into<String>) -> Self` - Returns a copy with `key` set to a single `value` (replacing any prior occurrences of `key`).
 - `pub fn with_query_values<I, S>(self, key: impl Into<String>, values: I) -> Self where I: IntoIterator<Item = S>, S: Into<String>,` - Returns a copy with all occurrences of `key` replaced by `values`.
 - `pub fn append_query(self, key: impl Into<String>, value: impl Into<String>) -> Self` - Returns a copy with an additional `(key, value)` query parameter appended (preserving any existing entries with the same `key`).

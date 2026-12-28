@@ -71,6 +71,9 @@ elg! {
 
 When a popover opens, Elegance picks the requested `FloatingEdge` (`Bottom`, `Top`, `Leading`, or `Trailing`) and keeps that side stable while the popover stays open so the panel never jitters back and forth as content grows or the anchor moves. By default (`FloatingOverflow::Clamp`), the panel stops at the boundary edge; pass `.overflow(FloatingOverflow::Flip)` only when you explicitly want it to flip to the opposite side if space runs out. If the anchor view is scrolled completely out of sight, the popover closes automatically (`FloatingDismiss::out_of_sight`).
 
+> **TIP: Anchoring a popover to text inside an input**
+> Need an `@mention`, emoji, or slash-command popover anchored directly beneath a character in a `TextField` or `TextArea` instead of the whole view? Use `.popover_at(at, content)` / `.popover_at_with(...)` driven by a `State<Option<usize>>` byte offset—see [Inline Autocomplete Popovers](text-input.md#step-6-inline-autocomplete-popovers-with-popover_at).
+
 ## Window-Modal Sheets (`.sheet` & `.sheet_with`)
 
 Use `.sheet(is_open, content)` for centered dialogs displayed over a dimmed scrim that blocks pointer interaction with the window behind it. Clicking the scrim or pressing `Escape` sets `is_open` back to `false`.

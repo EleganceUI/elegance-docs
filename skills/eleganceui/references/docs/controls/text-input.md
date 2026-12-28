@@ -1,6 +1,6 @@
 # Text Input & Rich Editing
 
-> Build single-line inputs and multi-line editors with TextField and TextArea, add validation filters, live formatting and inline views with TextFormat, programmatic selection, and field-driven list navigation with SelectionController.
+> Build single-line inputs and multi-line editors with TextField and TextArea, add validation filters, live formatting and inline views with TextFormat, programmatic selection, caret-anchored popovers with .popover_at(...), and field-driven list navigation with SelectionController.
 
 Elegance provides two core text editing controls backed by pure-Rust shaping, clipboard integration, IME composition, undo/redo, and accessibility semantics:
 
@@ -229,6 +229,62 @@ fn CommandPalette(commands: Vec<String>) -> impl IntoView {
 
 When the list is mounted and enabled, `Up`, `Down`, `Home`, `End`, and `Enter` pressed inside the `TextField` forward to the list via `controller`, scrolling the active row into view automatically. When the list is unmounted or disabled, those keys return to normal text editing.
 
+## Step 6: Inline Autocomplete Popovers with `.popover_at(...)`
+
+For `@mention` pickers, emoji shortcodes, or `/` slash commands anchored right under the text being typed, attach `.popover_at(at, content)` (or `.popover_at_with(at, content, |opts| ...)`) directly to a `TextField` or `TextArea`.
+
+`at` is a `State<Option<usize>>` (or any `IntoBinding<Option<usize>>`) holding a UTF-8 byte offset in the input's text—or `None` when closed:
+
+```rust
+fn find_mention_start(text: &str, caret: usize) -> Option<usize> {
+    let written = text.get(..caret)?;
+    let at = written.rfind('@')?;
+    let query = &written[at + 1..];
+    ["ada", "grace"]
+        .iter()
+        .any(|user| user.starts_with(query))
+        .then_some(at)
+}
+
+#[component]
+fn MentionComposer() -> impl IntoView {
+    let message = State::new(String::new());
+    let selection = State::new(TextSelection::caret(0));
+    let at_sign = State::new(None::<usize>);
+
+    elg! {
+        TextArea("Message", message)
+            .selection(selection)
+            .popover_at(at_sign, move || elg! {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(vec!["ada", "grace"], id: |u| *u) { user in
+                        Button("@{user}", move || {
+                            let mut text = message.get();
+                            let caret = selection.get().caret;
+                            if let Some(at) = at_sign.get() && text.get(at..caret).is_some() {
+                                let insert = format!("@{user} ");
+                                text.replace_range(at..caret, &insert);
+                                message.set(text);
+                                selection.set(TextSelection::caret(at + insert.len()));
+                            }
+                            at_sign.set(None);
+                        })
+                        .style(PlainButtonStyle)
+                    }
+                }
+            }, padded: false)
+            .frame(height: 120)
+            .on_change(selection, move |_, now| {
+                at_sign.set(find_mention_start(&message.get(), now.caret));
+            })
+    }
+}
+```
+
+- **Line-aware placement:** The panel opens below the line containing `at` aligned with that character (`FloatingAlignment::Start`), flips above the line when there is no room below without covering the text, follows line wrapping, scrolling, and animated layouts, and closes automatically if the anchored line scrolls out of sight.
+- **Uninterrupted typing:** The input retains keyboard focus while the panel is open, so the user keeps typing and you can pair `.popover_at(...)` with `.selection_controller(...)` to drive a suggestion list with the arrow keys. Pressing `Escape` or clicking outside sets `at` to `None`.
+- **Options & offset safety:** `.popover_at` accepts the same `PopoverOptions` as `.popover` (for example `.popover_at(at, content, padded: false, spacing: 6)`). Offsets past the end clamp to the end of the text, mid-character offsets snap to the character start, and the field does not auto-shift `at` on earlier edits—update `at` in `.on_change(selection, ...)` as shown in [`examples/rich-text.rs`](https://github.com/EleganceUI/elegance/blob/main/examples/rich-text.rs).
+
 > **TIP: Intercept custom shortcuts with .on_key(...)**
 > Attach `.on_key(|event: &KeyEvent| -> bool)` when you need field-specific key handling such as `Tab` completion or `Ctrl+Enter` message sending in a `TextArea`. Return `true` to consume the key event or `false` to let the editor process it normally.
 
@@ -244,6 +300,7 @@ When the list is mounted and enabled, `Up`, `Down`, `Home`, `End`, and `Enter` p
 | `.format(fn)` | `impl Fn(&TextFormat) + 'static` | - | Styles byte ranges with Text modifiers and replaces ranges with atomic inline views whenever text or tracked state changes. |
 | `.selection(binding)` | `impl IntoBinding<TextSelection>` | - | Two-way binding for caret position and selected UTF-8 byte range. |
 | `.selection_controller(controller)` | `SelectionController` | - | Forwards list-navigation keys to a .selection_with(...) stack while keeping focus in the field. |
+| `.popover_at(at, content) / .popover_at_with(...)` | `impl IntoBinding<Option<usize>>, impl Fn() -> V` | - | Anchors a popover panel to a UTF-8 byte offset in the text (for @mentions or slash commands) while keeping focus in the field. |
 
 ### Text Input APIs
 

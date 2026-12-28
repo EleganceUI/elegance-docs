@@ -124,68 +124,74 @@ export const MODIFIER_GROUPS: ApiModifierGroup[] = [
   {
     id: 'layout-sizing',
     title: 'Layout, Padding & Frames',
-    description: 'Spacing, fixed and flexible frames, aspect ratio, safe areas, grid placement, split panes, and scroll snap targets.',
-    traits: ['ViewExt', 'GridExt', 'PaneExt', 'ScrollExt', 'LayoutValueExt'],
+    description: 'Spacing, fixed and flexible frames, aspect ratio, safe areas, and size or position observers.',
+    traits: ['LayoutExt'],
   },
   {
     id: 'decoration-effects',
     title: 'Backgrounds, Borders, Blur & Visual Effects',
-    description: 'Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows, transforms, blend modes, and redaction.',
-    traits: ['DecorationExt', 'BackdropExt', 'EffectsExt', 'RedactedExt', 'ShapeExt'],
+    description: 'Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows, transforms, filters, blend modes, tint, and redaction.',
+    traits: ['StyleExt'],
   },
   {
     id: 'typography',
     title: 'Typography & Foreground',
     description: 'Fonts, weights, foreground styles, italics, line spacing, line limits, tracking, underlines, strikethrough, and text effects.',
-    traits: ['FontExt', 'TextExt'],
-  },
-  {
-    id: 'lifecycle',
-    title: 'Lifecycle, Tasks & Identity',
-    description: 'Mount and unmount callbacks, reactive value observers, scoped async tasks, and explicit view identity.',
-    traits: ['LifecycleExt'],
+    traits: ['TextExt'],
   },
   {
     id: 'events-gestures',
-    title: 'Events, Gestures & Drag-and-Drop',
-    description: 'Clicks, hover state, pointer and keyboard handlers, gestures, cursors, window dragging, and OS or in-app drag-and-drop.',
-    traits: ['EventExt', 'DraggableExt', 'DropDestinationExt', 'DropExt', 'SelectionExt'],
-  },
-  {
-    id: 'focus',
-    title: 'Focus & Keyboard Navigation',
-    description: 'Focus scopes, modal focus traps, focus visibility, and custom focus rings.',
-    traits: ['FocusExt'],
+    title: 'Events, Gestures, Focus & Drag-and-Drop',
+    description: 'Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and rings, row selection, cursors, window dragging, and OS or in-app drag-and-drop.',
+    traits: ['EventExt'],
   },
   {
     id: 'overlays',
     title: 'Overlays, Popovers, Sheets & Menus',
     description: 'Anchored popovers, window-modal sheets, confirmation alerts, tooltips, context menus, and floating panels.',
-    traits: ['PopoverExt', 'SheetExt', 'AlertExt', 'TooltipExt', 'ContextMenuExt', 'FloatingExt', 'FloatingContainerExt'],
+    traits: ['OverlayExt'],
+  },
+  {
+    id: 'animation',
+    title: 'Animation & Matched Geometry',
+    description: 'Implicit property animations, layout animations, keyframe timelines, and matched geometry.',
+    traits: ['AnimationExt'],
   },
   {
     id: 'styling-env',
     title: 'Control Styling, Themes & Environment',
-    description: 'Subtree-wide control styles, themes, color schemes, tints, design tokens, and environment values.',
-    traits: ['ControlStyleExt', 'EnvironmentExt', 'TintExt', 'TokensExt', 'LinkExt'],
+    description: 'Subtree-wide control styles, themes, color schemes, design tokens, link handlers, and environment values.',
+    traits: ['EnvironmentExt'],
   },
   {
-    id: 'animation',
-    title: 'Animation & Transitions',
-    description: 'Implicit property animations, layout animations, mount/unmount transitions, keyframe timelines, and matched geometry.',
-    traits: ['ImplicitAnimationExt', 'LayoutAnimationExt', 'TransitionExt', 'KeyframeAnimatorExt', 'MatchedGeometryExt'],
+    id: 'lifecycle',
+    title: 'Lifecycle & Tasks',
+    description: 'Mount and unmount callbacks, reactive value observers, and scoped async tasks.',
+    traits: ['LifecycleExt'],
   },
   {
-    id: 'geometry-a11y',
-    title: 'Accessibility & Geometry Observation',
-    description: 'Screen reader labels, values, hints, roles, live regions, custom actions, and size/frame observers.',
-    traits: ['AccessibilityExt', 'SizeObserverExt', 'GeometryExt'],
+    id: 'accessibility',
+    title: 'Accessibility',
+    description: 'Screen reader labels, values, hints, roles, live regions, and custom actions.',
+    traits: ['AccessibilityExt'],
   },
   {
     id: 'custom-modifiers',
     title: 'Custom Modifier Composition',
-    description: 'Apply reusable ViewModifier implementations and custom modifier protocols.',
-    traits: ['ViewModifierExt', 'ModifierProtocolsExt'],
+    description: 'Apply your own ViewModifier types, a ViewModifiers value, inline functions, and low-level modifier protocols.',
+    traits: ['ModifierExt'],
+  },
+  {
+    id: 'placement',
+    title: 'Placement in the Parent',
+    description: 'What a view says to the one it is in: grid cells, split panes, scroll snap targets, layout priority, z-order, identity, and transitions. Every component has these without deriving them.',
+    traits: ['Placement'],
+  },
+  {
+    id: 'shapes',
+    title: 'Shape Fills & Strokes',
+    description: 'Fills, strokes, inset borders, and trimming for shapes such as Rectangle, Circle, and CustomShape.',
+    traits: ['ShapeExt'],
   },
 ];
 
@@ -199,7 +205,7 @@ for (const group of MODIFIER_GROUPS) {
 const fallbackModifierGroup: ApiModifierGroup = {
   id: 'other-modifiers',
   title: 'Other Modifiers',
-  description: 'Additional view extension methods.',
+  description: 'Additional modifiers.',
   traits: [],
 };
 
@@ -213,12 +219,17 @@ function firstLineSummary(docs: string, traitName: string): string {
   return (m ? m[0] : para).replace(/`/g, '').trim();
 }
 
+/** The one method that a family is made of (`add_layout`, `place`): not a modifier to put on a view. */
+function isFamilyMethod(name: string): boolean {
+  return name === 'place' || name.startsWith('add_');
+}
+
 export const VIEW_MODIFIERS: ApiModifierEntry[] = API_REF.symbols
-  .filter((sym) => sym.kind === 'trait' && (sym.category === 'modifiers' || sym.name.endsWith('Ext')))
+  .filter((sym) => sym.kind === 'trait' && sym.category === 'modifiers')
   .flatMap((sym) => {
     const group = groupByTrait.get(sym.name) ?? fallbackModifierGroup;
     return sym.methods
-      .filter((m) => m.hasSelf)
+      .filter((m) => m.hasSelf && !isFamilyMethod(m.name))
       .map((m) => ({
         name: m.name,
         displayName: `.${m.name}()`,

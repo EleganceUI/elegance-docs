@@ -1,6 +1,6 @@
 ---
 name: eleganceui
-description: Build, style, navigate, and test cross-platform Rust desktop and WebAssembly UI applications with the Elegance framework (`eleganceui`). Use when creating or editing Rust code that uses `eleganceui`, the `elg!` macro, `#[component]`, `#[derive(Route)]`, `State`/`Binding`/`Computed` reactivity, `ControlStyleExt`, `Tokens`/`Theme`, `eleganceui-wgpu`, or headless `elg-test` (`TestWindow`, `AppHarness`) tests—even if the user only mentions "Elegance UI" or "Rust native UI with elg!". Do NOT use for other Rust UI frameworks (egui, iced, gpui, dioxus, leptos, slint) or for modifying Elegance internal workspace crates.
+description: Build, style, navigate, and test cross-platform Rust desktop and WebAssembly UI applications with the Elegance framework (`eleganceui`). Use when creating or editing Rust code that uses `eleganceui`, the `elg!` macro, `#[component]`, `#[derive(Route)]`, `State`/`Binding`/`Computed` reactivity, `#[derive(ViewExt)]` and view modifiers, `Tokens`/`Theme`, `eleganceui-wgpu`, or headless `elg-test` (`TestWindow`, `AppHarness`) tests—even if the user only mentions "Elegance UI" or "Rust native UI with elg!". Do NOT use for other Rust UI frameworks (egui, iced, gpui, dioxus, leptos, slint) or for modifying Elegance internal workspace crates.
 license: MPL-2.0
 metadata:
   author: EleganceUI
@@ -13,11 +13,15 @@ Elegance is a declarative, fine-grained reactive, GPU-rendered UI framework for 
 
 ## Key Facts
 
-- Import everything via `use eleganceui::prelude::*;` (`elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `#[elg_builder]`, `asset!`, all views, controls, state handles, and all `*Ext` view modifier traits).
+- Import everything via `use eleganceui::prelude::*;` (`elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `asset!`, all views, controls, state handles, and the ten families of view modifiers: `LayoutExt`, `StyleExt`, `TextExt`, `EventExt`, `OverlayExt`, `AnimationExt`, `EnvironmentExt`, `LifecycleExt`, `AccessibilityExt`, `ModifierExt`).
+- Built-in views have every modifier. A component has only the ones it derives: write `#[derive(ViewExt)]` under `#[component]` (or on a struct implementing `Component`) for all of them, or name families, as in `#[derive(LayoutExt, EventExt)]`. `Placement` (`.id`, `.transition`, `.grid_cell_columns`, `.layout_priority`, `.pane_size`, `.z_index`) is on every component without a derive.
+- A helper function whose callers put modifiers on its result returns `View` (end it with `.into_view()`), not `impl IntoView`.
+- A component takes a trailing `{ ... }` block with a `children: Children` prop, and a struct with a `children: Children` field and `#[derive(ChildrenExt)]`.
+- To write a struct implementing `Component` as `Name(...)` in `elg!`, put `#[component(constructor)]` on its inherent `impl` with `pub fn new() -> Self`; its public methods are the named arguments. Without `constructor`, on an `impl` or a trait, the attribute only makes leading-dot shorthands work in the methods.
 - `App::run()` must run on the main thread; calling it off the main thread returns `Error::Usage`.
 - Reactive handles (`State<T>`, `Binding<T>`, `Computed<T>`, `Signal<T>`) are scoped `Copy` handles—never `.clone()` them or wrap them in `Rc<RefCell<_>>`.
 - `State` is not `Send`; run background work with `.task` / `.task_id` (`ctx.spawn`), never `std::thread::spawn` capturing `State`.
-- Per-control styling uses inherent `.style(...)` (`Button("Save", f).style(BorderedButtonStyle)`); subtree defaults use `.control_style(...)` (`ControlStyleExt`). Only `MenuButton` exposes `.button_style(...)` + `.menu_style(...)`.
+- Per-control styling uses inherent `.style(...)` (`Button("Save", f).style(BorderedButtonStyle)`); subtree defaults use `.control_style(...)` (`EnvironmentExt`). Only `MenuButton` exposes `.button_style(...)` + `.menu_style(...)`.
 - Read environment values with `Environment::<K>::new().get()` (e.g. `RouterKey`, `AppKey`, `ClipboardKey`); there is no `use_environment` function.
 - Inside `elg!`, `Image(arg)` dispatches on Rust type via `IntoImage`: `&str`/`String` = icon (`Image::system`), `asset!("...")` = embedded asset, `&Path`/`PathBuf` = file (`Image::file`), `Arc<[u8]>`/`Vec<u8>` = encoded bytes. Use `async_image` / `async_image_with` for HTTP URLs.
 - Constructors like `Link::to(..)` and `Progress::indeterminate()` are Rust expressions inside `elg!`—wrap them in `{ ... }` rather than element syntax. The progress indicator type is `Progress`, not `ProgressView`.
@@ -54,11 +58,11 @@ Load only the specific guide(s) relevant to the current task:
 
 ## Bundled API Reference (`references/reference/`)
 
-- **[All View Modifiers (251 modifiers)](references/reference/modifiers.md):** Task-grouped signatures across all `*Ext` traits in `eleganceui::prelude::*`.
+- **[All View Modifiers (252 modifiers)](references/reference/modifiers.md):** Signatures of every modifier in `eleganceui::prelude::*`, by family.
 - **[Controls & Inputs (75)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
 - **[Layout, Navigation & Routing (92)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, navigation stacks, and URL-path routing.
 - **[State & Reactivity (31)](references/reference/state.md):** Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
-- **[Macros & View Core (17)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
+- **[Macros & View Core (21)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
 - **[Animation & Transitions (42)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
 - **[Shapes, Paint & Geometry (76)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
 - **[Text, Fonts & Media (70)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.

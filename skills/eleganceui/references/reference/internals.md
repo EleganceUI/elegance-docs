@@ -788,7 +788,7 @@ pub type OpenInNewWindowHandler = Rc<dyn Fn(&str)>;
 ## OpenUrlHandler
 
 - **Kind:** `type` | **Import:** `use eleganceui::prelude::OpenUrlHandler;` | **Crate:** `elg-ui`
-- **Summary:** Custom URL opener installed via OpenUrlKey or LinkExt::open_url_handler.
+- **Summary:** Custom URL opener installed via OpenUrlKey or EnvironmentExt::open_url_handler.
 
 ```rust
 pub type OpenUrlHandler = Rc<dyn Fn(&str)>;
@@ -876,6 +876,7 @@ pub struct PopupRequest {
     pub content: Rc<dyn Fn(&EnvironmentValues) -> View>,
     pub environment: EnvironmentValues,
     pub dismiss: FloatingDismiss,
+    pub leaves_keys: bool,
     pub motion: Option<PopupMotion>,
     pub since: u64,
     pub on_close: Rc<dyn Fn()>,
@@ -891,6 +892,7 @@ pub struct PopupRequest {
 - `content: Rc<dyn Fn(&EnvironmentValues) -> View>`: Makes the content, where the environment is the one it is made in.
 - `environment: EnvironmentValues`: The environment of the view that asks, which the content is made in.
 - `dismiss: FloatingDismiss`
+- `leaves_keys: bool`: It belongs to a text that goes on being written: keys and text are for the window near it, also when a press outside closes it.
 - `motion: Option<PopupMotion>`
 - `since: u64`: What `FloatingLayer::next` said in the window as it was asked for: a sheet that opens there later is in front of it.
 - `on_close: Rc<dyn Fn()>`: Called when the user closes it, by a press outside it or by Escape. It is not called when the view closes it with `PopupHost::close`.

@@ -48,6 +48,7 @@ elg! {
     GeometryReader { geo in
         if geo.size().width >= 560.0 {
             HStack(alignment: .top, spacing: 20) {
+                // SidebarSummary derives LayoutExt
                 SidebarSummary().frame(width: 220)
                 DetailPane()
             }
@@ -74,7 +75,7 @@ elg! {
 
 ## Observing Geometry Without Changing Layout
 
-`GeometryExt` and `SizeObserverExt` let you watch an element's dimensions or position passively:
+Four modifiers in the `LayoutExt` family let you watch an element's dimensions or position passively:
 
 - **`.coordinate_space("canvas")`**: names an ancestor's coordinate origin for descendant queries.
 - **`.on_geometry_change(space, move |rect| ...)`**: runs whenever the view's logical `Rect` (in points) changes in `space`.
@@ -85,6 +86,7 @@ elg! {
 let compact = State::new(false);
 
 elg! {
+    // WorkspaceShell derives LayoutExt
     WorkspaceShell(compact: compact)
         .on_geometry_change_of(
             |geo| geo.size().width < 720.0,
@@ -152,7 +154,7 @@ impl ContainerLayout for StaggeredStack {
 
 ### Passing Per-Child Hints with `LayoutKey`
 
-A custom container often needs child-specific metadata (such as a timeline start timestamp, a column span, or a radial angle). Define a `LayoutKey`, attach it to children via `.layout_value::<K>(value)` (`LayoutValueExt`), and read it inside your layout with `child.value::<K>(layout)`:
+A custom container often needs child-specific metadata (such as a timeline start timestamp, a column span, or a radial angle). Define a `LayoutKey`, attach it to children via `.layout_value::<K>(value)` (in `Placement`, so every component has it), and read it inside your layout with `child.value::<K>(layout)`:
 
 ```rust
 struct TrackWeightKey;
@@ -235,7 +237,7 @@ impl CachedLayout for EqualWidthRow {
 | `ContainerLayout` | `trait` | Stateless custom container protocol with size_that_fits, place_children, spacer_axis, and same_as. |
 | `CachedLayout + Cached<L>` | `trait + wrapper struct` | Adds a per-element Cache built once via make_cache and reused across measurement and placement. |
 | `LayoutChild` | `struct` | Child handle supporting size_that_fits, place, layout_priority, is_spacer, text_baseline, and value::<K>. |
-| `LayoutKey + .layout_value::<K>()` | `trait + LayoutValueExt` | Typed per-child metadata read by custom ContainerLayout and CachedLayout implementations. |
+| `LayoutKey + .layout_value::<K>()` | `trait + Placement` | Typed per-child metadata read by custom ContainerLayout and CachedLayout implementations. |
 
 ## Next Steps
 
@@ -249,8 +251,8 @@ impl CachedLayout for EqualWidthRow {
 - [`GeometryReader`](../../reference/layout.md) (struct): Exposes offered logical size and coordinate frames reactively via GeometryProxy.
 - [`GeometryProxy`](../../reference/layout.md) (struct): Copy reactive geometry handle providing .size() and .frame(space).
 - [`CoordinateSpace`](../../reference/layout.md) (enum): Logical coordinate spaces: Local, Window, and Named.
-- [`GeometryExt`](../../reference/modifiers.md) (trait): Adds .coordinate_space, .on_geometry_change, and .on_geometry_change_of.
-- [`SizeObserverExt`](../../reference/modifiers.md) (trait): Adds .on_size_change to observe resolved dimensions in device pixels.
+- [`LayoutExt`](../../reference/modifiers.md) (trait): The family with .coordinate_space, .on_geometry_change, .on_geometry_change_of, and .on_size_change.
+- [`Placement`](../../reference/modifiers.md) (trait): Has .layout_value::<K>(value), which gives a custom layout data about a child.
 - [`ContainerLayout`](../../reference/layout.md) (trait): Protocol for bespoke two-pass layout containers.
 - [`CachedLayout`](../../reference/layout.md) (trait): Custom container protocol with a per-element measurement cache.
 - [`LayoutKey`](../../reference/styles-tokens.md) (trait): Typed per-child metadata key read via LayoutChild::value::<K>.

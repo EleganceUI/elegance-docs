@@ -2,12 +2,12 @@
 
 > Transfer typed Rust values between views in your app and accept files or text dragged from the operating system.
 
-Elegance separates drag-and-drop into two purpose-built systems so each one stays strongly typed and ergonomic:
+Elegance separates drag-and-drop into two purpose-built systems, both in the `EventExt` family of modifiers, so each one stays strongly typed and ergonomic:
 
-1. **In-app typed drag-and-drop (`DraggableExt` and `DropDestinationExt`):** Carry any Rust value between views inside your application with compile-time type matching, live validation, custom floating previews, and drop outcomes.
-2. **OS drag-and-drop (`DropExt`):** Accept files or text dragged from Finder, File Explorer, Linux file managers (both X11 and Wayland), or the browser into any view in your window.
+1. **In-app typed drag-and-drop (`.draggable` and `.drop_destination`):** Carry any Rust value between views inside your application with compile-time type matching, live validation, custom floating previews, and drop outcomes.
+2. **OS drag-and-drop (`.on_drop`):** Accept files or text dragged from Finder, File Explorer, Linux file managers (both X11 and Wayland), or the browser into any view in your window.
 
-Because the two systems have distinct traits, a single view can participate in both at once (for example, a project tree that reorders items internally while also accepting new files dropped from the desktop).
+Because the two systems have distinct modifiers, a single view can participate in both at once (for example, a project tree that reorders items internally while also accepting new files dropped from the desktop).
 
 ## In-App Typed Drag-and-Drop
 
@@ -144,7 +144,7 @@ The `.on_end` callback reports a `DragOutcome`: `DragOutcome::Dropped` (a target
 
 ## OS File & Text Drag-and-Drop
 
-To receive files or text dragged from outside your application (macOS Finder, Windows File Explorer, Linux X11/Wayland file managers, or a browser tab), attach `.on_drop_with(...)` from `DropExt`:
+To receive files or text dragged from outside your application (macOS Finder, Windows File Explorer, Linux X11/Wayland file managers, or a browser tab), attach `.on_drop_with(...)`:
 
 ```rust
 use eleganceui::prelude::*;
@@ -208,10 +208,8 @@ If you want to dim the whole window or reveal a dedicated drop overlay the momen
 
 ### Drag-and-Drop APIs
 
-- [`DraggableExt`](../../reference/modifiers.md) (trait): Turns views into typed in-app drag sources (.draggable, .draggable_with, .draggable_from).
+- [`EventExt`](../../reference/modifiers.md) (trait): The family with .draggable and .draggable_from for sources, and .drop_destination and .on_drop for targets.
 - [`DraggableOptions`](../../reference/events-a11y.md) (struct): Configures activation mode, minimum distance, custom drag preview, and lifecycle callbacks.
-- [`DropDestinationExt`](../../reference/modifiers.md) (trait): Marks views as typed in-app drop targets (.drop_destination, .drop_destination_with).
 - [`DropDestinationOptions`](../../reference/events-a11y.md) (struct): Configures hover bindings, payload validation, and live move tracking.
-- [`DropExt`](../../reference/modifiers.md) (trait): Accepts OS files and text dragged from external apps (.on_drop, .on_drop_with).
 - [`DropOptions`](../../reference/events-a11y.md) (struct): Configures .files(...), .text(...), and .is_targeted(...) for OS drop targets.
 - [`read_file`](../../reference/desktop.md) (fn): Reads bytes from a dropped or picker-selected path across desktop and WebAssembly.

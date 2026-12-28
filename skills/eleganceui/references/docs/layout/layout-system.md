@@ -40,7 +40,7 @@ Every built-in view falls into one of two sizing instincts when offered finite s
 
 This is why a `VStack` inside a window stays centered at its content's natural size until you explicitly tell it to expand with `.frame(max_width: .infinity, max_height: .infinity, alignment: .top_leading)`.
 
-## Sizing & Frame Modifiers (`ViewExt`)
+## Sizing & Frame Modifiers (`LayoutExt`)
 
 Modifiers wrap a view and intercept the `ProposedSize` before forwarding it to their child, then report a modified `Size` back to the parent.
 
@@ -62,6 +62,7 @@ elg! {
             .frame(max_width: .infinity, alignment: .leading)
 
         // Clamp within a responsive min/max range:
+        // (ArticleBody derives LayoutExt)
         ArticleBody()
             .frame(min_width: 320, max_width: 680)
     }
@@ -89,9 +90,9 @@ You can pass a single uniform value (`.padding(16)`), axis pairs (`.padding(hori
 - **`.container_relative_frame(.horizontal, count: 3, span: 1, spacing: 12)` / `.container_relative_frame_with(axes, |o| ...)`**: divides the enclosing container (or scroll viewport) into equal columns or rows, ideal for paging carousels and responsive cards.
 - **`.aspect_ratio(16.0 / 9.0, .fit)` / `.aspect_ratio_with(|o| ...)`**: preserves a width-to-height ratio using `ContentMode::Fit` or `ContentMode::Fill`.
 - **`.fixed_size()`** (or `.fixed_size_axes(true, false)`): ignores finite proposals along the chosen axes so text or controls render at their ideal size without wrapping or truncating.
-- **`.layout_priority(1.0)`**: tells stacks and split views to allocate space to this child before siblings with lower priority (default is `0.0`).
+- **`.layout_priority(1.0)`** (in `Placement`): tells stacks and split views to allocate space to this child before siblings with lower priority (default is `0.0`).
 
-### Core Layout Modifiers on ViewExt
+### Core Layout Modifiers
 
 | Option | Type | Description |
 | --- | --- | --- |
@@ -148,8 +149,9 @@ Similarly, views leaving the screen with `.transition(...)` stay attached as exi
 ### Layout Foundation APIs
 
 - [`ProposedSize`](../../reference/paint-shapes.md) (struct): Optional width and height offered by a parent to a child during measurement.
-- [`ViewExt`](../../reference/modifiers.md) (trait): Core layout modifiers: .padding, .frame, .aspect_ratio, .fixed_size, and .layout_priority.
-- [`DecorationExt`](../../reference/modifiers.md) (trait): Non-sizing decoration modifiers: .background, .background_in, .overlay, and .border.
+- [`LayoutExt`](../../reference/modifiers.md) (trait): Core layout modifiers: .padding, .frame, .relative_frame, .aspect_ratio, and .fixed_size.
+- [`Placement`](../../reference/modifiers.md) (trait): What a view says to its parent, such as .layout_priority and .grid_cell_columns.
+- [`StyleExt`](../../reference/modifiers.md) (trait): Non-sizing decoration modifiers: .background, .background_in, .overlay, and .border.
 - [`Alignment`](../../reference/paint-shapes.md) (struct): 2D horizontal and vertical alignment inside an offered space.
 - [`HorizontalAlignment`](../../reference/paint-shapes.md) (enum): Leading, Center, or Trailing horizontal alignment.
 - [`VerticalAlignment`](../../reference/paint-shapes.md) (enum): Top, Center, Bottom, FirstTextBaseline, or LastTextBaseline vertical alignment.

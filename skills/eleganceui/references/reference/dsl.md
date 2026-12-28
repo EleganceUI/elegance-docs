@@ -1,7 +1,7 @@
 # Elegance API Reference: Macros & View Core
 
 > The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
-> 17 public symbols.
+> 21 public symbols.
 
 ## asset
 
@@ -14,10 +14,47 @@ macro_rules! asset {
 }
 ```
 
+## BasicView
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::BasicView;` | **Crate:** `elg-ui`
+- **Summary:** A view that has every modifier, each of which gives a [View]: the views of the framework.
+
+```rust
+pub trait BasicView: IntoView
+```
+
+## Children
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Children;` | **Crate:** `elg-ui`
+- **Summary:** The views written in the block of an element.
+
+```rust
+pub struct Children(/* private */);
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+- `pub fn len(&self) -> usize`
+- `pub fn is_empty(&self) -> bool`
+- `pub fn iter(&self) -> Iter<'_, View>`
+- `pub fn into_vec(self) -> Vec<View>`
+
+## ChildrenExt
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::ChildrenExt;` | **Crate:** `eleganceui`
+- **Summary:** Takes the views of a block: Name(..) { .. } in elg!.
+
+```rust
+pub trait ChildrenExt<Out = Self>: Sized
+```
+
+**Methods:**
+- `fn children(self, children: Children) -> Out`
+
 ## component
 
 - **Kind:** `macro` | **Import:** `use eleganceui::prelude::component;` | **Crate:** `eleganceui-macros`
-- **Summary:** Makes a component from a function: its parameters become props, set by name in elg! (TodoRow(id: 1, title: t)).
+- **Summary:** Makes a component from a function, or lets elg! call the methods of one that is a struct.
 
 ```rust
 #[component]
@@ -52,15 +89,6 @@ pub trait Component: 'static
 
 ```rust
 elg!(...)
-```
-
-## elg_builder
-
-- **Kind:** `macro` | **Import:** `use eleganceui::prelude::elg_builder;` | **Crate:** `eleganceui-macros`
-- **Summary:** Adds typed leading-dot helpers to public methods, so .name arguments are looked up in the parameter type's DotValues (completion, and parameters of exactly that type).
-
-```rust
-#[elg_builder]
 ```
 
 ## IntoBinding
@@ -134,6 +162,15 @@ pub trait IntoView
 
 **Methods:**
 - `fn into_view(self) -> View`
+
+## ModifierFn
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::ModifierFn;` | **Crate:** `elg-ui`
+- **Summary:** What a modifier does: a function from a view to the view with the modifier.
+
+```rust
+pub trait ModifierFn: FnOnce(View) -> View + Clone + 'static
+```
 
 ## Number
 
@@ -215,3 +252,17 @@ pub trait ViewModifier: 'static
 
 **Methods:**
 - `fn body(&self, content: View) -> View` - What shows in the place of `content`, the view that is modified: usually `content` with modifiers applied. Called each time the modified view is mounted.
+
+## ViewModifiers
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ViewModifiers;` | **Crate:** `elg-ui`
+- **Summary:** Modifiers as a value, in the order they were given.
+
+```rust
+pub struct ViewModifiers { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+- `pub fn is_empty(&self) -> bool`
+- `pub fn push(&mut self, modifier: impl ModifierFn)` - Adds a modifier, around those already given.

@@ -187,7 +187,7 @@ Use `.context_menu_with(builder, |options| ...)` when you want to customize the 
 | `MenuButton(label, builder)` | `impl IntoLabel, impl Fn() -> View + 'static` | Button that opens a Menu below it. Style independently with .button_style(...) and .menu_style(...). |
 | `MenuItem(label, action)` | `impl IntoLabel, impl FnMut() + 'static` | Action row supporting .shortcut(...), .image(...), .checked(...), .destructive(...), and custom view blocks. |
 | `Submenu(label, builder)` | `impl IntoLabel, impl Fn() -> View + 'static` | Cascading menu row opening a child Menu beside it on hover, click, or Right arrow. |
-| `.context_menu(builder)` | `impl Fn() -> View + 'static` | ContextMenuExt modifier opening a Menu anchored to the secondary-click position. |
+| `.context_menu(builder)` | `impl Fn() -> View + 'static` | OverlayExt modifier opening a Menu anchored to the secondary-click position. |
 | `.context_menu_with(builder, configure)` | `impl FnOnce(ContextMenuOptions) -> ContextMenuOptions` | Configures custom MenuStyle or dynamic anchor tracking (.follow(...)) for a context menu. |
 
 ### Menu APIs
@@ -198,5 +198,5 @@ Use `.context_menu_with(builder, |options| ...)` when you want to customize the 
 - [`MenuItemHighlightedKey`](../../reference/styles-tokens.md) (struct): Environment key reporting whether a custom menu row is currently highlighted.
 - [`MenuItemDestructiveKey`](../../reference/styles-tokens.md) (struct): Environment key reporting whether a custom menu row is marked destructive.
 - [`Submenu`](../../reference/controls.md) (struct): Nested menu trigger supporting keyboard and hover cascade.
-- [`ContextMenuExt`](../../reference/modifiers.md) (trait): View modifiers .context_menu and .context_menu_with.
+- [`OverlayExt`](../../reference/modifiers.md) (trait): The family with .context_menu and .context_menu_with.
 - [`Separator`](../../reference/layout.md) (struct): Hairline divider separating logical groups inside menus and stacks.

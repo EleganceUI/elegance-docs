@@ -549,7 +549,7 @@ pub struct ContainerLayerKey;
 ## ControlStyle
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::ControlStyle;` | **Crate:** `elg-ui`
-- **Summary:** A control or surface style that can be applied to every matching view in a subtree via ControlStyleExt::control_style.
+- **Summary:** A control or surface style that can be applied to every matching view in a subtree via EnvironmentExt::control_style.
 
 ```rust
 pub trait ControlStyle: 'static
@@ -606,7 +606,7 @@ pub struct DefaultDisclosureGroupStyle;
 ## DefaultLinkStyle
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::DefaultLinkStyle;` | **Crate:** `elg-ui`
-- **Summary:** The default link look: accent-tinted label with a pointing hand cursor and a subtle underline when hovered or focused.
+- **Summary:** The default link look: accent-tinted label with a subtle underline when hovered or focused.
 
 ```rust
 pub struct DefaultLinkStyle;
@@ -1309,7 +1309,7 @@ pub struct PlainButtonStyle;
 ## PlainLinkStyle
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::PlainLinkStyle;` | **Crate:** `elg-ui`
-- **Summary:** Just the label, with a pointing hand cursor while enabled.
+- **Summary:** Just the label.
 
 ```rust
 pub struct PlainLinkStyle;

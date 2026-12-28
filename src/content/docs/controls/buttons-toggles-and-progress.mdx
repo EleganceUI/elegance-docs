@@ -86,7 +86,7 @@ elg! {
 }
 ```
 
-Use `.open_url_handler(...)` and `.open_in_new_window_handler(...)` (`LinkExt`) when you want to log outbound links, enforce an allowlist, or open a secondary desktop window via `AppHandle` when a user Cmd/Ctrl-clicks a route link.
+Use `.open_url_handler(...)` and `.open_in_new_window_handler(...)` (`EnvironmentExt`) when you want to log outbound links, enforce an allowlist, or open a secondary desktop window via `AppHandle` when a user Cmd/Ctrl-clicks a route link.
 
 ## Boolean Controls: `Toggle` vs. `Checkbox`
 
@@ -181,7 +181,7 @@ fn UploadStatus(fraction: State<Option<f32>>) -> impl IntoView {
 
 ## Concrete `.style(...)` vs. Subtree `.control_style(...)`
 
-Every control in Elegance takes its concrete style via `.style(...)`, for example `Button(...).style(BorderedButtonStyle)` or `Progress(...).style(CircularProgressStyle::new())`. To apply a default style to every control of that kind inside a panel or window, use `.control_style(...)` (`ControlStyleExt`) on a parent container:
+Every control in Elegance takes its concrete style via `.style(...)`, for example `Button(...).style(BorderedButtonStyle)` or `Progress(...).style(CircularProgressStyle::new())`. To apply a default style to every control of that kind inside a panel or window, use `.control_style(...)` (`EnvironmentExt`) on a parent container:
 
 ```rust
 elg! {
@@ -239,12 +239,11 @@ elg! {
   items={[
     { name: 'Button', kind: 'struct', summary: 'Action button with text, icon, Label, or custom view block.' },
     { name: 'Link', kind: 'struct', summary: 'Clickable route, external URL, or action link control.' },
-    { name: 'LinkExt', kind: 'trait', summary: 'Subtree interceptors for external URLs (.open_url_handler) and new-window links (.open_in_new_window_handler).' },
     { name: 'Toggle', kind: 'struct', summary: 'Two-state switch bound to boolean state.' },
     { name: 'Checkbox', kind: 'struct', summary: 'Check box with optional tri-state .mixed(...) support.' },
     { name: 'Progress', kind: 'struct', summary: 'Linear or circular determinate and indeterminate progress indicator.' },
     { name: 'Label', kind: 'struct', summary: 'Baseline-aligned icon and text pair implementing IntoLabel.' },
-    { name: 'ControlStyleExt', kind: 'trait', summary: 'Subtree-wide .control_style(...) modifier for controls and floating surfaces.' },
+    { name: 'EnvironmentExt', kind: 'trait', summary: 'The family with .control_style(...), which styles controls and floating surfaces across a subtree, and with the link handlers .open_url_handler and .open_in_new_window_handler.' },
     {
       name: 'Custom Control Styles',
       kind: 'article',

@@ -208,7 +208,7 @@ Use `.context_menu_with(builder, |options| ...)` when you want to customize the 
     {
       name: '.context_menu(builder)',
       type: 'impl Fn() -> View + \'static',
-      description: 'ContextMenuExt modifier opening a Menu anchored to the secondary-click position.',
+      description: 'OverlayExt modifier opening a Menu anchored to the secondary-click position.',
     },
     {
       name: '.context_menu_with(builder, configure)',
@@ -227,7 +227,7 @@ Use `.context_menu_with(builder, |options| ...)` when you want to customize the 
     { name: 'MenuItemHighlightedKey', kind: 'struct', summary: 'Environment key reporting whether a custom menu row is currently highlighted.' },
     { name: 'MenuItemDestructiveKey', kind: 'struct', summary: 'Environment key reporting whether a custom menu row is marked destructive.' },
     { name: 'Submenu', kind: 'struct', summary: 'Nested menu trigger supporting keyboard and hover cascade.' },
-    { name: 'ContextMenuExt', kind: 'trait', summary: 'View modifiers .context_menu and .context_menu_with.' },
+    { name: 'OverlayExt', kind: 'trait', summary: 'The family with .context_menu and .context_menu_with.' },
     { name: 'Separator', kind: 'struct', summary: 'Hairline divider separating logical groups inside menus and stacks.' },
   ]}
 />

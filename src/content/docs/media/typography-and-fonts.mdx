@@ -43,7 +43,7 @@ When a design calls for an exact size, weight, or typeface (such as a readout co
 
 ## Inheritance, Wrapping, and OpenType Features
 
-Typography modifiers from `FontExt` and `TextExt` work directly on `Text` and also propagate down through the environment when applied to a container. Setting `.font(.caption)` or `.foreground_style(.secondary)` on an `HStack` styles every descendant `Text` and icon unless a child overrides it.
+Typography modifiers from `TextExt` work directly on `Text` and also propagate down through the environment when applied to a container. Setting `.font(.caption)` or `.foreground_style(.secondary)` on an `HStack` styles every descendant `Text` and icon unless a child overrides it.
 
 ```rust
 let elapsed = State::new("00:42.18".to_string());
@@ -246,8 +246,7 @@ For navigation rows, toolbar items, and status chips that combine a short title 
     { name: 'Text', kind: 'struct', summary: 'Static, reactive, or rich multi-child text view with OpenType shaping, inline views, .format(...), and GPU MSDF rendering.' },
     { name: 'TextFormat', kind: 'struct', summary: 'String formatter passed to Text::format, TextField::format, and TextArea::format for range styling and inline view replacement.' },
     { name: 'Font', kind: 'struct', summary: 'Semantic presets and explicit platform, Inter, mono, and custom font constructors.' },
-    { name: 'FontExt', kind: 'trait', summary: 'Propagating font, weight, italic, monospaced digits, and foreground style modifiers.' },
-    { name: 'TextExt', kind: 'trait', summary: 'Line limit, truncation, spacing, tracking, alignment, shadow, and stroke modifiers.' },
+    { name: 'TextExt', kind: 'trait', summary: 'The family of font, weight, foreground style, line limit, truncation, spacing, alignment, shadow, and stroke modifiers.' },
     { name: 'register_font_data', kind: 'fn', summary: 'Registers embedded TrueType or OpenType font bytes at runtime.' },
     { name: 'register_font_file', kind: 'fn', summary: 'Registers a custom font file from disk.' },
     { name: 'register_font_url', kind: 'fn', summary: 'Registers a remote font URL for on-demand WebAssembly loading.' },

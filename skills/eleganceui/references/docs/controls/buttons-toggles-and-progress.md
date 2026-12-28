@@ -74,7 +74,7 @@ elg! {
 }
 ```
 
-Use `.open_url_handler(...)` and `.open_in_new_window_handler(...)` (`LinkExt`) when you want to log outbound links, enforce an allowlist, or open a secondary desktop window via `AppHandle` when a user Cmd/Ctrl-clicks a route link.
+Use `.open_url_handler(...)` and `.open_in_new_window_handler(...)` (`EnvironmentExt`) when you want to log outbound links, enforce an allowlist, or open a secondary desktop window via `AppHandle` when a user Cmd/Ctrl-clicks a route link.
 
 ## Boolean Controls: `Toggle` vs. `Checkbox`
 
@@ -169,7 +169,7 @@ fn UploadStatus(fraction: State<Option<f32>>) -> impl IntoView {
 
 ## Concrete `.style(...)` vs. Subtree `.control_style(...)`
 
-Every control in Elegance takes its concrete style via `.style(...)`, for example `Button(...).style(BorderedButtonStyle)` or `Progress(...).style(CircularProgressStyle::new())`. To apply a default style to every control of that kind inside a panel or window, use `.control_style(...)` (`ControlStyleExt`) on a parent container:
+Every control in Elegance takes its concrete style via `.style(...)`, for example `Button(...).style(BorderedButtonStyle)` or `Progress(...).style(CircularProgressStyle::new())`. To apply a default style to every control of that kind inside a panel or window, use `.control_style(...)` (`EnvironmentExt`) on a parent container:
 
 ```rust
 elg! {
@@ -200,10 +200,9 @@ elg! {
 
 - [`Button`](../../reference/controls.md) (struct): Action button with text, icon, Label, or custom view block.
 - [`Link`](../../reference/controls.md) (struct): Clickable route, external URL, or action link control.
-- [`LinkExt`](../../reference/modifiers.md) (trait): Subtree interceptors for external URLs (.open_url_handler) and new-window links (.open_in_new_window_handler).
 - [`Toggle`](../../reference/controls.md) (struct): Two-state switch bound to boolean state.
 - [`Checkbox`](../../reference/controls.md) (struct): Check box with optional tri-state .mixed(...) support.
 - [`Progress`](../../reference/controls.md) (struct): Linear or circular determinate and indeterminate progress indicator.
 - [`Label`](../../reference/controls.md) (struct): Baseline-aligned icon and text pair implementing IntoLabel.
-- [`ControlStyleExt`](../../reference/modifiers.md) (trait): Subtree-wide .control_style(...) modifier for controls and floating surfaces.
+- [`EnvironmentExt`](../../reference/modifiers.md) (trait): The family with .control_style(...), which styles controls and floating surfaces across a subtree, and with the link handlers .open_url_handler and .open_in_new_window_handler.
 - [`Custom Control Styles`](../visuals/custom-control-styles.md) (article): Implement ButtonStyle, ToggleStyle, and other style traits to match your brand.

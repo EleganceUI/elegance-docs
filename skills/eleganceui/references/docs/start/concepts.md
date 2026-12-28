@@ -74,6 +74,7 @@ impl EnvironmentKey for CompactMode {
 }
 
 #[component]
+#[derive(EnvironmentExt)]
 fn DensityAwareLabel(text: String) -> impl IntoView {
     let compact = Environment::<CompactMode>::new().get();
     let pad = if compact { 6.0 } else { 14.0 };
@@ -86,6 +87,8 @@ fn DensityAwareLabel(text: String) -> impl IntoView {
 // Override for any subtree:
 // elg! { DensityAwareLabel(text: "Details").environment::<CompactMode>(true) }
 ```
+
+A component has the modifiers it derives, so `#[derive(EnvironmentExt)]` is what lets callers write `.environment::<K>(...)` on `DensityAwareLabel`. Use `#[derive(ViewExt)]` to allow every modifier (see [Modifiers on Your Components](../views/components.md#modifiers-on-your-components)).
 
 Components read values with `Environment::<K>::new().get()` (see [Passing Data with the Environment](../state/environment.md) for reactive environment bindings and built-in system keys).
 

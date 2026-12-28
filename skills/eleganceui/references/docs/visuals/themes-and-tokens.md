@@ -121,7 +121,7 @@ Because `Prop::from_environment` runs inside Elegance's reactive tracking scope,
 
 ## Skeleton Loading Placeholders (`.redacted` & `.unredacted`)
 
-Instead of maintaining separate skeleton layouts that drift out of sync with your real screens, attach `.redacted(is_loading)` (`RedactedExt`) to the actual component. Elegance replaces text lines and content blocks with rounded placeholder bars that preserve your exact spacing and metrics.
+Instead of maintaining separate skeleton layouts that drift out of sync with your real screens, attach `.redacted(is_loading)` (`StyleExt`) to the actual view. Elegance replaces text lines and content blocks with rounded placeholder bars that preserve your exact spacing and metrics.
 
 Use `.unredacted()` on any child that should stay interactive and legible during loading (such as a section heading or cancel button), and customize the placeholder fill with `.redaction_style(...)`:
 
@@ -167,8 +167,6 @@ Ready to customize how buttons, toggles, sliders, and text fields look across yo
 - [`Color`](../../reference/paint-shapes.md) (struct): RGBA color with hex constructors, opacity helpers, and Oklab/Oklch mixing.
 - [`Theme`](../../reference/styles-tokens.md) (struct): Complete light/dark ThemeColors and BlurTokens palette.
 - [`TokenSet`](../../reference/styles-tokens.md) (struct): Builder for overriding named design tokens per color scheme.
-- [`EnvironmentExt`](../../reference/modifiers.md) (trait): Provides .color_scheme, .theme, .reduced_motion, and custom environment keys.
-- [`TintExt`](../../reference/modifiers.md) (trait): Overrides the inherited accent tint color via .tint(...).
-- [`TokensExt`](../../reference/modifiers.md) (trait): Overlays a TokenSet onto a view subtree via .tokens(...).
+- [`EnvironmentExt`](../../reference/modifiers.md) (trait): Provides .color_scheme, .theme, .tokens, .reduced_motion, and custom environment keys.
 - [`Prop`](../../reference/dsl.md) (enum): Static, reactive, or environment-aware view property (Prop::from_environment).
-- [`RedactedExt`](../../reference/modifiers.md) (trait): Skeleton loading placeholders (.redacted, .unredacted, .redaction_style).
+- [`StyleExt`](../../reference/modifiers.md) (trait): The family with .tint(...) and the skeleton placeholders (.redacted, .unredacted, .redaction_style).

@@ -44,7 +44,7 @@ Because `default_value` receives `&EnvironmentValues`, a key's default can even 
 
 ## Step 2: Provide the Value on an Ancestor
 
-Attach `.environment::<K>(value)` (`EnvironmentExt`) to any view. Pass a plain value for fixed overrides, or pass a `State<T>`, `Computed<T>`, or closure so descendants update reactively:
+Attach `.environment::<K>(value)` (`EnvironmentExt`) to any built-in view, or to a component that derives `EnvironmentExt`. Pass a plain value for fixed overrides, or pass a `State<T>`, `Computed<T>`, or closure so descendants update reactively:
 
 ```rust
 #[component]
@@ -61,6 +61,7 @@ fn AppShell() -> impl IntoView {
     elg! {
         VStack(alignment: .leading, spacing: 0) {
             Toolbar(compact: compact)
+            // WorkspaceContent derives EnvironmentExt
             WorkspaceContent()
                 .environment::<DensityKey>(density)
         }
@@ -72,6 +73,7 @@ You can also override a key again deeper in the tree. For example, a dense inspe
 
 ```rust
 elg! {
+    // InspectorPanel derives EnvironmentExt
     InspectorPanel()
         .environment::<DensityKey>(Density::Compact)
 }
@@ -187,6 +189,7 @@ When you need a single property that reacts to both `EnvironmentValues` (such as
 
 ```rust
 elg! {
+    // CardContent derives StyleExt
     CardContent()
         .background(Prop::from_environment(move |env| {
             let base = env.color(ThemeColor::Surface);
@@ -212,6 +215,7 @@ impl EnvironmentModifier for PresentationMode {
 }
 
 elg! {
+    // SlideDeck derives EnvironmentExt
     SlideDeck().environment_modifier(PresentationMode)
 }
 ```

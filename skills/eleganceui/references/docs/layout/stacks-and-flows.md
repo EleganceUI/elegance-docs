@@ -84,7 +84,7 @@ elg! {
 }
 ```
 
-When you only need a single decoration behind or on top of one view without changing its layout size, prefer `.background_in(...)` or `.overlay(...)` (`DecorationExt`). Use `ZStack` when multiple sibling views all contribute to the container's combined bounding box.
+When you only need a single decoration behind or on top of one view without changing its layout size, prefer `.background_in(...)` or `.overlay(...)` (`StyleExt`). Use `ZStack` when multiple sibling views all contribute to the container's combined bounding box.
 
 ### Stack Arguments
 

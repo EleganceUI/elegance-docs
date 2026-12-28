@@ -191,7 +191,7 @@ Attach `snap_behavior` to a `ScrollView` to make momentum glides and scroll gest
 
 - **`ScrollSnapBehavior::Paging` (`.paging`)**: snaps to whole multiples of the viewport size, perfect for onboarding slides or full-width galleries.
 - **`ScrollSnapBehavior::Step(f32)`**: snaps to fixed point intervals along the scrolling axis.
-- **`ScrollSnapBehavior::ViewAligned` (`.view_aligned`)**: snaps to the leading edge of child items, or specifically to descendants tagged with `.scroll_target()` (`ScrollExt`).
+- **`ScrollSnapBehavior::ViewAligned` (`.view_aligned`)**: snaps to the leading edge of child items, or specifically to descendants tagged with `.scroll_target()` (`Placement`).
 - **`ScrollSnapBehavior::custom(|req: ScrollSnapRequest| -> Point)`**: computes any bespoke resting offset from `req.current_offset`, `req.projected_offset`, `req.velocity`, `req.viewport_size`, and `req.content_size`.
 
 ```rust
@@ -199,6 +199,7 @@ elg! {
     ScrollView(axes: .horizontal, snap_behavior: .view_aligned) {
         HStack(spacing: 16) {
             ForEach(cards, id: |c| c.id) { card in
+                // FeaturedCard derives LayoutExt
                 FeaturedCard(card: card.clone())
                     .frame(width: 280, height: 180)
                     .scroll_target()

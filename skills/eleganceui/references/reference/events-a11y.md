@@ -571,7 +571,7 @@ pub struct EventDispatcher { /* private fields */ }
 - `pub fn set_menu_navigation(&mut self, enabled: bool)` - Up and Down move focus like Tab and Shift+Tab, and Home and End go to the first and last stop, for the keys that nothing took: for menus.
 - `pub fn set_opened_from(&mut self, opened_from: Option<OpenedFrom>)` - Says that the window is a popup that was opened from a view of another.
 - `pub fn key(&mut self, event: KeyEvent) -> bool` - A key went down or up. It goes to the view that has focus and then to the views around it; with no focus, to the root of the window alone. Then the window copies selected text with it or moves in a menu.
-- `pub fn text_input(&mut self, event: &TextInputEvent) -> bool` - Text typed, or composed by an input method. It goes to the view that has focus and the views around it, and is dropped when nothing has focus.
+- `pub fn text_input(&mut self, event: &TextInputEvent) -> bool` - Text typed, or composed by an input method. It goes to the view that has focus and the views around it, and is dropped when nothing has focus. What the app made of what was typed before it is seen first, as for a `key`.
 - `pub fn scroll(&mut self, event: ScrollEvent) -> bool` - The wheel or a touch pad scrolled, with the location in the window.
 - `pub fn magnify(&mut self, event: MagnifyEvent) -> bool` - A pinch. Its `scale` is worked out here, from the deltas since it began.
 - `pub fn rotate(&mut self, event: RotateEvent) -> bool` - A twist. Its `degrees` are worked out here, from the deltas since it began.
@@ -841,7 +841,7 @@ pub enum FocusRole {
 ## FocusScopeOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::FocusScopeOptions;` | **Crate:** `elg-ui`
-- **Summary:** Configuration for FocusExt::focus_scope_with.
+- **Summary:** Configuration for EventExt::focus_scope_with.
 
 ```rust
 pub struct FocusScopeOptions {
@@ -868,7 +868,7 @@ pub struct FocusScopeOptions {
 ## FocusTrapOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::FocusTrapOptions;` | **Crate:** `elg-ui`
-- **Summary:** Configuration for FocusExt::focus_trap_with.
+- **Summary:** Configuration for EventExt::focus_trap_with.
 
 ```rust
 pub struct FocusTrapOptions {
@@ -1169,7 +1169,7 @@ pub struct KeyEvent {
 ## KeyframeAnimatorOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::KeyframeAnimatorOptions;` | **Crate:** `elg-ui`
-- **Summary:** Playback and anchor options for KeyframeAnimatorExt.
+- **Summary:** Playback and anchor options for AnimationExt.
 
 ```rust
 pub struct KeyframeAnimatorOptions {
@@ -1193,7 +1193,7 @@ pub struct KeyframeAnimatorOptions {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::KeyframeTrack;` | **Crate:** `elg-ui`
 - **Summary:** Builder for a single property track inside a KeyframeTimeline, usable in both plain Rust and elg!:
-- **`elg!` DSL:** `KeyframeTrack(impl Into<KeyframeProperty>)`, `KeyframeTrack { children... }`
+- **`elg!` DSL:** `KeyframeTrack { children... }`, `KeyframeTrack(impl Into<KeyframeProperty>)`
 
 ```rust
 pub struct KeyframeTrack { /* private fields */ }

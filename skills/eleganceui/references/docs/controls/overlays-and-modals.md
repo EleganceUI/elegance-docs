@@ -174,9 +174,9 @@ elg! {
 
 When a tooltip needs richer formatting (such as a title plus a shortcut badge), use `.tooltip_view(move || elg! { ... }, |options| options.delay(0.4))`.
 
-## Custom Floating Panels (`FloatingExt` & `FloatingContainerExt`)
+## Custom Floating Panels with `.floating`
 
-Popovers, menus, and tooltips are all built on Elegance's lower-level floating primitive. When you need a custom anchored surface without popover chrome or padding (such as a custom autocomplete panel, floating toolbar, or inspector callout), use `.floating(is_presented, content, options)` or `.floating_with(is_presented, content, |o| ...)` from `FloatingExt`:
+Popovers, menus, and tooltips are all built on Elegance's lower-level floating primitive. When you need a custom anchored surface without popover chrome or padding (such as a custom autocomplete panel, floating toolbar, or inspector callout), use `.floating(is_presented, content, options)` or `.floating_with(is_presented, content, |o| ...)`, both in `OverlayExt`:
 
 ```rust
 let show_toolbar = State::new(false);
@@ -198,7 +198,7 @@ elg! {
 }
 ```
 
-When using `FloatingBoundary::Container`, mark the enclosing clipping boundary (for example, a split pane or card) with `.floating_container()` (`FloatingContainerExt`) so floating panels clamp or flip inside that container instead of the full window or screen.
+When using `FloatingBoundary::Container`, mark the enclosing clipping boundary (for example, a split pane or card) with `.floating_container()` (`OverlayExt`) so floating panels clamp or flip inside that container instead of the full window or screen.
 
 ## Desktop Native Popup Windows vs. the Floating Layer
 
@@ -224,15 +224,10 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 
 ### Overlay & Modal APIs
 
-- [`PopoverExt`](../../reference/modifiers.md) (trait): Anchored popover modifiers (.popover, .popover_with).
+- [`OverlayExt`](../../reference/modifiers.md) (trait): The family with .popover, .sheet, .alert, .tooltip, .tooltip_view, .floating, their *_with variants, and .floating_container.
 - [`PopoverOptions`](../../reference/controls.md) (struct): Placement, boundary, overflow, padding, motion, and style options for popovers.
-- [`SheetExt`](../../reference/modifiers.md) (trait): Window-modal sheet modifiers (.sheet, .sheet_with).
 - [`SheetOptions`](../../reference/controls.md) (struct): Scrim, Escape dismissal, padding, motion, and style options for sheets.
-- [`AlertExt`](../../reference/modifiers.md) (trait): Confirmation alert modifiers (.alert, .alert_with).
 - [`AlertAction`](../../reference/controls.md) (struct): Typed alert buttons: new, cancel, cancel_with, and destructive.
-- [`TooltipExt`](../../reference/modifiers.md) (trait): Hover tooltip modifiers (.tooltip, .tooltip_with, .tooltip_view).
-- [`FloatingExt`](../../reference/modifiers.md) (trait): Custom anchored floating panel modifiers (.floating, .floating_with).
-- [`FloatingContainerExt`](../../reference/modifiers.md) (trait): Marks a subtree as the containment boundary for FloatingBoundary::Container (.floating_container).
 - [`FloatingEdge`](../../reference/layout.md) (enum): Anchor side: Bottom, Top, Leading, or Trailing.
 - [`FloatingBoundary`](../../reference/layout.md) (enum): Containment area: Screen, Window, or Container.
 - [`FloatingOverflow`](../../reference/layout.md) (enum): Overflow behavior while open: Clamp or Flip.

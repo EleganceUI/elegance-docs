@@ -60,9 +60,9 @@ elg! {
 
 Notice `anchor: .bottom` above: anchoring the squash-and-stretch to the bottom edge makes the card compress against the floor before launching upward.
 
-### Playback Modes (`KeyframeAnimatorExt`)
+### Playback Modes
 
-Attach any `KeyframeTimeline` with the playback mode that fits your interaction:
+Attach any `KeyframeTimeline` with the playback mode that fits your interaction. All three modifiers are in `AnimationExt`:
 
 - **`.keyframe_animator(timeline, ...)` / `.keyframe_animator_with(timeline, |o| ...)`:** Starts automatically on mount. Supports `repeating: true`, `repeat_count: n`, `autoreverses: true`, `delay: secs`, and `anchor: UnitPoint`.
 - **`.keyframe_animator_on(timeline, trigger, ...)` / `.keyframe_animator_on_with(timeline, trigger, |o| ...)`:** Replays from time `0.0` each time a `State` or `Binding` changes. Ideal for shaking an invalid password field or popping a "Like" icon on click.
@@ -266,11 +266,10 @@ The [`motion` example](https://github.com/EleganceUI/elegance/blob/main/examples
     { name: 'KeyframeTimeline', kind: 'struct', summary: 'Parallel per-property keyframe tracks evaluated on the frame clock.' },
     { name: 'KeyframeTrack', kind: 'struct', summary: 'Sequential track of Linear, Cubic, Spring, and Move keyframes for one property.' },
     { name: 'Spring', kind: 'struct', summary: 'Damped spring presets (.smooth, .snappy, .bouncy) and custom Spring::new(response, damping).' },
-    { name: 'KeyframeAnimatorExt', kind: 'trait', summary: 'Modifiers .keyframe_animator, .keyframe_animator_on, and .keyframe_animator_when.' },
+    { name: 'AnimationExt', kind: 'trait', summary: 'The family with .keyframe_animator, .keyframe_animator_on, .keyframe_animator_when, and .matched_geometry.' },
     { name: 'ValueTimeline', kind: 'struct', summary: 'Generic keyframe timeline sampling custom Interpolate types.' },
     { name: 'PhaseAnimator', kind: 'struct', summary: 'Cycles a view through discrete phases with per-phase curves and dwell times.' },
     { name: 'TimelineView', kind: 'struct', summary: 'Drives frame-rate or periodic time-based views with reduced-motion policies.' },
     { name: 'Namespace', kind: 'struct', summary: 'Shared identifier scope connecting matched_geometry hero views.' },
-    { name: 'MatchedGeometryExt', kind: 'trait', summary: 'Provides .matched_geometry and .matched_geometry_with hero transitions.' },
   ]}
 />

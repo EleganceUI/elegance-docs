@@ -31,7 +31,7 @@ Three traits power that expansion:
 
 - `ElgNew<Args>` constructs an element from its **positional arguments** as a tuple (`()`, `(a,)`, `(a, b)`).
 - Regular Rust **builder methods** handle **named arguments** (`key: value` becomes `.key(value)`).
-- `ElgChildren` accepts a **trailing `{ ... }` block** of child views as a `Vec<View>`.
+- `ChildrenExt` accepts a **trailing `{ ... }` block** of child views as a `Children` value.
 
 Because `elg!` always returns a single root view, passing multiple top-level siblings directly to `elg!` is a compile error. Wrap siblings in a container such as `VStack`, `HStack`, or `ZStack`.
 
@@ -86,7 +86,7 @@ Positional arguments before named arguments stay positional (as with `badge` in 
 
 A trailing `{ ... }` block on the same line as an element takes one of two forms:
 
-1. **Child view blocks (`{ child1 child2 ... }`):** Used by layout containers (`VStack`, `HStack`, `ZStack`, `HFlow`, `VFlow`, `VGrid`, `Grid`, `ScrollView`, `DisclosureGroup`) and custom components implementing `ElgChildren`. Children do not need commas or semicolons between them, though optional separators are allowed.
+1. **Child view blocks (`{ child1 child2 ... }`):** Used by layout containers (`VStack`, `HStack`, `ZStack`, `HFlow`, `VFlow`, `VGrid`, `Grid`, `ScrollView`, `DisclosureGroup`) and by your own components that have a [`children: Children` prop](components.md#taking-a-block-of-children). Children do not need commas or semicolons between them, though optional separators are allowed.
 2. **Content closure blocks (`{ pattern in body }`):** When a block begins with `<pattern> in`, `elg!` expands it into an inherent `.elg_content(move |pattern| body)` call. Built-in views like `ForEach` and `GeometryReader` use this form:
 
 ```rust
@@ -176,7 +176,7 @@ Interpolated strings work anywhere Elegance accepts `impl IntoProp<String>` or `
 Because `elg!` produces ordinary Rust values (`impl IntoView`), you can drop back into plain Rust at any point:
 
 - **A bare variable or constant** holding a view can be placed directly inside a block: `header`.
-- **An inline Rust block `{ expr }`** embeds any expression that implements `IntoView`, and you can chain modifiers right onto it.
+- **An inline Rust block `{ expr }`** embeds any expression that implements `IntoView`. You can chain modifiers right onto it when the expression has them: a built-in view, a `View`, or a component that [derives them](components.md#modifiers-on-your-components).
 - **Plain builder APIs** (`VStack::new().spacing(8).children(views)`) are ideal when assembling dynamic view collections with iterators before handing them to `elg!`.
 
 ```rust
@@ -224,7 +224,8 @@ fn EditorShell() -> impl IntoView {
 ### Core DSL APIs
 
 - [`IntoView`](../../reference/dsl.md) (trait): Trait implemented by every built-in view, component, (), Option<V>, and View.
-- [`View`](../../reference/dsl.md) (struct): Type-erased view value returned by view modifiers and helper functions.
+- [`View`](../../reference/dsl.md) (struct): Type-erased view value returned by helper functions and by the modifiers of built-in views.
+- [`ChildrenExt`](../../reference/dsl.md) (trait): Implemented by every element that takes a trailing block of child views.
 - [`VStack`](../../reference/layout.md) (struct): Vertical stack container accepting alignment, spacing, and a trailing child block.
 - [`HStack`](../../reference/layout.md) (struct): Horizontal stack container accepting alignment, spacing, and a trailing child block.
 - [`Text`](../../reference/text-media.md) (struct): Text view accepting static strings, reactive handles, closures, or interpolated literals.

@@ -130,7 +130,7 @@ pub struct KeptStates { /* private fields */ }
 ## ObservedValue
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::ObservedValue;` | **Crate:** `elg-ui`
-- **Summary:** A value or reactive source whose changes can be observed by LifecycleExt::on_change, LifecycleExt::task_id, and LifecycleExt::id.
+- **Summary:** A value or reactive source whose changes can be observed by LifecycleExt::on_change, LifecycleExt::task_id, and Placement::id.
 
 ```rust
 pub trait ObservedValue

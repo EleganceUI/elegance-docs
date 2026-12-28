@@ -105,7 +105,8 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'ViewExt', kind: 'trait' },
-          { name: 'LifecycleExt', kind: 'trait' },
+          { name: 'ViewModifiers', kind: 'struct' },
+          { name: 'Placement', kind: 'trait' },
           { name: 'ViewModifier', kind: 'trait' },
         ],
       },
@@ -116,7 +117,7 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'DotValues', kind: 'macro' },
-          { name: 'elg_builder', kind: 'macro' },
+          { name: 'component(constructor)', kind: 'macro', anchor: 'building-a-struct-component-with-children-card' },
         ],
       },
     ],
@@ -181,7 +182,7 @@ export const DOC_NAV: NavSection[] = [
         kind: 'article',
         articleKind: 'Article',
         symbols: [
-          { name: 'ViewExt', kind: 'trait' },
+          { name: 'LayoutExt', kind: 'trait' },
           { name: 'ProposedSize', kind: 'struct' },
         ],
       },
@@ -266,7 +267,7 @@ export const DOC_NAV: NavSection[] = [
           { name: 'NavigationStack', kind: 'struct' },
           { name: 'NavigationSplitView', kind: 'struct' },
           { name: 'HSplitView', kind: 'struct' },
-          { name: 'PaneExt', kind: 'trait' },
+          { name: 'Placement', kind: 'trait' },
         ],
       },
       {
@@ -362,10 +363,10 @@ export const DOC_NAV: NavSection[] = [
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'PopoverExt', kind: 'trait' },
-          { name: 'SheetExt', kind: 'trait' },
-          { name: 'AlertExt', kind: 'trait' },
-          { name: 'TooltipExt', kind: 'trait' },
+          { name: 'OverlayExt', kind: 'trait' },
+          { name: 'PopoverOptions', kind: 'struct' },
+          { name: 'SheetOptions', kind: 'struct' },
+          { name: 'AlertAction', kind: 'struct' },
         ],
       },
     ],
@@ -433,7 +434,7 @@ export const DOC_NAV: NavSection[] = [
         symbols: [
           { name: 'ThemeColor', kind: 'enum' },
           { name: 'Color', kind: 'struct' },
-          { name: 'RedactedExt', kind: 'trait' },
+          { name: 'StyleExt', kind: 'trait' },
         ],
       },
       {
@@ -442,7 +443,7 @@ export const DOC_NAV: NavSection[] = [
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'ControlStyleExt', kind: 'trait' },
+          { name: 'EnvironmentExt', kind: 'trait' },
           { name: 'ButtonStyle', kind: 'trait' },
           { name: 'ControlStyle', kind: 'trait' },
         ],
@@ -527,7 +528,7 @@ export const DOC_NAV: NavSection[] = [
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'FocusExt', kind: 'trait' },
+          { name: 'EventExt', kind: 'trait' },
           { name: 'FocusHandle', kind: 'struct' },
           { name: 'ClipboardHandle', kind: 'struct' },
         ],
@@ -538,9 +539,10 @@ export const DOC_NAV: NavSection[] = [
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'DraggableExt', kind: 'trait' },
-          { name: 'DropDestinationExt', kind: 'trait' },
-          { name: 'DropExt', kind: 'trait' },
+          { name: 'EventExt', kind: 'trait' },
+          { name: 'DraggableOptions', kind: 'struct' },
+          { name: 'DropDestinationOptions', kind: 'struct' },
+          { name: 'DropOptions', kind: 'struct' },
         ],
       },
       {
@@ -782,7 +784,7 @@ fn Counter() -> impl IntoView {
     description:
       'A NavigationSplitView with a VSplitView inside it: drag the dividers to resize, drag well past the smallest size to close, and reopen from a button at the size the pane had.',
     height: 420,
-    tags: ['NavigationSplitView', 'VSplitView', 'PaneExt'],
+    tags: ['NavigationSplitView', 'VSplitView', 'pane_size'],
     wide: true,
     guideSlug: 'navigation/stacks-and-split-views',
     sourceSnippet: `Notes()

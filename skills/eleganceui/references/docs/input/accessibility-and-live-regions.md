@@ -194,4 +194,4 @@ Accessibility also includes visual comfort. Elegance reads system motion and tex
 - [`LiveRegion`](../../reference/events-a11y.md) (enum): Controls screen reader live announcements (Off, Polite, Assertive).
 - [`AccessRole`](../../reference/events-a11y.md) (enum): Semantic roles exposed to AccessKit on desktop and ARIA on the web.
 - [`SelectionController`](../../reference/controls.md) (struct): Connects a TextField or TextArea to a selectable list with active_descendant semantics.
-- [`SelectionExt`](../../reference/modifiers.md) (trait): Adds keyboard and pointer row selection (.selection, .selection_with) to ForEach stacks.
+- [`EventExt`](../../reference/modifiers.md) (trait): The family with .selection and .selection_with, keyboard and pointer row selection for ForEach stacks.

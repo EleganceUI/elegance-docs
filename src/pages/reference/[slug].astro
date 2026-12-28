@@ -10,6 +10,7 @@ import {
   kindDisplayName,
 } from '../../data/api';
 import type { ApiSymbol } from '../../data/api';
+import { docBlocks } from '../../utils/doc-blocks';
 import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
@@ -76,6 +77,41 @@ function renderInline(raw: string): string {
         return codeHtml;
       }
       return escapeHtml(part).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    })
+    .join('');
+}
+
+/** Renders a paragraph of the overview, which may be a list or a table. */
+function renderParagraph(paragraph: string): string {
+  if (paragraph.startsWith('- ')) {
+    const items = paragraph.split(/^- /m).slice(1);
+    return `<ul>${items.map((item) => `<li>${renderInline(item.trim())}</li>`).join('')}</ul>`;
+  }
+
+  if (paragraph.startsWith('|')) {
+    const row = (line: string, cell: 'th' | 'td') => {
+      const cells = line.trim().split('|').slice(1, -1);
+      return `<tr>${cells.map((text) => `<${cell}>${renderInline(text.trim())}</${cell}>`).join('')}</tr>`;
+    };
+    const [head, , ...body] = paragraph.split('\n');
+    const rows = body.map((line) => row(line, 'td')).join('');
+    return `<div class="ref-doc-table"><table><thead>${row(head, 'th')}</thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  return `<p>${renderInline(paragraph)}</p>`;
+}
+
+/**
+ * Renders the docs of a symbol, or of one of its members in a card. A card keeps its text in one paragraph, whose line
+ * breaks its style shows.
+ */
+function renderDocs(docs: string, place: 'overview' | 'card'): string {
+  return docBlocks(docs)
+    .map(({ kind, text }) => {
+      if (kind === 'code') return `<pre class="ref-decl-box"><code>${escapeHtml(text)}</code></pre>`;
+      if (kind === 'heading') return `<h3>${renderInline(text)}</h3>`;
+      if (place === 'card') return `<p class="ref-method-docs">${renderInline(text)}</p>`;
+      return text.split(/\n\s*\n/).map(renderParagraph).join('');
     })
     .join('');
 }
@@ -177,13 +213,7 @@ if (sym.traits.length > 0) toc.push({ slug: 'traits', text: 'Implemented Traits'
   {sym.docs && (
     <section id="overview" class="prose">
       <h2 class="ref-section-title">Overview</h2>
-      {sym.docs.split(/\n\s*\n/).map((para) => {
-        if (para.trim().startsWith('```')) {
-          const code = para.replace(/^```[^\n]*\n?/, '').replace(/\n?```$/, '');
-          return <pre class="ref-decl-box"><code>{code}</code></pre>;
-        }
-        return <p set:html={renderInline(para)} />;
-      })}
+      <Fragment set:html={renderDocs(sym.docs, 'overview')} />
     </section>
   )}
 
@@ -196,7 +226,7 @@ if (sym.traits.length > 0) toc.push({ slug: 'traits', text: 'Implemented Traits'
             <pre class="ref-method-sig"><code>{v.signature}</code></pre>
             {v.docs && (
               <div class="ref-method-body">
-                <p class="ref-method-docs" set:html={renderInline(v.docs)} />
+                <Fragment set:html={renderDocs(v.docs, 'card')} />
               </div>
             )}
           </div>
@@ -216,7 +246,7 @@ if (sym.traits.length > 0) toc.push({ slug: 'traits', text: 'Implemented Traits'
                 <span class="ref-param-name">{f.name}</span>
                 <span class="ref-param-type">{f.type}</span>
               </div>
-              {f.docs && <p class="ref-method-docs" style="margin-top:0.45rem;" set:html={renderInline(f.docs)} />}
+              {f.docs && <div style="margin-top:0.45rem;" set:html={renderDocs(f.docs, 'card')} />}
             </div>
           </div>
         ))}
@@ -232,7 +262,7 @@ if (sym.traits.length > 0) toc.push({ slug: 'traits', text: 'Implemented Traits'
           <div class="ref-method-card" id={`fn-${m.name}`}>
             <pre class="ref-method-sig"><code>{m.signature}</code></pre>
             <div class="ref-method-body">
-              {m.docs && <p class="ref-method-docs" set:html={renderInline(m.docs)} />}
+              {m.docs && <Fragment set:html={renderDocs(m.docs, 'card')} />}
               {(m.params.length > 0 || m.returns) && (
                 <div class="ref-method-params">
                   {m.params.length > 0 && <div class="ref-param-label">Parameters</div>}
@@ -267,7 +297,7 @@ if (sym.traits.length > 0) toc.push({ slug: 'traits', text: 'Implemented Traits'
           <div class="ref-method-card" id={`method-${m.name}`}>
             <pre class="ref-method-sig"><code>{m.signature}</code></pre>
             <div class="ref-method-body">
-              {m.docs && <p class="ref-method-docs" set:html={renderInline(m.docs)} />}
+              {m.docs && <Fragment set:html={renderDocs(m.docs, 'card')} />}
               {(m.params.length > 0 || m.returns) && (
                 <div class="ref-method-params">
                   {m.params.length > 0 && <div class="ref-param-label">Parameters</div>}

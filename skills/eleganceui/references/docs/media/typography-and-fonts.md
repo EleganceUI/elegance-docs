@@ -37,7 +37,7 @@ When a design calls for an exact size, weight, or typeface (such as a readout co
 
 ## Inheritance, Wrapping, and OpenType Features
 
-Typography modifiers from `FontExt` and `TextExt` work directly on `Text` and also propagate down through the environment when applied to a container. Setting `.font(.caption)` or `.foreground_style(.secondary)` on an `HStack` styles every descendant `Text` and icon unless a child overrides it.
+Typography modifiers from `TextExt` work directly on `Text` and also propagate down through the environment when applied to a container. Setting `.font(.caption)` or `.foreground_style(.secondary)` on an `HStack` styles every descendant `Text` and icon unless a child overrides it.
 
 ```rust
 let elapsed = State::new("00:42.18".to_string());
@@ -201,8 +201,7 @@ For navigation rows, toolbar items, and status chips that combine a short title 
 - [`Text`](../../reference/text-media.md) (struct): Static, reactive, or rich multi-child text view with OpenType shaping, inline views, .format(...), and GPU MSDF rendering.
 - [`TextFormat`](../../reference/text-media.md) (struct): String formatter passed to Text::format, TextField::format, and TextArea::format for range styling and inline view replacement.
 - [`Font`](../../reference/text-media.md) (struct): Semantic presets and explicit platform, Inter, mono, and custom font constructors.
-- [`FontExt`](../../reference/modifiers.md) (trait): Propagating font, weight, italic, monospaced digits, and foreground style modifiers.
-- [`TextExt`](../../reference/modifiers.md) (trait): Line limit, truncation, spacing, tracking, alignment, shadow, and stroke modifiers.
+- [`TextExt`](../../reference/modifiers.md) (trait): The family of font, weight, foreground style, line limit, truncation, spacing, alignment, shadow, and stroke modifiers.
 - [`register_font_data`](../../reference/text-media.md) (fn): Registers embedded TrueType or OpenType font bytes at runtime.
 - [`register_font_file`](../../reference/text-media.md) (fn): Registers a custom font file from disk.
 - [`register_font_url`](../../reference/text-media.md) (fn): Registers a remote font URL for on-demand WebAssembly loading.

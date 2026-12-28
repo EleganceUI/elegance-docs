@@ -7,7 +7,7 @@ import Callout from '../../../components/Callout.astro';
 import ParamList from '../../../components/ParamList.astro';
 import TopicList from '../../../components/TopicList.astro';
 
-Every interactive view in Elegance responds to mice, trackpads, styluses, and touch screens through composable modifiers from `EventExt` (plus `.allows_hit_testing` from `EffectsExt`), all re-exported in `eleganceui::prelude::*`.
+Every interactive view in Elegance responds to mice, trackpads, styluses, and touch screens through composable modifiers from `EventExt` (plus `.allows_hit_testing` from `StyleExt`), all re-exported in `eleganceui::prelude::*`.
 
 Rather than wiring a single monolithic event loop, you attach the exact level of input handling a view needs:
 
@@ -261,6 +261,7 @@ When a parent container and a child view both attach gestures (for example a swi
 
 ```rust
 elg! {
+    // DrawerContent derives EventExt
     DrawerContent()
         .recognize_with(edge_drag, |opts| {
             opts.priority(GesturePriority::High).simultaneous(false)
@@ -285,7 +286,7 @@ elg! {
 <TopicList
   heading="Pointer & Gesture APIs"
   items={[
-    { name: 'EventExt', kind: 'trait', summary: 'Click, hover, pointer, scroll, gesture, cursor style, and disabled modifiers.' },
+    { name: 'EventExt', kind: 'trait', summary: 'The family of click, hover, pointer, scroll, gesture, cursor style, and disabled modifiers.' },
     { name: 'DragGesture', kind: 'struct', summary: 'Configurable drag recognizer with minimum distance, axis locking, velocity, and phases.' },
     { name: 'LongPressGesture', kind: 'struct', summary: 'Press-and-hold recognizer with configurable duration and movement tolerance.' },
     { name: 'MagnifyGesture', kind: 'type', summary: 'Phased pinch-to-zoom gesture recognizer.' },

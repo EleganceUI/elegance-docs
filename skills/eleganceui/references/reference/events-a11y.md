@@ -73,6 +73,7 @@ pub struct AccessibilityInfo {
     pub url: String,
     pub hidden: bool,
     pub combine: bool,
+    pub covers: bool,
     pub disabled: bool,
     pub read_only: bool,
     pub toggled: Option<ToggleState>,
@@ -101,6 +102,7 @@ pub struct AccessibilityInfo {
 - `url: String`: Destination URL for links, when known.
 - `hidden: bool`: It and everything inside are left out.
 - `combine: bool`: What is inside gives it its label, and is not there itself.
+- `covers: bool`: Its label says what is inside as well, of which only what can be acted on is there itself.
 - `disabled: bool`
 - `read_only: bool`
 - `toggled: Option<ToggleState>`

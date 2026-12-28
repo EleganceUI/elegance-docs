@@ -16,50 +16,59 @@ In a browser tab, `App::run()` mounts your app into the DOM element with `id="ap
 
 ## Prerequisites
 
-Install the WebAssembly target and the exact `wasm-bindgen-cli` version matching `Cargo.lock`:
+Install the WebAssembly target, the `wasm-bindgen-cli` matching your `Cargo.lock`, and the `cargo-elegance` CLI:
 
 ```bash
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
+cargo install --git https://github.com/EleganceUI/elegance cargo-elegance
 ```
 
-> **WARNING: Match wasm-bindgen-cli to Cargo.lock**
-> If `wasm-bindgen-cli` is a different patch version from the `wasm-bindgen` crate resolved in `Cargo.lock`, binding generation fails immediately. Check `Cargo.lock` whenever you update dependencies and reinstall `wasm-bindgen-cli` to match.
+> **WARNING: Keep cargo-elegance and wasm-bindgen-cli in sync**
+> `cargo elegance web` verifies two versions before building: `cargo-elegance` must match the Elegance version your app depends on (so the generated page loader matches the runtime), and `wasm-bindgen-cli` must match the `wasm-bindgen` crate resolved in `Cargo.lock`. Reinstall either tool if you upgrade Elegance or update `Cargo.lock`.
 
-## Building & Serving with `cargo xtask web`
+## Building & Serving with `cargo elegance web`
 
-Inside the Elegance workspace, `cargo xtask web` compiles an example for WebGPU and WebGL2, optimizes and hashes assets, writes pre-compressed `.br` and `.gz` copies, and generates a complete static site under `target/web/<example>/`:
+Run `cargo elegance web` from any Elegance project directory to compile your app for WebGPU and WebGL2, hash and pre-compress assets (`.br` and `.gz`), copy bundled fonts and your static assets, and emit a deployable static folder under `<target>/web/<name>/`:
 
 ```bash
-# Build release WebGPU + WebGL2 bundles and start a local dev server
-cargo xtask web counter --release --serve 8080
+# In a single-binary project, no target flags are needed
+cargo elegance web --release --serve
 
-# Build WebGPU only for faster local iteration
-cargo xtask web core-elements --release --no-webgl
-
-# Measure first-frame marks and startup timings under throttled network/CPU
-cargo xtask web-perf
+# Serve on a custom port, or target a specific binary / example / package
+cargo elegance web --release --serve 8080
+cargo elegance web -p my-app --bin dashboard --release
+cargo elegance web --example demo --no-webgl --serve
 ```
+
+You do not need a custom `.cargo/config.toml` or custom release profile in your own repository. `cargo elegance web` discovers your project through `cargo metadata`, reads fonts and default light/dark page colors straight from your resolved `elg-ui` dependency, passes the required 8 MiB WebAssembly stack size and size-optimised `web` profile automatically via Cargo `--config`, and defaults to the package's `default-run` or sole binary target.
+
+> **TIP: Workspace contributors: cargo xtask web**
+> Inside the Elegance repository itself, `cargo xtask web <example> [--release] [--no-webgl] [--serve [PORT]]` calls the same `cargo-elegance` implementation for `examples/`, `cargo xtask web-perf` measures first-frame marks under throttled network/CPU, and `cargo xtask web-external` verifies standalone out-of-workspace builds.
 
 ### Generated Output Layout
 
-Each build produces a self-contained static directory ready for Cloudflare Pages, Netlify, S3, GitHub Pages, or Caddy:
+Each build produces a self-contained static directory under `<target>/web/<name>/` ready for Cloudflare Pages, Netlify, S3, GitHub Pages, or Caddy:
 
 - `index.html`: Minimal generated loader that matches light/dark background tokens before WebAssembly initializes, probes WebGPU support, falls back to WebGL2, and kicks off parallel font fetching.
 - `gpu/` and `webgl/`: Content-hashed `.wasm` binaries and JS glue modules, alongside pre-compressed `.br` (Brotli) and `.gz` (gzip) files.
 - `fonts/`: The complete Latin fonts (Inter, its italic, and JetBrains Mono) with content-hashed names.
 - `assets/`: Files fetched when they are first needed: the extended Greek/Cyrillic fonts and the Phosphor icon fonts.
+- Your own static files (if configured via `assets` and `icon` in `[package.metadata.web]`): copied into the output root alongside `index.html`.
 - `manifest.json`: Inventory of every emitted file with raw, gzip, and Brotli byte sizes for bundle tracking.
 - `_headers` and `Caddyfile`: Pre-configured `Cache-Control` rules (`public, max-age=31536000, immutable` for the hashed files in `gpu/`, `webgl/`, and `fonts/`; one day for `assets/`; revalidation for `index.html`). The `Caddyfile` also has the SPA fallback that `Router` needs.
 
 ## Configuring Page Metadata & Bundle Size
 
-Declare per-example web settings under `[package.metadata.web.<example>]` in `examples/Cargo.toml`:
+Declare web settings in your package's `Cargo.toml` under `[package.metadata.web]`. In a multi-binary or multi-example package, add `[package.metadata.web.<target>]` to override keys for a specific binary or example:
 
 ```toml
-[package.metadata.web.counter]
-title = "Counter"
+[package.metadata.web]
+title = "My App"
 lang = "en"
+base = "/"
+assets = "web-assets"
+icon = "favicon.svg"
 features = ["inspector"]
 early-fonts = ["Inter"]
 background-light = "#F7F8FA"
@@ -70,12 +79,13 @@ background-dark = "#111318"
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `title / lang` | `String` | Sets the initial HTML document title and <html lang="..."> attribute before WebAssembly boots. |
-| `background-light / background-dark` | `Hex color string` | Paints the page background immediately via prefers-color-scheme so there is no white flash while loading. |
+| `title / lang` | `String` | Sets the initial HTML document title (defaults to the capitalized target name) and <html lang="..."> attribute (defaults to "en") before WebAssembly boots. |
+| `background-light / background-dark` | `Hex color string (#rrggbb or #rrggbbaa)` | Paints the page background immediately via prefers-color-scheme so there is no flash while loading. Defaults to the background tokens of the elg-ui version your app builds against. |
 | `base` | `String` | Writes <base href="..."> so the page finds its scripts, fonts, and assets from any route. Set it to "/" (or your subpath, with a trailing slash) for an app that uses path URLs with Router. |
-| `icon` | `String` | Path of the tab icon, relative to the page. |
+| `assets` | `String (path relative to Cargo.toml)` | Optional directory whose files are copied recursively into the page output root (must not collide with reserved gpu/, webgl/, fonts/, assets/, or generated filenames). |
+| `icon` | `String` | Tab icon file. If the path already exists inside your copied assets directory it is linked in place; otherwise cargo-elegance copies the file relative to Cargo.toml into the output root. |
 | `features` | `Array of Cargo features` | Explicitly lists eleganceui features compiled into the web binary instead of desktop defaults. |
-| `early-fonts` | `Array of font names` | Preloads full font outlines in parallel with the .wasm download so text crispens on the very first painted frame. |
+| `early-fonts` | `Array of font names` | Preloads full font outlines ("Inter", "InterItalic", "JetBrainsMono") in parallel with the .wasm download so text crispens on the very first painted frame. |
 | `webgl (Cargo feature)` | `bool` | Enables the WebGL2 fallback backend in addition to WebGPU (omitted when building with --no-webgl). |
 | `embedded-icons (Cargo feature)` | `bool` | Embeds icon font files directly into the .wasm binary instead of fetching them on demand over HTTP. |
 
@@ -86,19 +96,18 @@ An app that uses [`Router`](../navigation/url-routing.md) with path URLs can be 
 1. **`base` in the page metadata.** The page names its files relative to itself (`./gpu/...`), so without a base a page opened at `/projects/2` would look for them under `/projects/`. Set the root that the app is served from:
 
    ```toml
-   [package.metadata.web.router]
-   title = "Elegance Router"
+   [package.metadata.web]
+   title = "My Routed App"
    base = "/"
-   features = ["inspector"]
    early-fonts = ["Inter"]
    ```
 
-2. **A fallback to `index.html`.** The host must answer a route with the page. `cargo xtask web --serve` and the generated `Caddyfile` do this already:
+2. **A fallback to `index.html`.** The host must answer a route with the page. `cargo elegance web --serve` (and `cargo xtask web --serve`) and the generated `Caddyfile` do this already:
    - A missing file under `gpu/`, `webgl/`, `fonts/`, or `assets/` is always a 404, so a stale script URL never returns HTML.
    - `--serve` answers any other address that a browser navigates to with the page, even one with a dot in it, such as `/files/router.rs`.
    - For requests that do not ask for HTML, `--serve` falls back only where the last part of the path has no dot.
 
-Try it with the [`router` example](https://github.com/EleganceUI/elegance/blob/main/examples/router.rs):
+Try it in your own app with `cargo elegance web --serve`, or try the workspace [`router` example](https://github.com/EleganceUI/elegance/blob/main/examples/router.rs):
 
 ```bash
 cargo xtask web router --serve
@@ -132,15 +141,15 @@ Keep these four browser differences in mind when writing cross-platform Rust vie
 4. **No blocking OS threads or `std::time::Instant`:** Avoid `std::thread::spawn` or `std::time::Instant::now()` in shared view code. Use Elegance's reactive timers (`after`), `.task(...)`, and `elg-net` HTTP helpers so everything compiles cleanly for both desktop and WebAssembly.
 
 > **TIP: Serving locally with Caddy**
-> The generated `Caddyfile` inside `target/web/<example>/` configures Brotli-first pre-compressed asset delivery, immutable caching for hashed bundles, and SPA history fallback out of the box. Run `caddy run --config Caddyfile` inside the output directory to test production headers locally.
+> The generated `Caddyfile` inside `target/web/<name>/` configures Brotli-first pre-compressed asset delivery, immutable caching for hashed bundles, and SPA history fallback out of the box. Run `caddy run --config Caddyfile` inside the output directory to test production headers locally.
 
 ## Deploying to Static Hosts
 
-Because `target/web/<example>/` is purely static, deploying it to Cloudflare Pages, Netlify, GitHub Pages, or an object store requires only uploading the directory contents:
+Because `target/web/<name>/` is purely static, deploying it to Cloudflare Pages, Netlify, GitHub Pages, or an object store requires only uploading the directory contents:
 
 - **Cloudflare Pages & Netlify:** Both platforms automatically honor the emitted `_headers` file so hashed `.wasm`, script, and font files are cached for a year while `index.html` always revalidates on new releases. `_headers` has no rewrite rules: for path routes, add the host's own fallback to `/index.html`.
 - **Custom Nginx / Caddy / CDN hosts:** Preserve `application/wasm` MIME types on `.wasm` files, serve `.br` or `.gz` sidecar files when `Accept-Encoding` allows them, and rewrite unknown app routes to `/index.html` when using [`Router`](../navigation/url-routing.md) with path URLs (see [Pages with Path Routes](#pages-with-path-routes)).
-- **Testing without a desktop GPU:** To verify your web build in CI or on a headless Linux box, serve `target/web/<example>/` and drive headless Chromium over its remote debugging port to assert against the page's `data-elegance` status attribute or capture screenshots.
+- **Testing without a desktop GPU:** To verify your web build in CI or on a headless Linux box, serve `target/web/<name>/` and drive headless Chromium over its remote debugging port to assert against the page's `data-elegance` status attribute or capture screenshots.
 
 ## Next Steps
 

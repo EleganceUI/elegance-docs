@@ -1,13 +1,13 @@
 # Text Input & Rich Editing
 
-> Build single-line inputs and multi-line editors with TextField and TextArea, add validation filters, syntax highlighting with TextSpan, programmatic selection, and field-driven list navigation with SelectionController.
+> Build single-line inputs and multi-line editors with TextField and TextArea, add validation filters, live formatting and inline views with TextFormat, programmatic selection, and field-driven list navigation with SelectionController.
 
 Elegance provides two core text editing controls backed by pure-Rust shaping, clipboard integration, IME composition, undo/redo, and accessibility semantics:
 
 - **`TextField`** for single-line (or short wrapped) inputs such as search bars, credentials, URLs, and command inputs.
 - **`TextArea`** for scrollable multi-line editing such as notes, commit messages, JSON payloads, or lightweight code editors.
 
-Both controls bind directly to `State<String>` or `Binding<String>` and share the same selection, filtering, key-interception, and live span-styling pipeline.
+Both controls bind directly to `State<String>` or `Binding<String>` and share the same selection, filtering, key-interception, and live formatting pipeline.
 
 ## Step 1: Forms with `TextField` and `TextArea`
 
@@ -89,13 +89,28 @@ elg! {
 }
 ```
 
-## Step 3: Live Syntax and Token Highlighting with `.styler(...)`
+## Step 3: Live Formatting and Inline Views with `.format(...)`
 
-Both `TextField` and `TextArea` support rich inline highlighting through `.styler(|text: &str| Vec<TextSpan>)`. Whenever the text changes, Elegance calls your styler once (not on every frame) and applies each `TextSpan` over its UTF-8 byte range using a `RunStyle` (color, background highlight, weight, italic, underline, strikethrough, or font family).
+Both `TextField` and `TextArea` support rich inline styling and inline view replacement through `.format(|text: &TextFormat| ...)`—the exact same formatting function you can pass to read-only [`Text::format`](../media/typography-and-fonts.md#formatting-dynamic-strings-with-formattextformat). Whenever the buffer (or any reactive `State` read inside the formatter) changes, Elegance calls your formatter once rather than on every frame.
+
+`TextFormat` dereferences to `&str` and offers two primitives over any UTF-8 byte `RangeBounds<usize>`:
+
+- **`text.style(range, |t| ...)`** applies any character-level `Text` modifier (`.bold()`, `.italic()`, `.font(...)`, `.font_family(...)`, `.font_weight(...)`, `.foreground_style(...)`, `.highlight(...)`, `.tracking(...)`, `.underline(...)`, `.strikethrough(...)`). Overlapping ranges compose automatically, with later calls winning on conflicting properties.
+- **`text.replace(range, view)`** renders an arbitrary Elegance view (such as a mention pill or tag chip) in place of `range` while keeping the underlying plain text intact for your `State<String>` binding and clipboard copy. Inside an input, the caret steps around the replaced view as a single atomic unit and `Backspace` deletes the whole range at once.
 
 ```rust
-fn highlight_query(text: &str) -> Vec<TextSpan> {
-    let mut spans = Vec::new();
+#[component]
+fn TagChip(tag: String) -> impl IntoView {
+    elg! {
+        Text(tag)
+            .font_weight(.medium)
+            .foreground_style(.accent)
+            .padding(horizontal: 6)
+            .background_in(.outline, Capsule())
+    }
+}
+
+fn format_query(text: &TextFormat) {
     let mut offset = 0;
 
     for part in text.split_inclusive(' ') {
@@ -104,35 +119,25 @@ fn highlight_query(text: &str) -> Vec<TextSpan> {
         let end = begin + token.len();
 
         if let Some(colon) = token.find(':') {
-            spans.push(
-                TextSpan::new(begin, begin + colon + 1)
-                    .style(RunStyle::new().weight(Weight::Semibold).color(Color::rgb(0.22, 0.56, 0.98)))
-                    .label("filter key"),
-            );
+            text.style(begin..begin + colon + 1, |t| {
+                t.font_weight(.semibold)
+                    .foreground_style(Color::rgb(0.22, 0.56, 0.98))
+            });
         } else if token.starts_with('#') && token.len() > 1 {
-            spans.push(
-                TextSpan::new(begin, end)
-                    .style(
-                        RunStyle::new()
-                            .color(Color::rgb(0.85, 0.35, 0.20))
-                            .background(Color::new(0.85, 0.35, 0.20, 0.14)),
-                    )
-                    .label("tag"),
-            );
+            text.replace(begin..end, elg! { TagChip(tag: token.to_owned()) });
         }
         offset += part.len();
     }
-    spans
 }
 
 #[component]
 fn FilterSearchBar(query: State<String>) -> impl IntoView {
-    elg! { TextField("Search (e.g. status:open #ui)", query).styler(highlight_query) }
+    elg! { TextField("Search (e.g. status:open #ui)", query).format(format_query) }
 }
 ```
 
 > **INFO: UTF-8 byte offsets and safety**
-> `TextSpan::new(begin, end)` and `TextSelection` both use UTF-8 byte offsets into the string. Elegance safely skips spans that are empty, out of bounds, unsorted/overlapping, or not on valid UTF-8 character boundaries rather than panicking. Still, compute offsets from `str` indices (such as `find`, `char_indices`, or `split_inclusive`) so multi-byte Unicode text highlights accurately.
+> `TextFormat` ranges and `TextSelection` both use UTF-8 byte offsets into the string (matching `str::find`, `match_indices`, and regex matches). `TextFormat` automatically clamps out-of-bounds indices back to valid UTF-8 character boundaries and skips empty or overlapping replacement ranges rather than panicking. Still, compute offsets from `str` indices so multi-byte Unicode text aligns accurately.
 
 ## Step 4: Reading and Controlling Selection (`TextSelection`)
 
@@ -236,7 +241,7 @@ When the list is mounted and enabled, `Up`, `Down`, `Home`, `End`, and `Enter` p
 | `.max_length(limit)` | `impl IntoProp<usize>` | - | Caps input length cleanly during typing and paste operations. |
 | `.on_submit(action)` | `impl FnMut() + 'static` | - | Invoked when the user submits the field. |
 | `.on_input_filter(filter)` | `impl FnMut(&TextEdit<'_>) -> Option<String>` | - | Intercepts edits before commit; return Some(text) to accept/transform or None to reject. |
-| `.styler(fn)` | `impl Fn(&str) -> Vec<TextSpan>` | - | Computes inline RunStyle spans whenever text changes for live highlighting. |
+| `.format(fn)` | `impl Fn(&TextFormat) + 'static` | - | Styles byte ranges with Text modifiers and replaces ranges with atomic inline views whenever text or tracked state changes. |
 | `.selection(binding)` | `impl IntoBinding<TextSelection>` | - | Two-way binding for caret position and selected UTF-8 byte range. |
 | `.selection_controller(controller)` | `SelectionController` | - | Forwards list-navigation keys to a .selection_with(...) stack while keeping focus in the field. |
 
@@ -245,8 +250,7 @@ When the list is mounted and enabled, `Up`, `Down`, `Home`, `End`, and `Enter` p
 - [`TextField`](../../reference/controls.md) (struct): Single-line or line-limited editable text field.
 - [`TextArea`](../../reference/controls.md) (struct): Scrollable multi-line text editor with styling and selection bindings.
 - [`TextEdit`](../../reference/text-media.md) (struct): Proposed edit payload passed to .on_input_filter(...).
-- [`TextSpan`](../../reference/text-media.md) (struct): Styled UTF-8 byte range returned by .styler(...).
-- [`RunStyle`](../../reference/styles-tokens.md) (struct): Inline color, background, weight, italic, and decoration attributes.
+- [`TextFormat`](../../reference/text-media.md) (struct): Formatter passed to .format(...) for styling byte ranges and embedding atomic inline views.
 - [`TextSelection`](../../reference/text-media.md) (struct): Caret and selection anchor in UTF-8 byte offsets.
 - [`SelectionController`](../../reference/controls.md) (struct): Links a TextField or TextArea to a selectable ForEach stack.
 - [`Accessibility & Live Regions`](../input/accessibility-and-live-regions.md) (article): Learn how text fields, active_descendant, and validation messages announce to assistive technology.

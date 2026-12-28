@@ -1,7 +1,7 @@
 # Elegance API Reference: Text, Fonts & Media
 
 > Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
-> 72 public symbols.
+> 70 public symbols.
 
 ## async_image
 
@@ -414,6 +414,7 @@ pub struct Font { /* private fields */ }
 - `pub fn weight(self, weight: impl Into<Weight>) -> Self`
 - `pub fn bold(self) -> Self`
 - `pub fn with_size(self, size: impl Number) -> Self`
+- `pub fn with_family(self, family: impl Into<String>) -> Self` - The same font of the family `family`, which was registered.
 - `pub fn italic(self, italic: bool) -> Self`
 - `pub fn monospaced_digits(self) -> Self` - Uses tabular (equal-width) figures (`tnum = 1`) so changing numbers stay aligned.
 - `pub fn feature(self, feature: FontFeature) -> Self` - Sets an OpenType feature on this font, replacing any earlier entry with the same tag.
@@ -887,40 +888,6 @@ pub struct StreamWriter { /* private fields */ }
 **Methods:**
 - `pub fn write(&self, samples: &[f32])` - Queues interleaved samples to play. A stream with a function to render does not play them. The queue holds a second: when it is full the oldest samples go.
 
-## StyledText
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::StyledText;` | **Crate:** `elg-ui`
-- **Summary:** Runs of text, each with a style of its own, in the font and the foreground colour of the environment unless the style says otherwise.
-- **`elg!` DSL:** `StyledText(impl IntoIterator<Item = I>)`
-
-```rust
-pub struct StyledText { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn new<R: Into<TextRun>>(runs: impl IntoIterator<Item = R>) -> Self`
-- `pub fn font(self, font: impl IntoProp<Font>) -> Self` - The base font of this styled text, whatever the environment says.
-- `pub fn font_weight(self, weight: impl IntoProp<Weight>) -> Self` - The base weight of this styled text, keeping its family and size.
-- `pub fn bold(self) -> Self`
-- `pub fn italic(self, italic: impl IntoProp<bool>) -> Self` - Sets whether the base font is slanted (italic).
-- `pub fn monospaced_digits(self) -> Self` - Uses tabular (equal-width) figures (`tnum = 1`) on the base font.
-- `pub fn font_feature(self, feature: impl IntoProp<FontFeature>) -> Self` - Enables or configures an OpenType feature on the base font.
-- `pub fn font_features(self, features: impl IntoProp<Vec<FontFeature>>) -> Self` - Configures multiple OpenType features on the base font.
-- `pub fn foreground_style(self, style: impl IntoProp<ShapeStyle>) -> Self` - The base foreground fill style (colour, gradient, or backdrop) of this styled text.
-- `pub fn underline(self, underline: impl IntoProp<bool>) -> Self` - Underlines the whole styled text while `underline` is true.
-- `pub fn strikethrough(self, strikethrough: impl IntoProp<bool>) -> Self` - Strikes through the whole styled text while `strikethrough` is true.
-- `pub fn text_shadow(self, shadow: impl IntoProp<TextShadow>) -> Self` - Draws a shadow behind the glyphs of this styled text.
-- `pub fn text_shadow_with( self, options: impl FnOnce(TextShadowOptions) -> TextShadowOptions, ) -> Self` - Draws a shadow behind the glyphs of this styled text configured from `TextShadowOptions`.
-- `pub fn text_stroke(self, color: impl IntoProp<Color>, width: impl IntoProp<f32>) -> Self` - Draws an outline of `color` and `width` points around the glyphs of this styled text.
-- `pub fn text_outline( self, color: impl IntoProp<Color>, width: impl IntoProp<f32>, ) -> Self` - Alias for `text_stroke`.
-- `pub fn line_limit(self, lines: impl IntoProp<usize>) -> Self` - At most this many lines, cut with an ellipsis when there is more. 0 is no limit.
-- `pub fn multiline_text_alignment(self, alignment: impl IntoProp<TextAlignment>) -> Self` - Horizontal alignment of lines within this styled text.
-- `pub fn line_spacing(self, spacing: impl IntoProp<f32>) -> Self` - Extra vertical space between consecutive lines, in points.
-- `pub fn line_height(self, height: impl IntoProp<f32>) -> Self` - Explicit line box height in points, vertically centered with symmetric half-leading.
-- `pub fn line_height_multiple(self, multiple: impl IntoProp<f32>) -> Self` - Multiplier applied to the font's natural line height, with symmetric half-leading.
-- `pub fn tracking(self, tracking: impl IntoProp<f32>) -> Self` - Extra horizontal space between character clusters, in points.
-- `pub fn truncation_mode(self, mode: impl IntoProp<TruncationMode>) -> Self` - Where an ellipsis is placed when this styled text exceeds its line limit or max height.
-
 ## Svg
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Svg;` | **Crate:** `elg-ui`
@@ -980,8 +947,8 @@ pub enum SvgSource {
 ## Text
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Text;` | **Crate:** `elg-ui`
-- **Summary:** A run of text in the font and the foreground colour of its environment, unless it is given others.
-- **`elg!` DSL:** `Text(impl IntoProp<String>)`
+- **Summary:** Text in the font and the foreground colour of its environment, unless it is given others.
+- **`elg!` DSL:** `Text(impl IntoProp<String>)`, `Text()`, `Text { children... }`
 
 ```rust
 pub struct Text { /* private fields */ }
@@ -989,7 +956,11 @@ pub struct Text { /* private fields */ }
 
 **Methods:**
 - `pub fn new(content: impl IntoProp<String>) -> Self`
+- `pub fn child(self, child: impl IntoView) -> Self` - Puts a view in the text, after its own content and the views before.
+- `pub fn children(self, children: impl IntoIterator<Item = impl IntoView>) -> Self` - Puts views in the text, in order: what the block of `Text { … }` is in `elg!`.
+- `pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self` - Has `format` say what is different about parts of the content: what is styled, and what a view is in the place of (`TextFormat`). It runs again when the content changes, or state that it reads.
 - `pub fn font(self, font: impl IntoProp<Font>) -> Self` - The font of this text, whatever the environment says.
+- `pub fn font_family(self, family: impl IntoProp<String>) -> Self` - The family of the font of this text, one that was registered, which keeps its size and weight.
 - `pub fn font_weight(self, weight: impl IntoProp<Weight>) -> Self` - The weight of the font of this text, which keeps its size and family.
 - `pub fn bold(self) -> Self`
 - `pub fn italic(self, italic: impl IntoProp<bool>) -> Self` - Sets whether this text uses an italic face, keeping its family, size, and weight.
@@ -997,6 +968,7 @@ pub struct Text { /* private fields */ }
 - `pub fn font_feature(self, feature: impl IntoProp<FontFeature>) -> Self` - Enables or configures an OpenType feature for this text.
 - `pub fn font_features(self, features: impl IntoProp<Vec<FontFeature>>) -> Self` - Configures multiple OpenType features for this text.
 - `pub fn foreground_style(self, style: impl IntoProp<ShapeStyle>) -> Self` - The fill style (colour, gradient, or backdrop) of this text, whatever the environment says.
+- `pub fn highlight(self, color: impl IntoProp<Color>) -> Self` - Draws a rounded highlight behind this text, as a marker does.
 - `pub fn underline(self, underline: impl IntoProp<bool>) -> Self` - Draws an underline beneath this text while `underline` is true.
 - `pub fn strikethrough(self, strikethrough: impl IntoProp<bool>) -> Self` - Draws a strikethrough line across this text while `strikethrough` is true.
 - `pub fn text_shadow(self, shadow: impl IntoProp<TextShadow>) -> Self` - Draws a shadow behind the glyphs of this text.
@@ -1033,6 +1005,19 @@ pub struct TextEdit<'a> {
 **Methods:**
 - `pub fn proposed(&self) -> String` - The text that would result if `replacement` were spliced into `range`.
 
+## TextFormat
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextFormat;` | **Crate:** `elg-ui`
+- **Summary:** The text that a function given to Text::format, TextField::format or TextArea::format formats.
+
+```rust
+pub struct TextFormat { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn style(&self, range: impl RangeBounds<usize>, style: impl FnOnce(Text) -> Text)` - Shows the text in `range` in another style: `style` is given a `Text`, and what it sets on it is what is different. Styles of ranges that overlap add up, and where they say different things about the same, the later one wins.
+- `pub fn replace(&self, range: impl RangeBounds<usize>, view: impl IntoView)` - Shows `view` in the place of the text in `range`, which stays what the text is: what is copied, and what the binding of an input holds. In an input the range is one piece, that the caret goes around and Backspace deletes whole.
+
 ## TextInputState
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextInputState;` | **Crate:** `elg-ui`
@@ -1048,31 +1033,6 @@ pub struct TextInputState {
 **Fields:**
 - `secure: bool`
 - `area: Option<(Rect, f32)>`: A rectangle in the window, and where the caret is across it.
-
-## TextRun
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextRun;` | **Crate:** `elg-ui`
-- **Summary:** A stretch of a text with a style of its own.
-- **`elg!` DSL:** `TextRun(impl Into<String>)`
-
-```rust
-pub struct TextRun {
-    pub text: String,
-    pub style: RunStyle,
-    /* private fields */
-}
-```
-
-**Fields:**
-- `text: String`
-- `style: RunStyle`
-
-**Methods:**
-- `pub fn new(text: impl Into<String>) -> Self`
-- `pub fn style(self, style: RunStyle) -> Self`
-- `pub fn attachment(self, view: impl IntoView) -> Self` - A view in the place of the text of the run, in a square 1.25 ems across unless `attachment_size` says otherwise. The run's text stays what a screen reader reads, and has to be there: the view is put where it is.
-- `pub fn attachment_size(self, ems: f32) -> Self` - How many ems across the square of the attachment is. A size that is not a number is the default, and one is held to 0 up to 32.
-- `pub fn on_tap(self, action: impl FnMut() + 'static) -> Self` - What a tap on the run does: the pointer is pressed on it with the left button and let go on it. A press on another run, or on none, and a release elsewhere, are not a tap.
 
 ## TextSelection
 
@@ -1101,31 +1061,6 @@ pub struct TextSelection {
 - `pub const fn is_empty(self) -> bool` - Whether the selection is empty (caret only).
 - `pub const fn byte_range(self) -> Range<usize>` - The selected byte range `start..end`.
 - `pub fn slice<'a>(&self, text: &'a str) -> &'a str` - The selected slice of `text`, clamped to valid UTF-8 character boundaries.
-
-## TextSpan
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextSpan;` | **Crate:** `elg-ui`
-- **Summary:** A stretch of the text of a field with a style of its own, given by the styler of the field.
-
-```rust
-pub struct TextSpan {
-    pub begin: usize,
-    pub end: usize,
-    pub style: RunStyle,
-    pub label: Option<String>,
-}
-```
-
-**Fields:**
-- `begin: usize`: The first byte, and the byte after the last: a range of the text of the field.
-- `end: usize`
-- `style: RunStyle`
-- `label: Option<String>`: What shows in the place of the range, which is then edited as one unit: the caret goes around it, and Backspace deletes it whole, as with a mention shown as a chip while the text keeps its markup. None: the range shows its own text.
-
-**Methods:**
-- `pub fn new(begin: usize, end: usize) -> Self`
-- `pub fn style(self, style: RunStyle) -> Self`
-- `pub fn label(self, label: impl Into<String>) -> Self` - Shows `label` in the place of the range, which is edited as one unit.
 
 ## VideoControls
 

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T07:53:09.781Z",
-  "symbolCount": 873,
+  "generatedAt": "2026-12-28T06:36:05.962Z",
+  "symbolCount": 870,
   "categories": [
     {
       "id": "controls",
@@ -225,7 +225,7 @@
         "slug": "linkconfiguration",
         "kind": "struct",
         "summary": "What a LinkStyle draws a link from: its label and interaction state.",
-        "methodCount": 7
+        "methodCount": 8
       },
       {
         "name": "Menu",
@@ -1551,7 +1551,7 @@
         "name": "TextExt",
         "slug": "textext",
         "kind": "trait",
-        "summary": "Typography modifiers that apply to Text and StyledText views inside any subtree via the environment.",
+        "summary": "Typography modifiers that apply to the Text views inside any subtree via the environment.",
         "methodCount": 15
       },
       {
@@ -3144,7 +3144,7 @@
         "slug": "font",
         "kind": "struct",
         "summary": "A font: a family, where an empty one is the platform font, a size in points, a weight, whether it is slanted, and OpenType features.",
-        "methodCount": 27
+        "methodCount": 28
       },
       {
         "name": "Fonts",
@@ -3364,13 +3364,6 @@
         "methodCount": 1
       },
       {
-        "name": "StyledText",
-        "slug": "styledtext",
-        "kind": "struct",
-        "summary": "Runs of text, each with a style of its own, in the font and the foreground colour of the environment unless the style says otherwise.",
-        "methodCount": 22
-      },
-      {
         "name": "Svg",
         "slug": "svg",
         "kind": "struct",
@@ -3395,8 +3388,8 @@
         "name": "Text",
         "slug": "text",
         "kind": "struct",
-        "summary": "A run of text in the font and the foreground colour of its environment, unless it is given others.",
-        "methodCount": 23
+        "summary": "Text in the font and the foreground colour of its environment, unless it is given others.",
+        "methodCount": 28
       },
       {
         "name": "TextEdit",
@@ -3406,6 +3399,13 @@
         "methodCount": 1
       },
       {
+        "name": "TextFormat",
+        "slug": "textformat",
+        "kind": "struct",
+        "summary": "The text that a function given to Text::format, TextField::format or TextArea::format formats.",
+        "methodCount": 2
+      },
+      {
         "name": "TextInputState",
         "slug": "textinputstate",
         "kind": "struct",
@@ -3413,25 +3413,11 @@
         "methodCount": 0
       },
       {
-        "name": "TextRun",
-        "slug": "textrun",
-        "kind": "struct",
-        "summary": "A stretch of a text with a style of its own.",
-        "methodCount": 5
-      },
-      {
         "name": "TextSelection",
         "slug": "textselection",
         "kind": "struct",
         "summary": "The caret and selection of a TextField or TextArea, as UTF-8 byte offsets into the text.",
         "methodCount": 10
-      },
-      {
-        "name": "TextSpan",
-        "slug": "textspan",
-        "kind": "struct",
-        "summary": "A stretch of the text of a field with a style of its own, given by the styler of the field.",
-        "methodCount": 3
       },
       {
         "name": "VideoControls",
@@ -3908,7 +3894,7 @@
         "name": "DynamicTypeScaleKey",
         "slug": "dynamictypescalekey",
         "kind": "struct",
-        "summary": "Dynamic accessibility text scale multiplier applied to Text, StyledText, and TextField font sizes (defaults to 1.0).",
+        "summary": "Dynamic accessibility text scale multiplier applied to Text and TextField font sizes (defaults to 1.0).",
         "methodCount": 0
       },
       {
@@ -4435,13 +4421,6 @@
         "kind": "struct",
         "summary": "The style of the selectable rows below, which is read when a row is made.",
         "methodCount": 0
-      },
-      {
-        "name": "RunStyle",
-        "slug": "runstyle",
-        "kind": "struct",
-        "summary": "How a run of text differs from the text around it.",
-        "methodCount": 13
       },
       {
         "name": "SafeAreaInsetsKey",
@@ -6070,7 +6049,7 @@
         "slug": "elementkind",
         "kind": "trait",
         "summary": "What an element is and does.",
-        "methodCount": 40
+        "methodCount": 41
       },
       {
         "name": "Frame",
@@ -6475,7 +6454,7 @@
       "importPath": "eleganceui::prelude::AccessibilityInfo",
       "summary": "What a node is to a screen reader.",
       "docs": "What a node is to a screen reader.",
-      "declaration": "pub struct AccessibilityInfo {\n    pub role: AccessRole,\n    pub label: String,\n    pub value: String,\n    pub hint: String,\n    pub placeholder: String,\n    pub url: String,\n    pub hidden: bool,\n    pub combine: bool,\n    pub disabled: bool,\n    pub read_only: bool,\n    pub toggled: Option<ToggleState>,\n    pub expanded: Option<bool>,\n    pub selected: bool,\n    pub multiselectable: bool,\n    pub active_descendant: Option<u64>,\n    pub numeric: Option<f64>,\n    pub minimum: Option<f64>,\n    pub maximum: Option<f64>,\n    pub step: Option<f64>,\n    pub live: Option<LiveRegion>,\n    pub can_click: bool,\n    pub can_focus: bool,\n    pub can_adjust: bool,\n    pub can_set_value: bool,\n}",
+      "declaration": "pub struct AccessibilityInfo {\n    pub role: AccessRole,\n    pub label: String,\n    pub value: String,\n    pub hint: String,\n    pub placeholder: String,\n    pub url: String,\n    pub hidden: bool,\n    pub combine: bool,\n    pub covers: bool,\n    pub disabled: bool,\n    pub read_only: bool,\n    pub toggled: Option<ToggleState>,\n    pub expanded: Option<bool>,\n    pub selected: bool,\n    pub multiselectable: bool,\n    pub active_descendant: Option<u64>,\n    pub numeric: Option<f64>,\n    pub minimum: Option<f64>,\n    pub maximum: Option<f64>,\n    pub step: Option<f64>,\n    pub live: Option<LiveRegion>,\n    pub can_click: bool,\n    pub can_focus: bool,\n    pub can_adjust: bool,\n    pub can_set_value: bool,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -6517,6 +6496,11 @@
           "name": "combine",
           "type": "bool",
           "docs": "What is inside gives it its label, and is not there itself."
+        },
+        {
+          "name": "covers",
+          "type": "bool",
+          "docs": "Its label says what is inside as well, of which only what can be acted on is there itself."
         },
         {
           "name": "disabled",
@@ -18694,8 +18678,8 @@
       "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DynamicTypeScaleKey",
-      "summary": "Dynamic accessibility text scale multiplier applied to Text, StyledText, and TextField font sizes (defaults to 1.0).",
-      "docs": "Dynamic accessibility text scale multiplier applied to `Text`, `StyledText`, and `TextField`\nfont sizes (defaults to `1.0`).",
+      "summary": "Dynamic accessibility text scale multiplier applied to Text and TextField font sizes (defaults to 1.0).",
+      "docs": "Dynamic accessibility text scale multiplier applied to `Text` and `TextField`\nfont sizes (defaults to `1.0`).",
       "declaration": "pub struct DynamicTypeScaleKey;",
       "dslOverloads": [],
       "fields": [],
@@ -19960,6 +19944,14 @@
           "returns": "bool",
           "hasSelf": true,
           "docs": "Whether a layout around this element leaves it out and sees what is inside it instead, as\n`Layout::layout_children` does: it takes no space and no gap."
+        },
+        {
+          "name": "flows_in_text",
+          "signature": "fn flows_in_text(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the text of the one child of this element flows and wraps with what is written around it\nwhere the element is in a `Text`, as that of a link does. Only for an element that draws nothing\naround its child, and gives it the size it is offered itself."
         },
         {
           "name": "event_binding",
@@ -25574,6 +25566,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": ""
+        },
+        {
+          "name": "with_family",
+          "signature": "pub fn with_family(self, family: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "family",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The same font of the family `family`, which was registered."
         },
         {
           "name": "italic",
@@ -34543,6 +34548,14 @@
           "returns": "bool",
           "hasSelf": true,
           "docs": "Whether this link's destination route matches the active route of the enclosing\n`Router`. Always `false` for callback links, external URL links, or links\noutside any router. This is a tracked reactive read."
+        },
+        {
+          "name": "is_in_text",
+          "signature": "pub fn is_in_text(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the link is in a `Text`, where it is part of what is written. A style that\nadds nothing around the `label` has it flow and wrap with the words around it; one\nthat does makes the link one piece in its line."
         },
         {
           "name": "url",
@@ -45093,240 +45106,6 @@
       "traits": []
     },
     {
-      "name": "RunStyle",
-      "slug": "runstyle",
-      "kind": "struct",
-      "category": "styles-tokens",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::RunStyle",
-      "summary": "How a run of text differs from the text around it.",
-      "docs": "How a run of text differs from the text around it. What is not set is the text's own.",
-      "declaration": "pub struct RunStyle {\n    pub weight: Option<Weight>,\n    pub italic: bool,\n    pub family: String,\n    pub color: Option<Color>,\n    pub fill: Option<ShapeStyle>,\n    pub background: Option<Color>,\n    pub underline: bool,\n    pub strikethrough: bool,\n    pub keep_together: bool,\n    pub features: Vec<FontFeature>,\n}",
-      "dslOverloads": [
-        "RunStyle()"
-      ],
-      "fields": [
-        {
-          "name": "weight",
-          "type": "Option<Weight>",
-          "docs": ""
-        },
-        {
-          "name": "italic",
-          "type": "bool",
-          "docs": "Slanted. Only where the family has a face that is: nothing is slanted by force."
-        },
-        {
-          "name": "family",
-          "type": "String",
-          "docs": "The family; empty is the text's own."
-        },
-        {
-          "name": "color",
-          "type": "Option<Color>",
-          "docs": ""
-        },
-        {
-          "name": "fill",
-          "type": "Option<ShapeStyle>",
-          "docs": "Fill style override (such as a gradient); takes precedence over `color` when set."
-        },
-        {
-          "name": "background",
-          "type": "Option<Color>",
-          "docs": "A rounded highlight behind the run."
-        },
-        {
-          "name": "underline",
-          "type": "bool",
-          "docs": ""
-        },
-        {
-          "name": "strikethrough",
-          "type": "bool",
-          "docs": ""
-        },
-        {
-          "name": "keep_together",
-          "type": "bool",
-          "docs": "No line breaks inside the run. A run with a background is kept together too."
-        },
-        {
-          "name": "features",
-          "type": "Vec<FontFeature>",
-          "docs": "OpenType font features applied to this run on top of the text's font features."
-        }
-      ],
-      "variants": [],
-      "methods": [
-        {
-          "name": "new",
-          "signature": "pub fn new() -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": ""
-        },
-        {
-          "name": "weight",
-          "signature": "pub fn weight(self, weight: impl Into<Weight>) -> Self",
-          "params": [
-            {
-              "name": "weight",
-              "type": "impl Into<Weight>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "italic",
-          "signature": "pub fn italic(self, italic: bool) -> Self",
-          "params": [
-            {
-              "name": "italic",
-              "type": "bool"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "family",
-          "signature": "pub fn family(self, family: impl Into<String>) -> Self",
-          "params": [
-            {
-              "name": "family",
-              "type": "impl Into<String>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "color",
-          "signature": "pub fn color(self, color: impl Into<Color>) -> Self",
-          "params": [
-            {
-              "name": "color",
-              "type": "impl Into<Color>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "foreground_style",
-          "signature": "pub fn foreground_style(self, style: impl Into<ShapeStyle>) -> Self",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl Into<ShapeStyle>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Sets the fill style (colour, gradient, or backdrop) of this run."
-        },
-        {
-          "name": "background",
-          "signature": "pub fn background(self, color: impl Into<Color>) -> Self",
-          "params": [
-            {
-              "name": "color",
-              "type": "impl Into<Color>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "underline",
-          "signature": "pub fn underline(self, underline: bool) -> Self",
-          "params": [
-            {
-              "name": "underline",
-              "type": "bool"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "strikethrough",
-          "signature": "pub fn strikethrough(self, strikethrough: bool) -> Self",
-          "params": [
-            {
-              "name": "strikethrough",
-              "type": "bool"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "keep_together",
-          "signature": "pub fn keep_together(self, keep: bool) -> Self",
-          "params": [
-            {
-              "name": "keep",
-              "type": "bool"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "monospaced_digits",
-          "signature": "pub fn monospaced_digits(self) -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Uses tabular (equal-width) figures (`tnum = 1`) for this run."
-        },
-        {
-          "name": "feature",
-          "signature": "pub fn feature(self, feature: FontFeature) -> Self",
-          "params": [
-            {
-              "name": "feature",
-              "type": "FontFeature"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Sets an OpenType feature on this run, replacing any earlier entry with the same tag."
-        },
-        {
-          "name": "features",
-          "signature": "pub fn features(self, features: impl IntoIterator<Item = FontFeature>) -> Self",
-          "params": [
-            {
-              "name": "features",
-              "type": "impl IntoIterator<Item = FontFeature>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Sets multiple OpenType features on this run."
-        }
-      ],
-      "traits": [
-        "Clone",
-        "Debug",
-        "Default",
-        "PartialEq"
-      ]
-    },
-    {
       "name": "SafeAreaInsets",
       "slug": "safeareainsets",
       "kind": "struct",
@@ -50481,313 +50260,6 @@
       ]
     },
     {
-      "name": "StyledText",
-      "slug": "styledtext",
-      "kind": "struct",
-      "category": "text-media",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::StyledText",
-      "summary": "Runs of text, each with a style of its own, in the font and the foreground colour of the environment unless the style says otherwise.",
-      "docs": "Runs of text, each with a style of its own, in the font and the foreground colour of the\nenvironment unless the style says otherwise. A new line in a run starts a paragraph, and lines\nwrap across runs as in one text.",
-      "declaration": "pub struct StyledText { /* private fields */ }",
-      "dslOverloads": [
-        "StyledText(impl IntoIterator<Item = I>)"
-      ],
-      "fields": [],
-      "variants": [],
-      "methods": [
-        {
-          "name": "new",
-          "signature": "pub fn new<R: Into<TextRun>>(runs: impl IntoIterator<Item = R>) -> Self",
-          "params": [
-            {
-              "name": "runs",
-              "type": "impl IntoIterator<Item = R>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": ""
-        },
-        {
-          "name": "font",
-          "signature": "pub fn font(self, font: impl IntoProp<Font>) -> Self",
-          "params": [
-            {
-              "name": "font",
-              "type": "impl IntoProp<Font>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "The base font of this styled text, whatever the environment says."
-        },
-        {
-          "name": "font_weight",
-          "signature": "pub fn font_weight(self, weight: impl IntoProp<Weight>) -> Self",
-          "params": [
-            {
-              "name": "weight",
-              "type": "impl IntoProp<Weight>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "The base weight of this styled text, keeping its family and size."
-        },
-        {
-          "name": "bold",
-          "signature": "pub fn bold(self) -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "italic",
-          "signature": "pub fn italic(self, italic: impl IntoProp<bool>) -> Self",
-          "params": [
-            {
-              "name": "italic",
-              "type": "impl IntoProp<bool>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Sets whether the base font is slanted (italic)."
-        },
-        {
-          "name": "monospaced_digits",
-          "signature": "pub fn monospaced_digits(self) -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Uses tabular (equal-width) figures (`tnum = 1`) on the base font."
-        },
-        {
-          "name": "font_feature",
-          "signature": "pub fn font_feature(self, feature: impl IntoProp<FontFeature>) -> Self",
-          "params": [
-            {
-              "name": "feature",
-              "type": "impl IntoProp<FontFeature>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Enables or configures an OpenType feature on the base font."
-        },
-        {
-          "name": "font_features",
-          "signature": "pub fn font_features(self, features: impl IntoProp<Vec<FontFeature>>) -> Self",
-          "params": [
-            {
-              "name": "features",
-              "type": "impl IntoProp<Vec<FontFeature>>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Configures multiple OpenType features on the base font."
-        },
-        {
-          "name": "foreground_style",
-          "signature": "pub fn foreground_style(self, style: impl IntoProp<ShapeStyle>) -> Self",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "The base foreground fill style (colour, gradient, or backdrop) of this styled text."
-        },
-        {
-          "name": "underline",
-          "signature": "pub fn underline(self, underline: impl IntoProp<bool>) -> Self",
-          "params": [
-            {
-              "name": "underline",
-              "type": "impl IntoProp<bool>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Underlines the whole styled text while `underline` is true."
-        },
-        {
-          "name": "strikethrough",
-          "signature": "pub fn strikethrough(self, strikethrough: impl IntoProp<bool>) -> Self",
-          "params": [
-            {
-              "name": "strikethrough",
-              "type": "impl IntoProp<bool>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Strikes through the whole styled text while `strikethrough` is true."
-        },
-        {
-          "name": "text_shadow",
-          "signature": "pub fn text_shadow(self, shadow: impl IntoProp<TextShadow>) -> Self",
-          "params": [
-            {
-              "name": "shadow",
-              "type": "impl IntoProp<TextShadow>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Draws a shadow behind the glyphs of this styled text."
-        },
-        {
-          "name": "text_shadow_with",
-          "signature": "pub fn text_shadow_with(\n    self,\n    options: impl FnOnce(TextShadowOptions) -> TextShadowOptions,\n) -> Self",
-          "params": [
-            {
-              "name": "options",
-              "type": "impl FnOnce(TextShadowOptions) -> TextShadowOptions"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Draws a shadow behind the glyphs of this styled text configured from `TextShadowOptions`."
-        },
-        {
-          "name": "text_stroke",
-          "signature": "pub fn text_stroke(self, color: impl IntoProp<Color>, width: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "color",
-              "type": "impl IntoProp<Color>"
-            },
-            {
-              "name": "width",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Draws an outline of `color` and `width` points around the glyphs of this styled text."
-        },
-        {
-          "name": "text_outline",
-          "signature": "pub fn text_outline(\n    self,\n    color: impl IntoProp<Color>,\n    width: impl IntoProp<f32>,\n) -> Self",
-          "params": [
-            {
-              "name": "color",
-              "type": "impl IntoProp<Color>"
-            },
-            {
-              "name": "width",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Alias for `text_stroke`."
-        },
-        {
-          "name": "line_limit",
-          "signature": "pub fn line_limit(self, lines: impl IntoProp<usize>) -> Self",
-          "params": [
-            {
-              "name": "lines",
-              "type": "impl IntoProp<usize>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "At most this many lines, cut with an ellipsis when there is more. 0 is no limit."
-        },
-        {
-          "name": "multiline_text_alignment",
-          "signature": "pub fn multiline_text_alignment(self, alignment: impl IntoProp<TextAlignment>) -> Self",
-          "params": [
-            {
-              "name": "alignment",
-              "type": "impl IntoProp<TextAlignment>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Horizontal alignment of lines within this styled text."
-        },
-        {
-          "name": "line_spacing",
-          "signature": "pub fn line_spacing(self, spacing: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "spacing",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Extra vertical space between consecutive lines, in points."
-        },
-        {
-          "name": "line_height",
-          "signature": "pub fn line_height(self, height: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "height",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Explicit line box height in points, vertically centered with symmetric half-leading."
-        },
-        {
-          "name": "line_height_multiple",
-          "signature": "pub fn line_height_multiple(self, multiple: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "multiple",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Multiplier applied to the font's natural line height, with symmetric half-leading."
-        },
-        {
-          "name": "tracking",
-          "signature": "pub fn tracking(self, tracking: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "tracking",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Extra horizontal space between character clusters, in points."
-        },
-        {
-          "name": "truncation_mode",
-          "signature": "pub fn truncation_mode(self, mode: impl IntoProp<TruncationMode>) -> Self",
-          "params": [
-            {
-              "name": "mode",
-              "type": "impl IntoProp<TruncationMode>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Where an ellipsis is placed when this styled text exceeds its line limit or max height."
-        }
-      ],
-      "traits": [
-        "Clone",
-        "IntoView",
-        "ViewNode"
-      ]
-    },
-    {
       "name": "Submenu",
       "slug": "submenu",
       "kind": "struct",
@@ -53349,11 +52821,13 @@
       "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Text",
-      "summary": "A run of text in the font and the foreground colour of its environment, unless it is given others.",
-      "docs": "A run of text in the font and the foreground colour of its environment, unless it is given\nothers.",
+      "summary": "Text in the font and the foreground colour of its environment, unless it is given others.",
+      "docs": "Text in the font and the foreground colour of its environment, unless it is given others.\n\nOther views can be in it, and are laid out as part of what is written: `Text { … }` in `elg!`, and\n`child` elsewhere. A `Text` and a `Link` flow and wrap with the\nsentence, in the style of the text around them but for what they set themselves; any other view is in\nthe line as one piece, at its own size, with its text on the line's.\n\n```rust\nText {\n    Text(\"Build \")\n    Text(\"succeeded\").bold().foreground_style(.success)\n    Text(\". \")\n    Link(\"Inspect output\", open_log)\n}\n```\n\nParts of a text that is one string are given a style, or a view in their place, by\n`format`.",
       "declaration": "pub struct Text { /* private fields */ }",
       "dslOverloads": [
-        "Text(impl IntoProp<String>)"
+        "Text(impl IntoProp<String>)",
+        "Text()",
+        "Text { children... }"
       ],
       "fields": [],
       "variants": [],
@@ -53372,6 +52846,45 @@
           "docs": ""
         },
         {
+          "name": "child",
+          "signature": "pub fn child(self, child: impl IntoView) -> Self",
+          "params": [
+            {
+              "name": "child",
+              "type": "impl IntoView"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Puts a view in the text, after its own content and the views before."
+        },
+        {
+          "name": "children",
+          "signature": "pub fn children(self, children: impl IntoIterator<Item = impl IntoView>) -> Self",
+          "params": [
+            {
+              "name": "children",
+              "type": "impl IntoIterator<Item = impl IntoView>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Puts views in the text, in order: what the block of `Text { … }` is in `elg!`."
+        },
+        {
+          "name": "format",
+          "signature": "pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self",
+          "params": [
+            {
+              "name": "format",
+              "type": "impl Fn(&TextFormat) + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Has `format` say what is different about parts of the content: what is styled, and what a view is\nin the place of (`TextFormat`). It runs again when the content changes, or state that it reads.\n\nThe same function formats what is edited, with `TextField::format` and\n`TextArea::format`."
+        },
+        {
           "name": "font",
           "signature": "pub fn font(self, font: impl IntoProp<Font>) -> Self",
           "params": [
@@ -53383,6 +52896,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The font of this text, whatever the environment says."
+        },
+        {
+          "name": "font_family",
+          "signature": "pub fn font_family(self, family: impl IntoProp<String>) -> Self",
+          "params": [
+            {
+              "name": "family",
+              "type": "impl IntoProp<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The family of the font of this text, one that was registered, which keeps its size and weight."
         },
         {
           "name": "font_weight",
@@ -53464,6 +52990,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The fill style (colour, gradient, or backdrop) of this text, whatever the environment says."
+        },
+        {
+          "name": "highlight",
+          "signature": "pub fn highlight(self, color: impl IntoProp<Color>) -> Self",
+          "params": [
+            {
+              "name": "color",
+              "type": "impl IntoProp<Color>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Draws a rounded highlight behind this text, as a marker does."
         },
         {
           "name": "underline",
@@ -53653,7 +53192,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Lets the person using the app select the text, while `selectable` is true.\n\nPressing on the text and dragging selects what the pointer goes over, even outside the text;\nShift with a press moves the end of the selection of the text that has one; a double press\nselects a word, and a triple press the paragraph. The selection is shown behind the text and\nis copied with the primary modifier (Command on macOS, Control elsewhere) and C; with A\ninstead it takes in all of the text. It is given up by a press anywhere else in the window,\nand when the text changes, or is no longer selectable. Inside a control, which takes the\npresses on its views, the text is not selectable."
+          "docs": "Lets the person using the app select the text, while `selectable` is true.\n\nPressing on the text and dragging selects what the pointer goes over, even outside the text;\nShift with a press moves the end of the selection of the text that has one; a double press\nselects a word, and a triple press the paragraph. The selection is shown behind the text and\nis copied with the primary modifier (Command on macOS, Control elsewhere) and C; with A\ninstead it takes in all of the text. It is given up by a press anywhere else in the window,\nand when the text changes, or is no longer selectable. Inside a control, which takes the\npresses on its views, the text is not selectable.\n\nA view in the text is selected as one character. What is copied for one that is in the place of\ntext (`TextFormat::replace`) is that text, and for any other what a screen reader says for it."
         }
       ],
       "traits": [
@@ -53806,17 +53345,17 @@
           "docs": "Connects this text area to a selectable stack via `controller` so Up, Down, Page Up,\nPage Down, and Enter act on the list while the text area keeps focus and its caret."
         },
         {
-          "name": "styler",
-          "signature": "pub fn styler(self, styler: impl Fn(&str) -> Vec<TextSpan> + 'static) -> Self",
+          "name": "format",
+          "signature": "pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self",
           "params": [
             {
-              "name": "styler",
-              "type": "impl Fn(&str) -> Vec<TextSpan> + 'static"
+              "name": "format",
+              "type": "impl Fn(&TextFormat) + 'static"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "As `TextField::styler`."
+          "docs": "As `TextField::format`."
         },
         {
           "name": "style",
@@ -53889,8 +53428,8 @@
       "category": "modifiers",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextExt",
-      "summary": "Typography modifiers that apply to Text and StyledText views inside any subtree via the environment.",
-      "docs": "Typography modifiers that apply to `Text` and `StyledText` views inside any subtree via the\nenvironment.",
+      "summary": "Typography modifiers that apply to the Text views inside any subtree via the environment.",
+      "docs": "Typography modifiers that apply to the `Text` views inside any subtree via the environment.",
       "declaration": "pub trait TextExt: IntoView + Sized",
       "dslOverloads": [],
       "fields": [],
@@ -54024,7 +53563,7 @@
           ],
           "returns": "View",
           "hasSelf": true,
-          "docs": "Scales font sizes of `Text`, `StyledText`, and `TextField` views in this subtree by\n`scale` (defaults to `1.0`)."
+          "docs": "Scales font sizes of `Text` and `TextField` views in this subtree by `scale` (defaults to `1.0`)."
         },
         {
           "name": "text_scale",
@@ -54227,17 +53766,17 @@
           "docs": "Validates or transforms inserted text before committing it to the buffer (typing, paste,\nand IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject."
         },
         {
-          "name": "styler",
-          "signature": "pub fn styler(self, styler: impl Fn(&str) -> Vec<TextSpan> + 'static) -> Self",
+          "name": "format",
+          "signature": "pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self",
           "params": [
             {
-              "name": "styler",
-              "type": "impl Fn(&str) -> Vec<TextSpan> + 'static"
+              "name": "format",
+              "type": "impl Fn(&TextFormat) + 'static"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Styles the text: `styler` is given the text each time it changes, and says which stretches of\nit have a font, a colour, a background or lines of their own. Ranges that are outside the\ntext, empty, or overlap an earlier one are left out, and ones that end inside a character end\nbefore it. It is app code: what it throws leaves the text unstyled. A secure field is never\nstyled."
+          "docs": "Has `format` say what is different about parts of the text: what is styled, and what a view is in\nthe place of (`TextFormat`). It runs again when the text changes, or state that it reads, and the\ntext stays what it is: what the binding holds, and what is copied. A secret is not formatted.\n\nThe same function formats a text that is shown, with `Text::format`."
         },
         {
           "name": "on_key",
@@ -54392,6 +53931,59 @@
       ]
     },
     {
+      "name": "TextFormat",
+      "slug": "textformat",
+      "kind": "struct",
+      "category": "text-media",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::TextFormat",
+      "summary": "The text that a function given to Text::format, TextField::format or TextArea::format formats.",
+      "docs": "The text that a function given to `Text::format`, `TextField::format` or\n`TextArea::format` formats. It reads as the `&str` that it is, and ranges are\nin bytes of it, as those of `str::find` and of a regular expression are.\n\n```rust\nfn mentions(text: &TextFormat) {\n    for (at, name) in text.match_indices(\"@everyone\") {\n        text.style(at..at + name.len(), |name| name.bold());\n    }\n}\n```",
+      "declaration": "pub struct TextFormat { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "style",
+          "signature": "pub fn style(&self, range: impl RangeBounds<usize>, style: impl FnOnce(Text) -> Text)",
+          "params": [
+            {
+              "name": "range",
+              "type": "impl RangeBounds<usize>"
+            },
+            {
+              "name": "style",
+              "type": "impl FnOnce(Text) -> Text"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Shows the text in `range` in another style: `style` is given a `Text`, and what it sets on it is\nwhat is different. Styles of ranges that overlap add up, and where they say different things about\nthe same, the later one wins.\n\nWhat is about lines and not about letters (the line limit, the spacing, the alignment), the shadow\nand the outline are those of the whole text."
+        },
+        {
+          "name": "replace",
+          "signature": "pub fn replace(&self, range: impl RangeBounds<usize>, view: impl IntoView)",
+          "params": [
+            {
+              "name": "range",
+              "type": "impl RangeBounds<usize>"
+            },
+            {
+              "name": "view",
+              "type": "impl IntoView"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Shows `view` in the place of the text in `range`, which stays what the text is: what is copied, and\nwhat the binding of an input holds. In an input the range is one piece, that the caret goes around\nand Backspace deletes whole.\n\nIn a text that is shown, a `Text` and a `Link` flow and wrap with what is around\nthem, and any other view is in the line as one piece. A range that is empty, or overlaps one that\nbegins before it and is replaced, is left as it is."
+        }
+      ],
+      "traits": [
+        "Deref"
+      ]
+    },
+    {
       "name": "TextInputEvent",
       "slug": "textinputevent",
       "kind": "enum",
@@ -54452,105 +54044,6 @@
         "Copy",
         "Debug",
         "PartialEq"
-      ]
-    },
-    {
-      "name": "TextRun",
-      "slug": "textrun",
-      "kind": "struct",
-      "category": "text-media",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::TextRun",
-      "summary": "A stretch of a text with a style of its own.",
-      "docs": "A stretch of a text with a style of its own.",
-      "declaration": "pub struct TextRun {\n    pub text: String,\n    pub style: RunStyle,\n    /* private fields */\n}",
-      "dslOverloads": [
-        "TextRun(impl Into<String>)"
-      ],
-      "fields": [
-        {
-          "name": "text",
-          "type": "String",
-          "docs": ""
-        },
-        {
-          "name": "style",
-          "type": "RunStyle",
-          "docs": ""
-        }
-      ],
-      "variants": [],
-      "methods": [
-        {
-          "name": "new",
-          "signature": "pub fn new(text: impl Into<String>) -> Self",
-          "params": [
-            {
-              "name": "text",
-              "type": "impl Into<String>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": ""
-        },
-        {
-          "name": "style",
-          "signature": "pub fn style(self, style: RunStyle) -> Self",
-          "params": [
-            {
-              "name": "style",
-              "type": "RunStyle"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "attachment",
-          "signature": "pub fn attachment(self, view: impl IntoView) -> Self",
-          "params": [
-            {
-              "name": "view",
-              "type": "impl IntoView"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "A view in the place of the text of the run, in a square 1.25 ems across unless\n`attachment_size` says otherwise. The run's text stays what a screen\nreader reads, and has to be there: the view is put where it is."
-        },
-        {
-          "name": "attachment_size",
-          "signature": "pub fn attachment_size(self, ems: f32) -> Self",
-          "params": [
-            {
-              "name": "ems",
-              "type": "f32"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "How many ems across the square of the attachment is. A size that is not a number is the\ndefault, and one is held to 0 up to 32."
-        },
-        {
-          "name": "on_tap",
-          "signature": "pub fn on_tap(self, action: impl FnMut() + 'static) -> Self",
-          "params": [
-            {
-              "name": "action",
-              "type": "impl FnMut() + 'static"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "What a tap on the run does: the pointer is pressed on it with the left button and let go on\nit. A press on another run, or on none, and a release elsewhere, are not a tap."
-        }
-      ],
-      "traits": [
-        "Clone",
-        "Debug",
-        "Default"
       ]
     },
     {
@@ -54890,92 +54383,6 @@
       "traits": [
         "Clone",
         "Copy",
-        "Debug",
-        "Default",
-        "PartialEq"
-      ]
-    },
-    {
-      "name": "TextSpan",
-      "slug": "textspan",
-      "kind": "struct",
-      "category": "text-media",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::TextSpan",
-      "summary": "A stretch of the text of a field with a style of its own, given by the styler of the field.",
-      "docs": "A stretch of the text of a field with a style of its own, given by the styler of the field.",
-      "declaration": "pub struct TextSpan {\n    pub begin: usize,\n    pub end: usize,\n    pub style: RunStyle,\n    pub label: Option<String>,\n}",
-      "dslOverloads": [],
-      "fields": [
-        {
-          "name": "begin",
-          "type": "usize",
-          "docs": "The first byte, and the byte after the last: a range of the text of the field."
-        },
-        {
-          "name": "end",
-          "type": "usize",
-          "docs": ""
-        },
-        {
-          "name": "style",
-          "type": "RunStyle",
-          "docs": ""
-        },
-        {
-          "name": "label",
-          "type": "Option<String>",
-          "docs": "What shows in the place of the range, which is then edited as one unit: the caret goes\naround it, and Backspace deletes it whole, as with a mention shown as a chip while the text\nkeeps its markup. None: the range shows its own text."
-        }
-      ],
-      "variants": [],
-      "methods": [
-        {
-          "name": "new",
-          "signature": "pub fn new(begin: usize, end: usize) -> Self",
-          "params": [
-            {
-              "name": "begin",
-              "type": "usize"
-            },
-            {
-              "name": "end",
-              "type": "usize"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": ""
-        },
-        {
-          "name": "style",
-          "signature": "pub fn style(self, style: RunStyle) -> Self",
-          "params": [
-            {
-              "name": "style",
-              "type": "RunStyle"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "label",
-          "signature": "pub fn label(self, label: impl Into<String>) -> Self",
-          "params": [
-            {
-              "name": "label",
-              "type": "impl Into<String>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Shows `label` in the place of the range, which is edited as one unit."
-        }
-      ],
-      "traits": [
-        "Clone",
         "Debug",
         "Default",
         "PartialEq"

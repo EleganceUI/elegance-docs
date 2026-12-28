@@ -1,10 +1,10 @@
 # Typography & Fonts
 
-> GPU-rendered MSDF text with OpenType shaping, semantic text styles, multi-run StyledText paragraphs, custom font loading, and bundled Inter and JetBrains Mono fallbacks.
+> GPU-rendered MSDF text with OpenType shaping, semantic text styles, rich Text composition with inline views, TextFormat styling, custom font loading, and bundled Inter and JetBrains Mono fallbacks.
 
 Elegance shapes text in pure Rust (`rustybuzz` and `ttf-parser`) and renders multi-channel signed distance fields (`fdsm`) on the GPU. Because glyphs are evaluated from distance fields rather than single-resolution bitmaps, text stays crisp across fractional DPI scales, live zoom, rotations, and spring animations without re-rasterizing on every frame.
 
-This guide covers how to pick the right font constructor, control wrapping and OpenType features, mix styles inside a single paragraph with `StyledText`, and load custom or emoji fonts for desktop and WebAssembly builds.
+This guide covers how to pick the right font constructor, control wrapping and OpenType features, compose rich paragraphs with nested `Text`, `Link`, inline views, and `TextFormat`, and load custom or emoji fonts for desktop and WebAssembly builds.
 
 ## Semantic Text Styles vs. Explicit Fonts
 
@@ -75,55 +75,89 @@ elg! {
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `.font(font) / .font_weight(weight)` | `impl IntoProp<Font> / Weight` | Sets a semantic preset (.large_title, .title, .title2, .title3, .headline, .body, .callout, .subheadline, .footnote, .caption, .caption2) or an explicit Font. |
-| `.foreground_style(style)` | `impl IntoProp<ShapeStyle>` | Fills glyphs and icons with a semantic ThemeColor (.primary, .secondary, .accent, .danger), a Color, or any gradient. |
+| `.font(font) / .font_family(name) / .font_weight(weight)` | `impl IntoProp<Font> / String / Weight` | Sets a semantic preset (.large_title, .title, .title2, .title3, .headline, .body, .callout, .subheadline, .footnote, .caption, .caption2), an explicit Font, or overrides just the family or weight while keeping the rest. |
+| `.foreground_style(style) / .highlight(color)` | `impl IntoProp<ShapeStyle> / Color` | Fills glyphs and icons with a semantic ThemeColor (.primary, .secondary, .accent, .danger), a Color, or any gradient, or draws a rounded marker highlight behind text that wraps across lines. |
 | `.italic(bool) / .monospaced_digits()` | `bool` | Switches to italic shaping or enables tabular lining figures (tnum) so live timers and financial columns stay aligned. |
 | `.line_limit(n) / .truncation_mode(mode)` | `usize / TruncationMode` | Caps the maximum number of wrapped lines and places the ellipsis at .tail, .head, or .middle. |
 | `.line_spacing(pts) / .line_height(pts) / .line_height_multiple(m)` | `f32` | Adjusts vertical rhythm between wrapped lines by extra points, an exact line box height, or a multiplier. |
 | `.tracking(pts) / .multiline_text_alignment(align)` | `f32 / TextAlignment` | Adds extra inter-character spacing and aligns wrapped lines (.leading, .center, .trailing). |
 | `.underline(bool) / .strikethrough(bool) / .selectable(bool)` | `bool` | Draws text decorations or allows the user to highlight and copy text directly from a Text view. |
 
-## Rich Multi-Run Paragraphs (`StyledText`)
+## Rich Paragraphs, Inline Views & Formatting
 
-Putting several `Text` views in an `HStack` works for short labels, but it breaks down as soon as a sentence needs to wrap across lines. Use `StyledText` whenever a single flowing paragraph needs mixed weights, colors, monospace code spans, inline attachments, or tappable links.
+Putting several `Text` views in an `HStack` works for short labels, but breaks down as soon as a sentence needs to wrap across lines. Instead, `Text` itself composes rich paragraphs in two complementary ways: **structured child views** (`Text { ... }`) for static or reactive layouts, and **formatters** (`.format(...)`) for styling or replacing spans inside a single string.
 
-Compose a `StyledText` from `TextRun` values configured with `RunStyle`:
+### Composing Rich Paragraphs with `Text { ... }`
+
+Inside `elg!`, give `Text` a block of child views (or call `.child(...)` / `.children(...)` in plain Rust). Nested `Text` and `Link` children flow and wrap seamlessly with the surrounding sentence—inheriting the outer font and foreground color except where overridden—while any other view (such as a badge, avatar, or custom component) sits inline on the baseline at its own size, growing the line height when needed:
 
 ```rust
-let open_docs = move || println!("Opening build log");
+#[component]
+fn UserPill(user: String) -> impl IntoView {
+    elg! {
+        Text("@{user}")
+            .font_weight(.medium)
+            .foreground_style(.accent)
+            .padding(horizontal: 6)
+            .background_in(.outline, Capsule())
+    }
+}
 
-elg! {
-    StyledText([
-        TextRun::new("Build "),
-        TextRun::new("succeeded").style(
-            RunStyle::new()
-                .weight(Weight::new(600))
-                .color(Color::hex(0x10B981))
-        ),
-        TextRun::new(" in "),
-        TextRun::new("1.42s").style(
-            RunStyle::new()
-                .family("JetBrains Mono")
-                .monospaced_digits()
-                .background(Color::hex(0x38BDF8).with_opacity(0.16))
-        ),
-        TextRun::new(". "),
-        TextRun::new("Inspect output")
-            .style(
-                RunStyle::new()
-                    .color(Color::hex(0x3EA6FF))
-                    .underline(true)
-            )
-            .on_tap(open_docs),
-    ])
-    .font(.body)
-    .line_spacing(4.0)
+#[component]
+fn BuildStatus(opened: State<i32>) -> impl IntoView {
+    elg! {
+        Text {
+            Text("Build ")
+            Text("succeeded").bold().foreground_style(.success)
+            Text(" by ")
+            UserPill(user: "ada".to_owned())
+            Text(" in ")
+            Text("1.42s")
+                .font(Font::mono(14.0, .regular))
+                .highlight(ThemeColor::Outline)
+            Text(". ")
+            Link("Inspect the build output", move || opened.set(opened.get() + 1))
+            Text(" — opened {opened} times.")
+        }
+        .font(.body)
+        .line_spacing(4.0)
+        .selectable(true)
+    }
 }
 ```
 
-Each `TextRun` inherits the enclosing `StyledText`'s font size, color, and alignment unless its `RunStyle` overrides a property. You can also prevent line breaks inside a badge or keycap with `.keep_together(true)`, or embed an inline view inside a paragraph with `TextRun::new("").attachment(badge_view).attachment_size(1.1)`.
+- **Flowing links:** With the default link style, a `Link` inside `Text { ... }` wraps across lines like normal text and underlines on hover. Custom `LinkStyle` implementations can inspect `configuration.is_in_text()` to adapt their chrome when rendered inline.
+- **Unified selection & accessibility:** Setting `.selectable(true)` on the outer `Text` lets users drag-select and copy across mixed runs, links, and inline views. Screen readers announce the outer `Text` as one continuous sentence while keeping interactive descendants such as `Link` focusable.
 
-For editable rich text or syntax highlighting inside `TextField` and `TextArea`, attach `.styler(|text| -> Vec<TextSpan>)`, returning byte-offset `TextSpan::new(begin, end).style(RunStyle::new()...)` ranges.
+### Formatting Dynamic Strings with `.format(&TextFormat)`
+
+When your text comes from a single dynamic string (such as a chat message, markdown snippet, or search query), pass a formatting function to `.format(|text: &TextFormat| ...)`. The exact same function works on both read-only `Text` and editable `TextField` / `TextArea` controls:
+
+```rust
+fn format_message(text: &TextFormat) {
+    // Highlight backtick code spans using any Text modifier
+    let ticks: Vec<usize> = text.match_indices('`').map(|(at, _)| at).collect();
+    for pair in ticks.chunks_exact(2) {
+        text.style(pair[0]..=pair[1], |t| {
+            t.font(Font::mono(14.0, .regular))
+                .highlight(ThemeColor::Outline)
+        });
+    }
+
+    // Replace @mentions visually with an inline view while keeping the underlying string
+    for user in ["ada", "grace"] {
+        for (at, name) in text.match_indices(&format!("@{user}")) {
+            text.replace(at..at + name.len(), elg! { UserPill(user: user.to_owned()) });
+        }
+    }
+}
+
+elg! {
+    Text(message).format(format_message).selectable(true)
+}
+```
+
+`TextFormat` dereferences to `&str` and tracks reactive reads automatically, re-running whenever the text or any `State` read inside the formatter changes. Overlapping `.style(...)` ranges compose together (later calls win on conflicting properties). See the [`rich-text` example](https://github.com/EleganceUI/elegance/blob/main/examples/rich-text.rs) and [Text Input & Rich Editing](../controls/text-input.md#step-3-live-formatting-and-inline-views-with-format) for using `.format(...)` in editors.
 
 ## Registering Custom & Emoji Fonts
 
@@ -161,10 +195,8 @@ For navigation rows, toolbar items, and status chips that combine a short title 
 
 ### Typography APIs
 
-- [`Text`](../../reference/text-media.md) (struct): Static or reactive text view with OpenType shaping and GPU MSDF rendering.
-- [`StyledText`](../../reference/text-media.md) (struct): Multi-run paragraph supporting mixed fonts, colors, inline attachments, and tap handlers.
-- [`TextRun`](../../reference/text-media.md) (struct): Single styled segment or inline view attachment inside a StyledText.
-- [`RunStyle`](../../reference/styles-tokens.md) (struct): Per-run overrides for weight, family, fill, background, underline, and OpenType features.
+- [`Text`](../../reference/text-media.md) (struct): Static, reactive, or rich multi-child text view with OpenType shaping, inline views, .format(...), and GPU MSDF rendering.
+- [`TextFormat`](../../reference/text-media.md) (struct): String formatter passed to Text::format, TextField::format, and TextArea::format for range styling and inline view replacement.
 - [`Font`](../../reference/text-media.md) (struct): Semantic presets and explicit platform, Inter, mono, and custom font constructors.
 - [`FontExt`](../../reference/modifiers.md) (trait): Propagating font, weight, italic, monospaced digits, and foreground style modifiers.
 - [`TextExt`](../../reference/modifiers.md) (trait): Line limit, truncation, spacing, tracking, alignment, shadow, and stroke modifiers.

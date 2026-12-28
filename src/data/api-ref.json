@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:55:04.649Z",
+  "generatedAt": "2026-12-28T11:34:49.880Z",
   "symbolCount": 847,
   "categories": [
     {
@@ -39855,7 +39855,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Placement",
       "summary": "What a view says to the one it is in: its cell in a grid, its size in a split view, how important it is to a layout, which view it is, and how it comes and goes.",
-      "docs": "What a view says to the one it is in: its cell in a grid, its size in a split view, how important it is to a\nlayout, which view it is, and how it comes and goes.\n\nEvery view and every component has it, with nothing to derive: only the view around can use what it says.\nOn a component it stays around the modifiers, in whatever order they are written:\n`Card().grid_cell_columns(2).padding(8)` spans two columns, padding and all.",
+      "docs": "What a view says to the one it is in: its cell in a grid, its size in a split view, how important it is to a\nlayout, which view it is, and how it comes and goes.\n\nEvery view and every component has it, with nothing to derive: only the view around can use what it says.\nOn a component it stays around the modifiers of its families, in whatever order they are written:\n`Card().grid_cell_columns(2).padding(8)` spans two columns, padding and all.\n\nThe methods of the component itself come before it, since what it gives is another type. The single modifiers of\n`#[ext(only(padding))]` are such methods: `Avatar().padding(8).grid_cell_columns(2)`.",
       "declaration": "pub trait Placement<Out = Self>: Sized",
       "dslOverloads": [],
       "fields": [],
@@ -60225,7 +60225,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ViewExt",
       "summary": "Every family of modifiers.",
-      "docs": "Every family of modifiers.\n\n`#[derive(ViewExt)]` gives a component all of them. As a bound, `V: ViewExt` is a view that can be given any\nmodifier.",
+      "docs": "Every family of modifiers.\n\n`#[derive(ViewExt)]` gives a component all of them, or those that `#[ext(..)]` chooses. As a bound, `V: ViewExt` is a\nview that can be given any modifier. How they go together with what a view says to the one it is in is said at\n`Placement`.",
       "declaration": "pub trait ViewExt<Out = Self>: LayoutExt<Out> + StyleExt<Out> + TextExt<Out> + EventExt<Out> + OverlayExt<Out> + AnimationExt<Out> + EnvironmentExt<Out> + LifecycleExt<Out> + AccessibilityExt<Out> + ModifierExt<Out>",
       "dslOverloads": [],
       "fields": [],

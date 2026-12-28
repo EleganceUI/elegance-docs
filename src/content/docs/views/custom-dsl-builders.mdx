@@ -348,7 +348,7 @@ Whenever `elg!` parses `DataBox(value) { item in Text("{item}") }`, it expands t
     { name: 'ElgNew<Args>', type: 'trait', description: 'Enables Name(a, b) positional construction in elg! (one impl per argument tuple overload).' },
     { name: '#[derive(ChildrenExt)]', type: 'derive macro', description: 'Enables trailing { child1 child2 } blocks in elg!, putting the views in a field children: Children.' },
     { name: '#[derive(ViewExt)]', type: 'derive macro', description: 'Gives a component every built-in modifier, or those chosen with #[ext(except(...))] or #[ext(only(...))]. Derive LayoutExt, StyleExt, and the others for single families.' },
-    { name: '#[ext(Family)]', type: 'field attribute', description: 'On a ViewModifiers field or prop: the families whose modifiers it takes.' },
+    { name: '#[ext(Family)]', type: 'field attribute', description: 'On a ViewModifiers field or prop: the families whose modifiers it takes. The component must have them, derived or written by hand.' },
     { name: 'elg_content', type: 'inherent method', description: 'Enables trailing { pat in view } content-closure blocks in elg!.' },
     { name: '<name>_with', type: 'method convention', description: 'Enables .name(opt1: val1, opt2: val2) named options on modifiers and builders in elg!.' },
   ]}

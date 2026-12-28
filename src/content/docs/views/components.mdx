@@ -323,6 +323,8 @@ fn LabeledSwatch(
 
 `LabeledSwatch(...).padding(12).on_click(...)` now pads the component, while only a press on the swatch counts as a click. Callers write modifiers as usual and never pass these props themselves.
 
+`#[ext(...)]` on a prop can name only families that the component has, derived or [written by hand](../custom-dsl-builders/#writing-a-family-by-hand). If `LabeledSwatch` derived `LayoutExt` alone, `#[ext(EventExt)]` would be a compile error, because nothing could ever reach `swatch`.
+
 <Callout type="warning" title="Use every ViewModifiers you take">
   A `ViewModifiers` that the body never puts on a view drops the modifiers in it. In a `#[component]` function the compiler warns about the unused variable, but in a struct nothing does.
 </Callout>

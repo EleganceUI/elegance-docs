@@ -342,7 +342,7 @@ Whenever `elg!` parses `DataBox(value) { item in Text("{item}") }`, it expands t
 | `#[elg_builder(constructor)]` | `attribute macro` | Same as #[elg_builder], plus implements ElgNew<()> using a zero-arg pub fn new() -> Self. |
 | `ElgNew<Args>` | `trait` | Enables Name(a, b) positional construction in elg! (one impl per argument tuple overload). |
 | `#[derive(ViewExt)]` | `derive macro` | Gives a component every built-in modifier, or those chosen with #[ext(except(...))] or #[ext(only(...))]. Derive LayoutExt, StyleExt, and the others for single families. |
-| `#[ext(Family)]` | `field attribute` | On a ViewModifiers field or prop: the families whose modifiers it takes. |
+| `#[ext(Family)]` | `field attribute` | On a ViewModifiers field or prop: the families whose modifiers it takes. The component must have them, derived or written by hand. |
 | `<name>_with` | `method convention` | Enables .name(opt1: val1, opt2: val2) named options on modifiers and builders in elg!. |
 
 ### Custom Builder APIs

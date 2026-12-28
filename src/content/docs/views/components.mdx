@@ -333,6 +333,8 @@ A few modifiers speak to the view *around* the component: `.id(...)`, `.transiti
 
 On a component they stay outside the modifiers that follow, so the parent always sees them: `Chip(text: "New").grid_cell_columns(2).padding(8)` spans two columns, padding and all.
 
+Single modifiers named in `#[ext(only(...))]` are the exception: write them first, and `Placement` modifiers after them. `Thumbnail(size: 40.0).padding(8).id(1)` compiles, and `Thumbnail(size: 40.0).id(1).padding(8)` does not. A whole family named in `only(...)` works in either order.
+
 ### Helper Functions Return `View`
 
 A plain function has nowhere to write a derive. If its callers put modifiers on what it returns, return `View` and end with `.into_view()`:

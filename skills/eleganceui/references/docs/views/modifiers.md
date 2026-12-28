@@ -195,7 +195,9 @@ fn members() -> View {
 }
 ```
 
-A `ViewModifiers` has every family itself, so anything you can chain onto a view you can chain onto it, and it applies its modifiers in the order you gave them. You can also pass one to a component as an ordinary prop. The same type collects the modifiers that callers put on a component, when the component [places them itself](components.md#putting-modifiers-where-you-want-them).
+A `ViewModifiers` has every family itself, so anything you can chain onto a view you can chain onto it, and it applies its modifiers in the order you gave them.
+
+A component that derives no modifier families can take one as an ordinary prop, which callers set like any other: `MemberCard(look: panel)`. On a component that derives families, a `ViewModifiers` prop is where the modifiers that callers chain onto the component arrive, so callers cannot set it. [Putting Modifiers Where You Want Them](components.md#putting-modifiers-where-you-want-them) shows that use.
 
 ### Composing Modifiers with `ViewModifier`
 

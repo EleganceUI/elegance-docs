@@ -13,6 +13,7 @@ In a browser tab, `App::run()` mounts your app into the DOM element with `id="ap
 - **URL routing:** [`Router`](../navigation/url-routing.md) binds directly to the browser History API (`pushState`, `replaceState`, `popstate`).
 - **Accessibility:** Semantic roles, labels, and `LiveRegion` updates synchronize to a lightweight DOM ARIA mirror so browser screen readers work naturally.
 - **Keyboard conventions:** `KeyboardShortcut::primary(...)` detects Apple browsers at runtime (`Cmd` on macOS/iOS, `Ctrl` everywhere else).
+- **Embedded web content:** With the `webview` feature enabled, [`WebView`](webview.md) mounts as a positioned, sandboxed `<iframe>` synced to Elegance layout bounds (subject to browser same-origin rules for JS evaluation, cookies, and web storage).
 
 ## Prerequisites
 
@@ -160,5 +161,5 @@ Because `target/web/<name>/` is purely static, deploying it to Cloudflare Pages,
 
 - [`App`](../../reference/app-windows.md) (struct): Same entry point for native desktop windows and browser canvas mounts.
 - [`AppHandle`](../../reference/app-windows.md) (struct): Check supports_multiple_windows() before opening secondary windows.
-- [`read_file`](../../reference/desktop.md) (fn): Reads bytes from picker-selected or dropped files across desktop and WebAssembly.
+- `read_file` (fn): Reads bytes from picker-selected or dropped files across desktop and WebAssembly.
 - [`Router`](../../reference/layout.md) (struct): Integrates automatically with the browser History API on wasm32.

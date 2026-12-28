@@ -1,7 +1,7 @@
 # Elegance API Reference: Desktop Services
 
 > Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.
-> 16 public symbols.
+> 15 public symbols.
 
 ## choose_files
 
@@ -141,15 +141,6 @@ pub enum ProgressState {
 - `Paused`: Windows: yellow; elsewhere drawn as normal.
 - `Error`: Windows: red; macOS: a red bar.
 - `Indeterminate`: Busy, with no fraction: Windows animates it; macOS and Linux show it full.
-
-## read_file
-
-- **Kind:** `fn` | **Import:** `use eleganceui::desktop::read_file;` | **Crate:** `elg-platform`
-- **Summary:** The bytes of the file at path: one that a drop or a dialog told of, on any platform.
-
-```rust
-pub fn read_file(path: impl AsRef<Path>) -> Result<Vec<u8>>
-```
 
 ## SaveFileOptions
 

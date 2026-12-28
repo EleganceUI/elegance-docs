@@ -28,6 +28,7 @@ Elegance is a declarative, fine-grained reactive, GPU-rendered UI framework for 
 - App-defined design tokens must start with `app.` (non-`app.` custom tokens panic).
 - Always read OS-dropped files with `eleganceui::desktop::read_file(&path)` so desktop and WebAssembly behave identically.
 - Rich text and live input formatting both use `Text`: nest flowing `Text`/`Link` children and inline views inside `Text { ... }`, or call `.format(|text: &TextFormat| ...)` (`text.style(range, |t| ...)` / `text.replace(range, view)`) on `Text`, `TextField`, and `TextArea`. There is no `StyledText`, `TextRun`, `TextSpan`, `RunStyle`, or `.styler(...)`.
+- Embedded web content is opt-in behind the `webview` feature (`WebView`, `WebViewHandle`, `WebStorageHandle`, `WebViewCookie`, `WebViewProfile`, JS <-> Rust IPC via `window.elegance`, custom protocols, and headless `FakeWebViewHost` testing).
 - Build and serve any standalone Elegance app for WebAssembly with `cargo elegance web [--release] [--serve [PORT]]`, configured via `[package.metadata.web]` (`title`, `lang`, `base`, `assets`, `icon`, `features`, `early-fonts`, `background-light`, `background-dark`).
 - Verify UI behavior headlessly with `eleganceui::test::TestWindow` (`features = ["test-utils"]`); advance animations with `TestClock::advance` (`settle` does not move the clock).
 
@@ -54,7 +55,7 @@ Load only the specific guide(s) relevant to the current task:
 - **Text, Images & Media:** [Typography & Fonts](references/docs/media/typography-and-fonts.md) · [Icons & Vector SVGs](references/docs/media/icons-and-svg.md) · [Raster & Remote Images](references/docs/media/images-and-async.md) · [Audio, Video & Camera](references/docs/media/audio-video-and-camera.md)
 - **Styling, Graphics & Animation:** [Themes, Colors & Design Tokens](references/docs/visuals/themes-and-tokens.md) · [Custom Control Styles](references/docs/visuals/custom-control-styles.md) · [Shapes, Gradients & Visual Effects](references/docs/visuals/shapes-and-effects.md) · [Implicit & Explicit Animations](references/docs/visuals/animations-and-transitions.md) · [Keyframes, Phases & Hero Transitions](references/docs/visuals/keyframes-phases-and-hero.md) · [2D Canvas & Direct wgpu](references/docs/visuals/canvas-and-wgpu.md)
 - **Input, Focus & Accessibility:** [Pointer Events & Gestures](references/docs/input/pointer-and-gestures.md) · [Keyboard, Shortcuts & Keymaps](references/docs/input/keyboard-and-keymaps.md) · [Focus Management & Clipboard](references/docs/input/focus-and-clipboard.md) · [Drag-and-Drop](references/docs/input/drag-and-drop.md) · [Accessibility & Live Regions](references/docs/input/accessibility-and-live-regions.md)
-- **Platform, Testing & Tooling:** [Windows, Title Bars & Multi-Window Apps](references/docs/platform/windows-and-multi-window.md) · [Menu Bars & Desktop Services](references/docs/platform/menus-and-desktop-services.md) · [Deploying to the Web](references/docs/platform/web-and-wasm.md) · [Headless Testing](references/docs/platform/headless-testing.md) · [Inspector, Performance & Hot Patching](references/docs/platform/inspector-and-debugging.md)
+- **Platform, Testing & Tooling:** [Windows, Title Bars & Multi-Window Apps](references/docs/platform/windows-and-multi-window.md) · [Menu Bars & Desktop Services](references/docs/platform/menus-and-desktop-services.md) · [Embedded WebView](references/docs/platform/webview.md) · [Deploying to the Web](references/docs/platform/web-and-wasm.md) · [Headless Testing](references/docs/platform/headless-testing.md) · [Inspector, Performance & Hot Patching](references/docs/platform/inspector-and-debugging.md)
 
 ## Bundled API Reference (`references/reference/`)
 
@@ -69,7 +70,8 @@ Load only the specific guide(s) relevant to the current task:
 - **[Styles & Design Tokens (181)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
 - **[Events, Focus & Accessibility (91)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
 - **[App & Windows (20)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
-- **[Desktop Services (16)](references/reference/desktop.md):** Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.
-- **[Testing Utilities (29)](references/reference/testing.md):** Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, and AppHarness behind the test-utils feature.
+- **[Desktop Services (15)](references/reference/desktop.md):** Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.
+- **[Embedded WebView (27)](references/reference/webview.md):** Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.
+- **[Testing Utilities (32)](references/reference/testing.md):** Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeWebViewHost, and AppHarness behind the test-utils feature.
 - **[Direct wgpu Integration (9)](references/reference/wgpu.md):** Zero-copy shared GPU textures between custom wgpu render threads and Elegance views.
-- **[Tree & Extension Internals (80)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
+- **[Tree & Extension Internals (95)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.

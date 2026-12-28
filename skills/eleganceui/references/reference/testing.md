@@ -1,7 +1,7 @@
 # Elegance API Reference: Testing Utilities
 
-> Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, and AppHarness behind the test-utils feature.
-> 29 public symbols.
+> Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeWebViewHost, and AppHarness behind the test-utils feature.
+> 32 public symbols.
 
 ## AppHarness
 
@@ -152,7 +152,7 @@ pub struct Counting {
 - **Summary:** Default logical window height used by TestWindow::new.
 
 ```rust
-
+pub const DEFAULT_HEIGHT: f32 = 600f32;
 ```
 
 ## DEFAULT_WIDTH
@@ -161,7 +161,7 @@ pub struct Counting {
 - **Summary:** Default logical window width used by TestWindow::new.
 
 ```rust
-
+pub const DEFAULT_WIDTH: f32 = 800f32;
 ```
 
 ## DesktopSession
@@ -233,6 +233,26 @@ pub struct FakeDesktop { /* private fields */ }
 - `pub fn end_session_count(&self) -> u32` - How many times `DesktopBackend::end_session` was called.
 - `pub fn trigger_tray_event(&self, id: TrayId, event: TrayEvent) -> bool` - Delivers a simulated tray menu event to a live tray icon. Returns `false` if `id` is not currently registered.
 
+## FakeHistoryAction
+
+- **Kind:** `enum` | **Import:** `use eleganceui::test::FakeHistoryAction;` | **Crate:** `elg-test`
+- **Summary:** Imperative session history action recorded by FakeWebView.
+
+```rust
+pub enum FakeHistoryAction {
+    GoBack,
+    GoForward,
+    Reload,
+    Stop,
+}
+```
+
+**Variants:**
+- `GoBack`
+- `GoForward`
+- `Reload`
+- `Stop`
+
 ## FakePlatform
 
 - **Kind:** `struct` | **Import:** `use eleganceui::test::FakePlatform;` | **Crate:** `elg-test`
@@ -244,6 +264,74 @@ pub struct FakePlatform { /* private fields */ }
 
 **Methods:**
 - `pub fn new(shown: Shown) -> (Self, Rc<Control>)` - Creates a fake platform paired with its `Control` handle.
+
+## FakeWebView
+
+- **Kind:** `struct` | **Import:** `use eleganceui::test::FakeWebView;` | **Crate:** `elg-test`
+- **Summary:** Inspectable and controllable handle to a headless webview instance created by FakeWebViewHost.
+
+```rust
+pub struct FakeWebView { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn profile(&self) -> &WebViewProfile` - Storage profile passed at creation.
+- `pub fn user_agent(&self) -> Option<&str>` - Custom `User-Agent` passed at creation, if any.
+- `pub fn devtools_enabled(&self) -> bool` - Whether developer tools were enabled at creation.
+- `pub fn autoplay(&self) -> AutoplayPolicy` - Autoplay policy configured at creation.
+- `pub fn context_menu_enabled(&self) -> bool` - Whether the native context menu was enabled at creation.
+- `pub fn init_scripts(&self) -> &[String]` - Document-start init scripts registered at creation.
+- `pub fn custom_protocol_schemes(&self) -> Vec<String>` - Normalized custom protocol schemes registered at creation.
+- `pub fn loaded_urls(&self) -> Vec<String>` - Every URL passed to `load_url` (including initial `WebViewSource::Url`).
+- `pub fn loaded_urls_with_headers(&self) -> Vec<(String, Vec<(String, String)>)>` - Every `(url, headers)` request passed to `load_url_with_headers`.
+- `pub fn cookies_snapshot(&self) -> Vec<WebViewCookie>` - Snapshot of all cookies currently stored in this fake webview's cookie jar.
+- `pub fn local_storage_snapshot(&self) -> BTreeMap<String, String>` - Snapshot of all entries in `localStorage`.
+- `pub fn session_storage_snapshot(&self) -> BTreeMap<String, String>` - Snapshot of all entries in `sessionStorage`.
+- `pub fn seed_cookie(&self, cookie: WebViewCookie)` - Seeds a cookie directly into the fake cookie jar (for testing reads).
+- `pub fn seed_storage( &self, kind: WebStorageKind, key: impl Into<String>, value: impl Into<String>, )` - Seeds a storage entry directly into the fake storage map (for testing reads).
+- `pub fn last_url(&self) -> Option<String>` - The most recently loaded URL, if any.
+- `pub fn loaded_html(&self) -> Vec<(String, Option<String>)>` - Every `(html, base_url)` pair passed to `load_html` (including initial HTML).
+- `pub fn last_html(&self) -> Option<(String, Option<String>)>` - The most recently loaded `(html, base_url)`, if any.
+- `pub fn eval_scripts(&self) -> Vec<String>` - Every JavaScript snippet passed to `eval_js` or `eval_js_result`.
+- `pub fn posted_messages(&self) -> Vec<String>` - Every string payload passed to `post_message` (Rust -> JS).
+- `pub fn history_actions(&self) -> Vec<FakeHistoryAction>` - Recorded `go_back`, `go_forward`, `reload`, and `stop` calls.
+- `pub fn cleared_data(&self) -> Vec<WebViewDataKinds>` - Recorded `clear_data` calls.
+- `pub fn bounds(&self) -> Option<WebViewBounds>` - Most recent synchronized drawn/clipped bounds and visibility state.
+- `pub fn is_transparent(&self) -> bool` - Current transparency flag.
+- `pub fn zoom(&self) -> f64` - Current zoom factor.
+- `pub fn devtools_opened_count(&self) -> usize` - Number of times `open_devtools` reached the backend.
+- `pub fn is_focused(&self) -> bool` - Whether the webview currently holds native focus.
+- `pub fn is_destroyed(&self) -> bool` - Whether `destroy()` has been called (for example on view unmount).
+- `pub fn set_eval_handler( &self, handler: impl FnMut(&str) -> Result<String, WebViewError> + 'static, )` - Configures a deterministic handler for `eval_js_result` calls.
+- `pub fn simulate_navigate( &self, url: impl Into<String>, is_main_frame: bool, is_user_initiated: bool, ) -> NavigationDecision` - Simulates a navigation policy check and returns the app's `NavigationDecision`.
+- `pub fn simulate_new_window( &self, url: impl Into<String>, is_user_initiated: bool, ) -> NewWindowDecision` - Simulates a `window.open` / `target="_blank"` request and returns the app's decision.
+- `pub fn simulate_message(&self, payload: &str)` - Simulates a JS -> Rust `window.elegance.postMessage(payload)` call.
+- `pub fn simulate_title(&self, title: impl Into<String>)` - Simulates a document title change.
+- `pub fn simulate_url(&self, url: impl Into<String>)` - Simulates a URL update from inside the webview.
+- `pub fn simulate_loading(&self, loading: bool)` - Simulates a loading-state boolean update.
+- `pub fn simulate_progress(&self, progress: f32)` - Simulates a load-progress update (`0.0..=1.0`).
+- `pub fn simulate_history(&self, can_go_back: bool, can_go_forward: bool)` - Simulates a session history availability update.
+- `pub fn simulate_load_event(&self, event: WebViewLoadEvent)` - Simulates a `WebViewLoadEvent` (and mirrors loading/progress/url state onto the handle).
+- `pub fn simulate_download(&self, request: DownloadRequest) -> DownloadDecision` - Simulates a download request and returns the app's `DownloadDecision`.
+- `pub fn simulate_custom_protocol( &self, scheme: &str, request: WebViewRequest, ) -> Option<WebViewResponse>` - Dispatches a custom protocol request to the registered handler for `scheme`, if any.
+- `pub fn simulate_focus(&self, focused: bool)` - Simulates the user clicking inside (true) or outside (false) the native webview.
+- `pub fn simulate_escape(&self)` - Simulates pressing Escape while focus is inside the native webview.
+
+## FakeWebViewHost
+
+- **Kind:** `struct` | **Import:** `use eleganceui::test::FakeWebViewHost;` | **Crate:** `elg-test`
+- **Summary:** In-memory WebViewBackend installed by TestWindow to capture and drive mounted WebView instances without any OS browser runtime.
+
+```rust
+pub struct FakeWebViewHost { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self` - Creates an empty headless webview host.
+- `pub fn fail_next_with(&self, error: Option<WebViewError>)` - Configures subsequent `create` calls to fail with `error` (useful for testing missing runtime error handling).
+- `pub fn all(&self) -> Vec<FakeWebView>` - All webview instances created on this host, in mount order.
+- `pub fn latest(&self) -> Option<FakeWebView>` - The most recently created webview instance, if any.
+- `pub fn live(&self) -> Vec<FakeWebView>` - All webview instances that have not yet been destroyed.
 
 ## FakeWindow
 
@@ -455,6 +543,8 @@ pub struct TestWindow {
 - `pub fn root(&self) -> ElementId` - The root element id of the mounted view.
 - `pub fn mount(&self) -> &Mount` - The live mount handle owning the view's reactive scope.
 - `pub fn clipboard(&self) -> &Rc<FakeClipboard>` - The fake clipboard connected to this window's environment.
+- `pub fn webview_host(&self) -> &Rc<FakeWebViewHost>` - The fake webview host connected to this window's environment.
+- `pub fn webview(&self) -> Option<FakeWebView>` - The most recently mounted `FakeWebView` in this window, if any.
 - `pub fn desktop(&self) -> Option<&Arc<FakeDesktop>>` - The fake desktop backend installed for this window, if one was configured via `TestWindowOptions::desktop`.
 - `pub fn size(&self) -> Size` - Current logical size in points.
 - `pub fn scale(&self) -> f32` - Current display scale factor.
@@ -529,6 +619,7 @@ pub struct TestWindowOptions { /* private fields */ }
 - `pub fn fonts(self, fonts: Fonts) -> Self` - Fonts used for measuring and rendering text; defaults to `bundled_fonts`.
 - `pub fn clipboard(self, clipboard: Rc<FakeClipboard>) -> Self` - Clipboard stand-in connected to `ClipboardKey`; defaults to a fresh `FakeClipboard`.
 - `pub fn desktop(self, desktop: Arc<FakeDesktop>) -> Self` - Desktop stand-in installed for the lifetime of the `TestWindow` so views can invoke file dialogs, notifications, badges, progress, and external launchers without touching the OS.
+- `pub fn webview_host(self, host: Rc<FakeWebViewHost>) -> Self` - Headless webview backend installed in `elg_ui::WebViewHostKey`; defaults to a fresh `FakeWebViewHost`.
 - `pub fn time(self, seconds: f64) -> Self` - Starts the window with a paused `TestClock` fixed at `seconds` before mounting, so timers and animations started during initial mount or `on_appear` are anchored at that time.
 - `pub fn floating_layer(self, enabled: bool) -> Self` - Whether to wrap the view in `elg_ui::window_layer` so popovers, tooltips, menus, sheets, and alerts work without extra wrapping.
 - `pub fn center_in_window(self, centered: bool) -> Self` - Whether to centre the root view inside the window bounds (matching `build_frame` in a real window) or place it at `(0, 0)`.

@@ -579,6 +579,7 @@ function renderSkillMd(sections, docMetaBySlug, apiRef, viewModifiers) {
     '- App-defined design tokens must start with `app.` (non-`app.` custom tokens panic).',
     '- Always read OS-dropped files with `eleganceui::desktop::read_file(&path)` so desktop and WebAssembly behave identically.',
     '- Rich text and live input formatting both use `Text`: nest flowing `Text`/`Link` children and inline views inside `Text { ... }`, or call `.format(|text: &TextFormat| ...)` (`text.style(range, |t| ...)` / `text.replace(range, view)`) on `Text`, `TextField`, and `TextArea`. There is no `StyledText`, `TextRun`, `TextSpan`, `RunStyle`, or `.styler(...)`.',
+    '- Embedded web content is opt-in behind the `webview` feature (`WebView`, `WebViewHandle`, `WebStorageHandle`, `WebViewCookie`, `WebViewProfile`, JS <-> Rust IPC via `window.elegance`, custom protocols, and headless `FakeWebViewHost` testing).',
     '- Build and serve any standalone Elegance app for WebAssembly with `cargo elegance web [--release] [--serve [PORT]]`, configured via `[package.metadata.web]` (`title`, `lang`, `base`, `assets`, `icon`, `features`, `early-fonts`, `background-light`, `background-dark`).',
     '- Verify UI behavior headlessly with `eleganceui::test::TestWindow` (`features = ["test-utils"]`); advance animations with `TestClock::advance` (`settle` does not move the clock).',
     '',

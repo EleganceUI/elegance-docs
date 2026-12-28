@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T11:41:48.234Z",
-  "symbolCount": 846,
+  "generatedAt": "2026-12-28T21:40:35.771Z",
+  "symbolCount": 890,
   "categories": [
     {
       "id": "controls",
@@ -63,9 +63,14 @@
       "description": "Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges."
     },
     {
+      "id": "webview",
+      "title": "Embedded WebView",
+      "description": "Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature."
+    },
+    {
       "id": "testing",
       "title": "Testing Utilities",
-      "description": "Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, and AppHarness behind the test-utils feature."
+      "description": "Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeWebViewHost, and AppHarness behind the test-utils feature."
     },
     {
       "id": "wgpu",
@@ -554,14 +559,14 @@
         "slug": "textarea",
         "kind": "struct",
         "summary": "Several lines of text that are edited, for notes and messages: it edits like a TextField, takes the height it is offered, and scrolls through longer text.",
-        "methodCount": 12
+        "methodCount": 13
       },
       {
         "name": "TextField",
         "slug": "textfield",
         "kind": "struct",
         "summary": "A line of text, or a few, that is edited.",
-        "methodCount": 14
+        "methodCount": 15
       },
       {
         "name": "TextFieldConfiguration",
@@ -2976,7 +2981,7 @@
         "slug": "textformat",
         "kind": "struct",
         "summary": "The text that a function given to Text::format, TextField::format or TextArea::format formats.",
-        "methodCount": 2
+        "methodCount": 3
       },
       {
         "name": "TextInputState",
@@ -5150,13 +5155,6 @@
         "methodCount": 0
       },
       {
-        "name": "read_file",
-        "slug": "read-file",
-        "kind": "fn",
-        "summary": "The bytes of the file at path: one that a drop or a dialog told of, on any platform.",
-        "methodCount": 0
-      },
-      {
         "name": "SaveFileOptions",
         "slug": "savefileoptions",
         "kind": "struct",
@@ -5197,6 +5195,197 @@
         "kind": "struct",
         "summary": "One entry of the menu of a tray icon.",
         "methodCount": 5
+      }
+    ],
+    "webview": [
+      {
+        "name": "AutoplayPolicy",
+        "slug": "autoplaypolicy",
+        "kind": "enum",
+        "summary": "Media autoplay policy for an embedded webview.",
+        "methodCount": 0
+      },
+      {
+        "name": "CookieSameSite",
+        "slug": "cookiesamesite",
+        "kind": "enum",
+        "summary": "SameSite policy for a WebViewCookie.",
+        "methodCount": 0
+      },
+      {
+        "name": "DownloadDecision",
+        "slug": "downloaddecision",
+        "kind": "enum",
+        "summary": "Policy decision returned by .on_download(...).",
+        "methodCount": 0
+      },
+      {
+        "name": "DownloadRequest",
+        "slug": "downloadrequest",
+        "kind": "struct",
+        "summary": "Information about a requested file download passed to .on_download(...).",
+        "methodCount": 0
+      },
+      {
+        "name": "IntoWebViewSource",
+        "slug": "intowebviewsource",
+        "kind": "trait",
+        "summary": "Conversion into a reactive Prop<WebViewSource> accepted by WebView::new and WebView(src) in elg!.",
+        "methodCount": 1
+      },
+      {
+        "name": "MAX_COOKIE_FIELD_BYTES",
+        "slug": "max-cookie-field-bytes",
+        "kind": "constant",
+        "summary": "Maximum byte length accepted for a cookie name, value, domain, or path (16 KiB).",
+        "methodCount": 0
+      },
+      {
+        "name": "MAX_CUSTOM_HEADERS",
+        "slug": "max-custom-headers",
+        "kind": "constant",
+        "summary": "Maximum number of custom headers accepted by load_url_with_headers.",
+        "methodCount": 0
+      },
+      {
+        "name": "MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES",
+        "slug": "max-custom-protocol-response-bytes",
+        "kind": "constant",
+        "summary": "Maximum byte length accepted for a custom protocol response body (64 MiB).",
+        "methodCount": 0
+      },
+      {
+        "name": "MAX_IPC_BYTES",
+        "slug": "max-ipc-bytes",
+        "kind": "constant",
+        "summary": "Maximum byte length accepted for a JS <-> Rust IPC message payload (4 MiB).",
+        "methodCount": 0
+      },
+      {
+        "name": "MAX_PROFILE_NAME_BYTES",
+        "slug": "max-profile-name-bytes",
+        "kind": "constant",
+        "summary": "Maximum byte length accepted for a named webview profile identifier.",
+        "methodCount": 0
+      },
+      {
+        "name": "MAX_URL_BYTES",
+        "slug": "max-url-bytes",
+        "kind": "constant",
+        "summary": "Maximum byte length accepted for a URL passed to a webview (64 KiB).",
+        "methodCount": 0
+      },
+      {
+        "name": "NavigationDecision",
+        "slug": "navigationdecision",
+        "kind": "enum",
+        "summary": "Policy decision returned by .on_navigate(...).",
+        "methodCount": 0
+      },
+      {
+        "name": "NavigationDecisionRequest",
+        "slug": "navigationdecisionrequest",
+        "kind": "struct",
+        "summary": "Information about a pending navigation passed to .on_navigate(...).",
+        "methodCount": 0
+      },
+      {
+        "name": "NewWindowDecision",
+        "slug": "newwindowdecision",
+        "kind": "enum",
+        "summary": "Policy decision returned by .on_new_window(...).",
+        "methodCount": 0
+      },
+      {
+        "name": "NewWindowRequest",
+        "slug": "newwindowrequest",
+        "kind": "struct",
+        "summary": "Information about a new-window request (window.open / target=\"_blank\") passed to .on_new_window(...).",
+        "methodCount": 0
+      },
+      {
+        "name": "WebStorageHandle",
+        "slug": "webstoragehandle",
+        "kind": "struct",
+        "summary": "Scoped handle for interacting with window.localStorage or window.sessionStorage of a WebViewHandle.",
+        "methodCount": 7
+      },
+      {
+        "name": "WebStorageKind",
+        "slug": "webstoragekind",
+        "kind": "enum",
+        "summary": "Selects between window.localStorage and window.sessionStorage.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebView",
+        "slug": "webview",
+        "kind": "struct",
+        "summary": "Declarative view hosting a native or browser-embedded webview.",
+        "methodCount": 20
+      },
+      {
+        "name": "WebViewCookie",
+        "slug": "webviewcookie",
+        "kind": "struct",
+        "summary": "An HTTP cookie stored in a webview profile's native cookie jar.",
+        "methodCount": 6
+      },
+      {
+        "name": "WebViewDataKinds",
+        "slug": "webviewdatakinds",
+        "kind": "struct",
+        "summary": "Bitmask selecting which browsing data categories WebViewInstance::clear_data removes.",
+        "methodCount": 3
+      },
+      {
+        "name": "WebViewError",
+        "slug": "webviewerror",
+        "kind": "enum",
+        "summary": "Errors reported by webview creation, navigation, IPC, or script evaluation.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewHandle",
+        "slug": "webviewhandle",
+        "kind": "struct",
+        "summary": "Lightweight UI-thread controller attached to a WebView via .controller(handle).",
+        "methodCount": 28
+      },
+      {
+        "name": "WebViewLoadEvent",
+        "slug": "webviewloadevent",
+        "kind": "enum",
+        "summary": "Page load lifecycle event emitted to .on_load_state(...).",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewProfile",
+        "slug": "webviewprofile",
+        "kind": "enum",
+        "summary": "Storage and session isolation profile for a webview.",
+        "methodCount": 1
+      },
+      {
+        "name": "WebViewRequest",
+        "slug": "webviewrequest",
+        "kind": "struct",
+        "summary": "HTTP-like request delivered to a .custom_protocol(scheme, handler) callback.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewResponse",
+        "slug": "webviewresponse",
+        "kind": "struct",
+        "summary": "Response returned by a .custom_protocol(scheme, handler) callback.",
+        "methodCount": 6
+      },
+      {
+        "name": "WebViewSource",
+        "slug": "webviewsource",
+        "kind": "enum",
+        "summary": "Initial or updated content source for a webview.",
+        "methodCount": 0
       }
     ],
     "testing": [
@@ -5264,11 +5453,32 @@
         "methodCount": 18
       },
       {
+        "name": "FakeHistoryAction",
+        "slug": "fakehistoryaction",
+        "kind": "enum",
+        "summary": "Imperative session history action recorded by FakeWebView.",
+        "methodCount": 0
+      },
+      {
         "name": "FakePlatform",
         "slug": "fakeplatform",
         "kind": "struct",
         "summary": "A displayless Platform controlled through Control.",
         "methodCount": 1
+      },
+      {
+        "name": "FakeWebView",
+        "slug": "fakewebview",
+        "kind": "struct",
+        "summary": "Inspectable and controllable handle to a headless webview instance created by FakeWebViewHost.",
+        "methodCount": 41
+      },
+      {
+        "name": "FakeWebViewHost",
+        "slug": "fakewebviewhost",
+        "kind": "struct",
+        "summary": "In-memory WebViewBackend installed by TestWindow to capture and drive mounted WebView instances without any OS browser runtime.",
+        "methodCount": 5
       },
       {
         "name": "FakeWindow",
@@ -5387,14 +5597,14 @@
         "slug": "testwindow",
         "kind": "struct",
         "summary": "A headless window that mounts a view and drives it through Elegance's layout, reactive, lifecycle, input, and accessibility pipelines without a display server or GPU.",
-        "methodCount": 64
+        "methodCount": 66
       },
       {
         "name": "TestWindowOptions",
         "slug": "testwindowoptions",
         "kind": "struct",
         "summary": "Configuration for creating a TestWindow.",
-        "methodCount": 14
+        "methodCount": 15
       },
       {
         "name": "WindowLog",
@@ -5583,6 +5793,13 @@
         "methodCount": 0
       },
       {
+        "name": "CookiesCallback",
+        "slug": "cookiescallback",
+        "kind": "type",
+        "summary": "Callback invoked on the UI thread with cookies queried via WebViewInstance::get_cookies.",
+        "methodCount": 0
+      },
+      {
         "name": "current_animation",
         "slug": "current-animation",
         "kind": "fn",
@@ -5608,6 +5825,13 @@
         "slug": "current-update",
         "kind": "fn",
         "summary": "The number of the current update: one frame's flushes share it, and end_update ends it.",
+        "methodCount": 0
+      },
+      {
+        "name": "CustomProtocolHandler",
+        "slug": "customprotocolhandler",
+        "kind": "type",
+        "summary": "Handler registered for a custom protocol scheme.",
         "methodCount": 0
       },
       {
@@ -5699,6 +5923,13 @@
         "slug": "end-update",
         "kind": "fn",
         "summary": "Ends the current update, after a frame's layout.",
+        "methodCount": 0
+      },
+      {
+        "name": "EvalResultCallback",
+        "slug": "evalresultcallback",
+        "kind": "type",
+        "summary": "Callback invoked on the UI thread with the result of WebViewInstance::eval_js_result.",
         "methodCount": 0
       },
       {
@@ -5968,6 +6199,27 @@
         "methodCount": 0
       },
       {
+        "name": "StorageEntriesCallback",
+        "slug": "storageentriescallback",
+        "kind": "type",
+        "summary": "Callback invoked on the UI thread with storage entries queried via WebViewInstance::storage_entries.",
+        "methodCount": 0
+      },
+      {
+        "name": "StorageGetCallback",
+        "slug": "storagegetcallback",
+        "kind": "type",
+        "summary": "Callback invoked on the UI thread with a storage value queried via WebViewInstance::storage_get.",
+        "methodCount": 0
+      },
+      {
+        "name": "StorageKeysCallback",
+        "slug": "storagekeyscallback",
+        "kind": "type",
+        "summary": "Callback invoked on the UI thread with storage keys queried via WebViewInstance::storage_keys.",
+        "methodCount": 0
+      },
+      {
         "name": "take_flush_animation",
         "slug": "take-flush-animation",
         "kind": "fn",
@@ -5980,6 +6232,13 @@
         "kind": "fn",
         "summary": "The latest transaction an effect ran with since the last call, and forgets it.",
         "methodCount": 0
+      },
+      {
+        "name": "TextGeometry",
+        "slug": "textgeometry",
+        "kind": "struct",
+        "summary": "Says where the characters of an input are: make one, give it to a TextField or a TextArea, and ask it from event handlers.",
+        "methodCount": 3
       },
       {
         "name": "Tree",
@@ -5996,6 +6255,13 @@
         "methodCount": 40
       },
       {
+        "name": "UnavailableWebViewBackend",
+        "slug": "unavailablewebviewbackend",
+        "kind": "struct",
+        "summary": "A backend that always reports WebViewError::Unavailable with a clear reason.",
+        "methodCount": 1
+      },
+      {
         "name": "ViewNode",
         "slug": "viewnode",
         "kind": "trait",
@@ -6008,6 +6274,55 @@
         "kind": "struct",
         "summary": "A tree that does not keep it alive.",
         "methodCount": 1
+      },
+      {
+        "name": "WebViewBackend",
+        "slug": "webviewbackend",
+        "kind": "trait",
+        "summary": "Factory bound to a parent window (or headless test harness) that creates webview instances.",
+        "methodCount": 1
+      },
+      {
+        "name": "WebViewBounds",
+        "slug": "webviewbounds",
+        "kind": "struct",
+        "summary": "Drawn geometry and visibility state synchronized from the view tree to a native webview.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewCallbacks",
+        "slug": "webviewcallbacks",
+        "kind": "struct",
+        "summary": "UI-thread callbacks delivered from a WebViewInstance back to the view layer.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewConfig",
+        "slug": "webviewconfig",
+        "kind": "struct",
+        "summary": "Creation-time configuration for a webview instance.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewHostKey",
+        "slug": "webviewhostkey",
+        "kind": "struct",
+        "summary": "The webview backend for the current window, if embedded webviews are supported.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewId",
+        "slug": "webviewid",
+        "kind": "struct",
+        "summary": "Identifier for a mounted webview instance.",
+        "methodCount": 0
+      },
+      {
+        "name": "WebViewInstance",
+        "slug": "webviewinstance",
+        "kind": "trait",
+        "summary": "A live native or browser-hosted webview instance owned by a mounted WebView element.",
+        "methodCount": 28
       },
       {
         "name": "window_layer",
@@ -10111,6 +10426,51 @@
       ]
     },
     {
+      "name": "AutoplayPolicy",
+      "slug": "autoplaypolicy",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::AutoplayPolicy",
+      "summary": "Media autoplay policy for an embedded webview.",
+      "docs": "Media autoplay policy for an embedded webview.",
+      "declaration": "pub enum AutoplayPolicy {\n    UserGestureRequired,\n    Allow,\n    AllowMuted,\n    Deny,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "UserGestureRequired",
+          "signature": "UserGestureRequired",
+          "docs": "Media requires a user gesture before playback starts (default)."
+        },
+        {
+          "name": "Allow",
+          "signature": "Allow",
+          "docs": "Allow autoplay with audio."
+        },
+        {
+          "name": "AllowMuted",
+          "signature": "AllowMuted",
+          "docs": "Allow autoplay only while muted."
+        },
+        {
+          "name": "Deny",
+          "signature": "Deny",
+          "docs": "Disallow autoplay."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "Axis",
       "slug": "axis",
       "kind": "enum",
@@ -12856,7 +13216,7 @@
       "crate": "elg-platform",
       "importPath": "eleganceui::prelude::choose_files",
       "summary": "The open dialog of the system.",
-      "docs": "The open dialog of the system. It returns at once, and `done` is called on the UI thread with\nthe files that were chosen, none when it was cancelled or failed.\n\nPanics with a usage error off the UI thread, and when no app runs.",
+      "docs": "The open dialog of the system. It returns at once, and `done` is called on the UI thread with\nthe files that were chosen, none when it was cancelled or failed. Read them with\n`read_file`, which reads them on every platform.\n\nOn the web it is the browser's file picker, which opens only for a person who has just clicked, tapped or pressed a\nkey: call this from the handler of a button, and not from a timer or once something was fetched. Where the browser\nrefuses, it says so in the log and nothing is chosen. The page is given the bytes of the files, under paths of its\nown that only `read_file` reads, and the browser chooses the folder it opens in.\n\nPanics with a usage error off the UI thread, and when no app runs.",
       "declaration": "pub fn choose_files(\n    options: OpenFilesOptions,\n    done: impl FnOnce(Vec<PathBuf>) + 'static,\n)",
       "dslOverloads": [],
       "fields": [
@@ -12883,7 +13243,7 @@
       "crate": "elg-platform",
       "importPath": "eleganceui::prelude::choose_folders",
       "summary": "The dialog for folders.",
-      "docs": "The dialog for folders. `done` gets those that were chosen, none when it was cancelled.",
+      "docs": "The dialog for folders. `done` gets those that were chosen, none when it was cancelled. Read what is in them with\n`read_folder` and `read_file`, which do so on every\nplatform.\n\nOn the web it is the browser's picker, which opens only right after a click, a tap or a key, as that of\n`choose_files` does. It takes one folder, asks the person whether the page may have all the files in it, and gives\nthem to the page as they are then: nothing can be written to the folder. A page keeps\n`KEPT_BYTES`, and the files beyond that are listed but not read. A folder without files\nis not told from no folder. Where the browser has no picker of folders, as on some phones, it says so in the log and\nnothing is chosen.",
       "declaration": "pub fn choose_folders(\n    options: ChooseFolderOptions,\n    done: impl FnOnce(Vec<PathBuf>) + 'static,\n)",
       "dslOverloads": [],
       "fields": [
@@ -12910,7 +13270,7 @@
       "crate": "elg-platform",
       "importPath": "eleganceui::prelude::choose_save_file",
       "summary": "The save dialog.",
-      "docs": "The save dialog. The file is not made, and the dialog asks about replacing one. `done` gets the\npath, or none if it was cancelled.",
+      "docs": "The save dialog. The file is not made, and the dialog asks about replacing one. `done` gets the\npath, or none if it was cancelled.\n\nOn the web it says in the log that it is not supported and answers with none. A page gets no path to save to: a\nbrowser downloads a file to where the person has downloads go, and those that let the person choose the place for a\npage (Chromium's) give it something to write to, and not a path.",
       "declaration": "pub fn choose_save_file(\n    options: SaveFileOptions,\n    done: impl FnOnce(Option<PathBuf>) + 'static,\n)",
       "dslOverloads": [],
       "fields": [
@@ -15606,6 +15966,62 @@
       "traits": []
     },
     {
+      "name": "CookieSameSite",
+      "slug": "cookiesamesite",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::CookieSameSite",
+      "summary": "SameSite policy for a WebViewCookie.",
+      "docs": "`SameSite` policy for a `WebViewCookie`.",
+      "declaration": "pub enum CookieSameSite {\n    None,\n    Lax,\n    Strict,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "None",
+          "signature": "None",
+          "docs": "Cookie is sent on cross-site requests (requires `secure = true` in modern engines)."
+        },
+        {
+          "name": "Lax",
+          "signature": "Lax",
+          "docs": "Cookie is sent on top-level cross-site navigations and same-site requests (default)."
+        },
+        {
+          "name": "Strict",
+          "signature": "Strict",
+          "docs": "Cookie is sent only on same-site requests."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "CookiesCallback",
+      "slug": "cookiescallback",
+      "kind": "type",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::CookiesCallback",
+      "summary": "Callback invoked on the UI thread with cookies queried via WebViewInstance::get_cookies.",
+      "docs": "Callback invoked on the UI thread with cookies queried via `WebViewInstance::get_cookies`.",
+      "declaration": "pub type CookiesCallback = Box<dyn FnOnce(Result<Vec<WebViewCookie>, WebViewError>)>;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
       "name": "CoordinateSpace",
       "slug": "coordinatespace",
       "kind": "enum",
@@ -16121,6 +16537,22 @@
       "traits": []
     },
     {
+      "name": "CustomProtocolHandler",
+      "slug": "customprotocolhandler",
+      "kind": "type",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::CustomProtocolHandler",
+      "summary": "Handler registered for a custom protocol scheme.",
+      "docs": "Handler registered for a custom protocol scheme.",
+      "declaration": "pub type CustomProtocolHandler = Rc<dyn Fn(&WebViewRequest) -> WebViewResponse>;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
       "name": "CustomShape",
       "slug": "customshape",
       "kind": "struct",
@@ -16484,7 +16916,7 @@
       "importPath": "eleganceui::prelude::DEFAULT_DECAY_RATE",
       "summary": "Exponential deceleration rate (1/s), equivalent to ~0.998 per millisecond.",
       "docs": "Exponential deceleration rate (1/s), equivalent to ~0.998 per millisecond.",
-      "declaration": "",
+      "declaration": "pub const DEFAULT_DECAY_RATE: f64 = 2f64;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -16527,7 +16959,7 @@
       "importPath": "eleganceui::test::DEFAULT_HEIGHT",
       "summary": "Default logical window height used by TestWindow::new.",
       "docs": "Default logical window height used by `TestWindow::new`.",
-      "declaration": "",
+      "declaration": "pub const DEFAULT_HEIGHT: f32 = 600f32;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -16565,7 +16997,7 @@
       "importPath": "eleganceui::prelude::DEFAULT_STACK_SPACING",
       "summary": "The space between the children of a stack, and between grid tracks, when none is given.",
       "docs": "The space between the children of a stack, and between grid tracks, when none is given.",
-      "declaration": "",
+      "declaration": "pub const DEFAULT_STACK_SPACING: f32 = 8f32;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -16581,7 +17013,7 @@
       "importPath": "eleganceui::test::DEFAULT_WIDTH",
       "summary": "Default logical window width used by TestWindow::new.",
       "docs": "Default logical window width used by `TestWindow::new`.",
-      "declaration": "",
+      "declaration": "pub const DEFAULT_WIDTH: f32 = 800f32;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -16971,7 +17403,7 @@
       "importPath": "eleganceui::prelude::DETAIL_LIMIT",
       "summary": "The longest detail a row has, in characters.",
       "docs": "The longest detail a row has, in characters.",
-      "declaration": "",
+      "declaration": "pub const DETAIL_LIMIT: usize = 48usize;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -17327,6 +17759,81 @@
       "variants": [],
       "methods": [],
       "traits": []
+    },
+    {
+      "name": "DownloadDecision",
+      "slug": "downloaddecision",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::DownloadDecision",
+      "summary": "Policy decision returned by .on_download(...).",
+      "docs": "Policy decision returned by `.on_download(...)`.",
+      "declaration": "pub enum DownloadDecision {\n    Allow(PathBuf),\n    Cancel,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Allow",
+          "signature": "Allow(PathBuf)",
+          "docs": "Allow the download and write it to the given destination file path."
+        },
+        {
+          "name": "Cancel",
+          "signature": "Cancel",
+          "docs": "Cancel the download (default)."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "DownloadRequest",
+      "slug": "downloadrequest",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::DownloadRequest",
+      "summary": "Information about a requested file download passed to .on_download(...).",
+      "docs": "Information about a requested file download passed to `.on_download(...)`.",
+      "declaration": "pub struct DownloadRequest {\n    pub url: String,\n    pub suggested_filename: String,\n    pub mime_type: Option<String>,\n    pub total_bytes: Option<u64>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "url",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "suggested_filename",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "mime_type",
+          "type": "Option<String>",
+          "docs": ""
+        },
+        {
+          "name": "total_bytes",
+          "type": "Option<u64>",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
     },
     {
       "name": "DragActivation",
@@ -17969,7 +18476,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Takes files that are dropped on the view, with the drop position in the view's own\ncoordinates. Use `eleganceui::desktop::read_file` to read dropped files on every platform:\nin a browser, which gives a dropped file's bytes rather than a filesystem path, each path\nrefers to the in-memory copy kept by the page."
+          "docs": "Takes files that are dropped on the view, with the drop position in the view's own\ncoordinates. Use `eleganceui::files::read_file` to read dropped files on every platform:\nin a browser, which gives a dropped file's bytes rather than a filesystem path, each path\nrefers to the in-memory copy kept by the page."
         },
         {
           "name": "text",
@@ -19891,6 +20398,22 @@
       ]
     },
     {
+      "name": "EvalResultCallback",
+      "slug": "evalresultcallback",
+      "kind": "type",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::EvalResultCallback",
+      "summary": "Callback invoked on the UI thread with the result of WebViewInstance::eval_js_result.",
+      "docs": "Callback invoked on the UI thread with the result of `WebViewInstance::eval_js_result`.",
+      "declaration": "pub type EvalResultCallback = Box<dyn FnOnce(Result<String, WebViewError>)>;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
       "name": "EventBinding",
       "slug": "eventbinding",
       "kind": "struct",
@@ -21077,7 +21600,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Takes what is dragged from outside the app and dropped on the view: the innermost view under\nthe pointer that takes that kind of drop gets it, unless it is disabled. Throws a usage\nerror when `options` takes neither files nor text.\n\nUse `eleganceui::desktop::read_file` to read dropped file paths across desktop and web."
+          "docs": "Takes what is dragged from outside the app and dropped on the view: the innermost view under\nthe pointer that takes that kind of drop gets it, unless it is disabled. Throws a usage\nerror when `options` takes neither files nor text.\n\nUse `eleganceui::files::read_file` to read dropped file paths across desktop and web."
         },
         {
           "name": "selection",
@@ -22169,6 +22692,49 @@
       ]
     },
     {
+      "name": "FakeHistoryAction",
+      "slug": "fakehistoryaction",
+      "kind": "enum",
+      "category": "testing",
+      "crate": "elg-test",
+      "importPath": "eleganceui::test::FakeHistoryAction",
+      "summary": "Imperative session history action recorded by FakeWebView.",
+      "docs": "Imperative session history action recorded by `FakeWebView`.",
+      "declaration": "pub enum FakeHistoryAction {\n    GoBack,\n    GoForward,\n    Reload,\n    Stop,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "GoBack",
+          "signature": "GoBack",
+          "docs": ""
+        },
+        {
+          "name": "GoForward",
+          "signature": "GoForward",
+          "docs": ""
+        },
+        {
+          "name": "Reload",
+          "signature": "Reload",
+          "docs": ""
+        },
+        {
+          "name": "Stop",
+          "signature": "Stop",
+          "docs": ""
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "FakePlatform",
       "slug": "fakeplatform",
       "kind": "struct",
@@ -22198,6 +22764,521 @@
       ],
       "traits": [
         "Platform"
+      ]
+    },
+    {
+      "name": "FakeWebView",
+      "slug": "fakewebview",
+      "kind": "struct",
+      "category": "testing",
+      "crate": "elg-test",
+      "importPath": "eleganceui::test::FakeWebView",
+      "summary": "Inspectable and controllable handle to a headless webview instance created by FakeWebViewHost.",
+      "docs": "Inspectable and controllable handle to a headless webview instance created by\n`FakeWebViewHost`.",
+      "declaration": "pub struct FakeWebView { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "profile",
+          "signature": "pub fn profile(&self) -> &WebViewProfile",
+          "params": [],
+          "returns": "&WebViewProfile",
+          "hasSelf": true,
+          "docs": "Storage profile passed at creation."
+        },
+        {
+          "name": "user_agent",
+          "signature": "pub fn user_agent(&self) -> Option<&str>",
+          "params": [],
+          "returns": "Option<&str>",
+          "hasSelf": true,
+          "docs": "Custom `User-Agent` passed at creation, if any."
+        },
+        {
+          "name": "devtools_enabled",
+          "signature": "pub fn devtools_enabled(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether developer tools were enabled at creation."
+        },
+        {
+          "name": "autoplay",
+          "signature": "pub fn autoplay(&self) -> AutoplayPolicy",
+          "params": [],
+          "returns": "AutoplayPolicy",
+          "hasSelf": true,
+          "docs": "Autoplay policy configured at creation."
+        },
+        {
+          "name": "context_menu_enabled",
+          "signature": "pub fn context_menu_enabled(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the native context menu was enabled at creation."
+        },
+        {
+          "name": "init_scripts",
+          "signature": "pub fn init_scripts(&self) -> &[String]",
+          "params": [],
+          "returns": "&[String]",
+          "hasSelf": true,
+          "docs": "Document-start init scripts registered at creation."
+        },
+        {
+          "name": "custom_protocol_schemes",
+          "signature": "pub fn custom_protocol_schemes(&self) -> Vec<String>",
+          "params": [],
+          "returns": "Vec<String>",
+          "hasSelf": true,
+          "docs": "Normalized custom protocol schemes registered at creation."
+        },
+        {
+          "name": "loaded_urls",
+          "signature": "pub fn loaded_urls(&self) -> Vec<String>",
+          "params": [],
+          "returns": "Vec<String>",
+          "hasSelf": true,
+          "docs": "Every URL passed to `load_url` (including initial `WebViewSource::Url`)."
+        },
+        {
+          "name": "loaded_urls_with_headers",
+          "signature": "pub fn loaded_urls_with_headers(&self) -> Vec<(String, Vec<(String, String)>)>",
+          "params": [],
+          "returns": "Vec<(String, Vec<(String, String)>)>",
+          "hasSelf": true,
+          "docs": "Every `(url, headers)` request passed to `load_url_with_headers`."
+        },
+        {
+          "name": "cookies_snapshot",
+          "signature": "pub fn cookies_snapshot(&self) -> Vec<WebViewCookie>",
+          "params": [],
+          "returns": "Vec<WebViewCookie>",
+          "hasSelf": true,
+          "docs": "Snapshot of all cookies currently stored in this fake webview's cookie jar."
+        },
+        {
+          "name": "local_storage_snapshot",
+          "signature": "pub fn local_storage_snapshot(&self) -> BTreeMap<String, String>",
+          "params": [],
+          "returns": "BTreeMap<String, String>",
+          "hasSelf": true,
+          "docs": "Snapshot of all entries in `localStorage`."
+        },
+        {
+          "name": "session_storage_snapshot",
+          "signature": "pub fn session_storage_snapshot(&self) -> BTreeMap<String, String>",
+          "params": [],
+          "returns": "BTreeMap<String, String>",
+          "hasSelf": true,
+          "docs": "Snapshot of all entries in `sessionStorage`."
+        },
+        {
+          "name": "seed_cookie",
+          "signature": "pub fn seed_cookie(&self, cookie: WebViewCookie)",
+          "params": [
+            {
+              "name": "cookie",
+              "type": "WebViewCookie"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Seeds a cookie directly into the fake cookie jar (for testing reads)."
+        },
+        {
+          "name": "seed_storage",
+          "signature": "pub fn seed_storage(\n    &self,\n    kind: WebStorageKind,\n    key: impl Into<String>,\n    value: impl Into<String>,\n)",
+          "params": [
+            {
+              "name": "kind",
+              "type": "WebStorageKind"
+            },
+            {
+              "name": "key",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "value",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Seeds a storage entry directly into the fake storage map (for testing reads)."
+        },
+        {
+          "name": "last_url",
+          "signature": "pub fn last_url(&self) -> Option<String>",
+          "params": [],
+          "returns": "Option<String>",
+          "hasSelf": true,
+          "docs": "The most recently loaded URL, if any."
+        },
+        {
+          "name": "loaded_html",
+          "signature": "pub fn loaded_html(&self) -> Vec<(String, Option<String>)>",
+          "params": [],
+          "returns": "Vec<(String, Option<String>)>",
+          "hasSelf": true,
+          "docs": "Every `(html, base_url)` pair passed to `load_html` (including initial HTML)."
+        },
+        {
+          "name": "last_html",
+          "signature": "pub fn last_html(&self) -> Option<(String, Option<String>)>",
+          "params": [],
+          "returns": "Option<(String, Option<String>)>",
+          "hasSelf": true,
+          "docs": "The most recently loaded `(html, base_url)`, if any."
+        },
+        {
+          "name": "eval_scripts",
+          "signature": "pub fn eval_scripts(&self) -> Vec<String>",
+          "params": [],
+          "returns": "Vec<String>",
+          "hasSelf": true,
+          "docs": "Every JavaScript snippet passed to `eval_js` or `eval_js_result`."
+        },
+        {
+          "name": "posted_messages",
+          "signature": "pub fn posted_messages(&self) -> Vec<String>",
+          "params": [],
+          "returns": "Vec<String>",
+          "hasSelf": true,
+          "docs": "Every string payload passed to `post_message` (Rust -> JS)."
+        },
+        {
+          "name": "history_actions",
+          "signature": "pub fn history_actions(&self) -> Vec<FakeHistoryAction>",
+          "params": [],
+          "returns": "Vec<FakeHistoryAction>",
+          "hasSelf": true,
+          "docs": "Recorded `go_back`, `go_forward`, `reload`, and `stop` calls."
+        },
+        {
+          "name": "cleared_data",
+          "signature": "pub fn cleared_data(&self) -> Vec<WebViewDataKinds>",
+          "params": [],
+          "returns": "Vec<WebViewDataKinds>",
+          "hasSelf": true,
+          "docs": "Recorded `clear_data` calls."
+        },
+        {
+          "name": "bounds",
+          "signature": "pub fn bounds(&self) -> Option<WebViewBounds>",
+          "params": [],
+          "returns": "Option<WebViewBounds>",
+          "hasSelf": true,
+          "docs": "Most recent synchronized drawn/clipped bounds and visibility state."
+        },
+        {
+          "name": "is_transparent",
+          "signature": "pub fn is_transparent(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Current transparency flag."
+        },
+        {
+          "name": "zoom",
+          "signature": "pub fn zoom(&self) -> f64",
+          "params": [],
+          "returns": "f64",
+          "hasSelf": true,
+          "docs": "Current zoom factor."
+        },
+        {
+          "name": "devtools_opened_count",
+          "signature": "pub fn devtools_opened_count(&self) -> usize",
+          "params": [],
+          "returns": "usize",
+          "hasSelf": true,
+          "docs": "Number of times `open_devtools` reached the backend."
+        },
+        {
+          "name": "is_focused",
+          "signature": "pub fn is_focused(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the webview currently holds native focus."
+        },
+        {
+          "name": "is_destroyed",
+          "signature": "pub fn is_destroyed(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether `destroy()` has been called (for example on view unmount)."
+        },
+        {
+          "name": "set_eval_handler",
+          "signature": "pub fn set_eval_handler(\n    &self,\n    handler: impl FnMut(&str) -> Result<String, WebViewError> + 'static,\n)",
+          "params": [
+            {
+              "name": "handler",
+              "type": "impl FnMut(&str) -> Result<String, WebViewError> + 'static"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Configures a deterministic handler for `eval_js_result` calls."
+        },
+        {
+          "name": "simulate_navigate",
+          "signature": "pub fn simulate_navigate(\n    &self,\n    url: impl Into<String>,\n    is_main_frame: bool,\n    is_user_initiated: bool,\n) -> NavigationDecision",
+          "params": [
+            {
+              "name": "url",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "is_main_frame",
+              "type": "bool"
+            },
+            {
+              "name": "is_user_initiated",
+              "type": "bool"
+            }
+          ],
+          "returns": "NavigationDecision",
+          "hasSelf": true,
+          "docs": "Simulates a navigation policy check and returns the app's `NavigationDecision`."
+        },
+        {
+          "name": "simulate_new_window",
+          "signature": "pub fn simulate_new_window(\n    &self,\n    url: impl Into<String>,\n    is_user_initiated: bool,\n) -> NewWindowDecision",
+          "params": [
+            {
+              "name": "url",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "is_user_initiated",
+              "type": "bool"
+            }
+          ],
+          "returns": "NewWindowDecision",
+          "hasSelf": true,
+          "docs": "Simulates a `window.open` / `target=\"_blank\"` request and returns the app's decision."
+        },
+        {
+          "name": "simulate_message",
+          "signature": "pub fn simulate_message(&self, payload: &str)",
+          "params": [
+            {
+              "name": "payload",
+              "type": "&str"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates a JS -> Rust `window.elegance.postMessage(payload)` call."
+        },
+        {
+          "name": "simulate_title",
+          "signature": "pub fn simulate_title(&self, title: impl Into<String>)",
+          "params": [
+            {
+              "name": "title",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates a document title change."
+        },
+        {
+          "name": "simulate_url",
+          "signature": "pub fn simulate_url(&self, url: impl Into<String>)",
+          "params": [
+            {
+              "name": "url",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates a URL update from inside the webview."
+        },
+        {
+          "name": "simulate_loading",
+          "signature": "pub fn simulate_loading(&self, loading: bool)",
+          "params": [
+            {
+              "name": "loading",
+              "type": "bool"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates a loading-state boolean update."
+        },
+        {
+          "name": "simulate_progress",
+          "signature": "pub fn simulate_progress(&self, progress: f32)",
+          "params": [
+            {
+              "name": "progress",
+              "type": "f32"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates a load-progress update (`0.0..=1.0`)."
+        },
+        {
+          "name": "simulate_history",
+          "signature": "pub fn simulate_history(&self, can_go_back: bool, can_go_forward: bool)",
+          "params": [
+            {
+              "name": "can_go_back",
+              "type": "bool"
+            },
+            {
+              "name": "can_go_forward",
+              "type": "bool"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates a session history availability update."
+        },
+        {
+          "name": "simulate_load_event",
+          "signature": "pub fn simulate_load_event(&self, event: WebViewLoadEvent)",
+          "params": [
+            {
+              "name": "event",
+              "type": "WebViewLoadEvent"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates a `WebViewLoadEvent` (and mirrors loading/progress/url state onto the handle)."
+        },
+        {
+          "name": "simulate_download",
+          "signature": "pub fn simulate_download(&self, request: DownloadRequest) -> DownloadDecision",
+          "params": [
+            {
+              "name": "request",
+              "type": "DownloadRequest"
+            }
+          ],
+          "returns": "DownloadDecision",
+          "hasSelf": true,
+          "docs": "Simulates a download request and returns the app's `DownloadDecision`."
+        },
+        {
+          "name": "simulate_custom_protocol",
+          "signature": "pub fn simulate_custom_protocol(\n    &self,\n    scheme: &str,\n    request: WebViewRequest,\n) -> Option<WebViewResponse>",
+          "params": [
+            {
+              "name": "scheme",
+              "type": "&str"
+            },
+            {
+              "name": "request",
+              "type": "WebViewRequest"
+            }
+          ],
+          "returns": "Option<WebViewResponse>",
+          "hasSelf": true,
+          "docs": "Dispatches a custom protocol request to the registered handler for `scheme`, if any."
+        },
+        {
+          "name": "simulate_focus",
+          "signature": "pub fn simulate_focus(&self, focused: bool)",
+          "params": [
+            {
+              "name": "focused",
+              "type": "bool"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates the user clicking inside (true) or outside (false) the native webview."
+        },
+        {
+          "name": "simulate_escape",
+          "signature": "pub fn simulate_escape(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Simulates pressing Escape while focus is inside the native webview."
+        }
+      ],
+      "traits": [
+        "Clone"
+      ]
+    },
+    {
+      "name": "FakeWebViewHost",
+      "slug": "fakewebviewhost",
+      "kind": "struct",
+      "category": "testing",
+      "crate": "elg-test",
+      "importPath": "eleganceui::test::FakeWebViewHost",
+      "summary": "In-memory WebViewBackend installed by TestWindow to capture and drive mounted WebView instances without any OS browser runtime.",
+      "docs": "In-memory `WebViewBackend` installed by `TestWindow` to capture and drive\nmounted `WebView` instances without any OS browser runtime.",
+      "declaration": "pub struct FakeWebViewHost { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates an empty headless webview host."
+        },
+        {
+          "name": "fail_next_with",
+          "signature": "pub fn fail_next_with(&self, error: Option<WebViewError>)",
+          "params": [
+            {
+              "name": "error",
+              "type": "Option<WebViewError>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Configures subsequent `create` calls to fail with `error` (useful for testing missing\nruntime error handling)."
+        },
+        {
+          "name": "all",
+          "signature": "pub fn all(&self) -> Vec<FakeWebView>",
+          "params": [],
+          "returns": "Vec<FakeWebView>",
+          "hasSelf": true,
+          "docs": "All webview instances created on this host, in mount order."
+        },
+        {
+          "name": "latest",
+          "signature": "pub fn latest(&self) -> Option<FakeWebView>",
+          "params": [],
+          "returns": "Option<FakeWebView>",
+          "hasSelf": true,
+          "docs": "The most recently created webview instance, if any."
+        },
+        {
+          "name": "live",
+          "signature": "pub fn live(&self) -> Vec<FakeWebView>",
+          "params": [],
+          "returns": "Vec<FakeWebView>",
+          "hasSelf": true,
+          "docs": "All webview instances that have not yet been destroyed."
+        }
+      ],
+      "traits": [
+        "Default",
+        "WebViewBackend"
       ]
     },
     {
@@ -29328,6 +30409,31 @@
       "traits": []
     },
     {
+      "name": "IntoWebViewSource",
+      "slug": "intowebviewsource",
+      "kind": "trait",
+      "category": "webview",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::IntoWebViewSource",
+      "summary": "Conversion into a reactive Prop<WebViewSource> accepted by WebView::new and WebView(src) in elg!.",
+      "docs": "Conversion into a reactive `Prop<WebViewSource>` accepted by `WebView::new` and `WebView(src)`\nin `elg!`.",
+      "declaration": "pub trait IntoWebViewSource",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "into_webview_source",
+          "signature": "fn into_webview_source(self) -> Prop<WebViewSource>",
+          "params": [],
+          "returns": "Prop<WebViewSource>",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
       "name": "ItalicKey",
       "slug": "italickey",
       "kind": "struct",
@@ -33951,6 +35057,70 @@
       ]
     },
     {
+      "name": "MAX_COOKIE_FIELD_BYTES",
+      "slug": "max-cookie-field-bytes",
+      "kind": "constant",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::MAX_COOKIE_FIELD_BYTES",
+      "summary": "Maximum byte length accepted for a cookie name, value, domain, or path (16 KiB).",
+      "docs": "Maximum byte length accepted for a cookie name, value, domain, or path (16 KiB).",
+      "declaration": "pub const MAX_COOKIE_FIELD_BYTES: usize = 16_384usize;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "MAX_CUSTOM_HEADERS",
+      "slug": "max-custom-headers",
+      "kind": "constant",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::MAX_CUSTOM_HEADERS",
+      "summary": "Maximum number of custom headers accepted by load_url_with_headers.",
+      "docs": "Maximum number of custom headers accepted by `load_url_with_headers`.",
+      "declaration": "pub const MAX_CUSTOM_HEADERS: usize = 64usize;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES",
+      "slug": "max-custom-protocol-response-bytes",
+      "kind": "constant",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES",
+      "summary": "Maximum byte length accepted for a custom protocol response body (64 MiB).",
+      "docs": "Maximum byte length accepted for a custom protocol response body (64 MiB).",
+      "declaration": "pub const MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES: usize = 67_108_864usize;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "MAX_IPC_BYTES",
+      "slug": "max-ipc-bytes",
+      "kind": "constant",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::MAX_IPC_BYTES",
+      "summary": "Maximum byte length accepted for a JS <-> Rust IPC message payload (4 MiB).",
+      "docs": "Maximum byte length accepted for a JS <-> Rust IPC message payload (4 MiB).",
+      "declaration": "pub const MAX_IPC_BYTES: usize = 4_194_304usize;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
       "name": "MAX_PATH_SEGMENTS",
       "slug": "max-path-segments",
       "kind": "constant",
@@ -33959,7 +35129,23 @@
       "importPath": "eleganceui::prelude::MAX_PATH_SEGMENTS",
       "summary": "Maximum number of path segments retained by UrlPath::parse.",
       "docs": "Maximum number of path segments retained by `UrlPath::parse`.",
-      "declaration": "",
+      "declaration": "pub const MAX_PATH_SEGMENTS: usize = 128usize;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "MAX_PROFILE_NAME_BYTES",
+      "slug": "max-profile-name-bytes",
+      "kind": "constant",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::MAX_PROFILE_NAME_BYTES",
+      "summary": "Maximum byte length accepted for a named webview profile identifier.",
+      "docs": "Maximum byte length accepted for a named webview profile identifier.",
+      "declaration": "pub const MAX_PROFILE_NAME_BYTES: usize = 128usize;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -33975,7 +35161,7 @@
       "importPath": "eleganceui::prelude::MAX_QUERY_PARAMS",
       "summary": "Maximum number of query key-value pairs retained by UrlPath::parse.",
       "docs": "Maximum number of query key-value pairs retained by `UrlPath::parse`.",
-      "declaration": "",
+      "declaration": "pub const MAX_QUERY_PARAMS: usize = 128usize;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -33999,6 +35185,22 @@
       "traits": []
     },
     {
+      "name": "MAX_URL_BYTES",
+      "slug": "max-url-bytes",
+      "kind": "constant",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::MAX_URL_BYTES",
+      "summary": "Maximum byte length accepted for a URL passed to a webview (64 KiB).",
+      "docs": "Maximum byte length accepted for a URL passed to a webview (64 KiB).",
+      "declaration": "pub const MAX_URL_BYTES: usize = 65_536usize;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
       "name": "MAX_URL_LENGTH",
       "slug": "max-url-length",
       "kind": "constant",
@@ -34007,7 +35209,7 @@
       "importPath": "eleganceui::prelude::MAX_URL_LENGTH",
       "summary": "Maximum input URL length accepted by UrlPath::parse (bytes).",
       "docs": "Maximum input URL length accepted by `UrlPath::parse` (bytes).",
-      "declaration": "",
+      "declaration": "pub const MAX_URL_LENGTH: usize = 8_192usize;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -35611,7 +36813,7 @@
       "importPath": "eleganceui::prelude::MIN_TIMELINE_INTERVAL",
       "summary": "Shortest fixed interval accepted by TimelineSchedule::periodic and ReducedMotionPolicy::Periodic, in seconds (1 millisecond).",
       "docs": "Shortest fixed interval accepted by `TimelineSchedule::periodic` and\n`ReducedMotionPolicy::Periodic`, in seconds (1 millisecond).",
-      "declaration": "",
+      "declaration": "pub const MIN_TIMELINE_INTERVAL: f64 = 0.001f64;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -36134,6 +37336,82 @@
       "traits": [
         "Clone",
         "Debug"
+      ]
+    },
+    {
+      "name": "NavigationDecision",
+      "slug": "navigationdecision",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::NavigationDecision",
+      "summary": "Policy decision returned by .on_navigate(...).",
+      "docs": "Policy decision returned by `.on_navigate(...)`.",
+      "declaration": "pub enum NavigationDecision {\n    Allow,\n    Cancel,\n    OpenExternal,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Allow",
+          "signature": "Allow",
+          "docs": "Allow the navigation inside the webview."
+        },
+        {
+          "name": "Cancel",
+          "signature": "Cancel",
+          "docs": "Block the navigation."
+        },
+        {
+          "name": "OpenExternal",
+          "signature": "OpenExternal",
+          "docs": "Block the navigation in the webview and open the URL in the system's default browser."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "NavigationDecisionRequest",
+      "slug": "navigationdecisionrequest",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::NavigationDecisionRequest",
+      "summary": "Information about a pending navigation passed to .on_navigate(...).",
+      "docs": "Information about a pending navigation passed to `.on_navigate(...)`.",
+      "declaration": "pub struct NavigationDecisionRequest {\n    pub url: String,\n    pub is_main_frame: bool,\n    pub is_user_initiated: bool,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "url",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "is_main_frame",
+          "type": "bool",
+          "docs": ""
+        },
+        {
+          "name": "is_user_initiated",
+          "type": "bool",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
       ]
     },
     {
@@ -37101,6 +38379,77 @@
         "Clone",
         "Debug",
         "Default"
+      ]
+    },
+    {
+      "name": "NewWindowDecision",
+      "slug": "newwindowdecision",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::NewWindowDecision",
+      "summary": "Policy decision returned by .on_new_window(...).",
+      "docs": "Policy decision returned by `.on_new_window(...)`.",
+      "declaration": "pub enum NewWindowDecision {\n    OpenInCurrent,\n    OpenExternal,\n    Cancel,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "OpenInCurrent",
+          "signature": "OpenInCurrent",
+          "docs": "Navigate the current webview to the requested URL."
+        },
+        {
+          "name": "OpenExternal",
+          "signature": "OpenExternal",
+          "docs": "Open the requested URL in the system's default browser."
+        },
+        {
+          "name": "Cancel",
+          "signature": "Cancel",
+          "docs": "Ignore and block the new-window request (default)."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "NewWindowRequest",
+      "slug": "newwindowrequest",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::NewWindowRequest",
+      "summary": "Information about a new-window request (window.open / target=\"_blank\") passed to .on_new_window(...).",
+      "docs": "Information about a new-window request (`window.open` / `target=\"_blank\"`) passed to\n`.on_new_window(...)`.",
+      "declaration": "pub struct NewWindowRequest {\n    pub url: String,\n    pub is_user_initiated: bool,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "url",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "is_user_initiated",
+          "type": "bool",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
       ]
     },
     {
@@ -41681,6 +43030,7 @@
         "Debug",
         "IntoLabel",
         "IntoProp",
+        "IntoWebViewSource",
         "ObservedValue",
         "PartialEq"
       ]
@@ -42397,28 +43747,6 @@
       ]
     },
     {
-      "name": "read_file",
-      "slug": "read-file",
-      "kind": "fn",
-      "category": "desktop",
-      "crate": "elg-platform",
-      "importPath": "eleganceui::desktop::read_file",
-      "summary": "The bytes of the file at path: one that a drop or a dialog told of, on any platform.",
-      "docs": "The bytes of the file at `path`: one that a drop or a dialog told of, on any platform. A file that a page was\ngiven is read from what the page kept, and any other from the file system.",
-      "declaration": "pub fn read_file(path: impl AsRef<Path>) -> Result<Vec<u8>>",
-      "dslOverloads": [],
-      "fields": [
-        {
-          "name": "path",
-          "type": "impl AsRef<Path>",
-          "docs": ""
-        }
-      ],
-      "variants": [],
-      "methods": [],
-      "traits": []
-    },
-    {
       "name": "ReadRef",
       "slug": "readref",
       "kind": "struct",
@@ -42740,7 +44068,7 @@
       "importPath": "eleganceui::prelude::REDUCED_MOTION_DURATION",
       "summary": "Maximum duration used when an animation is adapted for reduced motion, in seconds.",
       "docs": "Maximum duration used when an animation is adapted for reduced motion, in seconds.",
-      "declaration": "",
+      "declaration": "pub const REDUCED_MOTION_DURATION: f64 = 0.12f64;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -43377,7 +44705,7 @@
       "importPath": "eleganceui::prelude::RING_PERIOD",
       "summary": "How long the ring that shows activity takes to turn once, in seconds.",
       "docs": "How long the ring that shows activity takes to turn once, in seconds.",
-      "declaration": "",
+      "declaration": "pub const RING_PERIOD: f64 = 1f64;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -43393,7 +44721,7 @@
       "importPath": "eleganceui::prelude::RING_SWEEP",
       "summary": "Fraction of a full turn covered by the indeterminate spinning ring arc by default.",
       "docs": "Fraction of a full turn covered by the indeterminate spinning ring arc by default.",
-      "declaration": "",
+      "declaration": "pub const RING_SWEEP: f32 = 0.25f32;",
       "dslOverloads": [],
       "fields": [],
       "variants": [],
@@ -48670,6 +49998,54 @@
       ]
     },
     {
+      "name": "StorageEntriesCallback",
+      "slug": "storageentriescallback",
+      "kind": "type",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::StorageEntriesCallback",
+      "summary": "Callback invoked on the UI thread with storage entries queried via WebViewInstance::storage_entries.",
+      "docs": "Callback invoked on the UI thread with storage entries queried via\n`WebViewInstance::storage_entries`.",
+      "declaration": "pub type StorageEntriesCallback = Box<dyn FnOnce(Result<Vec<(String, String)>, WebViewError>)>;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "StorageGetCallback",
+      "slug": "storagegetcallback",
+      "kind": "type",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::StorageGetCallback",
+      "summary": "Callback invoked on the UI thread with a storage value queried via WebViewInstance::storage_get.",
+      "docs": "Callback invoked on the UI thread with a storage value queried via `WebViewInstance::storage_get`.",
+      "declaration": "pub type StorageGetCallback = Box<dyn FnOnce(Result<Option<String>, WebViewError>)>;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "StorageKeysCallback",
+      "slug": "storagekeyscallback",
+      "kind": "type",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::StorageKeysCallback",
+      "summary": "Callback invoked on the UI thread with storage keys queried via WebViewInstance::storage_keys.",
+      "docs": "Callback invoked on the UI thread with storage keys queried via `WebViewInstance::storage_keys`.",
+      "declaration": "pub type StorageKeysCallback = Box<dyn FnOnce(Result<Vec<String>, WebViewError>)>;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
       "name": "StreamWriter",
       "slug": "streamwriter",
       "kind": "struct",
@@ -51951,6 +53327,22 @@
           "docs": "The fake clipboard connected to this window's environment."
         },
         {
+          "name": "webview_host",
+          "signature": "pub fn webview_host(&self) -> &Rc<FakeWebViewHost>",
+          "params": [],
+          "returns": "&Rc<FakeWebViewHost>",
+          "hasSelf": true,
+          "docs": "The fake webview host connected to this window's environment."
+        },
+        {
+          "name": "webview",
+          "signature": "pub fn webview(&self) -> Option<FakeWebView>",
+          "params": [],
+          "returns": "Option<FakeWebView>",
+          "hasSelf": true,
+          "docs": "The most recently mounted `FakeWebView` in this window, if any."
+        },
+        {
           "name": "desktop",
           "signature": "pub fn desktop(&self) -> Option<&Arc<FakeDesktop>>",
           "params": [],
@@ -52823,6 +54215,19 @@
           "docs": "Desktop stand-in installed for the lifetime of the `TestWindow` so views can invoke file\ndialogs, notifications, badges, progress, and external launchers without touching the OS."
         },
         {
+          "name": "webview_host",
+          "signature": "pub fn webview_host(self, host: Rc<FakeWebViewHost>) -> Self",
+          "params": [
+            {
+              "name": "host",
+              "type": "Rc<FakeWebViewHost>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Headless webview backend installed in `elg_ui::WebViewHostKey`; defaults to a fresh\n`FakeWebViewHost`."
+        },
+        {
           "name": "time",
           "signature": "pub fn time(self, seconds: f64) -> Self",
           "params": [
@@ -53462,6 +54867,19 @@
           "docs": "As `TextField::popover_at_with`."
         },
         {
+          "name": "geometry",
+          "signature": "pub fn geometry(self, geometry: TextGeometry) -> Self",
+          "params": [
+            {
+              "name": "geometry",
+              "type": "TextGeometry"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "As `TextField::geometry`."
+        },
+        {
           "name": "style",
           "signature": "pub fn style(self, style: impl TextFieldStyle) -> Self",
           "params": [
@@ -54021,6 +55439,19 @@
           "docs": "The same, with the options that `options` sets on the defaults: `.popover_at(at, content,\npadded: false)` in `elg!`."
         },
         {
+          "name": "geometry",
+          "signature": "pub fn geometry(self, geometry: TextGeometry) -> Self",
+          "params": [
+            {
+              "name": "geometry",
+              "type": "TextGeometry"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "A geometry to ask where the characters of the text are, and which one is at a point."
+        },
+        {
           "name": "on_key",
           "signature": "pub fn on_key(self, action: impl FnMut(&KeyEvent) -> bool + 'static) -> Self",
           "params": [
@@ -54220,10 +55651,78 @@
           "returns": null,
           "hasSelf": true,
           "docs": "Shows `view` in the place of the text in `range`, which stays what the text is: what is copied, and\nwhat the binding of an input holds. In an input the range is one piece, that the caret goes around\nand Backspace deletes whole.\n\nIn a text that is shown, a `Text` and a `Link` flow and wrap with what is around\nthem, and any other view is in the line as one piece. A range that is empty, or overlaps one that\nbegins before it and is replaced, is left as it is."
+        },
+        {
+          "name": "hang",
+          "signature": "pub fn hang(&self, range: impl RangeBounds<usize>)",
+          "params": [
+            {
+              "name": "range",
+              "type": "impl RangeBounds<usize>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Has the lines that the paragraph of `range` wraps to begin where `range` ends, and not where the\nparagraph does: the lines of an item in a list are below its words, and not below its bullet."
         }
       ],
       "traits": [
         "Deref"
+      ]
+    },
+    {
+      "name": "TextGeometry",
+      "slug": "textgeometry",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::TextGeometry",
+      "summary": "Says where the characters of an input are: make one, give it to a TextField or a TextArea, and ask it from event handlers.",
+      "docs": "Says where the characters of an input are: make one, give it to a `TextField` or a\n`TextArea`, and ask it from event handlers. Copies are of the same input, and it lasts as long as\na `State` that is made in its place.\n\nIt answers for the text that the input has now, in the room that the last layout gave it. Asking does not depend\non it. While views are laid out or updated there is no answer.",
+      "declaration": "pub struct TextGeometry { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        },
+        {
+          "name": "rect_at",
+          "signature": "pub fn rect_at(&self, byte: usize) -> Option<Rect>",
+          "params": [
+            {
+              "name": "byte",
+              "type": "usize"
+            }
+          ],
+          "returns": "Option<Rect>",
+          "hasSelf": true,
+          "docs": "Where the character at `byte` of the text is in the window, also where it is scrolled out of sight: as high as\nits line, and with no width at the end of a line. A view in the text is one character. `None` while no input\nthat is laid out has this."
+        },
+        {
+          "name": "byte_at",
+          "signature": "pub fn byte_at(&self, point: Point) -> Option<usize>",
+          "params": [
+            {
+              "name": "point",
+              "type": "Point"
+            }
+          ],
+          "returns": "Option<usize>",
+          "hasSelf": true,
+          "docs": "The place in the text that is nearest to `point` of the window, as a byte offset: where a press there puts the\ncaret. `None` while no input that is laid out has this."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Default"
       ]
     },
     {
@@ -58311,6 +59810,38 @@
       ]
     },
     {
+      "name": "UnavailableWebViewBackend",
+      "slug": "unavailablewebviewbackend",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::UnavailableWebViewBackend",
+      "summary": "A backend that always reports WebViewError::Unavailable with a clear reason.",
+      "docs": "A backend that always reports `WebViewError::Unavailable` with a clear reason.",
+      "declaration": "pub struct UnavailableWebViewBackend { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(reason: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "reason",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        }
+      ],
+      "traits": [
+        "WebViewBackend"
+      ]
+    },
+    {
       "name": "UnderlineKey",
       "slug": "underlinekey",
       "kind": "struct",
@@ -60726,6 +62257,2012 @@
       ],
       "traits": [
         "Clone"
+      ]
+    },
+    {
+      "name": "WebStorageHandle",
+      "slug": "webstoragehandle",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::WebStorageHandle",
+      "summary": "Scoped handle for interacting with window.localStorage or window.sessionStorage of a WebViewHandle.",
+      "docs": "Scoped handle for interacting with `window.localStorage` or `window.sessionStorage` of a\n`WebViewHandle`.",
+      "declaration": "pub struct WebStorageHandle { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "kind",
+          "signature": "pub fn kind(&self) -> WebStorageKind",
+          "params": [],
+          "returns": "WebStorageKind",
+          "hasSelf": true,
+          "docs": "Which web storage area (`Local` or `Session`) this handle targets."
+        },
+        {
+          "name": "get",
+          "signature": "pub fn get(\n    &self,\n    key: impl AsRef<str>,\n    on_result: impl FnOnce(Result<Option<String>, WebViewError>) + 'static,\n)",
+          "params": [
+            {
+              "name": "key",
+              "type": "impl AsRef<str>"
+            },
+            {
+              "name": "on_result",
+              "type": "impl FnOnce(Result<Option<String>, WebViewError>) + 'static"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Reads the value stored under `key` asynchronously on the UI thread."
+        },
+        {
+          "name": "set",
+          "signature": "pub fn set(&self, key: impl AsRef<str>, value: impl AsRef<str>)",
+          "params": [
+            {
+              "name": "key",
+              "type": "impl AsRef<str>"
+            },
+            {
+              "name": "value",
+              "type": "impl AsRef<str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Writes `value` under `key`."
+        },
+        {
+          "name": "remove",
+          "signature": "pub fn remove(&self, key: impl AsRef<str>)",
+          "params": [
+            {
+              "name": "key",
+              "type": "impl AsRef<str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Removes `key` from storage."
+        },
+        {
+          "name": "keys",
+          "signature": "pub fn keys(&self, on_result: impl FnOnce(Result<Vec<String>, WebViewError>) + 'static)",
+          "params": [
+            {
+              "name": "on_result",
+              "type": "impl FnOnce(Result<Vec<String>, WebViewError>) + 'static"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Lists all keys currently stored in this storage area asynchronously on the UI thread."
+        },
+        {
+          "name": "entries",
+          "signature": "pub fn entries(\n    &self,\n    on_result: impl FnOnce(Result<Vec<(String, String)>, WebViewError>) + 'static,\n)",
+          "params": [
+            {
+              "name": "on_result",
+              "type": "impl FnOnce(Result<Vec<(String, String)>, WebViewError>) + 'static"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Lists all `(key, value)` entries in this storage area asynchronously on the UI thread."
+        },
+        {
+          "name": "clear",
+          "signature": "pub fn clear(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Clears all entries in this storage area."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebStorageKind",
+      "slug": "webstoragekind",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebStorageKind",
+      "summary": "Selects between window.localStorage and window.sessionStorage.",
+      "docs": "Selects between `window.localStorage` and `window.sessionStorage`.",
+      "declaration": "pub enum WebStorageKind {\n    Local,\n    Session,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Local",
+          "signature": "Local",
+          "docs": "Persistent origin-scoped `window.localStorage`."
+        },
+        {
+          "name": "Session",
+          "signature": "Session",
+          "docs": "Session-scoped `window.sessionStorage`."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebView",
+      "slug": "webview",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::WebView",
+      "summary": "Declarative view hosting a native or browser-embedded webview.",
+      "docs": "Declarative view hosting a native or browser-embedded webview.\n\n```rust\nWebView(url)\n    .controller(web)\n    .profile(.ephemeral)\n    .on_navigate(|req| {\n        if req.url.starts_with(\"https://\") {\n            NavigationDecision::Allow\n        } else {\n            NavigationDecision::Cancel\n        }\n    })\n    .on_message(|payload| println!(\"JS -> Rust: {payload}\"))\n```",
+      "declaration": "pub struct WebView { /* private fields */ }",
+      "dslOverloads": [
+        "WebView(impl IntoWebViewSource)",
+        "WebView()"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(source: impl IntoWebViewSource) -> Self",
+          "params": [
+            {
+              "name": "source",
+              "type": "impl IntoWebViewSource"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a webview from a URL, reactive URL state, or `WebViewSource`."
+        },
+        {
+          "name": "url",
+          "signature": "pub fn url(url: impl IntoProp<String>) -> Self",
+          "params": [
+            {
+              "name": "url",
+              "type": "impl IntoProp<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a webview that loads and reactively tracks `url`."
+        },
+        {
+          "name": "html",
+          "signature": "pub fn html(html: impl IntoProp<String>) -> Self",
+          "params": [
+            {
+              "name": "html",
+              "type": "impl IntoProp<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a webview that renders inline HTML directly."
+        },
+        {
+          "name": "html_with_base",
+          "signature": "pub fn html_with_base(html: impl IntoProp<String>, base_url: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "html",
+              "type": "impl IntoProp<String>"
+            },
+            {
+              "name": "base_url",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a webview that renders inline HTML with `base_url` for resolving relative URLs."
+        },
+        {
+          "name": "blank",
+          "signature": "pub fn blank() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates an empty webview driven imperatively through a `WebViewHandle`."
+        },
+        {
+          "name": "controller",
+          "signature": "pub fn controller(self, handle: WebViewHandle) -> Self",
+          "params": [
+            {
+              "name": "handle",
+              "type": "WebViewHandle"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Attaches a reactive/imperative `WebViewHandle` controller."
+        },
+        {
+          "name": "profile",
+          "signature": "pub fn profile(self, profile: impl Into<WebViewProfile>) -> Self",
+          "params": [
+            {
+              "name": "profile",
+              "type": "impl Into<WebViewProfile>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Selects the storage/session profile (`.default`, `.ephemeral`, or `WebViewProfile::Named`)."
+        },
+        {
+          "name": "user_agent",
+          "signature": "pub fn user_agent(self, ua: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "ua",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Overrides the HTTP `User-Agent` header sent by the webview."
+        },
+        {
+          "name": "transparent",
+          "signature": "pub fn transparent(self, transparent: impl IntoProp<bool>) -> Self",
+          "params": [
+            {
+              "name": "transparent",
+              "type": "impl IntoProp<bool>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Makes the webview canvas transparent so Elegance backgrounds show through."
+        },
+        {
+          "name": "devtools",
+          "signature": "pub fn devtools(self, enabled: bool) -> Self",
+          "params": [
+            {
+              "name": "enabled",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Enables or disables browser developer tools (defaults to `false`)."
+        },
+        {
+          "name": "init_script",
+          "signature": "pub fn init_script(self, script: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "script",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Injects JavaScript at document start before page scripts run. Chainable."
+        },
+        {
+          "name": "custom_protocol",
+          "signature": "pub fn custom_protocol(\n    self,\n    scheme: impl Into<String>,\n    handler: impl Fn(&WebViewRequest) -> WebViewResponse + 'static,\n) -> Self",
+          "params": [
+            {
+              "name": "scheme",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "handler",
+              "type": "impl Fn(&WebViewRequest) -> WebViewResponse + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Registers a custom URL protocol handler (for example `\"app\"` for `app://...`). Chainable."
+        },
+        {
+          "name": "on_navigate",
+          "signature": "pub fn on_navigate(\n    self,\n    handler: impl FnMut(&NavigationDecisionRequest) -> NavigationDecision + 'static,\n) -> Self",
+          "params": [
+            {
+              "name": "handler",
+              "type": "impl FnMut(&NavigationDecisionRequest) -> NavigationDecision + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Decides whether each navigation should be allowed, cancelled, or opened externally."
+        },
+        {
+          "name": "on_new_window",
+          "signature": "pub fn on_new_window(\n    self,\n    handler: impl FnMut(&NewWindowRequest) -> NewWindowDecision + 'static,\n) -> Self",
+          "params": [
+            {
+              "name": "handler",
+              "type": "impl FnMut(&NewWindowRequest) -> NewWindowDecision + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Decides how `window.open` / `target=\"_blank\"` requests are handled (defaults to `Cancel`)."
+        },
+        {
+          "name": "on_message",
+          "signature": "pub fn on_message(self, handler: impl FnMut(&str) + 'static) -> Self",
+          "params": [
+            {
+              "name": "handler",
+              "type": "impl FnMut(&str) + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Receives string payloads posted from JavaScript via `window.elegance.postMessage(payload)`."
+        },
+        {
+          "name": "on_load_state",
+          "signature": "pub fn on_load_state(self, handler: impl FnMut(&WebViewLoadEvent) + 'static) -> Self",
+          "params": [
+            {
+              "name": "handler",
+              "type": "impl FnMut(&WebViewLoadEvent) + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Receives page load lifecycle events (`Started`, `Committed`, `Finished`, `Failed`)."
+        },
+        {
+          "name": "on_title_change",
+          "signature": "pub fn on_title_change(self, handler: impl FnMut(&str) + 'static) -> Self",
+          "params": [
+            {
+              "name": "handler",
+              "type": "impl FnMut(&str) + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Receives document title changes."
+        },
+        {
+          "name": "on_download",
+          "signature": "pub fn on_download(\n    self,\n    handler: impl FnMut(&DownloadRequest) -> DownloadDecision + 'static,\n) -> Self",
+          "params": [
+            {
+              "name": "handler",
+              "type": "impl FnMut(&DownloadRequest) -> DownloadDecision + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Decides whether a download is allowed (and where to save it) or cancelled (default)."
+        },
+        {
+          "name": "autoplay",
+          "signature": "pub fn autoplay(self, policy: impl Into<AutoplayPolicy>) -> Self",
+          "params": [
+            {
+              "name": "policy",
+              "type": "impl Into<AutoplayPolicy>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the media autoplay policy (defaults to `AutoplayPolicy::UserGestureRequired`)."
+        },
+        {
+          "name": "context_menu",
+          "signature": "pub fn context_menu(self, enabled: bool) -> Self",
+          "params": [
+            {
+              "name": "enabled",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Enables or disables the native webview context menu (defaults to `true`)."
+        }
+      ],
+      "traits": [
+        "BasicView",
+        "IntoView"
+      ]
+    },
+    {
+      "name": "WebViewBackend",
+      "slug": "webviewbackend",
+      "kind": "trait",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewBackend",
+      "summary": "Factory bound to a parent window (or headless test harness) that creates webview instances.",
+      "docs": "Factory bound to a parent window (or headless test harness) that creates webview instances.",
+      "declaration": "pub trait WebViewBackend",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "create",
+          "signature": "fn create(\n    &self,\n    config: WebViewConfig,\n    callbacks: WebViewCallbacks,\n) -> Result<Box<dyn WebViewInstance>, WebViewError>",
+          "params": [
+            {
+              "name": "config",
+              "type": "WebViewConfig"
+            },
+            {
+              "name": "callbacks",
+              "type": "WebViewCallbacks"
+            }
+          ],
+          "returns": "Result<Box<dyn WebViewInstance>, WebViewError>",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "WebViewBounds",
+      "slug": "webviewbounds",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewBounds",
+      "summary": "Drawn geometry and visibility state synchronized from the view tree to a native webview.",
+      "docs": "Drawn geometry and visibility state synchronized from the view tree to a native webview.\n\nBoth rectangles are in logical window points. When clipped inside a `ScrollView`,\n`visible_rect` is the clipped intersection while `drawn_frame` stays the full unclipped frame,\nallowing backends to clip the viewport without reflowing page content.",
+      "declaration": "pub struct WebViewBounds {\n    pub drawn_frame: Rect,\n    pub visible_rect: Rect,\n    pub visible: bool,\n    pub scale: f32,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "drawn_frame",
+          "type": "Rect",
+          "docs": ""
+        },
+        {
+          "name": "visible_rect",
+          "type": "Rect",
+          "docs": ""
+        },
+        {
+          "name": "visible",
+          "type": "bool",
+          "docs": ""
+        },
+        {
+          "name": "scale",
+          "type": "f32",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewCallbacks",
+      "slug": "webviewcallbacks",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewCallbacks",
+      "summary": "UI-thread callbacks delivered from a WebViewInstance back to the view layer.",
+      "docs": "UI-thread callbacks delivered from a `WebViewInstance` back to the view layer.",
+      "declaration": "pub struct WebViewCallbacks {\n    pub on_url_change: Rc<dyn Fn(String)>,\n    pub on_title_change: Rc<dyn Fn(String)>,\n    pub on_loading_change: Rc<dyn Fn(bool)>,\n    pub on_progress_change: Rc<dyn Fn(f32)>,\n    pub on_history_change: Rc<dyn Fn(bool, bool)>,\n    pub on_load_state: Rc<dyn Fn(WebViewLoadEvent)>,\n    pub on_navigate: Rc<dyn Fn(&NavigationDecisionRequest) -> NavigationDecision>,\n    pub on_new_window: Rc<dyn Fn(&NewWindowRequest) -> NewWindowDecision>,\n    pub on_message: Rc<dyn Fn(&str)>,\n    pub on_download: Rc<dyn Fn(&DownloadRequest) -> DownloadDecision>,\n    pub on_focus_change: Rc<dyn Fn(bool)>,\n    pub on_escape_key: Rc<dyn Fn()>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "on_url_change",
+          "type": "Rc<dyn Fn(String)>",
+          "docs": ""
+        },
+        {
+          "name": "on_title_change",
+          "type": "Rc<dyn Fn(String)>",
+          "docs": ""
+        },
+        {
+          "name": "on_loading_change",
+          "type": "Rc<dyn Fn(bool)>",
+          "docs": ""
+        },
+        {
+          "name": "on_progress_change",
+          "type": "Rc<dyn Fn(f32)>",
+          "docs": ""
+        },
+        {
+          "name": "on_history_change",
+          "type": "Rc<dyn Fn(bool, bool)>",
+          "docs": ""
+        },
+        {
+          "name": "on_load_state",
+          "type": "Rc<dyn Fn(WebViewLoadEvent)>",
+          "docs": ""
+        },
+        {
+          "name": "on_navigate",
+          "type": "Rc<dyn Fn(&NavigationDecisionRequest) -> NavigationDecision>",
+          "docs": ""
+        },
+        {
+          "name": "on_new_window",
+          "type": "Rc<dyn Fn(&NewWindowRequest) -> NewWindowDecision>",
+          "docs": ""
+        },
+        {
+          "name": "on_message",
+          "type": "Rc<dyn Fn(&str)>",
+          "docs": ""
+        },
+        {
+          "name": "on_download",
+          "type": "Rc<dyn Fn(&DownloadRequest) -> DownloadDecision>",
+          "docs": ""
+        },
+        {
+          "name": "on_focus_change",
+          "type": "Rc<dyn Fn(bool)>",
+          "docs": ""
+        },
+        {
+          "name": "on_escape_key",
+          "type": "Rc<dyn Fn()>",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone"
+      ]
+    },
+    {
+      "name": "WebViewConfig",
+      "slug": "webviewconfig",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewConfig",
+      "summary": "Creation-time configuration for a webview instance.",
+      "docs": "Creation-time configuration for a webview instance.",
+      "declaration": "pub struct WebViewConfig {\n    pub initial_source: WebViewSource,\n    pub profile: WebViewProfile,\n    pub user_agent: Option<String>,\n    pub transparent: bool,\n    pub devtools: bool,\n    pub autoplay: AutoplayPolicy,\n    pub context_menu: bool,\n    pub init_scripts: Vec<String>,\n    pub custom_protocols: Vec<(String, CustomProtocolHandler)>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "initial_source",
+          "type": "WebViewSource",
+          "docs": ""
+        },
+        {
+          "name": "profile",
+          "type": "WebViewProfile",
+          "docs": ""
+        },
+        {
+          "name": "user_agent",
+          "type": "Option<String>",
+          "docs": ""
+        },
+        {
+          "name": "transparent",
+          "type": "bool",
+          "docs": ""
+        },
+        {
+          "name": "devtools",
+          "type": "bool",
+          "docs": ""
+        },
+        {
+          "name": "autoplay",
+          "type": "AutoplayPolicy",
+          "docs": ""
+        },
+        {
+          "name": "context_menu",
+          "type": "bool",
+          "docs": ""
+        },
+        {
+          "name": "init_scripts",
+          "type": "Vec<String>",
+          "docs": ""
+        },
+        {
+          "name": "custom_protocols",
+          "type": "Vec<(String, CustomProtocolHandler)>",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Default"
+      ]
+    },
+    {
+      "name": "WebViewCookie",
+      "slug": "webviewcookie",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewCookie",
+      "summary": "An HTTP cookie stored in a webview profile's native cookie jar.",
+      "docs": "An HTTP cookie stored in a webview profile's native cookie jar.",
+      "declaration": "pub struct WebViewCookie {\n    pub name: String,\n    pub value: String,\n    pub domain: String,\n    pub path: String,\n    pub expires: Option<i64>,\n    pub http_only: bool,\n    pub secure: bool,\n    pub same_site: CookieSameSite,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "name",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "value",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "domain",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "expires",
+          "type": "Option<i64>",
+          "docs": "Expiration time as Unix timestamp in seconds, or `None` for a session cookie."
+        },
+        {
+          "name": "http_only",
+          "type": "bool",
+          "docs": "Whether the cookie is hidden from `document.cookie` JavaScript access."
+        },
+        {
+          "name": "secure",
+          "type": "bool",
+          "docs": "Whether the cookie is sent only over HTTPS."
+        },
+        {
+          "name": "same_site",
+          "type": "CookieSameSite",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(\n    name: impl Into<String>,\n    value: impl Into<String>,\n    domain: impl Into<String>,\n) -> Self",
+          "params": [
+            {
+              "name": "name",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "value",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "domain",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a new session cookie for `domain` with path `\"/\"` and `CookieSameSite::Lax`."
+        },
+        {
+          "name": "path",
+          "signature": "pub fn path(self, path: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "path",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the cookie path (defaults to `\"/\"`)."
+        },
+        {
+          "name": "expires",
+          "signature": "pub fn expires(self, unix_seconds: impl Into<Option<i64>>) -> Self",
+          "params": [
+            {
+              "name": "unix_seconds",
+              "type": "impl Into<Option<i64>>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the cookie expiration as a Unix timestamp in seconds (`None` makes it a session cookie)."
+        },
+        {
+          "name": "http_only",
+          "signature": "pub fn http_only(self, http_only: bool) -> Self",
+          "params": [
+            {
+              "name": "http_only",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Marks the cookie as `HttpOnly`."
+        },
+        {
+          "name": "secure",
+          "signature": "pub fn secure(self, secure: bool) -> Self",
+          "params": [
+            {
+              "name": "secure",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Marks the cookie as `Secure` (HTTPS only)."
+        },
+        {
+          "name": "same_site",
+          "signature": "pub fn same_site(self, same_site: impl Into<CookieSameSite>) -> Self",
+          "params": [
+            {
+              "name": "same_site",
+              "type": "impl Into<CookieSameSite>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Sets the cookie's `SameSite` policy."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewDataKinds",
+      "slug": "webviewdatakinds",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewDataKinds",
+      "summary": "Bitmask selecting which browsing data categories WebViewInstance::clear_data removes.",
+      "docs": "Bitmask selecting which browsing data categories `WebViewInstance::clear_data` removes.",
+      "declaration": "pub struct WebViewDataKinds(/* private */);",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "is_empty",
+          "signature": "pub const fn is_empty(self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether no data kinds are selected."
+        },
+        {
+          "name": "contains",
+          "signature": "pub const fn contains(self, other: Self) -> bool",
+          "params": [
+            {
+              "name": "other",
+              "type": "Self"
+            }
+          ],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether all flags in `other` are set in `self`."
+        },
+        {
+          "name": "bits",
+          "signature": "pub const fn bits(self) -> u8",
+          "params": [],
+          "returns": "u8",
+          "hasSelf": true,
+          "docs": "Raw bit representation."
+        }
+      ],
+      "traits": [
+        "BitOr",
+        "BitOrAssign",
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewError",
+      "slug": "webviewerror",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewError",
+      "summary": "Errors reported by webview creation, navigation, IPC, or script evaluation.",
+      "docs": "Errors reported by webview creation, navigation, IPC, or script evaluation.",
+      "declaration": "pub enum WebViewError {\n    Unavailable(String),\n    InvalidUrl(String),\n    InvalidScheme(String),\n    InvalidProfile(String),\n    InvalidCookie(String),\n    InvalidHeader(String),\n    PayloadTooLarge { size: usize, limit: usize },\n    ScriptFailed(String),\n    NavigationFailed(String),\n    Unsupported(String),\n    Detached,\n    Platform(String),\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Unavailable",
+          "signature": "Unavailable(String)",
+          "docs": "The platform webview runtime is unavailable (for example WebView2 Runtime is not installed)."
+        },
+        {
+          "name": "InvalidUrl",
+          "signature": "InvalidUrl(String)",
+          "docs": "A URL was empty, too long, or contained invalid control characters."
+        },
+        {
+          "name": "InvalidScheme",
+          "signature": "InvalidScheme(String)",
+          "docs": "A custom protocol scheme was malformed or reserved."
+        },
+        {
+          "name": "InvalidProfile",
+          "signature": "InvalidProfile(String)",
+          "docs": "A named profile identifier was empty, too long, or contained unsafe characters."
+        },
+        {
+          "name": "InvalidCookie",
+          "signature": "InvalidCookie(String)",
+          "docs": "A cookie field was empty, malformed, or contained forbidden characters."
+        },
+        {
+          "name": "InvalidHeader",
+          "signature": "InvalidHeader(String)",
+          "docs": "A custom HTTP request header name or value was invalid."
+        },
+        {
+          "name": "PayloadTooLarge",
+          "signature": "PayloadTooLarge { size: usize, limit: usize }",
+          "docs": "An IPC or custom-protocol payload exceeded its byte limit."
+        },
+        {
+          "name": "ScriptFailed",
+          "signature": "ScriptFailed(String)",
+          "docs": "Evaluating JavaScript failed or threw an uncaught error."
+        },
+        {
+          "name": "NavigationFailed",
+          "signature": "NavigationFailed(String)",
+          "docs": "Navigation failed to load the target resource."
+        },
+        {
+          "name": "Unsupported",
+          "signature": "Unsupported(String)",
+          "docs": "The requested operation is not supported by the active backend (for example cross-origin\n`eval_js` inside a browser `<iframe>`)."
+        },
+        {
+          "name": "Detached",
+          "signature": "Detached",
+          "docs": "The controller is not attached to a live mounted webview."
+        },
+        {
+          "name": "Platform",
+          "signature": "Platform(String)",
+          "docs": "An underlying platform error occurred."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Display",
+        "Eq",
+        "Error",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewHandle",
+      "slug": "webviewhandle",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::WebViewHandle",
+      "summary": "Lightweight UI-thread controller attached to a WebView via .controller(handle).",
+      "docs": "Lightweight UI-thread controller attached to a `WebView` via\n`.controller(handle)`.\n\n`WebViewHandle` is `Copy`, lives as long as the reactive scope in which it was created\n(preserving identity across `#[component]` updates just like `State`), and exposes reactive\nread-only `Signal`s alongside imperative navigation, JS evaluation, messaging, and profile\ndata commands.",
+      "declaration": "pub struct WebViewHandle { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Creates a new webview controller handle."
+        },
+        {
+          "name": "is_attached",
+          "signature": "pub fn is_attached(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether this handle is currently attached to a live mounted webview."
+        },
+        {
+          "name": "url",
+          "signature": "pub fn url(&self) -> Signal<String>",
+          "params": [],
+          "returns": "Signal<String>",
+          "hasSelf": true,
+          "docs": "Reactive signal holding the webview's current URL."
+        },
+        {
+          "name": "title",
+          "signature": "pub fn title(&self) -> Signal<String>",
+          "params": [],
+          "returns": "Signal<String>",
+          "hasSelf": true,
+          "docs": "Reactive signal holding the current document title."
+        },
+        {
+          "name": "is_loading",
+          "signature": "pub fn is_loading(&self) -> Signal<bool>",
+          "params": [],
+          "returns": "Signal<bool>",
+          "hasSelf": true,
+          "docs": "Reactive signal indicating whether the webview is currently loading."
+        },
+        {
+          "name": "progress",
+          "signature": "pub fn progress(&self) -> Signal<f32>",
+          "params": [],
+          "returns": "Signal<f32>",
+          "hasSelf": true,
+          "docs": "Reactive signal holding estimated load progress in `0.0..=1.0`."
+        },
+        {
+          "name": "can_go_back",
+          "signature": "pub fn can_go_back(&self) -> Signal<bool>",
+          "params": [],
+          "returns": "Signal<bool>",
+          "hasSelf": true,
+          "docs": "Reactive signal indicating whether backward session history navigation is available."
+        },
+        {
+          "name": "can_go_forward",
+          "signature": "pub fn can_go_forward(&self) -> Signal<bool>",
+          "params": [],
+          "returns": "Signal<bool>",
+          "hasSelf": true,
+          "docs": "Reactive signal indicating whether forward session history navigation is available."
+        },
+        {
+          "name": "last_error",
+          "signature": "pub fn last_error(&self) -> Signal<Option<WebViewError>>",
+          "params": [],
+          "returns": "Signal<Option<WebViewError>>",
+          "hasSelf": true,
+          "docs": "Reactive signal holding the most recent backend or validation error, if any."
+        },
+        {
+          "name": "load_url",
+          "signature": "pub fn load_url(&self, url: impl AsRef<str>)",
+          "params": [
+            {
+              "name": "url",
+              "type": "impl AsRef<str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates the webview to `url`. Invalid URLs are rejected without panicking and recorded in\n`last_error`."
+        },
+        {
+          "name": "load_html",
+          "signature": "pub fn load_html(&self, html: impl AsRef<str>, base_url: Option<&str>)",
+          "params": [
+            {
+              "name": "html",
+              "type": "impl AsRef<str>"
+            },
+            {
+              "name": "base_url",
+              "type": "Option<&str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Renders inline `html` in the webview, optionally resolving relative links against\n`base_url`."
+        },
+        {
+          "name": "go_back",
+          "signature": "pub fn go_back(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates backward in session history."
+        },
+        {
+          "name": "go_forward",
+          "signature": "pub fn go_forward(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates forward in session history."
+        },
+        {
+          "name": "reload",
+          "signature": "pub fn reload(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Reloads the current page."
+        },
+        {
+          "name": "stop",
+          "signature": "pub fn stop(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Stops an in-progress load."
+        },
+        {
+          "name": "eval_js",
+          "signature": "pub fn eval_js(&self, script: impl AsRef<str>)",
+          "params": [
+            {
+              "name": "script",
+              "type": "impl AsRef<str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Evaluates JavaScript without returning a result."
+        },
+        {
+          "name": "eval_js_result",
+          "signature": "pub fn eval_js_result(\n    &self,\n    script: impl AsRef<str>,\n    on_result: impl FnOnce(Result<String, WebViewError>) + 'static,\n)",
+          "params": [
+            {
+              "name": "script",
+              "type": "impl AsRef<str>"
+            },
+            {
+              "name": "on_result",
+              "type": "impl FnOnce(Result<String, WebViewError>) + 'static"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Evaluates JavaScript and delivers the JSON-serialized result asynchronously on the UI\nthread."
+        },
+        {
+          "name": "post_message",
+          "signature": "pub fn post_message(&self, payload: impl AsRef<str>)",
+          "params": [
+            {
+              "name": "payload",
+              "type": "impl AsRef<str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Posts a string payload to page JavaScript (`window.elegance.onMessage`).\n\nPayloads larger than `MAX_IPC_BYTES` are rejected without panicking\nand recorded in `last_error`."
+        },
+        {
+          "name": "set_zoom",
+          "signature": "pub fn set_zoom(&self, factor: f64)",
+          "params": [
+            {
+              "name": "factor",
+              "type": "f64"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Sets the page zoom factor (clamped to `0.25..=5.0`; non-finite or non-positive values reset\nto `1.0`)."
+        },
+        {
+          "name": "open_devtools",
+          "signature": "pub fn open_devtools(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Opens developer tools for this webview. This is a no-op unless `.devtools(true)` was\nenabled on the mounted `WebView`."
+        },
+        {
+          "name": "load_url_with_headers",
+          "signature": "pub fn load_url_with_headers(\n    &self,\n    url: impl AsRef<str>,\n    headers: impl IntoIterator<Item = (impl Into<String>, impl Into<String>)>,\n)",
+          "params": [
+            {
+              "name": "url",
+              "type": "impl AsRef<str>"
+            },
+            {
+              "name": "headers",
+              "type": "impl IntoIterator<Item = (impl Into<String>, impl Into<String>)>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates the webview to `url` with additional HTTP request `headers`.\n\nInvalid URLs or headers are rejected without panicking and recorded in\n`last_error`."
+        },
+        {
+          "name": "clear_data",
+          "signature": "pub fn clear_data(&self, kinds: WebViewDataKinds)",
+          "params": [
+            {
+              "name": "kinds",
+              "type": "WebViewDataKinds"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Clears the selected browsing data categories (`COOKIES`, `CACHE`, `STORAGE`, or `ALL`) for\nthe webview's active profile."
+        },
+        {
+          "name": "cookies",
+          "signature": "pub fn cookies(\n    &self,\n    url: Option<&str>,\n    on_result: impl FnOnce(Result<Vec<WebViewCookie>, WebViewError>) + 'static,\n)",
+          "params": [
+            {
+              "name": "url",
+              "type": "Option<&str>"
+            },
+            {
+              "name": "on_result",
+              "type": "impl FnOnce(Result<Vec<WebViewCookie>, WebViewError>) + 'static"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Queries cookies from the active profile's native cookie jar (including `HttpOnly` cookies\non desktop backends).\n\nPass `Some(url)` to filter cookies matching that URL, or `None` to retrieve all cookies in\nthe profile. Results are delivered asynchronously on the UI thread."
+        },
+        {
+          "name": "set_cookie",
+          "signature": "pub fn set_cookie(&self, cookie: WebViewCookie)",
+          "params": [
+            {
+              "name": "cookie",
+              "type": "WebViewCookie"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Inserts or updates a cookie in the active profile's native cookie jar.\n\nCalling this before the `WebView` mounts queues the write and flushes it\nbefore the initial navigation so pre-seeded cookies are sent on the first request."
+        },
+        {
+          "name": "delete_cookie",
+          "signature": "pub fn delete_cookie(\n    &self,\n    name: impl AsRef<str>,\n    domain: impl AsRef<str>,\n    path: impl AsRef<str>,\n)",
+          "params": [
+            {
+              "name": "name",
+              "type": "impl AsRef<str>"
+            },
+            {
+              "name": "domain",
+              "type": "impl AsRef<str>"
+            },
+            {
+              "name": "path",
+              "type": "impl AsRef<str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Deletes cookies matching `name`, `domain`, and `path` from the active profile's cookie jar."
+        },
+        {
+          "name": "clear_cookies",
+          "signature": "pub fn clear_cookies(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Deletes all cookies from the active profile's cookie jar."
+        },
+        {
+          "name": "local_storage",
+          "signature": "pub fn local_storage(&self) -> WebStorageHandle",
+          "params": [],
+          "returns": "WebStorageHandle",
+          "hasSelf": true,
+          "docs": "Returns a lightweight `Copy` handle for reading and mutating `window.localStorage` in the\ncurrent document's origin."
+        },
+        {
+          "name": "session_storage",
+          "signature": "pub fn session_storage(&self) -> WebStorageHandle",
+          "params": [],
+          "returns": "WebStorageHandle",
+          "hasSelf": true,
+          "docs": "Returns a lightweight `Copy` handle for reading and mutating `window.sessionStorage` in the\ncurrent document's origin."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewHostKey",
+      "slug": "webviewhostkey",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::WebViewHostKey",
+      "summary": "The webview backend for the current window, if embedded webviews are supported.",
+      "docs": "The webview backend for the current window, if embedded webviews are supported.\n\nDesktop windows inject a native OS backend (WebView2 on Windows, etc.), WebAssembly windows\ninject the DOM `<iframe>` backend, and headless `TestWindow` instances can inject a\n`FakeWebView` backend.",
+      "declaration": "pub struct WebViewHostKey;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "EnvironmentKey"
+      ]
+    },
+    {
+      "name": "WebViewId",
+      "slug": "webviewid",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewId",
+      "summary": "Identifier for a mounted webview instance.",
+      "docs": "Identifier for a mounted webview instance.",
+      "declaration": "pub struct WebViewId(pub u64);",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
+        "Ord",
+        "PartialEq",
+        "PartialOrd"
+      ]
+    },
+    {
+      "name": "WebViewInstance",
+      "slug": "webviewinstance",
+      "kind": "trait",
+      "category": "internals",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewInstance",
+      "summary": "A live native or browser-hosted webview instance owned by a mounted WebView element.",
+      "docs": "A live native or browser-hosted webview instance owned by a mounted `WebView` element.",
+      "declaration": "pub trait WebViewInstance",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "set_bounds",
+          "signature": "fn set_bounds(&self, bounds: WebViewBounds)",
+          "params": [
+            {
+              "name": "bounds",
+              "type": "WebViewBounds"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Synchronizes the native webview's logical bounds, clipping viewport, visibility, and scale."
+        },
+        {
+          "name": "set_transparent",
+          "signature": "fn set_transparent(&self, transparent: bool)",
+          "params": [
+            {
+              "name": "transparent",
+              "type": "bool"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Updates whether the webview background is transparent."
+        },
+        {
+          "name": "load_url",
+          "signature": "fn load_url(&self, url: &str)",
+          "params": [
+            {
+              "name": "url",
+              "type": "&str"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates to `url`."
+        },
+        {
+          "name": "load_url_with_headers",
+          "signature": "fn load_url_with_headers(&self, url: &str, headers: &[(String, String)])",
+          "params": [
+            {
+              "name": "url",
+              "type": "&str"
+            },
+            {
+              "name": "headers",
+              "type": "&[(String, String)]"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates to `url` with additional HTTP request `headers`."
+        },
+        {
+          "name": "load_html",
+          "signature": "fn load_html(&self, html: &str, base_url: Option<&str>)",
+          "params": [
+            {
+              "name": "html",
+              "type": "&str"
+            },
+            {
+              "name": "base_url",
+              "type": "Option<&str>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Loads inline `html` with an optional `base_url`."
+        },
+        {
+          "name": "go_back",
+          "signature": "fn go_back(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates backward in session history if available."
+        },
+        {
+          "name": "go_forward",
+          "signature": "fn go_forward(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Navigates forward in session history if available."
+        },
+        {
+          "name": "reload",
+          "signature": "fn reload(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Reloads the current document."
+        },
+        {
+          "name": "stop",
+          "signature": "fn stop(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Stops an in-progress navigation or load."
+        },
+        {
+          "name": "eval_js",
+          "signature": "fn eval_js(&self, script: &str)",
+          "params": [
+            {
+              "name": "script",
+              "type": "&str"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Evaluates JavaScript without returning a result."
+        },
+        {
+          "name": "eval_js_result",
+          "signature": "fn eval_js_result(&self, script: &str, on_result: EvalResultCallback)",
+          "params": [
+            {
+              "name": "script",
+              "type": "&str"
+            },
+            {
+              "name": "on_result",
+              "type": "EvalResultCallback"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Evaluates JavaScript and delivers the JSON-serialized result asynchronously on the UI thread."
+        },
+        {
+          "name": "post_message",
+          "signature": "fn post_message(&self, payload: &str)",
+          "params": [
+            {
+              "name": "payload",
+              "type": "&str"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Delivers a string payload to page JavaScript (`window.elegance.onMessage`)."
+        },
+        {
+          "name": "set_zoom",
+          "signature": "fn set_zoom(&self, factor: f64)",
+          "params": [
+            {
+              "name": "factor",
+              "type": "f64"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Sets the page zoom factor (already clamped to `[MIN_ZOOM_FACTOR, MAX_ZOOM_FACTOR]`)."
+        },
+        {
+          "name": "open_devtools",
+          "signature": "fn open_devtools(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Opens browser developer tools (no-op unless devtools were enabled at creation)."
+        },
+        {
+          "name": "clear_data",
+          "signature": "fn clear_data(&self, kinds: WebViewDataKinds)",
+          "params": [
+            {
+              "name": "kinds",
+              "type": "WebViewDataKinds"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Clears the selected browsing data categories for this webview's profile."
+        },
+        {
+          "name": "get_cookies",
+          "signature": "fn get_cookies(&self, url: Option<&str>, on_result: CookiesCallback)",
+          "params": [
+            {
+              "name": "url",
+              "type": "Option<&str>"
+            },
+            {
+              "name": "on_result",
+              "type": "CookiesCallback"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Queries cookies for `url` (or all cookies in the active profile when `url` is `None`)."
+        },
+        {
+          "name": "set_cookie",
+          "signature": "fn set_cookie(&self, cookie: &WebViewCookie)",
+          "params": [
+            {
+              "name": "cookie",
+              "type": "&WebViewCookie"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Inserts or updates a cookie in the active profile's native cookie jar."
+        },
+        {
+          "name": "delete_cookie",
+          "signature": "fn delete_cookie(&self, name: &str, domain: &str, path: &str)",
+          "params": [
+            {
+              "name": "name",
+              "type": "&str"
+            },
+            {
+              "name": "domain",
+              "type": "&str"
+            },
+            {
+              "name": "path",
+              "type": "&str"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Deletes cookies matching `name`, `domain`, and `path` from the active profile's cookie jar."
+        },
+        {
+          "name": "clear_cookies",
+          "signature": "fn clear_cookies(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Deletes all cookies from the active profile's cookie jar."
+        },
+        {
+          "name": "storage_get",
+          "signature": "fn storage_get(&self, kind: WebStorageKind, key: &str, on_result: StorageGetCallback)",
+          "params": [
+            {
+              "name": "kind",
+              "type": "WebStorageKind"
+            },
+            {
+              "name": "key",
+              "type": "&str"
+            },
+            {
+              "name": "on_result",
+              "type": "StorageGetCallback"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Reads one key from `localStorage` or `sessionStorage` in the current document's origin."
+        },
+        {
+          "name": "storage_set",
+          "signature": "fn storage_set(&self, kind: WebStorageKind, key: &str, value: &str)",
+          "params": [
+            {
+              "name": "kind",
+              "type": "WebStorageKind"
+            },
+            {
+              "name": "key",
+              "type": "&str"
+            },
+            {
+              "name": "value",
+              "type": "&str"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Writes one key/value pair into `localStorage` or `sessionStorage`."
+        },
+        {
+          "name": "storage_remove",
+          "signature": "fn storage_remove(&self, kind: WebStorageKind, key: &str)",
+          "params": [
+            {
+              "name": "kind",
+              "type": "WebStorageKind"
+            },
+            {
+              "name": "key",
+              "type": "&str"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Removes one key from `localStorage` or `sessionStorage`."
+        },
+        {
+          "name": "storage_keys",
+          "signature": "fn storage_keys(&self, kind: WebStorageKind, on_result: StorageKeysCallback)",
+          "params": [
+            {
+              "name": "kind",
+              "type": "WebStorageKind"
+            },
+            {
+              "name": "on_result",
+              "type": "StorageKeysCallback"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Lists all keys in `localStorage` or `sessionStorage` in the current document's origin."
+        },
+        {
+          "name": "storage_entries",
+          "signature": "fn storage_entries(&self, kind: WebStorageKind, on_result: StorageEntriesCallback)",
+          "params": [
+            {
+              "name": "kind",
+              "type": "WebStorageKind"
+            },
+            {
+              "name": "on_result",
+              "type": "StorageEntriesCallback"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Lists all `(key, value)` pairs in `localStorage` or `sessionStorage`."
+        },
+        {
+          "name": "storage_clear",
+          "signature": "fn storage_clear(&self, kind: WebStorageKind)",
+          "params": [
+            {
+              "name": "kind",
+              "type": "WebStorageKind"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Clears all entries in `localStorage` or `sessionStorage` in the current document's origin."
+        },
+        {
+          "name": "focus",
+          "signature": "fn focus(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Gives OS/DOM keyboard focus to the webview."
+        },
+        {
+          "name": "blur",
+          "signature": "fn blur(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Releases OS/DOM keyboard focus from the webview."
+        },
+        {
+          "name": "destroy",
+          "signature": "fn destroy(&self)",
+          "params": [],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Deterministically destroys native resources and stops delivering callbacks."
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "WebViewLoadEvent",
+      "slug": "webviewloadevent",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewLoadEvent",
+      "summary": "Page load lifecycle event emitted to .on_load_state(...).",
+      "docs": "Page load lifecycle event emitted to `.on_load_state(...)`.",
+      "declaration": "pub enum WebViewLoadEvent {\n    Started { url: String },\n    Committed { url: String },\n    Finished { url: String },\n    Failed { url: String, error: String },\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Started",
+          "signature": "Started { url: String }",
+          "docs": "Navigation started for `url`."
+        },
+        {
+          "name": "Committed",
+          "signature": "Committed { url: String }",
+          "docs": "Response headers received and document content has begun committing."
+        },
+        {
+          "name": "Finished",
+          "signature": "Finished { url: String }",
+          "docs": "Document load finished successfully."
+        },
+        {
+          "name": "Failed",
+          "signature": "Failed { url: String, error: String }",
+          "docs": "Navigation or document load failed."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewProfile",
+      "slug": "webviewprofile",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewProfile",
+      "summary": "Storage and session isolation profile for a webview.",
+      "docs": "Storage and session isolation profile for a webview.",
+      "declaration": "pub enum WebViewProfile {\n    Default,\n    Ephemeral,\n    Named(String),\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Default",
+          "signature": "Default",
+          "docs": "The application's default persistent profile."
+        },
+        {
+          "name": "Ephemeral",
+          "signature": "Ephemeral",
+          "docs": "In-memory only: zero cookies, cache, or storage written to disk."
+        },
+        {
+          "name": "Named",
+          "signature": "Named(String)",
+          "docs": "An isolated persistent storage partition identified by name."
+        }
+      ],
+      "methods": [
+        {
+          "name": "named",
+          "signature": "pub fn named(name: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "name",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Convenience constructor for an isolated named persistent profile."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Default",
+        "Eq",
+        "Hash",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewRequest",
+      "slug": "webviewrequest",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewRequest",
+      "summary": "HTTP-like request delivered to a .custom_protocol(scheme, handler) callback.",
+      "docs": "HTTP-like request delivered to a `.custom_protocol(scheme, handler)` callback.",
+      "declaration": "pub struct WebViewRequest {\n    pub url: String,\n    pub method: String,\n    pub headers: Vec<(String, String)>,\n    pub body: Vec<u8>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "url",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "method",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "headers",
+          "type": "Vec<(String, String)>",
+          "docs": ""
+        },
+        {
+          "name": "body",
+          "type": "Vec<u8>",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewResponse",
+      "slug": "webviewresponse",
+      "kind": "struct",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewResponse",
+      "summary": "Response returned by a .custom_protocol(scheme, handler) callback.",
+      "docs": "Response returned by a `.custom_protocol(scheme, handler)` callback.",
+      "declaration": "pub struct WebViewResponse {\n    pub status: u16,\n    pub content_type: String,\n    pub headers: Vec<(String, String)>,\n    pub body: Vec<u8>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "status",
+          "type": "u16",
+          "docs": ""
+        },
+        {
+          "name": "content_type",
+          "type": "String",
+          "docs": ""
+        },
+        {
+          "name": "headers",
+          "type": "Vec<(String, String)>",
+          "docs": ""
+        },
+        {
+          "name": "body",
+          "type": "Vec<u8>",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(\n    status: u16,\n    content_type: impl Into<String>,\n    body: impl Into<Vec<u8>>,\n) -> Self",
+          "params": [
+            {
+              "name": "status",
+              "type": "u16"
+            },
+            {
+              "name": "content_type",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "body",
+              "type": "impl Into<Vec<u8>>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Builds a response with explicit status code, MIME content type, and body bytes."
+        },
+        {
+          "name": "ok",
+          "signature": "pub fn ok(content_type: impl Into<String>, body: impl Into<Vec<u8>>) -> Self",
+          "params": [
+            {
+              "name": "content_type",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "body",
+              "type": "impl Into<Vec<u8>>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Builds a `200 OK` response."
+        },
+        {
+          "name": "html",
+          "signature": "pub fn html(html: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "html",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Builds a `200 OK` UTF-8 HTML response."
+        },
+        {
+          "name": "text",
+          "signature": "pub fn text(text: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "text",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Builds a `200 OK` UTF-8 plain text response."
+        },
+        {
+          "name": "not_found",
+          "signature": "pub fn not_found() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Builds a `404 Not Found` response."
+        },
+        {
+          "name": "header",
+          "signature": "pub fn header(self, name: impl Into<String>, value: impl Into<String>) -> Self",
+          "params": [
+            {
+              "name": "name",
+              "type": "impl Into<String>"
+            },
+            {
+              "name": "value",
+              "type": "impl Into<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Appends a response header."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "WebViewSource",
+      "slug": "webviewsource",
+      "kind": "enum",
+      "category": "webview",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::WebViewSource",
+      "summary": "Initial or updated content source for a webview.",
+      "docs": "Initial or updated content source for a webview.",
+      "declaration": "pub enum WebViewSource {\n    Url(String),\n    Html { html: String, base_url: Option<String> },\n    Blank,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Url",
+          "signature": "Url(String)",
+          "docs": "Navigate to a URL."
+        },
+        {
+          "name": "Html",
+          "signature": "Html { html: String, base_url: Option<String> }",
+          "docs": "Render inline HTML with an optional base URL for relative links and assets."
+        },
+        {
+          "name": "Blank",
+          "signature": "Blank",
+          "docs": "Mount an empty webview driven imperatively through a handle."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
       ]
     },
     {

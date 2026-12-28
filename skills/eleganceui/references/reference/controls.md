@@ -1,7 +1,7 @@
 # Elegance API Reference: Controls & Inputs
 
 > Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-> 75 public symbols.
+> 77 public symbols.
 
 ## AlertAction
 
@@ -192,27 +192,6 @@ pub struct ColorPickerConfiguration { /* private fields */ }
 - `pub fn open_binding(&self) -> Binding<bool>` - Binding to the popover open state, for attaching custom popovers in external styles.
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
 
-## ColumnWidth
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ColumnWidth;` | **Crate:** `elg-ui`
-- **Summary:** How wide a column of a navigation split view is: at least min, at most max, and ideal before it is dragged.
-
-```rust
-pub struct ColumnWidth {
-    pub min: f32,
-    pub ideal: f32,
-    pub max: f32,
-}
-```
-
-**Fields:**
-- `min: f32`
-- `ideal: f32`
-- `max: f32`
-
-**Methods:**
-- `pub const fn new(min: f32, ideal: f32, max: f32) -> Self`
-
 ## ComboBox
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ComboBox;` | **Crate:** `elg-ui`
@@ -339,6 +318,7 @@ pub struct Link { /* private fields */ }
 - `pub fn action(self, action: impl FnMut() + 'static) -> Self` - Replaces the action run when the link is activated.
 - `pub fn destination(self, url: impl Into<String>) -> Self` - Sets a destination URL to open when the link is activated, replacing any previous action.
 - `pub fn route<R: Routable>(self, route: R) -> Self` - Sets a typed router destination, replacing any previous action.
+- `pub fn section(self, section: bool) -> Self` - When `true` on a router link, it is active on the pages below its own as well: a link to `/projects` is on `/projects/42`. Every page is below `/`.
 - `pub fn replace(self, replace: bool) -> Self` - When `true` on a router link, clicking replaces the current history entry instead of pushing a new one.
 - `pub fn style(self, style: impl LinkStyle) -> Self` - Overrides the style of this link.
 
@@ -357,7 +337,7 @@ pub struct LinkConfiguration { /* private fields */ }
 - `pub fn is_hovered(&self) -> bool`
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
 - `pub fn is_focused(&self) -> bool` - Has keyboard focus.
-- `pub fn is_active(&self) -> bool` - Whether this link's destination route matches the active route of the enclosing `Router`. Always `false` for callback links, external URL links, or links outside any router. This is a tracked reactive read.
+- `pub fn is_active(&self) -> bool` - Whether the enclosing `Router` shows where this link leads: the path is the same, and what the link names of the query and the hash. A `section` link is active on the pages below as well. Always `false` for callback links, external URL links, or links outside any router. This is a tracked reactive read.
 - `pub fn is_in_text(&self) -> bool` - Whether the link is in a `Text`, where it is part of what is written. A style that adds nothing around the `label` has it flow and wrap with the words around it; one that does makes the link one piece in its line.
 - `pub fn url(&self) -> Option<String>` - Resolved destination URL of this link (external URL for `Link::url`, or the router's external URL including `base_path` / hash prefix for `Link::to`). `None` for plain callback links.
 
@@ -1126,8 +1106,8 @@ pub struct Submenu { /* private fields */ }
 ## Tab
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Tab;` | **Crate:** `elg-ui`
-- **Summary:** One tab inside a TabView, carrying a selection value, a label, and its content view.
-- **`elg!` DSL:** `Tab { children... }`, `Tab(impl 'static, impl IntoLabel)`
+- **Summary:** A tab of a TabView: a value of its selection, a label, and the content that is shown while it is selected.
+- **`elg!` DSL:** `Tab { children... }`, `Tab(impl PartialEq + 'static, impl IntoLabel)`
 
 ```rust
 pub struct Tab<T: 'static> { /* private fields */ }
@@ -1136,6 +1116,82 @@ pub struct Tab<T: 'static> { /* private fields */ }
 **Methods:**
 - `pub fn new(value: T, label: impl IntoLabel) -> Self`
 - `pub fn content(self, content: impl IntoView) -> Self` - Sets the content shown while this tab is selected.
+- `pub fn on_close(self, close: impl FnMut() + 'static) -> Self` - What closes the tab (see `TabItem::on_close`).
+- `pub fn style(self, style: impl TabStyle) -> Self` - Overrides the style of the bar for this tab.
+
+## TabBar
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabBar;` | **Crate:** `elg-ui`
+- **Summary:** A bar of tabs over a selection.
+- **`elg!` DSL:** `TabBar { children... }`, `TabBar(impl IntoBinding<T>)`, `TabBar()`
+
+```rust
+pub struct TabBar<T: 'static = ()> { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn of_routes() -> Self` - A bar of tabs that go to routes (`TabItem::to`).
+- `pub fn new(selection: impl IntoBinding<T>) -> Self`
+- `pub fn placement(self, placement: impl Into<TabPlacement>) -> Self` - The side of the content that the bar is on: tabs are side by side at the top and the bottom, and one below the other at the sides.
+- `pub fn spacing(self, spacing: impl Number) -> Self` - The gap between what is in the bar.
+- `pub fn item(self, item: impl IntoView) -> Self` - Appends a view: a tab, or anything that goes among them.
+- `pub fn items(self, items: impl IntoIterator<Item = View>) -> Self` - Appends views: tabs, and anything that goes among them.
+- `pub fn style(self, style: impl TabStyle) -> Self` - Overrides the style of the tabs and their bar.
+
+## TabBarConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabBarConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a TabStyle draws the bar from.
+
+```rust
+pub struct TabBarConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn tabs(&self) -> View` - The tabs and what is among them, which scroll where they are out of room.
+- `pub fn placement(&self) -> TabPlacement` - The side of the content that the bar is on.
+- `pub fn selected_id(&self) -> Option<ItemKey>` - The `id` of the selected tab. A tracked read.
+
+## TabConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a TabStyle draws one tab from: its label, and its state.
+
+```rust
+pub struct TabConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> View` - What the tab shows.
+- `pub fn id(&self) -> ItemKey` - What tells the tab from every other, for `matched_geometry`; `TabBarConfiguration::selected_id` says that of the selected one.
+- `pub fn is_selected(&self) -> bool` - Whether it is the selected one of its bar.
+- `pub fn is_pressed(&self) -> bool` - Pressed, with the pointer still over it.
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+- `pub fn placement(&self) -> TabPlacement` - The side of the content that the bar is on.
+- `pub fn select(&self)` - Selects the tab, as a press on it does.
+- `pub fn is_closable(&self) -> bool` - Whether the tab has an `on_close`.
+- `pub fn close(&self)` - Does what closes the tab, if it can be closed: what a button for it does.
+
+## TabItem
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabItem;` | **Crate:** `elg-ui`
+- **Summary:** A tab of a TabBar that stands for a value of its selection, or for a route of the router that the bar is in.
+- **`elg!` DSL:** `TabItem { children... }`, `TabItem(impl PartialEq + 'static)`, `TabItem()`
+
+```rust
+pub struct TabItem { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new<T: PartialEq + 'static>(value: T) -> Self`
+- `pub fn to<R: Routable>(self, route: R) -> Self` - Has the tab go to `route`, as a `Link` does: it is selected while the router shows the route or a page below it, unless another tab of the bar is closer.
+- `pub fn path(self, path: impl Into<UrlPath>) -> Self` - Has the tab go to a URL of the router, such as `"/settings?tab=audio"`.
+- `pub fn replace(self, replace: bool) -> Self` - Whether a tab that goes to a route takes the place of the current history entry, for Back not to go through the tabs.
+- `pub fn label(self, label: impl IntoLabel) -> Self` - What the tab shows: a title or any view.
+- `pub fn on_close(self, close: impl FnMut() + 'static) -> Self` - What closes the tab, for one that can be closed: a middle click on it does it, and Delete while it has focus. The tab goes away when it is no longer among those of the bar. A style may draw a button for it (`TabConfiguration::is_closable`), as `CardTabStyle` does.
+- `pub fn style(self, style: impl TabStyle) -> Self` - Overrides the style of the bar for this tab.
 
 ## Table
 
@@ -1248,7 +1304,7 @@ pub enum TabPlacement {
 ## TabView
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabView;` | **Crate:** `elg-ui`
-- **Summary:** A tabbed container bound to a selection value T, displaying one tab's content at a time.
+- **Summary:** A TabBar with the content of the tab that is selected, which is the only one that is mounted.
 - **`elg!` DSL:** `TabView { children... }`, `TabView(impl IntoBinding<T>)`
 
 ```rust
@@ -1258,26 +1314,10 @@ pub struct TabView<T: 'static> { /* private fields */ }
 **Methods:**
 - `pub fn new(selection: impl IntoBinding<T>) -> Self`
 - `pub fn placement(self, placement: impl Into<TabPlacement>) -> Self` - Sets which side of the content the tab bar is placed on.
+- `pub fn spacing(self, spacing: impl Number) -> Self` - The gap between what is in the bar.
 - `pub fn tab(self, value: T, label: impl IntoLabel, content: impl IntoView) -> Self` - Appends a tab with `value`, `label`, and `content`.
-- `pub fn tabs(self, views: impl IntoIterator<Item = View>) -> Self` - Appends tabs built as `Tab` views (used by `TabView(selected) { Tab(..) { .. } }` in `elg!`).
-- `pub fn style(self, style: impl TabViewStyle) -> Self` - Overrides the style of this tab view.
-
-## TabViewConfiguration
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabViewConfiguration;` | **Crate:** `elg-ui`
-- **Summary:** What a TabViewStyle draws a tab view from: the tab labels, the active tab index, selection callback, placement, and the lazily mounted active content view.
-
-```rust
-pub struct TabViewConfiguration { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn labels(&self) -> &[View]` - The tab labels, in order.
-- `pub fn placement(&self) -> TabPlacement` - Which side of the content the tab bar sits on.
-- `pub fn selected(&self) -> Option<usize>` - The index of the currently selected tab, or none if the selection matches no tab. A tracked read.
-- `pub fn select(&self, index: usize)` - Selects the tab at `index`. Out-of-bounds indices are ignored.
-- `pub fn content(&self) -> View` - The active tab's content view, switching dynamically as the selection changes.
-- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+- `pub fn tabs(self, views: impl IntoIterator<Item = View>) -> Self` - Appends the views of the bar: `Tab`s, lists of them, and any other views to go among them.
+- `pub fn style(self, style: impl TabStyle) -> Self` - Overrides the style of the tabs and their bar.
 
 ## TextArea
 

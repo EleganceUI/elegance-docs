@@ -256,17 +256,17 @@ export const DOC_NAV: NavSection[] = [
           { name: 'Route', kind: 'macro' },
           { name: 'Slot', kind: 'struct' },
           { name: 'Navigator', kind: 'struct' },
+          { name: 'RouteParam', kind: 'trait' },
         ],
       },
       {
-        title: 'Stacks & Split Views',
-        slug: 'navigation/stacks-and-split-views',
+        title: 'Split Views & Sidebars',
+        slug: 'navigation/split-views',
         kind: 'article',
         articleKind: 'Guide',
         symbols: [
-          { name: 'NavigationStack', kind: 'struct' },
-          { name: 'NavigationSplitView', kind: 'struct' },
           { name: 'HSplitView', kind: 'struct' },
+          { name: 'VSplitView', kind: 'struct' },
           { name: 'Placement', kind: 'trait' },
         ],
       },
@@ -277,7 +277,9 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'TabView', kind: 'struct' },
-          { name: 'Tab', kind: 'struct' },
+          { name: 'TabBar', kind: 'struct' },
+          { name: 'TabItem', kind: 'struct' },
+          { name: 'TabStyle', kind: 'trait' },
           { name: 'DisclosureGroup', kind: 'struct' },
         ],
       },
@@ -710,13 +712,11 @@ fn Counter() -> impl IntoView {
     tags: ['TabView', 'Table', 'ColorPicker', 'HFlow', 'Sheet'],
     wide: true,
     guideSlug: 'controls/buttons-toggles-and-progress',
-    sourceSnippet: `TabView(tab, [
-    Tab(DemoTab::Controls, "Controls", || elg! { ControlsTab() }),
-    Tab(DemoTab::Pickers, "Pickers", || elg! { PickersTab() }),
-    Tab(DemoTab::Table, "Table", || elg! { TableTab() }),
-    Tab(DemoTab::Flow, "Flow", || elg! { FlowTab() }),
-    Tab(DemoTab::Modals, "Modals", || elg! { ModalsTab() }),
-])`,
+    sourceSnippet: `TabView(tab, placement: .top) {
+    Tab(DemoTab::Controls, "Controls") { ControlsTab() }
+    Tab(DemoTab::Pickers, "Pickers & Ranges") { PickersTab() }
+    Tab(DemoTab::Table, "Table") { TableTab() }
+}`,
   },
   {
     id: 'effects-gallery',
@@ -794,11 +794,11 @@ fn Counter() -> impl IntoView {
     title: 'Split View',
     tagline: 'Resizable sidebar and a pane that closes by its divider',
     description:
-      'A NavigationSplitView with a VSplitView inside it: drag the dividers to resize, drag well past the smallest size to close, and reopen from a button at the size the pane had.',
+      'An app shell with links in the sidebar of an HSplitView and the page of the route beside it, itself a VSplitView: drag the dividers to resize, drag well past the smallest size to close, and slide a pane back in from a button.',
     height: 420,
-    tags: ['NavigationSplitView', 'VSplitView', 'pane_size'],
+    tags: ['HSplitView', 'Link', 'pane_visible'],
     wide: true,
-    guideSlug: 'navigation/stacks-and-split-views',
+    guideSlug: 'navigation/split-views',
     sourceSnippet: `Notes()
     .frame(min_height: 80, max_height: 260)
     .pane_size(notes_height)

@@ -98,6 +98,7 @@ The `eleganceui` facade enables desktop-friendly defaults (`inspector` and `imag
 | `inspector` | Yes | Live `F12` DevTools inspector and `F7` frame-time overlay. Disable for smaller release binaries. |
 | `image-formats` | Yes | JPEG, GIF, WebP, BMP, TIFF, and ICO decoders on top of built-in PNG. For smaller binaries, set `default-features = false` and pick individual `image-jpeg`, `image-gif`, `image-webp`, `image-bmp`, `image-tiff`, or `image-ico` features. |
 | `webgl` | No | WebGL2 fallback backend on `wasm32-unknown-unknown` when a browser lacks WebGPU. |
+| `database` | No | [`storage::database`](../../platform/storage/#databases): SQLite on desktop, which is compiled in and needs a C compiler, and IndexedDB on the web. |
 | `hotreload` | No | Live runtime hot patching with `dx serve --hot-patch --features hotreload` (debug builds). |
 | `puffin` | No | Streams frame profiling spans to `puffin_viewer` when `ELG_PROFILE=puffin` is set on desktop. |
 | `embedded-icons` | No | Embeds Phosphor icon fonts into WebAssembly binaries instead of fetching them on demand (desktop always embeds them). |

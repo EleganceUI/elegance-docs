@@ -95,7 +95,7 @@ pub trait IntoWebViewSource
 - **Summary:** Maximum byte length accepted for a cookie name, value, domain, or path (16 KiB).
 
 ```rust
-pub const MAX_COOKIE_FIELD_BYTES: usize = 16_384usize;
+pub const MAX_COOKIE_FIELD_BYTES: usize = 16_384;
 ```
 
 ## MAX_CUSTOM_HEADERS
@@ -104,7 +104,7 @@ pub const MAX_COOKIE_FIELD_BYTES: usize = 16_384usize;
 - **Summary:** Maximum number of custom headers accepted by load_url_with_headers.
 
 ```rust
-pub const MAX_CUSTOM_HEADERS: usize = 64usize;
+pub const MAX_CUSTOM_HEADERS: usize = 64;
 ```
 
 ## MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES
@@ -113,7 +113,7 @@ pub const MAX_CUSTOM_HEADERS: usize = 64usize;
 - **Summary:** Maximum byte length accepted for a custom protocol response body (64 MiB).
 
 ```rust
-pub const MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES: usize = 67_108_864usize;
+pub const MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES: usize = 67_108_864;
 ```
 
 ## MAX_IPC_BYTES
@@ -122,7 +122,7 @@ pub const MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES: usize = 67_108_864usize;
 - **Summary:** Maximum byte length accepted for a JS <-> Rust IPC message payload (4 MiB).
 
 ```rust
-pub const MAX_IPC_BYTES: usize = 4_194_304usize;
+pub const MAX_IPC_BYTES: usize = 4_194_304;
 ```
 
 ## MAX_PROFILE_NAME_BYTES
@@ -131,7 +131,7 @@ pub const MAX_IPC_BYTES: usize = 4_194_304usize;
 - **Summary:** Maximum byte length accepted for a named webview profile identifier.
 
 ```rust
-pub const MAX_PROFILE_NAME_BYTES: usize = 128usize;
+pub const MAX_PROFILE_NAME_BYTES: usize = 128;
 ```
 
 ## MAX_URL_BYTES
@@ -140,7 +140,7 @@ pub const MAX_PROFILE_NAME_BYTES: usize = 128usize;
 - **Summary:** Maximum byte length accepted for a URL passed to a webview (64 KiB).
 
 ```rust
-pub const MAX_URL_BYTES: usize = 65_536usize;
+pub const MAX_URL_BYTES: usize = 65_536;
 ```
 
 ## NavigationDecision

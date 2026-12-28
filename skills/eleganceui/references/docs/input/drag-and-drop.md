@@ -171,7 +171,7 @@ fn ImportDropZone(imported: State<Vec<(String, Vec<u8>)>>) -> impl IntoView {
             opts.is_targeted(targeted)
                 .files(move |paths, _pos| {
                     for path in paths {
-                        match eleganceui::desktop::read_file(path) {
+                        match eleganceui::files::read_file(path) {
                             Ok(bytes) => {
                                 let name = path
                                     .file_name()
@@ -198,13 +198,13 @@ fn ImportDropZone(imported: State<Vec<(String, Vec<u8>)>>) -> impl IntoView {
 
 If you want to dim the whole window or reveal a dedicated drop overlay the moment a user drags files across the window border, query `WindowRef::is_dragging_files()` from `Environment::<WindowKey>::new().get()`.
 
-> **WARNING: Always read dropped files with eleganceui::desktop::read_file**
-> On desktop platforms, dropped paths point to real filesystem locations, while on WebAssembly browsers expose dropped files as virtual handles rather than OS filesystem paths. Reading dropped paths with `eleganceui::desktop::read_file(path)` works identically across Windows, macOS, Linux, and the browser without `#[cfg]` branches.
+> **WARNING: Always read dropped files with eleganceui::files::read_file**
+> On desktop platforms, dropped paths point to real filesystem locations, while on WebAssembly browsers expose dropped files as virtual handles rather than OS filesystem paths. Reading dropped paths with `eleganceui::files::read_file(path)` works identically across Windows, macOS, Linux, and the browser without `#[cfg]` branches.
 
 ## Next Steps
 
 - Build pointer gestures such as axis-locked swipes or freeform canvas dragging in [Pointer Events & Gestures](pointer-and-gestures.md).
-- Pair file drop zones with native file pickers in [Menu Bars & Desktop Services](../platform/menus-and-desktop-services.md).
+- Pair file drop zones with an "Open…" button: the file and folder pickers in [Menu Bars & Desktop Services](../platform/menus-and-desktop-services.md#file-folder--save-dialogs-eleganceuifiles) work on desktop and in the browser.
 
 ### Drag-and-Drop APIs
 
@@ -212,4 +212,4 @@ If you want to dim the whole window or reveal a dedicated drop overlay the momen
 - [`DraggableOptions`](../../reference/events-a11y.md) (struct): Configures activation mode, minimum distance, custom drag preview, and lifecycle callbacks.
 - [`DropDestinationOptions`](../../reference/events-a11y.md) (struct): Configures hover bindings, payload validation, and live move tracking.
 - [`DropOptions`](../../reference/events-a11y.md) (struct): Configures .files(...), .text(...), and .is_targeted(...) for OS drop targets.
-- `read_file` (fn): Reads bytes from a dropped or picker-selected path across desktop and WebAssembly.
+- [`read_file`](../../reference/desktop.md) (fn): Reads bytes from a dropped or picker-selected path across desktop and WebAssembly.

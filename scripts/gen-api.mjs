@@ -3,7 +3,7 @@
  * Builds `src/data/api-ref.json` directly from rustdoc JSON files generated for
  * `elegance` (`npm run rust:json`).
  *
- * Extracts every public struct, enum, trait, function, macro, type alias,
+ * Extracts every public struct, enum, trait, function, macro, type alias, constant,
  * view modifier extension trait, and `elg!` DSL overload exported to Elegance apps.
  */
 
@@ -307,6 +307,9 @@ function resolveTarget(sourceCrateName, id) {
 
 const exported = new Map(); // name -> { name, crateName, item, importPath, sourceCrate }
 
+/** Modules whose items keep their own path: the prelude has other types of the names `Key` and `Transaction`. */
+const OWN_NAMES = 'eleganceui::storage::';
+
 function collectModule(crateName, moduleId, importPrefix, seen = new Set()) {
   const key = `${crateName}:${moduleId}`;
   if (seen.has(key)) return;
@@ -344,6 +347,8 @@ function collectModule(crateName, moduleId, importPrefix, seen = new Set()) {
     ) {
       if (!child.name || child.name.startsWith('__')) continue;
       registerExport(child.name, crateName, child, `${importPrefix}::${child.name}`);
+    } else if (kind === 'module' && importPrefix === 'eleganceui::storage') {
+      collectModule(crateName, childId, `${importPrefix}::${child.name}`, seen);
     }
   }
 }
@@ -354,6 +359,11 @@ function registerExport(name, crateName, item, importPath) {
   if (attrs.some((a) => typeof a === 'string' && a.includes('doc(hidden)'))) return;
   if (item.deprecation) return;
   const kind = Object.keys(item.inner)[0];
+
+  if (exported.has(name) && importPath.startsWith(OWN_NAMES)) {
+    exported.set(importPath, { name, crateName, item, importPath });
+    return;
+  }
 
   // Skip uppercase constructor wrapper functions (`Text()`, `Rectangle()`) when the struct of the same name exists.
   const existing = exported.get(name);
@@ -373,6 +383,9 @@ function registerExport(name, crateName, item, importPath) {
   exported.set(name, { name, crateName, item, importPath });
 }
 
+/** The modules of `eleganceui` that an app names, besides the prelude. */
+const NAMED_MODULES = new Set(['files', 'platform', 'storage', 'test']);
+
 // 1. Collect `eleganceui::prelude`
 const elgCrate = crates.get('eleganceui');
 const elgRoot = elgCrate.json.index[elgCrate.json.root];
@@ -382,10 +395,8 @@ for (const id of elgRoot.inner.module.items || []) {
   const k = Object.keys(it.inner)[0];
   if (k === 'module' && it.name === 'prelude') {
     collectModule('eleganceui', id, 'eleganceui::prelude');
-  } else if (k === 'module' && it.name === 'desktop') {
-    collectModule('eleganceui', id, 'eleganceui::desktop');
-  } else if (k === 'module' && it.name === 'test') {
-    collectModule('eleganceui', id, 'eleganceui::test');
+  } else if (k === 'module' && NAMED_MODULES.has(it.name)) {
+    collectModule('eleganceui', id, `eleganceui::${it.name}`);
   } else if (k === 'macro' && it.name === 'asset') {
     registerExport('asset', 'eleganceui', it, 'eleganceui::asset!');
   }
@@ -504,8 +515,13 @@ const CATEGORIES = [
   },
   {
     id: 'desktop',
-    title: 'Desktop Services',
-    description: 'Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.',
+    title: 'Files & Platform Services',
+    description: 'File and folder pickers and reading what was chosen, notifications, tray icons, taskbar/dock badges, and opening URLs.',
+  },
+  {
+    id: 'storage',
+    title: 'Storage',
+    description: 'Settings, session values, secrets, cookies, and databases that an app saves under its id.',
   },
   {
     id: 'webview',
@@ -515,7 +531,7 @@ const CATEGORIES = [
   {
     id: 'testing',
     title: 'Testing Utilities',
-    description: 'Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeWebViewHost, and AppHarness behind the test-utils feature.',
+    description: 'Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, FakeWebViewHost, and AppHarness behind the test-utils feature.',
   },
   {
     id: 'wgpu',
@@ -639,6 +655,14 @@ const DSL_NAMES = new Set([
   'IntoImage', 'Number', 'NumberSource', 'StepperSource', 'RangeSliderSource',
 ]);
 
+/** What `eleganceui::files` and `eleganceui::platform` have. The prelude has most of it too. */
+const FILES_AND_PLATFORM_NAMES = new Set([
+  'choose_files', 'choose_folders', 'choose_save_file', 'read_file', 'read_folder', 'FileFilter',
+  'FolderEntry', 'OpenFilesOptions', 'SaveFileOptions', 'ChooseFolderOptions', 'notify', 'Notification',
+  'set_badge', 'set_progress', 'ProgressState', 'TrayIcon', 'TrayIconOptions', 'TrayMenuItem', 'open_url',
+  'open_path', 'reveal_in_file_manager',
+]);
+
 const APP_NAMES = new Set([
   'App', 'AppHandle', 'WindowDesc', 'WindowHandle', 'TitleBar', 'WindowMaterial',
   'AppError', 'ViewContent', 'request_attention', 'system_accent_color', 'version',
@@ -652,10 +676,13 @@ function categorize(name, crateName, kind, importPath) {
   if (crateName === 'eleganceui_wgpu' || name === 'GpuImageView' || name.startsWith('GpuImage')) {
     return 'wgpu';
   }
+  if (importPath.startsWith('eleganceui::storage::')) {
+    return 'storage';
+  }
   if (WEBVIEW_NAMES.has(name)) {
     return 'webview';
   }
-  if (importPath.startsWith('eleganceui::desktop::') || ['choose_files', 'choose_folders', 'choose_save_file', 'notify', 'set_badge', 'set_progress', 'TrayIcon', 'TrayIconOptions', 'TrayMenuItem', 'Notification', 'FileFilter', 'OpenFilesOptions', 'SaveFileOptions', 'ChooseFolderOptions', 'ProgressState'].includes(name)) {
+  if (FILES_AND_PLATFORM_NAMES.has(name)) {
     return 'desktop';
   }
   if (APP_NAMES.has(name) || crateName === 'elg_app' || crateName === 'elg_core') {
@@ -695,6 +722,16 @@ const SKIP_TRAITS = new Set([
   'Any', 'Borrow', 'BorrowMut', 'From', 'Into', 'TryFrom', 'TryInto', 'ToOwned',
   'Freeze', 'Send', 'Sync', 'Unpin', 'RefUnwindSafe', 'UnwindSafe', 'StructuralPartialEq',
 ]);
+
+/**
+ * The value of a constant, as Rust writes it. Rustdoc gives `_` for one that is computed (`64 * 1024`), and beside it
+ * the result with its type (`65_536usize`).
+ */
+function printConstValue({ expr, value }) {
+  if (expr !== '_' || !value) return expr;
+
+  return value.replace(/[iu](8|16|32|64|128|size)$/, '');
+}
 
 function extractSymbol(entry) {
   const { name, crateName, item, importPath } = entry;
@@ -818,10 +855,12 @@ function extractSymbol(entry) {
     const ta = item.inner.type_alias;
     declaration = `pub type ${name}${printGenericParams(ta.generics)} = ${printType(ta.type)};${printWhereClause(ta.generics)}`;
   } else if (rawKind === 'constant') {
-    const cItem = item.inner.constant;
-    const typeStr = printType(cItem.type);
-    const val = cItem.const?.value ?? cItem.const?.expr;
-    declaration = val != null ? `pub const ${name}: ${typeStr} = ${val};` : `pub const ${name}: ${typeStr};`;
+    const constant = item.inner.constant;
+    declaration = `pub const ${name}: ${printType(constant.type)} = ${printConstValue(constant.const)};`;
+  }
+
+  if (!declaration) {
+    throw new Error(`[gen-api] ${importPath} is a ${rawKind}, which has no declaration here yet`);
   }
 
   return {

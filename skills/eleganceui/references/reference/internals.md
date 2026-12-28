@@ -321,7 +321,7 @@ pub struct DeferEffects(/* private */);
 - **Summary:** The longest detail a row has, in characters.
 
 ```rust
-pub const DETAIL_LIMIT: usize = 48usize;
+pub const DETAIL_LIMIT: usize = 48;
 ```
 
 ## detail_of

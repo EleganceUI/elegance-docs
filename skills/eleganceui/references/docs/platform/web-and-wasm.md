@@ -12,6 +12,8 @@ In a browser tab, `App::run()` mounts your app into the DOM element with `id="ap
 - **Tab title:** Calling `WindowHandle::set_title` or setting a route title updates `document.title`.
 - **URL routing:** [`Router`](../navigation/url-routing.md) binds directly to the browser History API (`pushState`, `replaceState`, `popstate`).
 - **Accessibility:** Semantic roles, labels, and `LiveRegion` updates synchronize to a lightweight DOM ARIA mirror so browser screen readers work naturally.
+- **Files:** `choose_files` and `choose_folders` open the browser's own picker, and `read_file` reads what was chosen or dropped (see [File and Folder Pickers in the Browser](menus-and-desktop-services.md#file-and-folder-pickers-in-the-browser)).
+- **Storage:** `storage::kv()` saves to `localStorage`, `storage::session()` to `sessionStorage`, and `storage::database` to IndexedDB (see [Storage, Secrets & Databases](storage.md)).
 - **Keyboard conventions:** `KeyboardShortcut::primary(...)` detects Apple browsers at runtime (`Cmd` on macOS/iOS, `Ctrl` everywhere else).
 - **Embedded web content:** With the `webview` feature enabled, [`WebView`](webview.md) mounts as a positioned, sandboxed `<iframe>` synced to Elegance layout bounds (subject to browser same-origin rules for JS evaluation, cookies, and web storage).
 
@@ -138,7 +140,7 @@ Keep these four browser differences in mind when writing cross-platform Rust vie
 
 1. **No panic unwinding:** Unlike desktop builds (`panic = "unwind"`), `wasm32` aborts the entire app on an uncaught panic. Validate untrusted inputs, network payloads, and index lookups gracefully instead of unwrapping.
 2. **Single-window environment:** Always guard secondary window creation with `app.supports_multiple_windows()` (which returns `false` on the web) and fall back to a sheet, tab, or route when `false`.
-3. **Virtual file handles:** Never pass dropped or picker-selected paths directly to `std::fs::read`. Use `eleganceui::desktop::read_file(path)` so the same code works on desktop filesystems and browser file handles.
+3. **Virtual file handles:** Never pass dropped or picker-selected paths directly to `std::fs::read`. Use `eleganceui::files::read_file(path)`, and `read_folder(path)` for a chosen folder, so the same code works on desktop filesystems and browser file handles. Open the pickers from a click, tap, or key press, and do not rely on `choose_save_file`, which is not supported on the web.
 4. **No blocking OS threads or `std::time::Instant`:** Avoid `std::thread::spawn` or `std::time::Instant::now()` in shared view code. Use Elegance's reactive timers (`after`), `.task(...)`, and `elg-net` HTTP helpers so everything compiles cleanly for both desktop and WebAssembly.
 
 > **TIP: Serving locally with Caddy**
@@ -161,5 +163,6 @@ Because `target/web/<name>/` is purely static, deploying it to Cloudflare Pages,
 
 - [`App`](../../reference/app-windows.md) (struct): Same entry point for native desktop windows and browser canvas mounts.
 - [`AppHandle`](../../reference/app-windows.md) (struct): Check supports_multiple_windows() before opening secondary windows.
-- `read_file` (fn): Reads bytes from picker-selected or dropped files across desktop and WebAssembly.
+- [`choose_files`](../../reference/desktop.md) (fn): Opens the system file dialog, or the browser's picker on the web.
+- [`read_file`](../../reference/desktop.md) (fn): Reads bytes from picker-selected or dropped files across desktop and WebAssembly.
 - [`Router`](../../reference/layout.md) (struct): Integrates automatically with the browser History API on wasm32.

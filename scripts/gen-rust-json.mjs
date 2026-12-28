@@ -38,7 +38,7 @@ if (!fs.existsSync(path.join(eleganceDir, 'Cargo.toml'))) {
   process.exit(1);
 }
 
-const args = [`+${toolchain}`, 'doc', '--no-deps', '--features', 'eleganceui/test-utils'];
+const args = [`+${toolchain}`, 'doc', '--no-deps', '--features', 'eleganceui/test-utils,eleganceui/webview'];
 for (const c of CRATES) {
   args.push('-p', c);
 }

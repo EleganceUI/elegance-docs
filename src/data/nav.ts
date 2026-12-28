@@ -586,6 +586,18 @@ export const DOC_NAV: NavSection[] = [
         ],
       },
       {
+        title: 'Embedded WebView',
+        slug: 'platform/webview',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'WebView', kind: 'struct' },
+          { name: 'WebViewHandle', kind: 'struct' },
+          { name: 'WebViewCookie', kind: 'struct' },
+          { name: 'WebStorageHandle', kind: 'struct' },
+        ],
+      },
+      {
         title: 'Deploying to the Web',
         slug: 'platform/web-and-wasm',
         kind: 'article',

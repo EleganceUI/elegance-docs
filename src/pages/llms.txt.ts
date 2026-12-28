@@ -27,6 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
     '- Progress indicator type is `Progress` (e.g. `Progress()`, `Progress(fraction)`, `Progress::indeterminate()`), not `ProgressView`.',
     '- `NavigationDirection` variants are `Forward`, `Back`, `Replace`; `NavigateAnswer` variants are `Proceed`, `Stay`, `Redirect(UrlPath)`.',
     '- Rich text uses `Text { ... }` (flowing `Text`/`Link` children plus inline views) and `.format(|text: &TextFormat| ...)` on `Text`, `TextField`, and `TextArea` (`StyledText`, `TextRun`, `TextSpan`, `RunStyle`, and `.styler(...)` were removed).',
+    '- Embedded web content is opt-in behind the `webview` feature (`WebView`, `WebViewHandle`, `WebStorageHandle`, `WebViewCookie`, `WebViewProfile`, custom protocols, and headless `FakeWebViewHost` testing).',
     '- Build and serve any standalone app for WebAssembly with `cargo elegance web [--release] [--serve [PORT]]`, configured in `[package.metadata.web]`.',
     '',
     '## Quick Links',

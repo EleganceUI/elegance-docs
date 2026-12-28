@@ -141,7 +141,7 @@ pub enum CoordinateSpace {
 - **Summary:** The space between the children of a stack, and between grid tracks, when none is given.
 
 ```rust
-
+pub const DEFAULT_STACK_SPACING: f32 = 8f32;
 ```
 
 ## EmptyView
@@ -910,7 +910,7 @@ pub struct LazyVStack(/* private */);
 - **Summary:** Maximum number of path segments retained by UrlPath::parse.
 
 ```rust
-
+pub const MAX_PATH_SEGMENTS: usize = 128usize;
 ```
 
 ## MAX_QUERY_PARAMS
@@ -919,7 +919,7 @@ pub struct LazyVStack(/* private */);
 - **Summary:** Maximum number of query key-value pairs retained by UrlPath::parse.
 
 ```rust
-
+pub const MAX_QUERY_PARAMS: usize = 128usize;
 ```
 
 ## MAX_URL_LENGTH
@@ -928,7 +928,7 @@ pub struct LazyVStack(/* private */);
 - **Summary:** Maximum input URL length accepted by UrlPath::parse (bytes).
 
 ```rust
-
+pub const MAX_URL_LENGTH: usize = 8_192usize;
 ```
 
 ## NavigateAnswer

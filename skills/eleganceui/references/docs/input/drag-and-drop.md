@@ -212,4 +212,4 @@ If you want to dim the whole window or reveal a dedicated drop overlay the momen
 - [`DraggableOptions`](../../reference/events-a11y.md) (struct): Configures activation mode, minimum distance, custom drag preview, and lifecycle callbacks.
 - [`DropDestinationOptions`](../../reference/events-a11y.md) (struct): Configures hover bindings, payload validation, and live move tracking.
 - [`DropOptions`](../../reference/events-a11y.md) (struct): Configures .files(...), .text(...), and .is_targeted(...) for OS drop targets.
-- [`read_file`](../../reference/desktop.md) (fn): Reads bytes from a dropped or picker-selected path across desktop and WebAssembly.
+- `read_file` (fn): Reads bytes from a dropped or picker-selected path across desktop and WebAssembly.

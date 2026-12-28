@@ -1301,6 +1301,7 @@ pub struct TextArea { /* private fields */ }
 - `pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self` - As `TextField::format`.
 - `pub fn popover_at<V: IntoView>( self, at: impl IntoBinding<Option<usize>>, content: impl Fn() -> V + 'static, ) -> Self` - As `TextField::popover_at`.
 - `pub fn popover_at_with<V: IntoView>( self, at: impl IntoBinding<Option<usize>>, content: impl Fn() -> V + 'static, options: impl FnOnce(PopoverOptions) -> PopoverOptions, ) -> Self` - As `TextField::popover_at_with`.
+- `pub fn geometry(self, geometry: TextGeometry) -> Self` - As `TextField::geometry`.
 - `pub fn style(self, style: impl TextFieldStyle) -> Self` - Overrides the style of this text area.
 
 ## TextField
@@ -1325,6 +1326,7 @@ pub struct TextField { /* private fields */ }
 - `pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self` - Has `format` say what is different about parts of the text: what is styled, and what a view is in the place of (`TextFormat`). It runs again when the text changes, or state that it reads, and the text stays what it is: what the binding holds, and what is copied. A secret is not formatted.
 - `pub fn popover_at<V: IntoView>( self, at: impl IntoBinding<Option<usize>>, content: impl Fn() -> V + 'static, ) -> Self` - Shows what `content` makes in a panel at the place that `at` holds, a byte offset in the text, while it holds one: what a mention or a command is completed to, below its first character. The panel stays at the place as the text wraps and scrolls, and above it where there is no room below. A press outside, or Escape, sets `at` to `None`, and the field keeps focus.
 - `pub fn popover_at_with<V: IntoView>( self, at: impl IntoBinding<Option<usize>>, content: impl Fn() -> V + 'static, options: impl FnOnce(PopoverOptions) -> PopoverOptions, ) -> Self` - The same, with the options that `options` sets on the defaults: `.popover_at(at, content, padded: false)` in `elg!`.
+- `pub fn geometry(self, geometry: TextGeometry) -> Self` - A geometry to ask where the characters of the text are, and which one is at a point.
 - `pub fn on_key(self, action: impl FnMut(&KeyEvent) -> bool + 'static) -> Self` - Sees the keys before the field does; one that it takes the field does not see, as for the arrows of a list of what the text completes to.
 - `pub fn selection_controller(self, controller: SelectionController) -> Self` - Connects this field to a selectable stack via `controller`: while connected, Up, Down, Page Up, Page Down, and Enter act on the list while this field keeps keyboard focus and its caret, and screen readers receive the active row as `active_descendant`.
 - `pub fn style(self, style: impl TextFieldStyle) -> Self` - Overrides the style of this text field.

@@ -105,6 +105,7 @@ The `eleganceui` facade enables desktop-friendly defaults (`inspector` and `imag
 | `phosphor-extra` | No | Bundles thin, light, and duotone Phosphor icon weights beyond the default regular/bold/fill weights. |
 | `dxc` | No | Statically links DXC on Windows for app-side `wgpu` shaders (requires VS 2022 C++ ATL). |
 | `patched-wgpu-hal` | No | Opts into the repository's patched `wgpu-hal` swapchain retirement and DX12 shader cache hooks. |
+| `webview` | No | Enables embedded `WebView`, `WebViewHandle`, JS IPC, cookies, web storage, and custom protocols. |
 | `test-utils` | No | Re-exports `eleganceui::test` (`elg-test`) for displayless headless tests (`TestWindow`, `AppHarness`). |
 
 For a minimal release configuration that only decodes PNG and JPEG images and omits the inspector:
@@ -156,6 +157,9 @@ cargo run -p eleganceui-examples --example animation
 
 # Adaptive VGrid and structured Grid / GridRow layouts
 cargo run -p eleganceui-examples --example grids
+
+# Embedded WebView browser with toolbar navigation and JS <-> Rust IPC
+cargo run -p eleganceui-examples --example webview --features webview
 ```
 
 <Callout type="tip" title="Running your app or an example in the browser">

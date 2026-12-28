@@ -1,22 +1,23 @@
 # Tabs & Disclosure Groups
 
-> Organize sibling screens with TabView (including dynamic tabs and scrollable strips) and create lazily mounted collapsible sections with DisclosureGroup.
+> Switch between sections with TabView, build bars of any views with TabBar and TabItem, keep the tab in the URL, style tabs with TabStyle, and reveal sections with DisclosureGroup.
 
-Not every view change calls for a router or a slide transition. When users switch freely between peer views (like Preferences panes or open documents) or expand optional details in place, `TabView` and `DisclosureGroup` give you clean, keyboard-accessible containers with minimal boilerplate.
+Tabs switch between things at the same level: the sections of a settings page, open documents, or the pages of a project. `TabView` is the short form, a bar of tabs with the content of the selected one. It is made of a `TabBar`, which you can use by itself when the bar should hold more than tabs or stand somewhere else.
 
-## Switching Sibling Views with `TabView`
+`DisclosureGroup` does a smaller job: it opens a section in place, below its header.
 
-`TabView` binds to a `State<T>` (or `Binding<T>`) representing the active tab value and renders one `Tab` body at a time. Any `Clone + PartialEq + 'static` type works as the tab key, though an enum is usually the clearest choice for fixed tabs:
+## Switching Sections with `TabView`
+
+`TabView` takes a selection and a block of `Tab`s, each with its value, its label, and its content. Any `Clone + PartialEq + 'static` type works as the value; for fixed tabs an enum is the clearest:
 
 ```rust
 use eleganceui::prelude::*;
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq)]
 enum SettingsTab {
     General,
     Appearance,
     Shortcuts,
-    Sync,
 }
 
 #[component]
@@ -34,64 +35,203 @@ fn PreferencesWindow() -> impl IntoView {
             Tab(SettingsTab::Shortcuts, "Shortcuts") {
                 ShortcutsSettingsPane()
             }
-            Tab(SettingsTab::Sync, "Cloud Sync") {
-                SyncSettingsPane()
-            }
         }
     }
 }
 ```
 
-### Tab Bar Placement (`TabPlacement`)
+A label is any `impl IntoLabel`: a string such as `"General"`, or a title with an icon such as `Label("General", Image::system("gear"))`.
 
-Position the tab strip on any side of the content using `placement:`:
-- `TabPlacement::Top` (`.top`): standard horizontal bar above the pane (default).
-- `TabPlacement::Bottom` (`.bottom`): horizontal bar below the pane, useful for compact layouts.
-- `TabPlacement::Leading` (`.leading`): vertical tab rail along the leading edge, great for desktop Preferences windows with many sections.
-- `TabPlacement::Trailing` (`.trailing`): vertical tab rail along the trailing edge.
+> **INFO: Only the selected tab is mounted**
+> `TabView` mounts the content of the selected tab and nothing else, and switching away ends that content with its state. Keep what must survive a switch, such as a draft, in a `State` that the parent owns.
 
-`Tab` labels accept any `impl IntoLabel`, so you can pass a plain string (`"General"`) or an icon-and-title `Label("General", Image::system("gear"))`.
+### Tab Placement
 
-## Dynamic Tabs, Scrollable Strips, and State Preservation
+`placement:` says which side of the content the bar is on. It works for `TabView` and `TabBar`:
 
-Editors, browsers, and query tools open, close, and reorder tabs at runtime. Instead of hard-coding every `Tab` at compile time, build tabs dynamically from a `State<Vec<DocTab>>` using `TabView::new(selected).tabs(...)`:
+- **`.top`** (default) and **`.bottom`:** The tabs are side by side.
+- **`.leading`** and **`.trailing`:** The tabs are one below the other, which suits a settings window with many sections.
+
+## What the Tabs Select
+
+`TabView` and `TabBar` take any binding, so you decide where the selection lives.
+
+### A `State`
+
+`TabView(active)` with a `State` is right when nobody needs to come back to the tab. A reload or a link opens the first one again.
+
+### A Query Parameter
+
+Bind the tabs to the query of the URL, and a reload, a shared link, or a deep link opens the same tab. `#[derive(RouteParam)]` makes the enum a value that can be written in a URL:
 
 ```rust
+use eleganceui::prelude::*;
+
+#[derive(RouteParam, Clone, Copy, PartialEq, Default)]
+enum AccountTab {
+    #[default]
+    Profile,
+    Security,
+}
+
+#[component]
+fn AccountPage() -> impl IntoView {
+    let nav = Environment::<RouterKey>::new().get();
+    let tab = nav.query_binding::<AccountTab>("tab");
+
+    elg! {
+        // /account, or /account?tab=security
+        TabView(tab) {
+            Tab(AccountTab::Profile, "Profile") { ProfilePane() }
+            Tab(AccountTab::Security, "Security") { SecurityPane() }
+        }
+    }
+}
+```
+
+The page around the tabs stays mounted when the tab changes. See [Bind Controls to the Query](url-routing.md#bind-controls-to-the-query).
+
+### Tabs That Are Pages
+
+When each tab is a page of its own, use a `TabBar` without a selection. Its tabs go to routes with `to:`. Put it in a layout, above the `Slot()` that shows the pages:
+
+```rust
+use eleganceui::prelude::*;
+
+#[component]
+fn ProjectLayout(id: u64) -> impl IntoView {
+    elg! {
+        VStack(alignment: .leading, spacing: 0) {
+            TabBar(spacing: 4) {
+                TabItem(to: AppRoute::Overview { id }) { Text("Overview") }
+                TabItem(to: AppRoute::Tasks { id }) { Text("Tasks") }
+                TabItem(to: AppRoute::Files { id }) { Text("Files") }
+            }
+            Slot()
+        }
+    }
+}
+```
+
+- **Which tab is selected:** The one whose route is the closest to the current page: the page itself, or one above it. On `/projects/7/tasks/3` that is the tab of `/projects/7/tasks`.
+- **What a press does:** It goes to the route, as a `Link` does, and Back returns to the tab before. With `replace: true` the tab takes the place of the current history entry, so Back leaves the project instead. A `Ctrl` or `Cmd` click opens the route elsewhere.
+- **The bar stays:** It is part of the layout, so it is not made again when the page changes.
+
+## A Bar of Your Own with `TabBar` and `TabItem`
+
+`TabBar` is the bar without the content. Use it when the bar holds more than tabs, or when you show the content yourself. This is the bar of an editor: documents that can be closed, and a button that adds one.
+
+```rust
+use eleganceui::prelude::*;
+
 #[derive(Clone, PartialEq)]
-struct DocTab {
-    id: u64,
+struct Doc {
+    id: u32,
     title: String,
 }
 
 #[component]
-fn DocumentTabs(tabs: State<Vec<DocTab>>, active_id: State<u64>) -> impl IntoView {
+fn DocTabs(docs: State<Vec<Doc>>, open: State<u32>) -> impl IntoView {
+    let close = move |id: u32| docs.update(|docs| docs.retain(|doc| doc.id != id));
+    let add = move || {
+        docs.update(|docs| {
+            let id = docs.iter().map(|doc| doc.id).max().map_or(1, |last| last + 1);
+
+            docs.push(Doc { id, title: format!("Untitled {id}") });
+        });
+    };
+
     elg! {
-        VStack(spacing: 0) {
-            match tabs.get() {
-                // The inner braces embed a Rust expression in the block of the arm.
-                open_tabs => {{
-                    TabView::new(active_id)
-                        .placement(TabPlacement::Top)
-                        .tabs(open_tabs.into_iter().map(|doc| {
-                            Tab::new(doc.id, doc.title)
-                                .content(elg! { DocumentEditor(doc_id: doc.id) })
-                                .into_view()
-                        }))
-                }},
+        TabBar(open, spacing: 4, style: CardTabStyle) {
+            ForEach(docs, id: |doc| doc.id) { doc in
+                TabItem(doc.id, on_close: { let id = doc.id; move || close(id) }) {
+                    Image("file-text")
+                    Text(doc.title.clone())
+                }
+            }
+            Button("+", add).style(PlainButtonStyle)
+        }
+    }
+}
+```
+
+- **In the bar:** Any views in any order: `TabItem`s, a `ForEach` of them, buttons, fields, and spacers. The bar is as long as what is in it, and scrolls when it runs out of room. A `Spacer()` makes it as long as it is offered and pushes what follows to the end. A button beside the bar, not in it, stays in sight while the tabs scroll.
+- **In a tab:** Any views. A button in a tab takes the presses on it, and the rest of the tab selects it.
+- **Closing:** `on_close:` says what closes the tab. A middle click and the `Delete` key run it, and `CardTabStyle` draws a button for it. The tab goes away when you take it out of your list, and if it had keyboard focus, the tab beside it gets the focus.
+- **Keys:** The arrow keys, `Home`, and `End` move from tab to tab and select it.
+
+> **WARNING: Select another tab when you close the open one**
+> Closing does not change the selection. If the closed tab was the open one, no tab is selected until you set the selection, usually to the tab beside it.
+
+## Tabs from a List
+
+A `TabView` takes a `ForEach` too, and any other views to go among its tabs:
+
+```rust
+use eleganceui::prelude::*;
+
+#[component]
+fn DocumentTabs(docs: State<Vec<Doc>>, open: State<u32>) -> impl IntoView {
+    elg! {
+        TabView(open, style: CardTabStyle) {
+            ForEach(docs, id: |doc| doc.id) { doc in
+                Tab(doc.id, doc.title.clone()) {
+                    DocumentEditor(id: doc.id)
+                }
             }
         }
     }
 }
 ```
 
-Three behaviors make dynamic `TabView` reliable in real desktop and web apps:
+The tabs are matched by their value. When others are added, closed, or moved, the open tab keeps its state, its scroll position, and its focus. The bar scrolls to keep the selected tab in sight, also when your code changes the selection.
 
-1. **Preserving the open tab's state:** When you add a new tab, close a background tab, or reorder the tab list while another tab stays selected, Elegance keeps the active tab's mounted subtree intact. Local `State`, text input focus, and scroll offsets inside the active pane are preserved rather than reset.
-2. **Scrollable tab strip:** When tabs fit within the available width (or height for `Leading`/`Trailing` rails), no scrollbar appears. As soon as tabs overflow, the tab strip automatically scrolls via mouse wheel, touch drag, pointer drag, and keyboard arrow navigation, and automatically scrolls to keep the selected tab in view when selection changes programmatically or when tabs are prepended.
-3. **Graceful selection reconciliation:** If the tab list is empty, or if a dynamic update removes the currently selected tab, `TabView` handles the transition cleanly without panicking. When closing the active tab yourself, update `active_id` to an adjacent remaining tab ID so the user lands predictably on the neighbor tab.
+## Styling Tabs with `TabStyle`
 
-> **INFO: Lazy mounting per tab**
-> `TabView` mounts only the currently selected tab's content view. Switching away from a tab unmounts its subtree, so keep form data or editor buffers that must survive tab switches in a `State` owned by the parent (or a shared model) rather than local `State::new` inside the tab body.
+Three styles are built in. Set one on a bar or a `TabView` with `style:`, on a single tab, or on everything below a view with `.control_style(...)`:
+
+- **`UnderlineTabStyle`** (default): a line in the tint under the selected tab.
+- **`PillTabStyle`:** the selected tab on a rounded fill in a light shade of the tint.
+- **`CardTabStyle`:** tabs like those of a browser, with a close button on tabs that have `on_close`.
+
+For a look of your own, implement `TabStyle`. `make_body` draws one tab, and the optional `make_bar` draws what is around all of them:
+
+```rust
+use eleganceui::prelude::*;
+
+struct DotTabStyle;
+
+impl TabStyle for DotTabStyle {
+    fn make_body(&self, tab: TabConfiguration) -> View {
+        let label = tab.label();
+        let dot = tab.clone();
+        let text = tab;
+
+        elg! {
+            HStack(spacing: 6) {
+                Circle()
+                    .foreground_style(.accent)
+                    .frame(6, 6)
+                    .opacity(move || if dot.is_selected() { 1.0 } else { 0.0 })
+                { label }
+            }
+            .padding(horizontal: 12, vertical: 8)
+            .foreground_style(move || if text.is_selected() { ThemeColor::Primary } else { ThemeColor::Secondary })
+        }
+        .into_view()
+    }
+
+    fn make_bar(&self, bar: TabBarConfiguration) -> View {
+        elg! {
+            { bar.tabs() }
+                .background_in(.surface, RoundedRectangle(10))
+        }
+        .into_view()
+    }
+}
+```
+
+`TabConfiguration` has `label()`, `is_selected()`, `is_hovered()`, `is_pressed()`, `is_focused()`, `is_enabled()`, `is_closable()`, and `close()` for a close button of your own. The body of a tab is made once, so read the state inside closures, as above. The bar itself handles the pointer, the keys, focus, and scrolling. See [Custom Control Styles](../visuals/custom-control-styles.md).
 
 ## Collapsible Sections with `DisclosureGroup`
 
@@ -167,22 +307,24 @@ elg! {
 }
 ```
 
-> **TIP: Styling tabs and disclosures**
-> Pass `.style(...)` to customize a single `TabView` (`TabViewStyle`) or `DisclosureGroup` (`DisclosureGroupStyle`), or apply `.control_style(...)` to an ancestor to style every tab view or disclosure group across a subtree. See [Custom Control Styles](../visuals/custom-control-styles.md).
+> **TIP: Styling disclosure groups**
+> Pass `.style(...)` with a `DisclosureGroupStyle` to a single group, or put `.control_style(...)` on an ancestor to style every group below it. See [Custom Control Styles](../visuals/custom-control-styles.md).
 
-### TabView & DisclosureGroup Builders
+### Tab & Disclosure Builders
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `TabView(selection, placement: ...)` | `impl IntoBinding<T>, TabPlacement` | `TabPlacement::Top` | Binds the active tab key and chooses which edge holds the tab bar (Top, Bottom, Leading, Trailing). |
-| `.tabs(views)` | `impl IntoIterator<Item = View>` | - | Supplies a dynamic collection of Tab views built at runtime. |
+| `on_close: action` | `impl FnMut()` | - | On Tab and TabItem: what a middle click, the Delete key, and the close button of a style run. |
 | `.initially_expanded(bool)` | `bool` | `false` | Sets the starting open state on DisclosureGroup::uncontrolled(...). |
 
 ### Tab & Disclosure APIs
 
-- [`TabView`](../../reference/controls.md) (struct): Tabbed container with four-edge placement, scrollable strip, and dynamic tab reconciliation.
-- [`Tab`](../../reference/controls.md) (struct): Individual tab pairing a selection value, label, and content view.
-- [`TabPlacement`](../../reference/controls.md) (enum): Tab bar position: Top, Bottom, Leading, or Trailing.
-- [`DisclosureGroup`](../../reference/controls.md) (struct): Collapsible section that lazily mounts its content while expanded.
-- [`TabViewStyle`](../../reference/styles-tokens.md) (trait): Custom style trait for TabView bars and content containers.
+- [`TabView`](../../reference/controls.md) (struct): A bar of tabs with the content of the selected one, on any side.
+- [`Tab`](../../reference/controls.md) (struct): A tab of a TabView: a value, a label, and the content shown while it is selected.
+- [`TabBar`](../../reference/controls.md) (struct): A bar of tabs and any other views, over a selection or the routes of a router.
+- [`TabItem`](../../reference/controls.md) (struct): A tab of a TabBar that holds any views and stands for a value or a route.
+- [`TabPlacement`](../../reference/controls.md) (enum): Which side of the content the bar is on: Top, Bottom, Leading, or Trailing.
+- [`TabStyle`](../../reference/styles-tokens.md) (trait): How tabs and their bar look: UnderlineTabStyle, PillTabStyle, CardTabStyle, or your own.
+- [`TabConfiguration`](../../reference/controls.md) (struct): The label and state of one tab, given to TabStyle::make_body.
+- [`DisclosureGroup`](../../reference/controls.md) (struct): Collapsible section that mounts its content while expanded.
 - [`DisclosureGroupStyle`](../../reference/styles-tokens.md) (trait): Custom style trait for DisclosureGroup headers, chevrons, and animations.

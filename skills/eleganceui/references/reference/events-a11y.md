@@ -1003,6 +1003,7 @@ pub trait HistoryBackend
 - `fn forward(&self) -> bool` - Steps forward one entry if possible. Returns `true` if a step occurred or was initiated.
 - `fn can_go_back(&self) -> bool` - Whether stepping backward is currently possible.
 - `fn can_go_forward(&self) -> bool` - Whether stepping forward is currently possible.
+- `fn position(&self) -> Option<usize>` - The place of the current entry among those of the history, which is higher the later the entry is. `None` where the backend does not know; the router counts the steps it hears of then.
 - `fn peek_back(&self) -> Option<String>` - Returns the URL that `back` would navigate to if known synchronously.
 - `fn peek_forward(&self) -> Option<String>` - Returns the URL that `forward` would navigate to if known synchronously.
 - `fn external_url(&self, app_url: &str) -> String` - Formats an application-relative URL into its external URL (including `base_path` or `#` prefix in hash mode) for links, accessibility metadata, and opening in a new tab.

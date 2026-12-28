@@ -122,7 +122,7 @@ Your `PillButtonStyle` already works per-instance via `Button("Publish", publish
    }
    ```
 
-The same pattern applies to every other control family (`AnyToggleStyle`, `AnyCheckboxStyle`, `AnySliderStyle`, `AnyTextFieldStyle`, `AnyPickerStyle`, `AnyTabViewStyle`, and overlay styles like `AnyPopoverStyle` and `AnySheetStyle`).
+The same pattern applies to every other control family (`AnyToggleStyle`, `AnyCheckboxStyle`, `AnySliderStyle`, `AnyTextFieldStyle`, `AnyPickerStyle`, `AnyTabStyle`, and overlay styles like `AnyPopoverStyle` and `AnySheetStyle`).
 
 ## Other Control Style Traits
 
@@ -135,7 +135,8 @@ The same pattern applies to every other control family (`AnyToggleStyle`, `AnyCh
 | `CheckboxStyle (CheckboxConfiguration)` | `make_body(&self, checkbox) -> View` | Supports checked, unchecked, and is_mixed() indeterminate states alongside label() and toggle(). |
 | `SliderStyle (SliderConfiguration)` | `make_track / make_fill / make_thumb` | Separates track, active fill, and draggable thumb views while reading live normalized fraction(). |
 | `TextFieldStyle (TextFieldConfiguration)` | `make_body(&self, field) -> View` | Wraps field() with custom chrome reacting to is_focused(), is_hovered(), is_enabled(), and is_read_only(). |
-| `TabViewStyle (TabViewConfiguration)` | `make_body(&self, tabs) -> View` | Customizes the tab bar layout, selection indicator, and content pane presentation. |
+| `TabStyle (TabConfiguration, TabBarConfiguration)` | `make_body(&self, tab) / make_bar(&self, bar)` | Draws one tab from label(), is_selected(), is_closable(), close(), and the interaction flags, and optionally what is around all tabs. |
+| `LinkStyle (LinkConfiguration)` | `make_body(&self, link) -> View` | Accesses label(), url(), and is_active(), which says whether the page of a router link is shown, plus the interaction flags. |
 
 ## Reusable Decorations (`ViewModifier`)
 

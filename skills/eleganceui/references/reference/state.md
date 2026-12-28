@@ -1,7 +1,7 @@
 # Elegance API Reference: State & Reactivity
 
 > Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
-> 31 public symbols.
+> 32 public symbols.
 
 ## after
 
@@ -96,6 +96,15 @@ pub fn effect(f: impl FnMut() + 'static)
 
 ```rust
 pub fn every(seconds: f64, action: impl FnMut() + 'static) -> Timer
+```
+
+## is_tracking
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::is_tracking;` | **Crate:** `elg-reactive`
+- **Summary:** Whether what is read now is tracked: an effect, a computed value or a Tracker is running, and this is not in untrack.
+
+```rust
+pub fn is_tracking() -> bool
 ```
 
 ## ItemKey

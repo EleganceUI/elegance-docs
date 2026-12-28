@@ -466,7 +466,7 @@ const CATEGORIES = [
   {
     id: 'layout',
     title: 'Layout, Navigation & Routing',
-    description: 'Stacks, wrapping flows, grids, scroll views, lazy containers, split views, navigation stacks, and URL-path routing.',
+    description: 'Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.',
   },
   {
     id: 'modifiers',
@@ -524,9 +524,14 @@ const CATEGORIES = [
     description: 'Settings, session values, secrets, cookies, and databases that an app saves under its id.',
   },
   {
+    id: 'webview',
+    title: 'Embedded WebView',
+    description: 'Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.',
+  },
+  {
     id: 'testing',
     title: 'Testing Utilities',
-    description: 'Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, and AppHarness behind the test-utils feature.',
+    description: 'Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, FakeWebViewHost, and AppHarness behind the test-utils feature.',
   },
   {
     id: 'wgpu',
@@ -543,25 +548,25 @@ const CATEGORIES = [
 const CONTROL_NAMES = new Set([
   'Button', 'Link', 'Toggle', 'Checkbox', 'Slider', 'RangeSlider', 'Stepper', 'NumberInput',
   'TextField', 'TextArea', 'Picker', 'ComboBox', 'ColorPicker', 'DisclosureGroup', 'TabView',
-  'Tab', 'TabPlacement', 'Table', 'TableColumn', 'TableSort', 'TableWidth', 'SortOrder',
+  'Tab', 'TabBar', 'TabItem', 'TabPlacement', 'Table', 'TableColumn', 'TableSort', 'TableWidth', 'SortOrder',
   'Progress', 'ProgressView', 'Menu', 'MenuItem', 'MenuButton', 'Submenu', 'Label',
   'AlertAction', 'AlertOptions', 'SheetOptions', 'PopoverOptions', 'TooltipOptions',
   'WindowControls', 'MenuBar', 'MenuBarItem', 'MenuBarPlacement', 'MenuBarView', 'MenuRole',
   'MenuSource', 'MenuRequest', 'MenuItemShown', 'RangeThumb', 'SelectionController',
-  'NumberInputConfiguration', 'RowConfiguration', 'ColumnWidth', 'menu_bar_view', 'find_menu_item',
+  'NumberInputConfiguration', 'RowConfiguration', 'menu_bar_view', 'find_menu_item',
   'resolve_menus',
 ]);
 
 const LAYOUT_NAMES = new Set([
   'VStack', 'HStack', 'ZStack', 'HFlow', 'VFlow', 'Grid', 'GridRow', 'VGrid', 'HGrid',
   'GridItem', 'GridItemSize', 'ScrollView', 'ScrollAxes', 'LazyVStack', 'LazyHStack',
-  'LazyVGrid', 'LazyHGrid', 'NavigationStack', 'NavigationSplitView', 'HSplitView',
+  'LazyVGrid', 'LazyHGrid', 'HSplitView',
   'VSplitView', 'Spacer', 'Separator', 'ForEach', 'If', 'EmptyView', 'Cached',
   'ContainerLayout', 'CachedLayout', 'LayoutProposal', 'StackSeparators',
   'Router', 'Slot', 'Navigator', 'Routable', 'UrlPath', 'HistoryBackend', 'HistoryMode',
   'MemoryHistory', 'RouteError', 'NavigationDirection', 'NavigateAnswer', 'NavigateRequest',
-  'RouteParam', 'RouteRestParam', 'RouteTitle', 'UntypedRoute', 'PageTransition', 'GuardHandle',
-  'bind_navigation_stack', 'GeometryReader', 'GeometryProxy', 'ViewThatFits', 'Group', 'Section',
+  'RouteParam', 'RouteRestParam', 'UntypedRoute', 'GuardHandle',
+  'GeometryReader', 'GeometryProxy', 'ViewThatFits', 'Group', 'Section',
   'CoordinateSpace', 'FrameOptions', 'FlexibleFrameOptions', 'PaddingOptions', 'AspectRatioOptions',
   'RelativeFrameOptions', 'ContainerRelativeFrameOptions', 'FloatingLayer', 'FloatingOptions',
   'FloatingAlignment', 'FloatingBoundary', 'FloatingDismiss', 'FloatingEdge', 'FloatingOverflow',
@@ -609,7 +614,21 @@ const EVENTS_A11Y_NAMES = new Set([
   'DispatchGuard', 'edit_key', 'default_format', 'default_parse', 'Handler',
 ]);
 
+const WEBVIEW_NAMES = new Set([
+  'WebView', 'WebViewHandle', 'WebStorageHandle', 'WebViewSource', 'IntoWebViewSource',
+  'WebViewProfile', 'AutoplayPolicy', 'WebViewCookie', 'CookieSameSite', 'WebStorageKind',
+  'WebViewDataKinds', 'WebViewRequest', 'WebViewResponse', 'NavigationDecision',
+  'NavigationDecisionRequest', 'NewWindowDecision', 'NewWindowRequest', 'DownloadDecision',
+  'DownloadRequest', 'WebViewLoadEvent', 'WebViewError', 'MAX_IPC_BYTES',
+  'MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES', 'MAX_URL_BYTES', 'MAX_PROFILE_NAME_BYTES',
+  'MAX_COOKIE_FIELD_BYTES', 'MAX_CUSTOM_HEADERS',
+]);
+
 const INTERNAL_NAMES = new Set([
+  'WebViewBackend', 'WebViewInstance', 'WebViewBounds', 'WebViewCallbacks', 'WebViewConfig',
+  'WebViewHostKey', 'WebViewId', 'UnavailableWebViewBackend', 'CookiesCallback',
+  'EvalResultCallback', 'CustomProtocolHandler', 'StorageEntriesCallback', 'StorageGetCallback',
+  'StorageKeysCallback',
   'Tree', 'TreeRef', 'WeakTreeRef', 'ElementId', 'ElementKind', 'LowerContext', 'ViewNode',
   'Mount', 'Frame', 'Change', 'BoxMetrics', 'DisplayList', 'Inspection', 'InspectedTree',
   'InspectRow', 'InspectBadges', 'Inlay', 'DETAIL_LIMIT', 'detail_of', 'build_frame',
@@ -659,6 +678,9 @@ function categorize(name, crateName, kind, importPath) {
   }
   if (importPath.startsWith('eleganceui::storage::')) {
     return 'storage';
+  }
+  if (WEBVIEW_NAMES.has(name)) {
+    return 'webview';
   }
   if (FILES_AND_PLATFORM_NAMES.has(name)) {
     return 'desktop';

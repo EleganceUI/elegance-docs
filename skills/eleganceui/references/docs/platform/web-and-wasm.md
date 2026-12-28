@@ -15,6 +15,7 @@ In a browser tab, `App::run()` mounts your app into the DOM element with `id="ap
 - **Files:** `choose_files` and `choose_folders` open the browser's own picker, and `read_file` reads what was chosen or dropped (see [File and Folder Pickers in the Browser](menus-and-desktop-services.md#file-and-folder-pickers-in-the-browser)).
 - **Storage:** `storage::kv()` saves to `localStorage`, `storage::session()` to `sessionStorage`, and `storage::database` to IndexedDB (see [Storage, Secrets & Databases](storage.md)).
 - **Keyboard conventions:** `KeyboardShortcut::primary(...)` detects Apple browsers at runtime (`Cmd` on macOS/iOS, `Ctrl` everywhere else).
+- **Embedded web content:** With the `webview` feature enabled, [`WebView`](webview.md) mounts as a positioned, sandboxed `<iframe>` synced to Elegance layout bounds (subject to browser same-origin rules for JS evaluation, cookies, and web storage).
 
 ## Prerequisites
 

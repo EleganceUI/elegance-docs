@@ -174,7 +174,7 @@ pub struct Key(/* private */);
 ```
 
 **Methods:**
-- `pub fn of(values: impl IntoIterator<Item = Value>) -> Self` - A key of any number of values.
+- `pub fn of(values: impl IntoIterator<Item = Value>) -> Self` - A key of any number of values. One of none is refused where it is used, as it would mean every record.
 
 ## KeyValueStore
 

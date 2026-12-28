@@ -241,7 +241,7 @@ impl CachedLayout for EqualWidthRow {
 
 ## Next Steps
 
-- Learn how split panes resize interactively with persistent bindings in [Stacks & Split Views](../navigation/stacks-and-split-views.md).
+- Learn how split panes resize interactively with persistent bindings in [Split Views & Sidebars](../navigation/split-views.md).
 - Combine layout changes with smooth spring transitions in [Implicit & Explicit Animations](../visuals/animations-and-transitions.md).
 
 ### Adaptive & Custom Layout APIs

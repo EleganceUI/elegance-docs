@@ -40,6 +40,8 @@ effect(move || {
 });
 ```
 
+A helper that is called from both kinds of place can ask `is_tracking()`, which is true while an effect or a computed value is recording what it reads.
+
 ### Registering Custom Cleanup with `on_scope_end`
 
 If a component allocates a non-reactive resource (such as a subscription handle or observer registration), call `on_scope_end(move || ...)` inside the component body so cleanup runs automatically when the scope ends.

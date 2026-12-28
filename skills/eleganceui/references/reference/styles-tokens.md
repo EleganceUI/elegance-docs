@@ -1,7 +1,7 @@
 # Elegance API Reference: Styles & Design Tokens
 
 > Semantic theme tokens, environment values, and customizable control style protocols.
-> 181 public symbols.
+> 177 public symbols.
 
 ## AlertStyle
 
@@ -120,18 +120,6 @@ pub struct AnyMenuStyle(/* private */);
 
 **Methods:**
 - `pub fn new(style: impl MenuStyle) -> Self`
-
-## AnyNavigationStackStyle
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AnyNavigationStackStyle;` | **Crate:** `elg-ui`
-- **Summary:** A style of navigation stacks as the environment holds it.
-
-```rust
-pub struct AnyNavigationStackStyle(/* private */);
-```
-
-**Methods:**
-- `pub fn new(style: impl NavigationStackStyle) -> Self`
 
 ## AnyNumberInputStyle
 
@@ -253,17 +241,17 @@ pub struct AnyTableStyle(/* private */);
 **Methods:**
 - `pub fn new(style: impl TableStyle) -> Self`
 
-## AnyTabViewStyle
+## AnyTabStyle
 
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AnyTabViewStyle;` | **Crate:** `elg-ui`
-- **Summary:** A style of tab views as the environment holds it.
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AnyTabStyle;` | **Crate:** `elg-ui`
+- **Summary:** A style of tabs as the environment holds it.
 
 ```rust
-pub struct AnyTabViewStyle(/* private */);
+pub struct AnyTabStyle(/* private */);
 ```
 
 **Methods:**
-- `pub fn new(style: impl TabViewStyle) -> Self`
+- `pub fn new(style: impl TabStyle) -> Self`
 
 ## AnyTextFieldStyle
 
@@ -300,40 +288,6 @@ pub struct AnyTooltipStyle(/* private */);
 
 **Methods:**
 - `pub fn new(style: impl TooltipStyle) -> Self`
-
-## BarNavigationStackStyle
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::BarNavigationStackStyle;` | **Crate:** `elg-ui`
-- **Summary:** A bar above the pages: the title of the page that shows in the middle, and a back button at the start, with the title of the page before, while there is a page to go back from.
-
-```rust
-pub struct BarNavigationStackStyle { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn new(options: BarNavigationStackStyleOptions) -> Self`
-
-## BarNavigationStackStyleOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::BarNavigationStackStyleOptions;` | **Crate:** `elg-ui`
-- **Summary:** How a BarNavigationStackStyle looks.
-
-```rust
-pub struct BarNavigationStackStyleOptions {
-    pub height: f32,
-    pub background: Prop<Color>,
-    pub title_font: Prop<Font>,
-    pub back_color: Option<Prop<Color>>,
-    pub shows_divider: bool,
-}
-```
-
-**Fields:**
-- `height: f32`
-- `background: Prop<Color>`
-- `title_font: Prop<Font>`
-- `back_color: Option<Prop<Color>>`: The colour of the back button: the tint unless set.
-- `shows_divider: bool`
 
 ## BlurTokens
 
@@ -435,6 +389,15 @@ pub trait ButtonStyle: 'static
 
 ```rust
 pub struct ButtonStyleKey;
+```
+
+## CardTabStyle
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::CardTabStyle;` | **Crate:** `elg-ui`
+- **Summary:** Tabs like those of a browser: the selected one is a raised card that stands on the content, and a tab that can be closed has a button for it.
+
+```rust
+pub struct CardTabStyle;
 ```
 
 ## CheckboxStyle
@@ -1207,27 +1170,6 @@ pub trait MenuStyle: 'static
 pub struct MenuStyleKey;
 ```
 
-## NavigationStackStyle
-
-- **Kind:** `trait` | **Import:** `use eleganceui::prelude::NavigationStackStyle;` | **Crate:** `elg-ui`
-- **Summary:** How a navigation stack looks around its pages.
-
-```rust
-pub trait NavigationStackStyle: 'static
-```
-
-**Methods:**
-- `fn make_body(&self, stack: NavigationStackConfiguration) -> View`
-
-## NavigationStackStyleKey
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationStackStyleKey;` | **Crate:** `elg-ui`
-- **Summary:** The style of the navigation stacks below.
-
-```rust
-pub struct NavigationStackStyleKey;
-```
-
 ## NumberInputStyle
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::NumberInputStyle;` | **Crate:** `elg-ui`
@@ -1297,6 +1239,15 @@ pub trait PickerStyle: 'static
 pub struct PickerStyleKey;
 ```
 
+## PillTabStyle
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PillTabStyle;` | **Crate:** `elg-ui`
+- **Summary:** The selected tab on a rounded fill in a light shade of the tint.
+
+```rust
+pub struct PillTabStyle;
+```
+
 ## PlainButtonStyle
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::PlainButtonStyle;` | **Crate:** `elg-ui`
@@ -1322,15 +1273,6 @@ pub struct PlainLinkStyle;
 
 ```rust
 pub struct PlainMenuStyle;
-```
-
-## PlainNavigationStackStyle
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PlainNavigationStackStyle;` | **Crate:** `elg-ui`
-- **Summary:** Just the pages.
-
-```rust
-pub struct PlainNavigationStackStyle;
 ```
 
 ## PlainNumberInputStyle
@@ -1731,25 +1673,27 @@ pub trait TableStyle: 'static
 pub struct TableStyleKey;
 ```
 
-## TabViewStyle
+## TabStyle
 
-- **Kind:** `trait` | **Import:** `use eleganceui::prelude::TabViewStyle;` | **Crate:** `elg-ui`
-- **Summary:** How a tab view looks.
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::TabStyle;` | **Crate:** `elg-ui`
+- **Summary:** How the tabs of a TabBar or a TabView look.
 
 ```rust
-pub trait TabViewStyle: 'static
+pub trait TabStyle: 'static
 ```
 
 **Methods:**
-- `fn make_body(&self, tabs: TabViewConfiguration) -> View`
+- `fn make_body(&self, tab: TabConfiguration) -> View` - The appearance of one tab, made once for it, where the environment of the tab is current.
+- `fn make_bar(&self, bar: TabBarConfiguration) -> View` - What is around the tabs, which has to show [`TabBarConfiguration::tabs`]: a background, or a mark that moves from tab to tab. Just the tabs, unless a style says otherwise.
+- `fn has_divider(&self) -> bool` - Whether a `TabView` has a line between its bar and the content.
 
-## TabViewStyleKey
+## TabStyleKey
 
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabViewStyleKey;` | **Crate:** `elg-ui`
-- **Summary:** The style of the tab views below, which is read when a tab view is made.
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabStyleKey;` | **Crate:** `elg-ui`
+- **Summary:** The style of the tabs below, which is read when a bar of tabs is made.
 
 ```rust
-pub struct TabViewStyleKey;
+pub struct TabStyleKey;
 ```
 
 ## TextAlignmentKey
@@ -2171,13 +2115,13 @@ pub struct TruncationModeKey;
 pub struct UnderlineKey;
 ```
 
-## UnderlineTabViewStyle
+## UnderlineTabStyle
 
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::UnderlineTabViewStyle;` | **Crate:** `elg-ui`
-- **Summary:** The default tab view look: a tab strip with an accent indicator bar along the active tab, separated from the content by a thin hairline.
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::UnderlineTabStyle;` | **Crate:** `elg-ui`
+- **Summary:** A line in the tint under the selected tab, on the side of the content: the default.
 
 ```rust
-pub struct UnderlineTabViewStyle;
+pub struct UnderlineTabStyle;
 ```
 
 ## WindowControlsStyle

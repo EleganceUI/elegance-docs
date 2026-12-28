@@ -1,5 +1,15 @@
 # Builds the Elegance documentation site and its live WebAssembly demos,
 # then publishes the static output to GitHub Pages.
+#
+# Speedups:
+#   1. Built WASM demos are cached in `actions/cache` keyed by the `elegance`
+#      main SHA + `scripts/build-demos.mjs` hash. Docs-only pushes/PRs skip
+#      Rust/WASM builds completely (~1 min instead of ~23 min).
+#   2. Pull requests skip compiling WASM demos (they never deploy to Pages),
+#      reusing the cached demos from `main` when present and validating Astro
+#      + Agent Skill in < 1 min.
+#   3. When demos do need a rebuild (`elegance` updated or `rebuild_demos=true`),
+#      the demo list fans out across 6 parallel shards (~5-6 min instead of ~23 min).
 name: Docs
 
 on:
@@ -8,6 +18,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      rebuild_demos:
+        description: 'Force rebuilding all WebAssembly demos even if cached'
+        type: boolean
+        default: false
   repository_dispatch:
     types: [docs]
 
@@ -25,16 +40,80 @@ env:
   CARGO_INCREMENTAL: '0'
 
 jobs:
-  build:
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      elegance_sha: ${{ steps.meta.outputs.elegance_sha }}
+      demos_cache_key: ${{ steps.meta.outputs.demos_cache_key }}
+      demos_cached: ${{ steps.meta.outputs.demos_cached }}
+      build_demos: ${{ steps.meta.outputs.build_demos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: Resolve Elegance main commit SHA
+        id: elegance
+        run: |
+          sha=$(git ls-remote "${GITHUB_SERVER_URL}/${{ github.repository_owner }}/elegance.git" refs/heads/main | awk '{print $1}')
+          if [ -z "$sha" ]; then
+            echo "::error::Failed to resolve EleganceUI/elegance refs/heads/main SHA"
+            exit 1
+          fi
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+          echo "cache_key=wasm-demos-v1-${sha}-${{ hashFiles('scripts/build-demos.mjs') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Check cached WebAssembly demos
+        id: cache-lookup
+        uses: actions/cache/restore@v4
+        with:
+          path: public/demos
+          key: ${{ steps.elegance.outputs.cache_key }}
+          lookup-only: true
+
+      - name: Decide whether to build WebAssembly demos
+        id: meta
+        run: |
+          force="${{ inputs.rebuild_demos == true }}"
+          cached="${{ steps.cache-lookup.outputs.cache-hit == 'true' }}"
+          is_pr="${{ github.event_name == 'pull_request' }}"
+
+          if [ "$force" = "true" ]; then
+            cached="false"
+          fi
+
+          if [ "$is_pr" = "true" ]; then
+            build_demos="false"
+          elif [ "$cached" = "true" ]; then
+            build_demos="false"
+          else
+            build_demos="true"
+          fi
+
+          echo "elegance_sha=${{ steps.elegance.outputs.sha }}" >> "$GITHUB_OUTPUT"
+          echo "demos_cache_key=${{ steps.elegance.outputs.cache_key }}" >> "$GITHUB_OUTPUT"
+          echo "demos_cached=${cached}" >> "$GITHUB_OUTPUT"
+          echo "build_demos=${build_demos}" >> "$GITHUB_OUTPUT"
+          echo "Elegance SHA: ${{ steps.elegance.outputs.sha }} | cached=${cached} | build_demos=${build_demos}"
+
+  build-demos:
+    needs: prepare
+    if: needs.prepare.outputs.build_demos == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:
           path: elegance-docs
+          sparse-checkout: scripts
 
       - uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/elegance
+          ref: ${{ needs.prepare.outputs.elegance_sha }}
           path: elegance
 
       - name: Install Linux linker for xtask
@@ -51,6 +130,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: elegance
+          shared-key: wasm-demos
+          save-if: ${{ matrix.shard == 1 }}
           cache-on-failure: true
 
       - name: Install wasm-bindgen-cli
@@ -61,21 +142,70 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: elegance-docs/package-lock.json
 
-      - name: Install docs dependencies
-        working-directory: elegance-docs
-        run: npm ci
-
-      - name: Build interactive Elegance WebAssembly demos
+      - name: Build WebAssembly demo shard ${{ matrix.shard }}/6
         working-directory: elegance-docs
         env:
           ELEGANCE_DIR: ${{ github.workspace }}/elegance
-        run: npm run build:demos
+        run: node scripts/build-demos.mjs --shard ${{ matrix.shard }}/6
+
+      - name: Upload demo shard ${{ matrix.shard }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasm-demos-shard-${{ matrix.shard }}
+          path: elegance-docs/public/demos
+          retention-days: 1
+
+  build:
+    needs: [prepare, build-demos]
+    if: >-
+      always() &&
+      needs.prepare.result == 'success' &&
+      (needs.build-demos.result == 'success' || needs.build-demos.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore cached WebAssembly demos
+        if: needs.prepare.outputs.demos_cached == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: public/demos
+          key: ${{ needs.prepare.outputs.demos_cache_key }}
+
+      - name: Download built WebAssembly demo shards
+        if: needs.prepare.outputs.build_demos == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: wasm-demos-shard-*
+          merge-multiple: true
+          path: public/demos
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Write combined demo manifest
+        if: needs.prepare.outputs.build_demos == 'true'
+        run: node scripts/build-demos.mjs --write-manifest
+
+      - name: Save built WebAssembly demos to cache
+        if: needs.prepare.outputs.build_demos == 'true' && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: public/demos
+          key: ${{ needs.prepare.outputs.demos_cache_key }}
+
+      - name: Install docs dependencies
+        run: npm ci
+
+      - name: Validate Agent Skill
+        run: npm run check:skill
 
       - name: Build Astro documentation site
-        working-directory: elegance-docs
         env:
           DOCS_SITE: https://${{ github.repository_owner }}.github.io
           DOCS_BASE: /${{ github.event.repository.name }}
@@ -84,7 +214,7 @@ jobs:
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: elegance-docs/dist
+          path: dist
 
   deploy:
     needs: build

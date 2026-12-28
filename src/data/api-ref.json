@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:36:05.962Z",
+  "generatedAt": "2026-12-28T07:46:03.679Z",
   "symbolCount": 870,
   "categories": [
     {
@@ -575,14 +575,14 @@
         "slug": "textarea",
         "kind": "struct",
         "summary": "Several lines of text that are edited, for notes and messages: it edits like a TextField, takes the height it is offered, and scrolls through longer text.",
-        "methodCount": 10
+        "methodCount": 12
       },
       {
         "name": "TextField",
         "slug": "textfield",
         "kind": "struct",
         "summary": "A line of text, or a few, that is edited.",
-        "methodCount": 12
+        "methodCount": 14
       },
       {
         "name": "TextFieldConfiguration",
@@ -53358,6 +53358,44 @@
           "docs": "As `TextField::format`."
         },
         {
+          "name": "popover_at",
+          "signature": "pub fn popover_at<V: IntoView>(\n    self,\n    at: impl IntoBinding<Option<usize>>,\n    content: impl Fn() -> V + 'static,\n) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoBinding<Option<usize>>"
+            },
+            {
+              "name": "content",
+              "type": "impl Fn() -> V + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "As `TextField::popover_at`."
+        },
+        {
+          "name": "popover_at_with",
+          "signature": "pub fn popover_at_with<V: IntoView>(\n    self,\n    at: impl IntoBinding<Option<usize>>,\n    content: impl Fn() -> V + 'static,\n    options: impl FnOnce(PopoverOptions) -> PopoverOptions,\n) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoBinding<Option<usize>>"
+            },
+            {
+              "name": "content",
+              "type": "impl Fn() -> V + 'static"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(PopoverOptions) -> PopoverOptions"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "As `TextField::popover_at_with`."
+        },
+        {
           "name": "style",
           "signature": "pub fn style(self, style: impl TextFieldStyle) -> Self",
           "params": [
@@ -53777,6 +53815,44 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Has `format` say what is different about parts of the text: what is styled, and what a view is in\nthe place of (`TextFormat`). It runs again when the text changes, or state that it reads, and the\ntext stays what it is: what the binding holds, and what is copied. A secret is not formatted.\n\nThe same function formats a text that is shown, with `Text::format`."
+        },
+        {
+          "name": "popover_at",
+          "signature": "pub fn popover_at<V: IntoView>(\n    self,\n    at: impl IntoBinding<Option<usize>>,\n    content: impl Fn() -> V + 'static,\n) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoBinding<Option<usize>>"
+            },
+            {
+              "name": "content",
+              "type": "impl Fn() -> V + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Shows what `content` makes in a panel at the place that `at` holds, a byte offset in the text, while it\nholds one: what a mention or a command is completed to, below its first character. The panel stays\nat the place as the text wraps and scrolls, and above it where there is no room below. A press\noutside, or Escape, sets `at` to `None`, and the field keeps focus.\n\nThe place does not move as text before it is edited: that is for who sets `at`."
+        },
+        {
+          "name": "popover_at_with",
+          "signature": "pub fn popover_at_with<V: IntoView>(\n    self,\n    at: impl IntoBinding<Option<usize>>,\n    content: impl Fn() -> V + 'static,\n    options: impl FnOnce(PopoverOptions) -> PopoverOptions,\n) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoBinding<Option<usize>>"
+            },
+            {
+              "name": "content",
+              "type": "impl Fn() -> V + 'static"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(PopoverOptions) -> PopoverOptions"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The same, with the options that `options` sets on the defaults: `.popover_at(at, content,\npadded: false)` in `elg!`."
         },
         {
           "name": "on_key",

@@ -154,7 +154,7 @@ pub struct Counting {
 - **Summary:** Default logical window height used by TestWindow::new.
 
 ```rust
-
+pub const DEFAULT_HEIGHT: f32 = 600.0;
 ```
 
 ## DEFAULT_WIDTH
@@ -163,7 +163,7 @@ pub struct Counting {
 - **Summary:** Default logical window width used by TestWindow::new.
 
 ```rust
-
+pub const DEFAULT_WIDTH: f32 = 800.0;
 ```
 
 ## DesktopSession

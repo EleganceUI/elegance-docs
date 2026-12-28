@@ -97,6 +97,8 @@ export function kindDisplayName(kind: SymbolKind): string {
       return 'Macro';
     case 'type':
       return 'Type Alias';
+    case 'constant':
+      return 'Constant';
     default:
       return 'Symbol';
   }

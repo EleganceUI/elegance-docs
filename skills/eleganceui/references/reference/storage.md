@@ -207,7 +207,7 @@ pub fn kv() -> KeyValueStore
 - **Summary:** The longest key, in bytes.
 
 ```rust
-
+pub const MAX_KEY_BYTES: usize = 1024;
 ```
 
 ## MAX_RECORD_BYTES
@@ -216,7 +216,7 @@ pub fn kv() -> KeyValueStore
 - **Summary:** The largest record, with the names of its fields (64 MiB).
 
 ```rust
-
+pub const MAX_RECORD_BYTES: usize = 67_108_864;
 ```
 
 ## MAX_SECRET_BYTES
@@ -225,7 +225,7 @@ pub fn kv() -> KeyValueStore
 - **Summary:** The largest secret, in bytes: what the Credential Manager of Windows takes, and a cookie as well.
 
 ```rust
-
+pub const MAX_SECRET_BYTES: usize = 2560;
 ```
 
 ## MAX_SECRET_KEY_BYTES
@@ -234,7 +234,7 @@ pub fn kv() -> KeyValueStore
 - **Summary:** The longest key of a secret, in bytes.
 
 ```rust
-
+pub const MAX_SECRET_KEY_BYTES: usize = 128;
 ```
 
 ## Query

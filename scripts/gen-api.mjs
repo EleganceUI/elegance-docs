@@ -3,7 +3,7 @@
  * Builds `src/data/api-ref.json` directly from rustdoc JSON files generated for
  * `elegance` (`npm run rust:json`).
  *
- * Extracts every public struct, enum, trait, function, macro, type alias,
+ * Extracts every public struct, enum, trait, function, macro, type alias, constant,
  * view modifier extension trait, and `elg!` DSL overload exported to Elegance apps.
  */
 
@@ -701,6 +701,16 @@ const SKIP_TRAITS = new Set([
   'Freeze', 'Send', 'Sync', 'Unpin', 'RefUnwindSafe', 'UnwindSafe', 'StructuralPartialEq',
 ]);
 
+/**
+ * The value of a constant, as Rust writes it. Rustdoc gives `_` for one that is computed (`64 * 1024`), and beside it
+ * the result with its type (`65_536usize`).
+ */
+function printConstValue({ expr, value }) {
+  if (expr !== '_' || !value) return expr;
+
+  return value.replace(/[iu](8|16|32|64|128|size)$/, '');
+}
+
 function extractSymbol(entry) {
   const { name, crateName, item, importPath } = entry;
   const c = crates.get(crateName);
@@ -822,6 +832,13 @@ function extractSymbol(entry) {
   } else if (rawKind === 'type_alias') {
     const ta = item.inner.type_alias;
     declaration = `pub type ${name}${printGenericParams(ta.generics)} = ${printType(ta.type)};${printWhereClause(ta.generics)}`;
+  } else if (rawKind === 'constant') {
+    const constant = item.inner.constant;
+    declaration = `pub const ${name}: ${printType(constant.type)} = ${printConstValue(constant.const)};`;
+  }
+
+  if (!declaration) {
+    throw new Error(`[gen-api] ${importPath} is a ${rawKind}, which has no declaration here yet`);
   }
 
   return {

@@ -586,6 +586,18 @@ export const DOC_NAV: NavSection[] = [
         ],
       },
       {
+        title: 'Storage, Secrets & Databases',
+        slug: 'platform/storage',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'kv', kind: 'fn' },
+          { name: 'secure', kind: 'fn' },
+          { name: 'cookies', kind: 'fn' },
+          { name: 'Database', kind: 'struct' },
+        ],
+      },
+      {
         title: 'Deploying to the Web',
         slug: 'platform/web-and-wasm',
         kind: 'article',

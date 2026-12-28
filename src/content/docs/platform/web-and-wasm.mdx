@@ -18,6 +18,7 @@ In a browser tab, `App::run()` mounts your app into the DOM element with `id="ap
 - **URL routing:** [`Router`](../../navigation/url-routing/) binds directly to the browser History API (`pushState`, `replaceState`, `popstate`).
 - **Accessibility:** Semantic roles, labels, and `LiveRegion` updates synchronize to a lightweight DOM ARIA mirror so browser screen readers work naturally.
 - **Files:** `choose_files` and `choose_folders` open the browser's own picker, and `read_file` reads what was chosen or dropped (see [File and Folder Pickers in the Browser](../menus-and-desktop-services/#file-and-folder-pickers-in-the-browser)).
+- **Storage:** `storage::kv()` saves to `localStorage`, `storage::session()` to `sessionStorage`, and `storage::database` to IndexedDB (see [Storage, Secrets & Databases](../storage/)).
 - **Keyboard conventions:** `KeyboardShortcut::primary(...)` detects Apple browsers at runtime (`Cmd` on macOS/iOS, `Ctrl` everywhere else).
 
 ## Prerequisites

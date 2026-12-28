@@ -76,7 +76,8 @@ elg! {
 
 When hovering opens a rich preview or updates a chart crosshair, two specialized hover modifiers help keep interactions calm and responsive:
 
-- **`.hover_delay_with(|d| d.enter(0.18).exit(0.10))`** delays hover enter and exit transitions so moving the cursor quickly across a toolbar does not flicker states.
+- **`.hover_delay(HoverDelay)` / `.hover_delay_with(|d| d.enter(0.18).exit(0.10))`** delays hover enter and exit transitions so moving the cursor quickly across a toolbar does not flicker states.
+- **`.on_pointer_enter(cb)` / `.on_pointer_leave(cb)`** fire focused callbacks specifically on pointer entry or exit when you do not need a shared boolean state.
 - **`.on_hover_position(|pos: Option<Point>| ...)`** streams the pointer's local coordinates while inside the view, and fires with `None` as soon as the pointer leaves.
 
 <ParamList
@@ -98,9 +99,19 @@ When hovering opens a rich preview or updates a chart crosshair, two specialized
       description: 'Matches a specific pointer button or click count (for example middle-click or triple-click).',
     },
     {
-      name: '.hovered(binding) / .on_hover_change(cb)',
-      type: 'impl IntoBinding<bool> / impl FnMut(bool)',
-      description: 'Keeps a boolean state synchronized with hover status, or runs a callback on enter/leave.',
+      name: '.hovered(binding) / .on_hover_change(cb) / .on_pointer_enter / .on_pointer_leave',
+      type: 'impl IntoBinding<bool> / impl FnMut(bool) / impl FnMut()',
+      description: 'Keeps a boolean state synchronized with hover status, or runs callbacks on pointer enter and leave.',
+    },
+    {
+      name: '.hover_delay(delay) / .hover_delay_with(|d| ...)',
+      type: 'HoverDelay',
+      description: 'Debounces hover enter and exit transitions so quick pointer sweeps do not flicker.',
+    },
+    {
+      name: '.with_handler(make)',
+      type: 'impl Fn() -> H (H: EventHandler)',
+      description: 'Attaches a custom low-level EventHandler implementation directly to the view.',
     },
     {
       name: '.on_hover_position(cb)',

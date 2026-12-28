@@ -71,7 +71,8 @@ elg! {
 
 When hovering opens a rich preview or updates a chart crosshair, two specialized hover modifiers help keep interactions calm and responsive:
 
-- **`.hover_delay_with(|d| d.enter(0.18).exit(0.10))`** delays hover enter and exit transitions so moving the cursor quickly across a toolbar does not flicker states.
+- **`.hover_delay(HoverDelay)` / `.hover_delay_with(|d| d.enter(0.18).exit(0.10))`** delays hover enter and exit transitions so moving the cursor quickly across a toolbar does not flicker states.
+- **`.on_pointer_enter(cb)` / `.on_pointer_leave(cb)`** fire focused callbacks specifically on pointer entry or exit when you do not need a shared boolean state.
 - **`.on_hover_position(|pos: Option<Point>| ...)`** streams the pointer's local coordinates while inside the view, and fires with `None` as soon as the pointer leaves.
 
 ### Core Pointer & Hover Modifiers
@@ -81,7 +82,9 @@ When hovering opens a rich preview or updates a chart crosshair, two specialized
 | `.on_activate(cb)` | `impl FnMut()` | Unified activation callback triggered by primary click, Space/Enter when focused, or assistive technology press. |
 | `.on_click(cb) / .on_double_click(cb)` | `impl FnMut(&ClickEvent)` | Fires on primary click or double-click with local/window coordinates, PointerButton, Modifiers, and click_count. |
 | `.on_click_with(cb, opts)` | `impl FnMut(&ClickEvent), FnOnce(ClickOptions) -> ClickOptions` | Matches a specific pointer button or click count (for example middle-click or triple-click). |
-| `.hovered(binding) / .on_hover_change(cb)` | `impl IntoBinding<bool> / impl FnMut(bool)` | Keeps a boolean state synchronized with hover status, or runs a callback on enter/leave. |
+| `.hovered(binding) / .on_hover_change(cb) / .on_pointer_enter / .on_pointer_leave` | `impl IntoBinding<bool> / impl FnMut(bool) / impl FnMut()` | Keeps a boolean state synchronized with hover status, or runs callbacks on pointer enter and leave. |
+| `.hover_delay(delay) / .hover_delay_with(\|d\| ...)` | `HoverDelay` | Debounces hover enter and exit transitions so quick pointer sweeps do not flicker. |
+| `.with_handler(make)` | `impl Fn() -> H (H: EventHandler)` | Attaches a custom low-level EventHandler implementation directly to the view. |
 | `.on_hover_position(cb)` | `impl FnMut(Option<Point>)` | Reports the local pointer position while hovering and None when the pointer exits. |
 | `.pointer_style(style)` | `impl IntoProp<PointerStyle>` | Sets the OS cursor while hovered (.automatic, .arrow, .pointer, .text, .crosshair, .move, .resize_horizontal, .resize_vertical, .not_allowed). |
 | `.disabled(cond) / .allows_hit_testing(cond)` | `impl IntoProp<bool> / bool` | Disables controls and dims them with disabled styling, or makes a view transparent to pointer hit testing. |

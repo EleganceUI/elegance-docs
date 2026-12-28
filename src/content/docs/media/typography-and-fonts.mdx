@@ -91,9 +91,19 @@ elg! {
       description: 'Fills glyphs and icons with a semantic ThemeColor (.primary, .secondary, .accent, .danger), a Color, or any gradient, or draws a rounded marker highlight behind text that wraps across lines.',
     },
     {
-      name: '.italic(bool) / .monospaced_digits()',
-      type: 'bool',
-      description: 'Switches to italic shaping or enables tabular lining figures (tnum) so live timers and financial columns stay aligned.',
+      name: '.italic(bool) / .monospaced_digits() / .font_feature(f) / .font_features(list)',
+      type: 'bool / FontFeature / Vec<FontFeature>',
+      description: 'Switches to italic shaping, enables tabular figures (tnum), or toggles arbitrary OpenType feature tags.',
+    },
+    {
+      name: '.dynamic_type_scale(s) / .text_scale(s)',
+      type: 'impl IntoProp<f32>',
+      description: 'Scales semantic text styles (.dynamic_type_scale) or applies a direct text scale factor (.text_scale) across a subtree.',
+    },
+    {
+      name: '.text_shadow(shadow) / .text_shadow_with(|s| ...) / .text_stroke / .text_outline',
+      type: 'TextShadow / Color, f32',
+      description: 'Adds GPU drop shadows or outer glyph strokes/outlines to display headings.',
     },
     {
       name: '.line_limit(n) / .truncation_mode(mode)',
@@ -214,8 +224,9 @@ fn register_brand_fonts() {
     // Or fetch lazily over HTTP in WebAssembly builds
     register_font_url("/fonts/PlusJakartaSans-Variable.ttf");
 
-    // Register a custom color emoji fallback font if desired
+    // Register a custom color emoji fallback font from disk or embedded bytes
     register_emoji_font_file("assets/fonts/NotoColorEmoji.ttf");
+    register_emoji_font_data(Arc::from(&include_bytes!("../assets/fonts/NotoColorEmoji.ttf")[..]));
 }
 ```
 

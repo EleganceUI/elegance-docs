@@ -64,9 +64,9 @@ Notice `anchor: .bottom` above: anchoring the squash-and-stretch to the bottom e
 
 Attach any `KeyframeTimeline` with the playback mode that fits your interaction:
 
-- **`.keyframe_animator(timeline, ...)`:** Starts automatically on mount. Supports `repeating: true`, `repeat_count: n`, `autoreverses: true`, `delay: secs`, and `anchor: UnitPoint`.
-- **`.keyframe_animator_on(timeline, trigger, ...)`:** Replays from time `0.0` each time a `State` or `Binding` changes. Ideal for shaking an invalid password field or popping a "Like" icon on click.
-- **`.keyframe_animator_when(timeline, active, ...)`:** Plays while a reactive `bool` is `true` and returns cleanly to neutral values when `false`.
+- **`.keyframe_animator(timeline, ...)` / `.keyframe_animator_with(timeline, |o| ...)`:** Starts automatically on mount. Supports `repeating: true`, `repeat_count: n`, `autoreverses: true`, `delay: secs`, and `anchor: UnitPoint`.
+- **`.keyframe_animator_on(timeline, trigger, ...)` / `.keyframe_animator_on_with(timeline, trigger, |o| ...)`:** Replays from time `0.0` each time a `State` or `Binding` changes. Ideal for shaking an invalid password field or popping a "Like" icon on click.
+- **`.keyframe_animator_when(timeline, active, ...)` / `.keyframe_animator_when_with(timeline, active, |o| ...)`:** Plays while a reactive `bool` is `true` and returns cleanly to neutral values when `false`.
 
 ```rust
 let mut invalid_attempts = State::new(0_i32);

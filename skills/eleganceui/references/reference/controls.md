@@ -1,7 +1,7 @@
 # Elegance API Reference: Controls & Inputs
 
 > Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-> 78 public symbols.
+> 75 public symbols.
 
 ## AlertAction
 
@@ -307,15 +307,6 @@ pub struct DisclosureGroupConfiguration { /* private fields */ }
 - `pub fn toggle(&self)` - Flips the expansion state inside the style's animation.
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
 
-## find_menu_item
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::find_menu_item;` | **Crate:** `elg-ui`
-- **Summary:** The item of menus that has id.
-
-```rust
-pub fn find_menu_item(menus: &[MenuBarItem], id: u32) -> Option<&MenuBarItem>
-```
-
 ## Label
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Label;` | **Crate:** `elg-ui`
@@ -385,19 +376,6 @@ pub struct Menu { /* private fields */ }
 - `pub fn child(self, item: impl IntoView) -> Self`
 - `pub fn children(self, items: impl IntoIterator<Item = impl IntoView>) -> Self`
 - `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this menu.
-
-## menu_bar_view
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::menu_bar_view;` | **Crate:** `elg-ui`
-- **Summary:** The bar across the top of a window: a button for each menu, which opens it.
-
-```rust
-pub fn menu_bar_view(
-    menus: Prop<Vec<MenuItemShown>>,
-    command: Rc<dyn Fn(&MenuSource, u32)>,
-    checked: Rc<dyn Fn(u32) -> bool>,
-) -> View
-```
 
 ## MenuBar
 
@@ -943,15 +921,6 @@ pub enum RangeThumb {
 **Variants:**
 - `Low`
 - `High`
-
-## resolve_menus
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::resolve_menus;` | **Crate:** `elg-ui`
-- **Summary:** The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.
-
-```rust
-pub fn resolve_menus(menus: &MenuSource, macos: bool) -> Vec<MenuItemShown>
-```
 
 ## RowConfiguration
 

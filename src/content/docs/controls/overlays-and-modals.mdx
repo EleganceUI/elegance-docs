@@ -187,6 +187,32 @@ elg! {
 
 When a tooltip needs richer formatting (such as a title plus a shortcut badge), use `.tooltip_view(move || elg! { ... }, |options| options.delay(0.4))`.
 
+## Custom Floating Panels (`FloatingExt` & `FloatingContainerExt`)
+
+Popovers, menus, and tooltips are all built on Elegance's lower-level floating primitive. When you need a custom anchored surface without popover chrome or padding (such as a custom autocomplete panel, floating toolbar, or inspector callout), use `.floating(is_presented, content, options)` or `.floating_with(is_presented, content, |o| ...)` from `FloatingExt`:
+
+```rust
+let show_toolbar = State::new(false);
+
+elg! {
+    Text("Select to format")
+        .on_click(move |_| show_toolbar.toggle())
+        .floating_with(
+            show_toolbar,
+            move || elg! { FormattingToolbar() }.into_view(),
+            |options| {
+                options
+                    .edge(FloatingEdge::Top)
+                    .alignment(FloatingAlignment::Center)
+                    .spacing(6)
+                    .boundary(FloatingBoundary::Container)
+            },
+        )
+}
+```
+
+When using `FloatingBoundary::Container`, mark the enclosing clipping boundary (for example, a split pane or card) with `.floating_container()` (`FloatingContainerExt`) so floating panels clamp or flip inside that container instead of the full window or screen.
+
 ## Desktop Native Popup Windows vs. the Floating Layer
 
 Elegance automatically selects the best host for floating content (popovers, tooltips, and menus) based on the platform:
@@ -223,6 +249,11 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
       type: 'impl IntoProp<String> | impl Fn() -> impl IntoView',
       description: 'Non-blocking delayed hover panel with configurable edge, delay, overflow, boundary, and style.',
     },
+    {
+      name: '.floating(open, fn, opts) / .floating_with(open, fn, opts) / .floating_container()',
+      type: 'impl IntoBinding<bool>, FloatingOptions',
+      description: 'Low-level custom anchored floating panel primitive and container boundary marker.',
+    },
   ]}
 />
 
@@ -236,6 +267,8 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
     { name: 'AlertExt', kind: 'trait', summary: 'Confirmation alert modifiers (.alert, .alert_with).' },
     { name: 'AlertAction', kind: 'struct', summary: 'Typed alert buttons: new, cancel, cancel_with, and destructive.' },
     { name: 'TooltipExt', kind: 'trait', summary: 'Hover tooltip modifiers (.tooltip, .tooltip_with, .tooltip_view).' },
+    { name: 'FloatingExt', kind: 'trait', summary: 'Custom anchored floating panel modifiers (.floating, .floating_with).' },
+    { name: 'FloatingContainerExt', kind: 'trait', summary: 'Marks a subtree as the containment boundary for FloatingBoundary::Container (.floating_container).' },
     { name: 'FloatingEdge', kind: 'enum', summary: 'Anchor side: Bottom, Top, Leading, or Trailing.' },
     { name: 'FloatingBoundary', kind: 'enum', summary: 'Containment area: Screen, Window, or Container.' },
     { name: 'FloatingOverflow', kind: 'enum', summary: 'Overflow behavior while open: Clamp or Flip.' },

@@ -48,7 +48,21 @@ elg! {
 }
 ```
 
-Use `.stroke_border(...)` when you want the stroke inset inside the shape's bounds (preventing edge clipping against sibling frames), and `.trim(from, to)` to draw partial progress rings or animated path reveals.
+Use `.stroke_border(...)` when you want the stroke inset inside the shape's bounds (preventing edge clipping against sibling frames), and `.trim(from, to)` to draw partial progress rings, dual-arc indicators, or animated path reveals.
+
+### Advanced Strokes, Paint Order & Hairline Borders
+
+Every `Shape` exposes fine-grained stroke builders via `ShapeExt`:
+
+- `.stroke_styled(paint, style)` and `.stroke_border_styled(paint, style)` apply a reusable `StrokeStyle` (caps, joins, miter limit, dash pattern, double strokes).
+- `.stroke_alignment(StrokeAlignment::Inside | Center | Outside)` and `.stroke_width(width)` adjust an existing stroke (supporting reactive widths and `BorderWidth::Hairline` for crisp 1-physical-pixel strokes).
+- `.paint_order(StrokePaintOrder::BelowFill)` paints the stroke behind the fill so thick outlines never encroach on the shape's interior.
+
+For arbitrary views (not just `Shape`), `DecorationExt` offers matching border, outline, background, overlay, and mask helpers:
+
+- **Per-edge & styled borders:** `.border_edges(edges, style, width)`, `.hairline_border_edges(edges, style)`, `.border_with(style, width, |o| ...)`, `.border_styled(style, stroke)`, `.border_styled_in(style, stroke, shape)`, `.border_styled_with(style, stroke, |o| ...)`, plus outer outlines with `.outline_styled(style, stroke)` and `.outline_styled_with(style, stroke, |o| ...)`.
+- **Aligned layers & masks:** `.background_aligned(view, alignment)`, `.background_view_with(view, |o| ...)`, `.overlay_aligned(view, alignment)`, `.mask_aligned(view, alignment)`, and `.mask_with(mask, |o| ...)`.
+- **Corner rounding:** `.corner_radii(radii)`, `.corner_radii_with(|o| ...)`, and `.continuous_corner_radius(r)` for smooth continuous (squircle) corners without constructing a `RoundedRectangle`.
 
 ## Multi-Stop Gradients
 
@@ -91,7 +105,7 @@ elg! {
 
 ## Frosted Glass (`.backdrop_blur_in`)
 
-Create adaptive frosted glass panels by combining one of the `ThemeColor::Glass*` surface tints with `.backdrop_blur_in(...)` and a `ThemeBlur` radius (`Xs` through `Xxxl`) or an explicit `f32` blur radius. Optional `saturation` boosts vibrant backgrounds behind the glass, while a touch of `noise` reduces gradient banding:
+Create adaptive frosted glass panels by combining one of the `ThemeColor::Glass*` surface tints with `.backdrop_blur(...)`, `.backdrop_blur_with(radius, |o| ...)`, or `.backdrop_blur_in(...)` and a `ThemeBlur` radius (`Xs` through `Xxxl`) or an explicit `f32` blur radius. Optional `saturation` boosts vibrant backgrounds behind the glass, while a touch of `noise` reduces gradient banding:
 
 ```rust
 elg! {
@@ -131,7 +145,7 @@ elg! {
 
 ## 2D Affine Transforms (`Transform2D`)
 
-Transform modifiers rotate, scale, skew, flip, or apply an arbitrary `Transform2D` matrix visually around an anchor (default `UnitPoint::CENTER`) **without altering sibling layout**:
+Transform modifiers rotate, scale (`.scale_effect`, `.scale_effect_with`, `.scale_effect_xy`, `.scale_effect_xy_with`), skew (`.skew_x`, `.skew_y`, `.skew_effect`, `.skew_effect_with`), flip (`.flip_horizontal`, `.flip_vertical`), or apply an arbitrary `Transform2D` matrix visually around an anchor (default `UnitPoint::CENTER`) **without altering sibling layout**:
 
 ```rust
 let tilted = State::new(false);
@@ -167,7 +181,7 @@ Use `Transform2D` whenever you need explicit composition order (`.then(...)`, `.
 
 ## Color Filters, Blend Modes, and Masks
 
-Apply real-time color matrix filters (`.grayscale`, `.sepia`, `.hue_rotation`, `.saturation`, `.contrast`, `.brightness`, `.color_invert`, `.color_multiply`), composite overlapping layers with `.blend_mode(BlendMode::...)`, and clip complex alpha silhouettes with `.mask(...)`:
+Apply real-time color matrix filters (`.grayscale`, `.sepia`, `.hue_rotation`, `.saturation`, `.contrast`, `.brightness`, `.color_invert`, `.color_invert_amount`, `.color_multiply`, `.luminance_to_alpha`, or a custom `.color_filter(ColorFilter::Matrix(ColorMatrix::...))`), composite overlapping layers with `.blend_mode(BlendMode::...)`, and clip complex alpha silhouettes with `.mask(...)`, `.mask_aligned(...)`, or `.mask_with(...)`:
 
 ```rust
 elg! {
@@ -207,6 +221,8 @@ When adjusting `.opacity(...)` on a group of overlapping children, add `.composi
 - [`CustomShape`](../../reference/paint-shapes.md) (struct): Procedural shape computed from its laid-out Rect.
 - [`LinearGradient`](../../reference/paint-shapes.md) (struct): Multi-stop linear gradient between two UnitPoints.
 - [`AngularGradient`](../../reference/paint-shapes.md) (struct): Conic sweep gradient around a center UnitPoint.
+- [`EllipticalGradient`](../../reference/paint-shapes.md) (struct): Fractional-radius elliptical gradient around a center UnitPoint.
+- [`ColorFilter`](../../reference/paint-shapes.md) (enum): Custom GPU color filter including ColorMatrix transforms.
 - [`BackdropExt`](../../reference/modifiers.md) (trait): Frosted glass backdrop blur modifiers.
 - [`EffectsExt`](../../reference/modifiers.md) (trait): Transforms, shadows, Gaussian blur, blend modes, and color filters.
 - [`Transform2D`](../../reference/paint-shapes.md) (struct): Composable 2D affine matrix with inversion and path transformation.

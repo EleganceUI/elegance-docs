@@ -88,8 +88,8 @@ elg! {
 
 To replace the complete palette across both light and dark modes, build a `Theme` (or start from `Theme::classic()` and tweak `light` / `dark` `ThemeColors` and `BlurTokens`) and attach `.theme(my_theme)` near the root of your window.
 
-<Callout type="info" title="Automatic OS dark mode synchronization">
-  By default, Elegance follows the host platform's appearance preference (`Window::dark_mode` and `Event::DarkModeChanged`) on Windows, macOS, Linux, and WebAssembly (`prefers-color-scheme`). Only call `.color_scheme(...)` when you intentionally want to pin a window or preview panel to `.light` or `.dark`, or bind it to an in-app theme switcher `State<ColorScheme>`.
+<Callout type="info" title="Automatic OS dark mode and accent color synchronization">
+  By default, Elegance follows the host platform's appearance preference (`Window::dark_mode` and `Event::DarkModeChanged`) on Windows, macOS, Linux, and WebAssembly (`prefers-color-scheme`). Only call `.color_scheme(...)` when you intentionally want to pin a window or preview panel to `.light` or `.dark`, or bind it to an in-app theme switcher `State<ColorScheme>`. To read the user's current OS accent color directly (for example to seed a custom `Theme` or `.tint(...)`), call `system_accent_color()`.
 </Callout>
 
 ## Dynamic Environment Styling (`Prop::from_environment`)

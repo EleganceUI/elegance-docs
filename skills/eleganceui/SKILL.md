@@ -55,17 +55,17 @@ Load only the specific guide(s) relevant to the current task:
 ## Bundled API Reference (`references/reference/`)
 
 - **[All View Modifiers (251 modifiers)](references/reference/modifiers.md):** Task-grouped signatures across all `*Ext` traits in `eleganceui::prelude::*`.
-- **[Controls & Inputs (78)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-- **[Layout, Navigation & Routing (97)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, navigation stacks, and URL-path routing.
-- **[State & Reactivity (51)](references/reference/state.md):** Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
+- **[Controls & Inputs (75)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
+- **[Layout, Navigation & Routing (92)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, navigation stacks, and URL-path routing.
+- **[State & Reactivity (31)](references/reference/state.md):** Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
 - **[Macros & View Core (17)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
-- **[Animation & Transitions (49)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
-- **[Shapes, Paint & Geometry (78)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
+- **[Animation & Transitions (42)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
+- **[Shapes, Paint & Geometry (76)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
 - **[Text, Fonts & Media (70)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
 - **[Styles & Design Tokens (181)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
-- **[Events, Focus & Accessibility (102)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
+- **[Events, Focus & Accessibility (91)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
 - **[App & Windows (20)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
 - **[Desktop Services (16)](references/reference/desktop.md):** Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.
 - **[Testing Utilities (29)](references/reference/testing.md):** Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, and AppHarness behind the test-utils feature.
 - **[Direct wgpu Integration (9)](references/reference/wgpu.md):** Zero-copy shared GPU textures between custom wgpu render threads and Elegance views.
-- **[Tree & Extension Internals (32)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
+- **[Tree & Extension Internals (80)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.

@@ -68,8 +68,13 @@ elg! {
         Link("Inspect logs", move || show_logs.set(true))
             .style(PlainLinkStyle)
     }
+    // Optional: intercept external URLs or new-window links anywhere in this subtree
+    .open_url_handler(move |url| println!("Opening external URL: {url}"))
+    .open_in_new_window_handler(move |path| println!("Opening route in new window: {path}"))
 }
 ```
+
+Use `.open_url_handler(...)` and `.open_in_new_window_handler(...)` (`LinkExt`) when you want to log outbound links, enforce an allowlist, or open a secondary desktop window via `AppHandle` when a user Cmd/Ctrl-clicks a route link.
 
 ## Boolean Controls: `Toggle` vs. `Checkbox`
 
@@ -195,6 +200,7 @@ elg! {
 
 - [`Button`](../../reference/controls.md) (struct): Action button with text, icon, Label, or custom view block.
 - [`Link`](../../reference/controls.md) (struct): Clickable route, external URL, or action link control.
+- [`LinkExt`](../../reference/modifiers.md) (trait): Subtree interceptors for external URLs (.open_url_handler) and new-window links (.open_in_new_window_handler).
 - [`Toggle`](../../reference/controls.md) (struct): Two-state switch bound to boolean state.
 - [`Checkbox`](../../reference/controls.md) (struct): Check box with optional tri-state .mixed(...) support.
 - [`Progress`](../../reference/controls.md) (struct): Linear or circular determinate and indeterminate progress indicator.

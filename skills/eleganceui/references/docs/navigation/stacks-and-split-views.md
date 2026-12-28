@@ -77,7 +77,7 @@ Because navigation is driven purely by `State<Vec<DocPage>>`, complex operations
 - `PageTransition::Fade` (`.fade`): cross-fades between pages.
 - `PageTransition::None` (`.none`): swaps pages immediately without animation.
 
-With `back_gestures: true` (the default), horizontal trackpad swipe gestures pop the top page naturally. You can also connect a `NavigationStack` to an enclosing `Router` by calling `nav.sync_stack(root_route, path)` inside the component that owns the path (see [URL-Path Routing](url-routing.md)).
+With `back_gestures: true` (the default), horizontal trackpad swipe gestures pop the top page naturally. You can also connect a `NavigationStack` to an enclosing `Router` by calling `nav.sync_stack(root_route, path)` — or the standalone helper `bind_navigation_stack(navigator, root_route, path)` — inside the component that owns the path (see [URL-Path Routing](url-routing.md)).
 
 ## Master-Detail Layouts with `NavigationSplitView`
 

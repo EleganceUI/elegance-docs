@@ -165,7 +165,7 @@ fn export_button_opens_save_dialog_and_notifies() {
 
 ## Full App Integration Tests (`AppHarness` & `FakePlatform`)
 
-When you need to test behaviors owned by `App` rather than a single view, such as multi-window creation, `App::on_close_request` guards, native menu bar actions, or app-level `Keymap` dispatch, use `AppHarness` (backed by `FakePlatform` and an offscreen backend). Its `app` is the `App` of the `elg-app` crate, whose windows take a `ViewContent`, so add `elg-app` to your `[dev-dependencies]` next to `eleganceui`:
+When you need to test behaviors owned by `App` rather than a single view, such as multi-window creation, `App::on_close_request` guards, native menu bar actions, or app-level `Keymap` dispatch, use `AppHarness` (backed by `FakePlatform` and an offscreen backend). For driving raw `FakePlatform` inputs or asserting frame submission counts per window, `eleganceui::test` also provides `pointer_moved_event(x, y)`, `pointer_button_event(pressed, x, y)`, `images_in(&shown, window)`, and `held_in(&shown, window)`. Its `app` is the `App` of the `elg-app` crate, whose windows take a `ViewContent`, so add `elg-app` to your `[dev-dependencies]` next to `eleganceui`:
 
 ```rust
 use elg_app::ViewContent;
@@ -246,7 +246,7 @@ fn accent_badge_renders_expected_color() -> Result<(), eleganceui::Error> {
 }
 ```
 
-By default, `have_gpu()` returns `false` on machines without a graphics adapter so tests skip cleanly. Set `ELG_GPU_REQUIRED=1` in GPU-equipped CI jobs to turn missing adapters into an explicit test failure.
+By default, `have_gpu()` returns `false` on machines without a graphics adapter so tests skip cleanly. Set `ELG_GPU_REQUIRED=1` in GPU-equipped CI jobs to turn missing adapters into an explicit test failure. For lower-level GPU renderer tests outside `TestWindow`, use `render_scene(&ctx, &scene, Some(&bundled_fonts()))` to rasterize a display-list `Scene` directly with the bundled Inter and JetBrains Mono fonts (`bundled_fonts()`).
 
 ## Next Steps
 

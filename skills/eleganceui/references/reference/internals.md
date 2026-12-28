@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 80 public symbols.
+> 81 public symbols.
 
 ## access_id
 
@@ -990,6 +990,20 @@ pub fn take_flush_animation() -> Option<Rc<Animation>>
 ```rust
 pub fn take_flush_transaction() -> Option<Transaction>
 ```
+
+## TextGeometry
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextGeometry;` | **Crate:** `elg-ui`
+- **Summary:** Says where the characters of an input are: make one, give it to a TextField or a TextArea, and ask it from event handlers.
+
+```rust
+pub struct TextGeometry { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+- `pub fn rect_at(&self, byte: usize) -> Option<Rect>` - Where the character at `byte` of the text is in the window, also where it is scrolled out of sight: as high as its line, and with no width at the end of a line. A view in the text is one character. `None` while no input that is laid out has this.
+- `pub fn byte_at(&self, point: Point) -> Option<usize>` - The place in the text that is nearest to `point` of the window, as a byte offset: where a press there puts the caret. `None` while no input that is laid out has this.
 
 ## Tree
 

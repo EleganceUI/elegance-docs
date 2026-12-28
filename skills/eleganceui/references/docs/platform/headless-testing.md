@@ -133,6 +133,10 @@ fn export_button_opens_save_dialog_and_notifies() {
 
 `FakeDesktop` also lets you inspect `badges()`, `progress()`, `opened_urls()`, `opened_paths()`, `revealed_paths()`, and `tray_configs()`, or simulate tray menu clicks with `trigger_tray_event(id, event)`.
 
+### Faking What an App Saves (`FakeStorage`)
+
+Every `TestWindow` and `AppHarness` also has a `FakeStorage`, so views that use `eleganceui::storage` save to memory and never to your own data. Pass one to `TestWindowOptions::storage` to share it between two windows, and call `set_error(Some("the disk is full"))` on it to see how your UI handles a failure. [Testing What You Save](storage.md#testing-what-you-save) has an example.
+
 ## Full App Integration Tests (`AppHarness` & `FakePlatform`)
 
 When you need to test behaviors owned by `App` rather than a single view, such as multi-window creation, `App::on_close_request` guards, native menu bar actions, or app-level `Keymap` dispatch, use `AppHarness` (backed by `FakePlatform` and an offscreen backend). For driving raw `FakePlatform` inputs or asserting frame submission counts per window, `eleganceui::test` also provides `pointer_moved_event(x, y)`, `pointer_button_event(pressed, x, y)`, `images_in(&shown, window)`, and `held_in(&shown, window)`. Its `app` is the `App` of the `elg-app` crate, whose windows take a `ViewContent`, so add `elg-app` to your `[dev-dependencies]` next to `eleganceui`:
@@ -225,10 +229,11 @@ By default, `have_gpu()` returns `false` on machines without a graphics adapter 
 ### Headless Testing APIs
 
 - [`TestWindow`](../../reference/testing.md) (struct): Headless window driver for layout, input, focus, accessibility, animation, and pixel tests.
-- [`TestWindowOptions`](../../reference/testing.md) (struct): Configures TestWindow size, scale, environment, FakeClipboard, and FakeDesktop.
+- [`TestWindowOptions`](../../reference/testing.md) (struct): Configures TestWindow size, scale, environment, FakeClipboard, FakeDesktop, and FakeStorage.
 - [`TestClock`](../../reference/testing.md) (struct): RAII deterministic frame-clock controller that resets time on Drop.
 - [`FakeClipboard`](../../reference/testing.md) (struct): In-memory clipboard double recording reads and writes.
 - [`FakeDesktop`](../../reference/testing.md) (struct): In-memory mock backend for file dialogs, notifications, badges, progress, and tray icons.
+- [`FakeStorage`](../../reference/testing.md) (struct): In-memory settings, secrets, cookies, and databases.
 - [`FakePlatform`](../../reference/testing.md) (struct): Headless platform backend powering AppHarness.
 - [`AppHarness`](../../reference/testing.md) (struct): Full App integration test runner without a display server.
 - [`Pixels`](../../reference/testing.md) (struct): RGBA8 offscreen frame buffer returned by TestWindow::render_pixels.

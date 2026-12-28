@@ -1,7 +1,7 @@
-# Elegance API Reference: Desktop Services
+# Elegance API Reference: Files & Platform Services
 
-> Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.
-> 16 public symbols.
+> File and folder pickers and reading what was chosen, notifications, tray icons, taskbar/dock badges, and opening URLs.
+> 21 public symbols.
 
 ## choose_files
 
@@ -74,6 +74,22 @@ pub struct FileFilter {
 **Methods:**
 - `pub fn new(name: impl Into<String>, extensions: &[&str]) -> Self`
 
+## FolderEntry
+
+- **Kind:** `struct` | **Import:** `use eleganceui::files::FolderEntry;` | **Crate:** `elg-platform`
+- **Summary:** What is in a folder: a file, or a folder of its own.
+
+```rust
+pub struct FolderEntry {
+    pub path: PathBuf,
+    pub is_folder: bool,
+}
+```
+
+**Fields:**
+- `path: PathBuf`
+- `is_folder: bool`
+
 ## Notification
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Notification;` | **Crate:** `elg-platform`
@@ -102,6 +118,24 @@ pub struct Notification {
 
 ```rust
 pub fn notify(notification: Notification)
+```
+
+## open_path
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::open_path;` | **Crate:** `elg-platform`
+- **Summary:** Opens path with the system's default application.
+
+```rust
+pub fn open_path(path: impl AsRef<Path>) -> Result<(), Error>
+```
+
+## open_url
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::open_url;` | **Crate:** `elg-platform`
+- **Summary:** Opens url in the system's default browser or handler (or a new browser tab on the web).
+
+```rust
+pub fn open_url(url: &str) -> Result<(), Error>
 ```
 
 ## OpenFilesOptions
@@ -144,11 +178,29 @@ pub enum ProgressState {
 
 ## read_file
 
-- **Kind:** `fn` | **Import:** `use eleganceui::desktop::read_file;` | **Crate:** `elg-platform`
-- **Summary:** The bytes of the file at path: one that a drop or a dialog told of, on any platform.
+- **Kind:** `fn` | **Import:** `use eleganceui::files::read_file;` | **Crate:** `elg-platform`
+- **Summary:** The bytes of the file at path: one that a drop or a dialog told of, or one of a folder that read_folder read, on any platform.
 
 ```rust
 pub fn read_file(path: impl AsRef<Path>) -> Result<Vec<u8>>
+```
+
+## read_folder
+
+- **Kind:** `fn` | **Import:** `use eleganceui::files::read_folder;` | **Crate:** `elg-platform`
+- **Summary:** What is in the folder at path, by name: one that choose_folders told of, or a folder that is in one, on any platform.
+
+```rust
+pub fn read_folder(path: impl AsRef<Path>) -> Result<Vec<FolderEntry>>
+```
+
+## reveal_in_file_manager
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::reveal_in_file_manager;` | **Crate:** `elg-platform`
+- **Summary:** Reveals path in the system file manager (Finder on macOS, Explorer on Windows, or the desktop file manager on Linux).
+
+```rust
+pub fn reveal_in_file_manager(path: impl AsRef<Path>) -> Result<(), Error>
 ```
 
 ## SaveFileOptions

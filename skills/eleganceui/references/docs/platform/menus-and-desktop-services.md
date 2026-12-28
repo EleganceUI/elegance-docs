@@ -2,7 +2,7 @@
 
 > Build native macOS, Windows, and in-window menu bars, open file dialogs, send notifications, manage tray icons and badges, and dispatch background work safely to the UI thread.
 
-Elegance provides unified Rust APIs for the desktop integrations users expect from native applications: application menu bars, OS file and folder pickers, system notifications, Dock and taskbar badges, system tray icons, and safe background-to-UI thread dispatch. You write one codebase without sprinkling `#[cfg(target_os = ...)]` blocks across your UI.
+Elegance provides unified Rust APIs for the desktop integrations users expect from native applications: application menu bars, file and folder pickers, system notifications, Dock and taskbar badges, system tray icons, and safe background-to-UI thread dispatch. You write one codebase without sprinkling `#[cfg(target_os = ...)]` blocks across your UI.
 
 ## Application Menu Bars (`MenuBarItem` & `App::menu_bar`)
 
@@ -55,14 +55,14 @@ Notice how the "Save" item uses `.command("file.save")` instead of `.shortcut(..
 
 Items created with `MenuBarItem::of_role(MenuRole::...)` (such as `Quit`, `Hide`, `Minimize`, `ToggleFullscreen`, `Cut`, `Copy`, `Paste`, `Undo`) inherit localized system titles, standard shortcuts, and default OS behavior automatically unless you supply a custom `.action(...)`.
 
-## Native File, Folder & Save Dialogs
+## File, Folder & Save Dialogs (`eleganceui::files`)
 
-Functions in `eleganceui::desktop` open native OS sheets and dialogs asynchronously without blocking the UI thread. Callbacks always fire back on the UI thread so you can mutate reactive `State` directly:
+Functions in `eleganceui::files` open native OS sheets and dialogs, or the browser's own picker on the web, without blocking the UI thread. Callbacks always fire back on the UI thread so you can mutate reactive `State` directly:
 
 ```rust
-use eleganceui::desktop::{
-    choose_files, choose_folders, choose_save_file, read_file,
-    ChooseFolderOptions, FileFilter, OpenFilesOptions, SaveFileOptions,
+use eleganceui::files::{
+    choose_files, choose_save_file, read_file,
+    FileFilter, OpenFilesOptions, SaveFileOptions,
 };
 use eleganceui::prelude::*;
 
@@ -102,25 +102,61 @@ fn export_report(default_name: &str, on_path: impl FnOnce(std::path::PathBuf) + 
 }
 ```
 
-Use `choose_folders(ChooseFolderOptions { directory: None, multiple: false }, |paths| ...)` when asking the user to pick a workspace directory.
+Use `choose_folders(...)` when asking the user to pick a workspace directory, and `read_folder(...)` to list what is directly in it. Each `FolderEntry` has a `path` and says whether it `is_folder`:
 
-## Notifications, Badges, Progress & External Launchers
+```rust
+use eleganceui::files::{choose_folders, read_folder, ChooseFolderOptions};
+use eleganceui::prelude::*;
+
+fn open_workspace(names: State<Vec<String>>) {
+    choose_folders(ChooseFolderOptions::default(), move |folders| {
+        // `folders` is empty when the user cancels the dialog.
+        let Some(folder) = folders.first() else {
+            return;
+        };
+
+        let entries = read_folder(folder).unwrap_or_default();
+        let files = entries.iter().filter(|entry| !entry.is_folder);
+
+        names.set(
+            files
+                .filter_map(|entry| entry.path.file_name())
+                .map(|name| name.to_string_lossy().into_owned())
+                .collect(),
+        );
+    });
+}
+```
+
+### File and Folder Pickers in the Browser
+
+`choose_files` and `choose_folders` also work in web builds, where they open the browser's picker. A page is given the contents of what was chosen and not its place on the disk, so the paths you receive are ones that only `read_file` and `read_folder` understand. Browsers add a few rules:
+
+- **Open the picker from a click, tap, or key press.** Call it in a button's action, not from a timer or after a request to a server. If the browser refuses, the reason is logged and nothing is chosen.
+- **Filters become one list.** The extensions of all your `FileFilter`s are offered together, and the browser decides where the picker opens, so `directory` has no effect.
+- **A folder is a copy.** The picker takes one folder, even with `multiple: true`, and asks the user whether the page may have its files. You get them as they were at that moment and cannot write back. A folder without files looks the same as a cancelled dialog, and some phone browsers have no folder picker at all.
+- **A page keeps up to 256 MiB** of chosen and dropped files, and the oldest go first. A larger single file is left out of the result. In a chosen folder, `read_folder` still lists the files beyond the limit, but `read_file` returns an error for them.
+
+> **WARNING: Saving a file is not supported on the web**
+> A browser never tells a page a path to save to, so `choose_save_file` logs a warning and calls back with `None`. Offer another way to export in a web build, such as copying to the clipboard.
+
+## Notifications, Badges, Progress & External Launchers (`eleganceui::platform`)
 
 Keep users informed of long-running exports, downloads, or incoming messages with native OS surfaces:
 
 ```rust
-use eleganceui::desktop::{
+use eleganceui::platform::{
     notify, open_path, open_url, reveal_in_file_manager,
     set_badge, set_progress, Notification, ProgressState,
 };
 use std::path::Path;
 
 fn report_export_complete(output_path: &Path) {
-    let _ = set_progress(None, ProgressState::Normal);
-    let _ = set_badge(Some("1"));
+    set_progress(None, ProgressState::Normal);
+    set_badge(Some("1"));
 
     let target = output_path.to_path_buf();
-    let _ = notify(
+    notify(
         Notification::new("Export complete", "Your render is ready to review.")
             .on_click(move || {
                 let _ = reveal_in_file_manager(&target);
@@ -129,7 +165,7 @@ fn report_export_complete(output_path: &Path) {
 }
 
 fn show_export_progress(fraction: f64) {
-    let _ = set_progress(Some(fraction.clamp(0.0, 1.0)), ProgressState::Normal);
+    set_progress(Some(fraction), ProgressState::Normal);
 }
 
 fn open_docs() {
@@ -139,12 +175,14 @@ fn open_docs() {
 
 Pass `ProgressState::Indeterminate` with `None` while duration is unknown, `ProgressState::Paused` or `ProgressState::Error` to tint the taskbar progress indicator, and `set_badge(None)` to clear the badge. Use `open_path(&path)` to launch a file in its default system application, or `reveal_in_file_manager(&path)` to highlight it in Finder or File Explorer.
 
+In a web build, `open_url` opens a new browser tab, while `open_path` and `reveal_in_file_manager` return an error. Notifications, badges, progress, and tray icons do nothing there.
+
 ## System Tray Icons (`TrayIcon`)
 
 Create a menu bar or system tray icon with `TrayIcon::new(TrayIconOptions { ... })`. Hold the returned `TrayIcon` value in app state for as long as the icon should stay visible; dropping it removes the icon cleanly.
 
 ```rust
-use eleganceui::desktop::{TrayIcon, TrayIconOptions, TrayMenuItem};
+use eleganceui::platform::{TrayIcon, TrayIconOptions, TrayMenuItem};
 use eleganceui::prelude::*;
 
 fn create_tray_icon(
@@ -200,19 +238,27 @@ The task belongs to the view: when the user navigates away its token is cancelle
 > **TIP: Use Os::current() instead of #[cfg(target_os = ...)]**
 > Whenever you need platform-aware UI copy, icon placement, or menu layout (for example placing window controls on the left on macOS and on the right elsewhere), branch on `eleganceui::Os::current()` (`Os::Windows`, `Os::MacOs`, `Os::Linux`). Keeping OS checks at runtime avoids dead-code warnings across targets and keeps every branch type-checked on every machine.
 
-### Desktop Service Functions (eleganceui::desktop)
+### File Functions (eleganceui::files)
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `choose_files / choose_folders / choose_save_file` | `(options, done)` | Opens native open/folder/save pickers asynchronously and delivers results on the UI thread. |
-| `read_file(path)` | `impl AsRef<Path> -> Result<Vec<u8>, Error>` | Reads bytes from a picker-selected or dropped file on both desktop and WebAssembly. |
-| `notify(Notification)` | `Notification -> Result<(), Error>` | Sends a native OS notification with title, body, and optional .on_click(...) handler. |
-| `set_badge(Option<&str>)` | `Option<&str> -> Result<(), Error>` | Displays or clears a badge count/label on the Dock or taskbar icon. |
-| `set_progress(Option<f64>, ProgressState)` | `Option<f64>, ProgressState -> Result<(), Error>` | Shows determinate or indeterminate task progress on the app icon. |
-| `open_url / open_path / reveal_in_file_manager` | `&str / impl AsRef<Path>` | Launches URLs in the default browser, opens files, or highlights paths in the system file manager. |
+| `choose_files / choose_folders` | `(options, FnOnce(Vec<PathBuf>))` | Opens the picker for files or folders, on desktop and in the browser. The list is empty when the user cancels. |
+| `choose_save_file` | `(SaveFileOptions, FnOnce(Option<PathBuf>))` | Asks where to save, and does not create the file. Desktop only. |
+| `read_file(path)` | `impl AsRef<Path> -> io::Result<Vec<u8>>` | Reads bytes from a picker-selected or dropped file on both desktop and WebAssembly. |
+| `read_folder(path)` | `impl AsRef<Path> -> io::Result<Vec<FolderEntry>>` | Lists the files and folders directly in a chosen folder, by name. Call it again for the folders inside. |
+
+### Platform Service Functions (eleganceui::platform)
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `notify(notification)` | `Notification` | Sends a native OS notification with title, body, and optional .on_click(...) handler. |
+| `set_badge(text)` | `Option<&str>` | Displays or clears a badge count/label on the Dock or taskbar icon. Linux launchers show only numbers. |
+| `set_progress(fraction, state)` | `Option<f64>, ProgressState` | Shows determinate or indeterminate task progress on the app icon. |
+| `open_url / open_path / reveal_in_file_manager` | `&str / impl AsRef<Path> -> Result<(), Error>` | Launches URLs in the default browser, opens files, or highlights paths in the system file manager. |
 
 ## Next Steps
 
+- Keep what the user chose, such as recent files and window sizes, with [Storage, Secrets & Databases](storage.md).
 - Connect `.command(...)` menu items to rebindable shortcuts in [Keyboard, Shortcuts & Keymaps](../input/keyboard-and-keymaps.md).
 - Test file dialogs, notifications, badges, and tray menus without touching the OS using `FakeDesktop` in [Headless Testing](headless-testing.md).
 
@@ -221,6 +267,8 @@ The task belongs to the view: when the user navigates away its token is cancelle
 - [`MenuBar`](../../reference/controls.md) (struct): Manages native macOS/Windows or in-window application menus.
 - [`MenuBarItem`](../../reference/controls.md) (struct): Defines menu headings, action items, checkable items, separators, and submenus.
 - [`MenuRole`](../../reference/controls.md) (enum): Standard OS menu item roles (Quit, Undo, Copy, Paste, ToggleFullscreen, etc.).
+- [`choose_files`](../../reference/desktop.md) (fn): Opens the file picker of the system or the browser.
+- [`read_file`](../../reference/desktop.md) (fn): Reads a chosen or dropped file on every platform.
 - [`TrayIcon`](../../reference/desktop.md) (struct): Persistent system tray or macOS status bar icon with dynamic menu and tooltip.
 - [`Notification`](../../reference/desktop.md) (struct): Desktop notification payload with optional click callback.
 - [`post_to_ui_thread`](../../reference/app-windows.md) (fn): Schedules a Send closure to run safely on the UI thread.

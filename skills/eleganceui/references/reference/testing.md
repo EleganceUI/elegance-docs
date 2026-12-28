@@ -1,7 +1,7 @@
 # Elegance API Reference: Testing Utilities
 
-> Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, and AppHarness behind the test-utils feature.
-> 29 public symbols.
+> Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, and AppHarness behind the test-utils feature.
+> 31 public symbols.
 
 ## AppHarness
 
@@ -13,6 +13,7 @@ pub struct AppHarness {
     pub app: App,
     pub control: Rc<Control>,
     pub shown: Shown,
+    pub storage: Arc<FakeStorage>,
     /* private fields */
 }
 ```
@@ -21,6 +22,7 @@ pub struct AppHarness {
 - `app: App`
 - `control: Rc<Control>`
 - `shown: Shown`
+- `storage: Arc<FakeStorage>`: What the app saves to, under the id that the test gives it with `App::id`.
 
 **Methods:**
 - `pub fn new() -> Self` - Creates an app harness using `GpuOptions::from_env()`.
@@ -245,6 +247,24 @@ pub struct FakePlatform { /* private fields */ }
 **Methods:**
 - `pub fn new(shown: Shown) -> (Self, Rc<Control>)` - Creates a fake platform paired with its `Control` handle.
 
+## FakeStorage
+
+- **Kind:** `struct` | **Import:** `use eleganceui::test::FakeStorage;` | **Crate:** `elg-test`
+- **Summary:** A StorageBackend that keeps the values in memory.
+
+```rust
+pub struct FakeStorage { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Arc<Self>` - A storage that has no values.
+- `pub fn install(self: &Arc<Self>) -> StorageSession` - Makes this the storage of the current thread, under the id `com.example.test`, until what this returns is dropped.
+- `pub fn set_error(&self, message: Option<&str>)` - Makes every use of the storage fail with `message`, as one that is full or blocked does, or work again with `None`.
+- `pub fn set_secret_error(&self, error: Option<SecretError>)` - Makes every use of the secure storage alone fail with `error`, as a keychain that is locked does, or work again with `None`.
+- `pub fn set_database_error(&self, error: Option<DatabaseError>)` - Makes every use of the databases alone fail with `error`, those that are open included, or work again with `None`.
+- `pub fn cookies(&self) -> Vec<Cookie>` - The cookies that are set and not over, with all that they were set with, which a page does not see. A cookie is over by the time of the `TestClock`.
+- `pub fn restart(&self)` - Does what the end of the app does: the values of the session go, and those that were saved stay.
+
 ## FakeWindow
 
 - **Kind:** `struct` | **Import:** `use eleganceui::test::FakeWindow;` | **Crate:** `elg-test`
@@ -406,6 +426,20 @@ pub type SeenFrame = (Size, f32, (u32, u32));
 pub type Shown = Arc<Mutex<HashMap<WindowId, Arc<Mutex<Record>>>>>;
 ```
 
+## StorageSession
+
+- **Kind:** `struct` | **Import:** `use eleganceui::test::StorageSession;` | **Crate:** `elg-test`
+- **Summary:** Keeps a FakeStorage in use on the current thread.
+
+```rust
+pub struct StorageSession { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(storage: Arc<FakeStorage>) -> Self` - Puts `storage` in use, in place of one that is.
+- `pub fn installed() -> Option<Arc<FakeStorage>>` - The storage that is in use on this thread, if one was put in use.
+- `pub fn storage(&self) -> &Arc<FakeStorage>` - The storage that this keeps in use.
+
 ## TestClock
 
 - **Kind:** `struct` | **Import:** `use eleganceui::test::TestClock;` | **Crate:** `elg-test`
@@ -455,6 +489,7 @@ pub struct TestWindow {
 - `pub fn root(&self) -> ElementId` - The root element id of the mounted view.
 - `pub fn mount(&self) -> &Mount` - The live mount handle owning the view's reactive scope.
 - `pub fn clipboard(&self) -> &Rc<FakeClipboard>` - The fake clipboard connected to this window's environment.
+- `pub fn storage(&self) -> &Arc<FakeStorage>` - What the views of this window save to.
 - `pub fn desktop(&self) -> Option<&Arc<FakeDesktop>>` - The fake desktop backend installed for this window, if one was configured via `TestWindowOptions::desktop`.
 - `pub fn size(&self) -> Size` - Current logical size in points.
 - `pub fn scale(&self) -> f32` - Current display scale factor.
@@ -529,6 +564,7 @@ pub struct TestWindowOptions { /* private fields */ }
 - `pub fn fonts(self, fonts: Fonts) -> Self` - Fonts used for measuring and rendering text; defaults to `bundled_fonts`.
 - `pub fn clipboard(self, clipboard: Rc<FakeClipboard>) -> Self` - Clipboard stand-in connected to `ClipboardKey`; defaults to a fresh `FakeClipboard`.
 - `pub fn desktop(self, desktop: Arc<FakeDesktop>) -> Self` - Desktop stand-in installed for the lifetime of the `TestWindow` so views can invoke file dialogs, notifications, badges, progress, and external launchers without touching the OS.
+- `pub fn storage(self, storage: Arc<FakeStorage>) -> Self` - What the views of the window save to, for as long as the `TestWindow` is there. It is the storage that the thread has already (`FakeStorage::install`) or else a fresh `FakeStorage`; one that is given here can be given to another window as well, which then finds what this one saved.
 - `pub fn time(self, seconds: f64) -> Self` - Starts the window with a paused `TestClock` fixed at `seconds` before mounting, so timers and animations started during initial mount or `on_appear` are anchored at that time.
 - `pub fn floating_layer(self, enabled: bool) -> Self` - Whether to wrap the view in `elg_ui::window_layer` so popovers, tooltips, menus, sheets, and alerts work without extra wrapping.
 - `pub fn center_in_window(self, centered: bool) -> Self` - Whether to centre the root view inside the window bounds (matching `build_frame` in a real window) or place it at `(0, 0)`.

@@ -1,7 +1,7 @@
 # Elegance API Reference: Events, Focus & Accessibility
 
 > Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
-> 91 public symbols.
+> 88 public symbols.
 
 ## AccessibilityAction
 
@@ -523,7 +523,7 @@ pub struct DropOptions { /* private fields */ }
 
 **Methods:**
 - `pub fn new() -> Self`
-- `pub fn files(self, action: impl FnMut(&[PathBuf], Point) + 'static) -> Self` - Takes files that are dropped on the view, with the drop position in the view's own coordinates. Use `eleganceui::desktop::read_file` to read dropped files on every platform: in a browser, which gives a dropped file's bytes rather than a filesystem path, each path refers to the in-memory copy kept by the page.
+- `pub fn files(self, action: impl FnMut(&[PathBuf], Point) + 'static) -> Self` - Takes files that are dropped on the view, with the drop position in the view's own coordinates. Use `eleganceui::files::read_file` to read dropped files on every platform: in a browser, which gives a dropped file's bytes rather than a filesystem path, each path refers to the in-memory copy kept by the page.
 - `pub fn text(self, action: impl FnMut(&str, Point) + 'static) -> Self` - Takes text that is dropped on the view, where the window system gives the text of a drop.
 - `pub fn targeted(self, action: impl FnMut(bool) + 'static) -> Self` - Hears whether the view is the one that a drop that goes on would land on: true as the drag comes over it, and false as it goes elsewhere, is let go of, or ends.
 - `pub fn is_targeted(self, is_targeted: impl IntoBinding<bool>) -> Self` - Binding counterpart to `targeted`: automatically set to true while a matching drag hovers over this view and cleared to false on leave, cancel, or drop.
@@ -1456,24 +1456,6 @@ pub struct MoveKeyframe { /* private fields */ }
 **Methods:**
 - `pub fn new(target: impl Number) -> Self` - Creates an instant jump to `target`.
 
-## open_path
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::open_path;` | **Crate:** `elg-platform`
-- **Summary:** Opens path with the system's default application.
-
-```rust
-pub fn open_path(path: impl AsRef<Path>) -> Result<(), Error>
-```
-
-## open_url
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::open_url;` | **Crate:** `elg-platform`
-- **Summary:** Opens url in the system's default browser or handler (or a new browser tab on the web).
-
-```rust
-pub fn open_url(url: &str) -> Result<(), Error>
-```
-
 ## PhasedGesture
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::PhasedGesture;` | **Crate:** `elg-ui`
@@ -1618,15 +1600,6 @@ pub enum PointerStyle {
 - `ResizeNwse`: The corners from the top left to the bottom right.
 - `ResizeNesw`: The corners from the top right to the bottom left.
 - `NotAllowed`
-
-## reveal_in_file_manager
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::reveal_in_file_manager;` | **Crate:** `elg-platform`
-- **Summary:** Reveals path in the system file manager (Finder on macOS, Explorer on Windows, or the desktop file manager on Linux).
-
-```rust
-pub fn reveal_in_file_manager(path: impl AsRef<Path>) -> Result<(), Error>
-```
 
 ## RotateEvent
 

@@ -62,7 +62,7 @@ Elegance ships as a cohesive framework through the single `eleganceui` crate, or
 - **Text, icons & media:** Bundled Inter and JetBrains Mono fallback fonts, [Phosphor icons and SVG rendering](../media/icons-and-svg.md), [embedded and remote async images](../media/images-and-async.md), and [audio, video playback, and camera feeds](../media/audio-video-and-camera.md).
 
 ### Platform Integration & Developer Experience
-- **Desktop & web services:** [Multi-window apps and custom title bars](../platform/windows-and-multi-window.md), [native menu bars, file dialogs, notifications, and tray icons](../platform/menus-and-desktop-services.md), and [WebAssembly deployment](../platform/web-and-wasm.md).
+- **Desktop & web services:** [Multi-window apps and custom title bars](../platform/windows-and-multi-window.md), [native menu bars, file dialogs, notifications, and tray icons](../platform/menus-and-desktop-services.md), [saved settings, secrets, and databases](../platform/storage.md), and [WebAssembly deployment](../platform/web-and-wasm.md).
 - **Testing & debugging:** Displayless [headless tests with `TestWindow` and `AppHarness`](../platform/headless-testing.md), live **hot patching** via `dx serve --hot-patch`, an interactive **`F12` Inspector** (element picking, box model, and damage-rect flashing), and an **`F7` performance overlay** showing frame timings and stage costs.
 
 > **TIP: Try live WebAssembly demos right in these docs**

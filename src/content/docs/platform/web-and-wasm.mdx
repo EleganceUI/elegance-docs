@@ -18,6 +18,7 @@ In a browser tab, `App::run()` mounts your app into the DOM element with `id="ap
 - **URL routing:** [`Router`](../../navigation/url-routing/) binds directly to the browser History API (`pushState`, `replaceState`, `popstate`).
 - **Accessibility:** Semantic roles, labels, and `LiveRegion` updates synchronize to a lightweight DOM ARIA mirror so browser screen readers work naturally.
 - **Keyboard conventions:** `KeyboardShortcut::primary(...)` detects Apple browsers at runtime (`Cmd` on macOS/iOS, `Ctrl` everywhere else).
+- **Embedded web content:** With the `webview` feature enabled, [`WebView`](../webview/) mounts as a positioned, sandboxed `<iframe>` synced to Elegance layout bounds (subject to browser same-origin rules for JS evaluation, cookies, and web storage).
 
 ## Prerequisites
 

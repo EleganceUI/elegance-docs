@@ -133,6 +133,10 @@ fn export_button_opens_save_dialog_and_notifies() {
 
 `FakeDesktop` also lets you inspect `badges()`, `progress()`, `opened_urls()`, `opened_paths()`, `revealed_paths()`, and `tray_configs()`, or simulate tray menu clicks with `trigger_tray_event(id, event)`.
 
+## Faking Embedded WebViews (`FakeWebViewHost`, `FakeWebView`)
+
+When both `test-utils` and `webview` features are enabled, every `TestWindow` installs an in-memory `FakeWebViewHost` automatically (accessible via `window.webview_host()` and `window.webview()`, or injectable through `TestWindowOptions::new().webview_host(host)`). Use `FakeWebView` to assert loaded URLs, cookies, `localStorage`/`sessionStorage` snapshots, posted messages, and `eval_js` scripts, or drive `simulate_load_event`, `simulate_message`, `simulate_navigate`, and `simulate_custom_protocol` without launching a native browser engine. See [Testing WebViews Headlessly](webview.md#testing-webviews-headlessly) for a complete example.
+
 ## Full App Integration Tests (`AppHarness` & `FakePlatform`)
 
 When you need to test behaviors owned by `App` rather than a single view, such as multi-window creation, `App::on_close_request` guards, native menu bar actions, or app-level `Keymap` dispatch, use `AppHarness` (backed by `FakePlatform` and an offscreen backend). For driving raw `FakePlatform` inputs or asserting frame submission counts per window, `eleganceui::test` also provides `pointer_moved_event(x, y)`, `pointer_button_event(pressed, x, y)`, `images_in(&shown, window)`, and `held_in(&shown, window)`. Its `app` is the `App` of the `elg-app` crate, whose windows take a `ViewContent`, so add `elg-app` to your `[dev-dependencies]` next to `eleganceui`:
@@ -229,6 +233,8 @@ By default, `have_gpu()` returns `false` on machines without a graphics adapter 
 - [`TestClock`](../../reference/testing.md) (struct): RAII deterministic frame-clock controller that resets time on Drop.
 - [`FakeClipboard`](../../reference/testing.md) (struct): In-memory clipboard double recording reads and writes.
 - [`FakeDesktop`](../../reference/testing.md) (struct): In-memory mock backend for file dialogs, notifications, badges, progress, and tray icons.
+- [`FakeWebViewHost`](../../reference/testing.md) (struct): In-memory WebView host backend installed by TestWindow when the webview feature is enabled.
+- [`FakeWebView`](../../reference/testing.md) (struct): Inspectable and controllable handle to a headless WebView instance in tests.
 - [`FakePlatform`](../../reference/testing.md) (struct): Headless platform backend powering AppHarness.
 - [`AppHarness`](../../reference/testing.md) (struct): Full App integration test runner without a display server.
 - [`Pixels`](../../reference/testing.md) (struct): RGBA8 offscreen frame buffer returned by TestWindow::render_pixels.

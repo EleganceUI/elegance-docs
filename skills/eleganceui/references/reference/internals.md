@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 81 public symbols.
+> 95 public symbols.
 
 ## access_id
 
@@ -231,6 +231,15 @@ pub enum ColorScheme {
 pub fn container(layout: impl ContainerLayout, children: Vec<View>) -> View
 ```
 
+## CookiesCallback
+
+- **Kind:** `type` | **Import:** `use eleganceui::prelude::CookiesCallback;` | **Crate:** `elg-platform`
+- **Summary:** Callback invoked on the UI thread with cookies queried via WebViewInstance::get_cookies.
+
+```rust
+pub type CookiesCallback = Box<dyn FnOnce(Result<Vec<WebViewCookie>, WebViewError>)>;
+```
+
 ## current_animation
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_animation;` | **Crate:** `elg-animation`
@@ -265,6 +274,15 @@ pub fn current_transaction() -> Option<Transaction>
 
 ```rust
 pub fn current_update() -> u64
+```
+
+## CustomProtocolHandler
+
+- **Kind:** `type` | **Import:** `use eleganceui::prelude::CustomProtocolHandler;` | **Crate:** `elg-platform`
+- **Summary:** Handler registered for a custom protocol scheme.
+
+```rust
+pub type CustomProtocolHandler = Rc<dyn Fn(&WebViewRequest) -> WebViewResponse>;
 ```
 
 ## default_format
@@ -303,7 +321,7 @@ pub struct DeferEffects(/* private */);
 - **Summary:** The longest detail a row has, in characters.
 
 ```rust
-
+pub const DETAIL_LIMIT: usize = 48usize;
 ```
 
 ## detail_of
@@ -451,6 +469,15 @@ pub fn end_transaction(previous: Option<Transaction>)
 
 ```rust
 pub fn end_update()
+```
+
+## EvalResultCallback
+
+- **Kind:** `type` | **Import:** `use eleganceui::prelude::EvalResultCallback;` | **Crate:** `elg-platform`
+- **Summary:** Callback invoked on the UI thread with the result of WebViewInstance::eval_js_result.
+
+```rust
+pub type EvalResultCallback = Box<dyn FnOnce(Result<String, WebViewError>)>;
 ```
 
 ## find_menu_item
@@ -973,6 +1000,33 @@ pub fn set_frame_time(seconds: f64)
 pub fn start_effect(f: impl FnMut() + 'static, priority: bool)
 ```
 
+## StorageEntriesCallback
+
+- **Kind:** `type` | **Import:** `use eleganceui::prelude::StorageEntriesCallback;` | **Crate:** `elg-platform`
+- **Summary:** Callback invoked on the UI thread with storage entries queried via WebViewInstance::storage_entries.
+
+```rust
+pub type StorageEntriesCallback = Box<dyn FnOnce(Result<Vec<(String, String)>, WebViewError>)>;
+```
+
+## StorageGetCallback
+
+- **Kind:** `type` | **Import:** `use eleganceui::prelude::StorageGetCallback;` | **Crate:** `elg-platform`
+- **Summary:** Callback invoked on the UI thread with a storage value queried via WebViewInstance::storage_get.
+
+```rust
+pub type StorageGetCallback = Box<dyn FnOnce(Result<Option<String>, WebViewError>)>;
+```
+
+## StorageKeysCallback
+
+- **Kind:** `type` | **Import:** `use eleganceui::prelude::StorageKeysCallback;` | **Crate:** `elg-platform`
+- **Summary:** Callback invoked on the UI thread with storage keys queried via WebViewInstance::storage_keys.
+
+```rust
+pub type StorageKeysCallback = Box<dyn FnOnce(Result<Vec<String>, WebViewError>)>;
+```
+
 ## take_flush_animation
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::take_flush_animation;` | **Crate:** `elg-animation`
@@ -1065,6 +1119,18 @@ pub struct TreeRef(/* private */);
 - `pub fn remove(&self, id: ElementId)` - Removes the element and what is below it. While an event is dispatched this waits until the dispatch has ended.
 - `pub fn begin_dispatch(&self) -> DispatchGuard` - Marks the start of an event dispatch: elements are not removed until the guard is dropped.
 
+## UnavailableWebViewBackend
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::UnavailableWebViewBackend;` | **Crate:** `elg-platform`
+- **Summary:** A backend that always reports WebViewError::Unavailable with a clear reason.
+
+```rust
+pub struct UnavailableWebViewBackend { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(reason: impl Into<String>) -> Self`
+
 ## ViewNode
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::ViewNode;` | **Crate:** `elg-ui`
@@ -1094,6 +1160,161 @@ pub struct WeakTreeRef(/* private */);
 
 **Methods:**
 - `pub fn upgrade(&self) -> Option<TreeRef>`
+
+## WebViewBackend
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::WebViewBackend;` | **Crate:** `elg-platform`
+- **Summary:** Factory bound to a parent window (or headless test harness) that creates webview instances.
+
+```rust
+pub trait WebViewBackend
+```
+
+**Methods:**
+- `fn create( &self, config: WebViewConfig, callbacks: WebViewCallbacks, ) -> Result<Box<dyn WebViewInstance>, WebViewError>`
+
+## WebViewBounds
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::WebViewBounds;` | **Crate:** `elg-platform`
+- **Summary:** Drawn geometry and visibility state synchronized from the view tree to a native webview.
+
+```rust
+pub struct WebViewBounds {
+    pub drawn_frame: Rect,
+    pub visible_rect: Rect,
+    pub visible: bool,
+    pub scale: f32,
+}
+```
+
+**Fields:**
+- `drawn_frame: Rect`
+- `visible_rect: Rect`
+- `visible: bool`
+- `scale: f32`
+
+## WebViewCallbacks
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::WebViewCallbacks;` | **Crate:** `elg-platform`
+- **Summary:** UI-thread callbacks delivered from a WebViewInstance back to the view layer.
+
+```rust
+pub struct WebViewCallbacks {
+    pub on_url_change: Rc<dyn Fn(String)>,
+    pub on_title_change: Rc<dyn Fn(String)>,
+    pub on_loading_change: Rc<dyn Fn(bool)>,
+    pub on_progress_change: Rc<dyn Fn(f32)>,
+    pub on_history_change: Rc<dyn Fn(bool, bool)>,
+    pub on_load_state: Rc<dyn Fn(WebViewLoadEvent)>,
+    pub on_navigate: Rc<dyn Fn(&NavigationDecisionRequest) -> NavigationDecision>,
+    pub on_new_window: Rc<dyn Fn(&NewWindowRequest) -> NewWindowDecision>,
+    pub on_message: Rc<dyn Fn(&str)>,
+    pub on_download: Rc<dyn Fn(&DownloadRequest) -> DownloadDecision>,
+    pub on_focus_change: Rc<dyn Fn(bool)>,
+    pub on_escape_key: Rc<dyn Fn()>,
+}
+```
+
+**Fields:**
+- `on_url_change: Rc<dyn Fn(String)>`
+- `on_title_change: Rc<dyn Fn(String)>`
+- `on_loading_change: Rc<dyn Fn(bool)>`
+- `on_progress_change: Rc<dyn Fn(f32)>`
+- `on_history_change: Rc<dyn Fn(bool, bool)>`
+- `on_load_state: Rc<dyn Fn(WebViewLoadEvent)>`
+- `on_navigate: Rc<dyn Fn(&NavigationDecisionRequest) -> NavigationDecision>`
+- `on_new_window: Rc<dyn Fn(&NewWindowRequest) -> NewWindowDecision>`
+- `on_message: Rc<dyn Fn(&str)>`
+- `on_download: Rc<dyn Fn(&DownloadRequest) -> DownloadDecision>`
+- `on_focus_change: Rc<dyn Fn(bool)>`
+- `on_escape_key: Rc<dyn Fn()>`
+
+## WebViewConfig
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::WebViewConfig;` | **Crate:** `elg-platform`
+- **Summary:** Creation-time configuration for a webview instance.
+
+```rust
+pub struct WebViewConfig {
+    pub initial_source: WebViewSource,
+    pub profile: WebViewProfile,
+    pub user_agent: Option<String>,
+    pub transparent: bool,
+    pub devtools: bool,
+    pub autoplay: AutoplayPolicy,
+    pub context_menu: bool,
+    pub init_scripts: Vec<String>,
+    pub custom_protocols: Vec<(String, CustomProtocolHandler)>,
+}
+```
+
+**Fields:**
+- `initial_source: WebViewSource`
+- `profile: WebViewProfile`
+- `user_agent: Option<String>`
+- `transparent: bool`
+- `devtools: bool`
+- `autoplay: AutoplayPolicy`
+- `context_menu: bool`
+- `init_scripts: Vec<String>`
+- `custom_protocols: Vec<(String, CustomProtocolHandler)>`
+
+## WebViewHostKey
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::WebViewHostKey;` | **Crate:** `elg-ui`
+- **Summary:** The webview backend for the current window, if embedded webviews are supported.
+
+```rust
+pub struct WebViewHostKey;
+```
+
+## WebViewId
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::WebViewId;` | **Crate:** `elg-platform`
+- **Summary:** Identifier for a mounted webview instance.
+
+```rust
+pub struct WebViewId(pub u64);
+```
+
+## WebViewInstance
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::WebViewInstance;` | **Crate:** `elg-platform`
+- **Summary:** A live native or browser-hosted webview instance owned by a mounted WebView element.
+
+```rust
+pub trait WebViewInstance
+```
+
+**Methods:**
+- `fn set_bounds(&self, bounds: WebViewBounds)` - Synchronizes the native webview's logical bounds, clipping viewport, visibility, and scale.
+- `fn set_transparent(&self, transparent: bool)` - Updates whether the webview background is transparent.
+- `fn load_url(&self, url: &str)` - Navigates to `url`.
+- `fn load_url_with_headers(&self, url: &str, headers: &[(String, String)])` - Navigates to `url` with additional HTTP request `headers`.
+- `fn load_html(&self, html: &str, base_url: Option<&str>)` - Loads inline `html` with an optional `base_url`.
+- `fn go_back(&self)` - Navigates backward in session history if available.
+- `fn go_forward(&self)` - Navigates forward in session history if available.
+- `fn reload(&self)` - Reloads the current document.
+- `fn stop(&self)` - Stops an in-progress navigation or load.
+- `fn eval_js(&self, script: &str)` - Evaluates JavaScript without returning a result.
+- `fn eval_js_result(&self, script: &str, on_result: EvalResultCallback)` - Evaluates JavaScript and delivers the JSON-serialized result asynchronously on the UI thread.
+- `fn post_message(&self, payload: &str)` - Delivers a string payload to page JavaScript (`window.elegance.onMessage`).
+- `fn set_zoom(&self, factor: f64)` - Sets the page zoom factor (already clamped to `[MIN_ZOOM_FACTOR, MAX_ZOOM_FACTOR]`).
+- `fn open_devtools(&self)` - Opens browser developer tools (no-op unless devtools were enabled at creation).
+- `fn clear_data(&self, kinds: WebViewDataKinds)` - Clears the selected browsing data categories for this webview's profile.
+- `fn get_cookies(&self, url: Option<&str>, on_result: CookiesCallback)` - Queries cookies for `url` (or all cookies in the active profile when `url` is `None`).
+- `fn set_cookie(&self, cookie: &WebViewCookie)` - Inserts or updates a cookie in the active profile's native cookie jar.
+- `fn delete_cookie(&self, name: &str, domain: &str, path: &str)` - Deletes cookies matching `name`, `domain`, and `path` from the active profile's cookie jar.
+- `fn clear_cookies(&self)` - Deletes all cookies from the active profile's cookie jar.
+- `fn storage_get(&self, kind: WebStorageKind, key: &str, on_result: StorageGetCallback)` - Reads one key from `localStorage` or `sessionStorage` in the current document's origin.
+- `fn storage_set(&self, kind: WebStorageKind, key: &str, value: &str)` - Writes one key/value pair into `localStorage` or `sessionStorage`.
+- `fn storage_remove(&self, kind: WebStorageKind, key: &str)` - Removes one key from `localStorage` or `sessionStorage`.
+- `fn storage_keys(&self, kind: WebStorageKind, on_result: StorageKeysCallback)` - Lists all keys in `localStorage` or `sessionStorage` in the current document's origin.
+- `fn storage_entries(&self, kind: WebStorageKind, on_result: StorageEntriesCallback)` - Lists all `(key, value)` pairs in `localStorage` or `sessionStorage`.
+- `fn storage_clear(&self, kind: WebStorageKind)` - Clears all entries in `localStorage` or `sessionStorage` in the current document's origin.
+- `fn focus(&self)` - Gives OS/DOM keyboard focus to the webview.
+- `fn blur(&self)` - Releases OS/DOM keyboard focus from the webview.
+- `fn destroy(&self)` - Deterministically destroys native resources and stops delivering callbacks.
 
 ## window_layer
 

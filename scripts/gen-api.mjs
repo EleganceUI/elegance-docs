@@ -508,9 +508,14 @@ const CATEGORIES = [
     description: 'Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.',
   },
   {
+    id: 'webview',
+    title: 'Embedded WebView',
+    description: 'Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.',
+  },
+  {
     id: 'testing',
     title: 'Testing Utilities',
-    description: 'Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, and AppHarness behind the test-utils feature.',
+    description: 'Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeWebViewHost, and AppHarness behind the test-utils feature.',
   },
   {
     id: 'wgpu',
@@ -593,7 +598,21 @@ const EVENTS_A11Y_NAMES = new Set([
   'DispatchGuard', 'edit_key', 'default_format', 'default_parse', 'Handler',
 ]);
 
+const WEBVIEW_NAMES = new Set([
+  'WebView', 'WebViewHandle', 'WebStorageHandle', 'WebViewSource', 'IntoWebViewSource',
+  'WebViewProfile', 'AutoplayPolicy', 'WebViewCookie', 'CookieSameSite', 'WebStorageKind',
+  'WebViewDataKinds', 'WebViewRequest', 'WebViewResponse', 'NavigationDecision',
+  'NavigationDecisionRequest', 'NewWindowDecision', 'NewWindowRequest', 'DownloadDecision',
+  'DownloadRequest', 'WebViewLoadEvent', 'WebViewError', 'MAX_IPC_BYTES',
+  'MAX_CUSTOM_PROTOCOL_RESPONSE_BYTES', 'MAX_URL_BYTES', 'MAX_PROFILE_NAME_BYTES',
+  'MAX_COOKIE_FIELD_BYTES', 'MAX_CUSTOM_HEADERS',
+]);
+
 const INTERNAL_NAMES = new Set([
+  'WebViewBackend', 'WebViewInstance', 'WebViewBounds', 'WebViewCallbacks', 'WebViewConfig',
+  'WebViewHostKey', 'WebViewId', 'UnavailableWebViewBackend', 'CookiesCallback',
+  'EvalResultCallback', 'CustomProtocolHandler', 'StorageEntriesCallback', 'StorageGetCallback',
+  'StorageKeysCallback',
   'Tree', 'TreeRef', 'WeakTreeRef', 'ElementId', 'ElementKind', 'LowerContext', 'ViewNode',
   'Mount', 'Frame', 'Change', 'BoxMetrics', 'DisplayList', 'Inspection', 'InspectedTree',
   'InspectRow', 'InspectBadges', 'Inlay', 'DETAIL_LIMIT', 'detail_of', 'build_frame',
@@ -632,6 +651,9 @@ function categorize(name, crateName, kind, importPath) {
   }
   if (crateName === 'eleganceui_wgpu' || name === 'GpuImageView' || name.startsWith('GpuImage')) {
     return 'wgpu';
+  }
+  if (WEBVIEW_NAMES.has(name)) {
+    return 'webview';
   }
   if (importPath.startsWith('eleganceui::desktop::') || ['choose_files', 'choose_folders', 'choose_save_file', 'notify', 'set_badge', 'set_progress', 'TrayIcon', 'TrayIconOptions', 'TrayMenuItem', 'Notification', 'FileFilter', 'OpenFilesOptions', 'SaveFileOptions', 'ChooseFolderOptions', 'ProgressState'].includes(name)) {
     return 'desktop';
@@ -795,6 +817,11 @@ function extractSymbol(entry) {
   } else if (rawKind === 'type_alias') {
     const ta = item.inner.type_alias;
     declaration = `pub type ${name}${printGenericParams(ta.generics)} = ${printType(ta.type)};${printWhereClause(ta.generics)}`;
+  } else if (rawKind === 'constant') {
+    const cItem = item.inner.constant;
+    const typeStr = printType(cItem.type);
+    const val = cItem.const?.value ?? cItem.const?.expr;
+    declaration = val != null ? `pub const ${name}: ${typeStr} = ${val};` : `pub const ${name}: ${typeStr};`;
   }
 
   return {

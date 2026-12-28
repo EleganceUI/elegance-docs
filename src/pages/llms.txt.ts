@@ -28,6 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     '- The URL-path `Router` is the only navigation system. Go to pages with `Link("Tasks", to: route)` or `Navigator` (`nav.push(route)`, `nav.back()`), arrange the screen with `HSplitView` / `VSplitView`, and switch sections with `TabView` or `TabBar`. Keep a tab, filter, or search in the URL with `nav.query_binding::<T>("key")`; an enum gets there with `#[derive(RouteParam)]`. Use `Router::local("/")` for steps inside a sheet.',
     '- `NavigationDirection` variants are `Forward`, `Back`, `Replace`; `NavigateAnswer` variants are `Proceed`, `Stay`, `Redirect(UrlPath)`.',
     '- Rich text uses `Text { ... }` (flowing `Text`/`Link` children plus inline views) and `.format(|text: &TextFormat| ...)` on `Text`, `TextField`, and `TextArea` (`StyledText`, `TextRun`, `TextSpan`, `RunStyle`, and `.styler(...)` were removed).',
+    '- Embedded web content is opt-in behind the `webview` feature (`WebView`, `WebViewHandle`, `WebStorageHandle`, `WebViewCookie`, `WebViewProfile`, custom protocols, and headless `FakeWebViewHost` testing).',
     '- Build and serve any standalone app for WebAssembly with `cargo elegance web [--release] [--serve [PORT]]`, configured in `[package.metadata.web]`.',
     '',
     '## Quick Links',

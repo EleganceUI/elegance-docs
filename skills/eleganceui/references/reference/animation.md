@@ -66,7 +66,7 @@ pub trait AnimationValue: 'static
 - **Summary:** Exponential deceleration rate (1/s), equivalent to ~0.998 per millisecond.
 
 ```rust
-
+pub const DEFAULT_DECAY_RATE: f64 = 2f64;
 ```
 
 ## ImplicitAnimation
@@ -283,7 +283,7 @@ pub enum MatchedGeometryProperties {
 - **Summary:** Shortest fixed interval accepted by TimelineSchedule::periodic and ReducedMotionPolicy::Periodic, in seconds (1 millisecond).
 
 ```rust
-
+pub const MIN_TIMELINE_INTERVAL: f64 = 0.001f64;
 ```
 
 ## Namespace
@@ -432,7 +432,7 @@ pub fn reduced_motion_active() -> bool
 - **Summary:** Maximum duration used when an animation is adapted for reduced motion, in seconds.
 
 ```rust
-
+pub const REDUCED_MOTION_DURATION: f64 = 0.12f64;
 ```
 
 ## ReducedMotionPolicy
@@ -473,7 +473,7 @@ pub struct ReducedMotionScope { /* private fields */ }
 - **Summary:** How long the ring that shows activity takes to turn once, in seconds.
 
 ```rust
-
+pub const RING_PERIOD: f64 = 1f64;
 ```
 
 ## RING_SWEEP
@@ -482,7 +482,7 @@ pub struct ReducedMotionScope { /* private fields */ }
 - **Summary:** Fraction of a full turn covered by the indeterminate spinning ring arc by default.
 
 ```rust
-
+pub const RING_SWEEP: f32 = 0.25f32;
 ```
 
 ## rubber_band

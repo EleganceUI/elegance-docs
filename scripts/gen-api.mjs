@@ -364,6 +364,10 @@ function registerExport(name, crateName, item, importPath) {
       // Replace constructor fn with the real struct/enum
       exported.set(name, { name, crateName, item, importPath });
     }
+    // A family of modifiers is a trait and a derive of the same name (`LayoutExt`): the trait has the modifiers.
+    if (existingKind === 'proc_macro' && kind === 'trait') {
+      exported.set(name, { name, crateName, item, importPath });
+    }
     return;
   }
   exported.set(name, { name, crateName, item, importPath });
@@ -393,13 +397,13 @@ collectModule('eleganceui', elgCrate.json.root, 'eleganceui');
 const wgpuCrate = crates.get('eleganceui_wgpu');
 collectModule('eleganceui_wgpu', wgpuCrate.json.root, 'eleganceui_wgpu');
 
-// 3. Extract `ElgNew` & `ElgChildren` DSL overloads from `eleganceui.json`
+// 3. Extract `ElgNew` & `ChildrenExt` DSL overloads from `eleganceui.json`
 const dslOverloads = new Map(); // typeName -> string[]
 for (const item of Object.values(elgCrate.json.index)) {
   if (!item.inner?.impl) continue;
   const imp = item.inner.impl;
   const traitName = imp.trait?.path?.split('::').pop();
-  if (traitName !== 'ElgNew' && traitName !== 'ElgChildren') continue;
+  if (traitName !== 'ElgNew' && traitName !== 'ChildrenExt') continue;
   const targetType = printType(imp.for).replace(/<.*>$/, '');
   if (!targetType || targetType.startsWith('_')) continue;
 
@@ -434,7 +438,7 @@ for (const item of Object.values(elgCrate.json.index)) {
       if (summary) line += ` — ${summary}`;
     }
     if (!list.includes(line)) list.push(line);
-  } else if (traitName === 'ElgChildren') {
+  } else if (traitName === 'ChildrenExt') {
     const line = `${targetType} { children... }`;
     if (!list.includes(line)) list.push(line);
   }
@@ -456,7 +460,7 @@ const CATEGORIES = [
   {
     id: 'modifiers',
     title: 'View Modifiers',
-    description: 'Extension traits providing .padding(), .frame(), .background(), .on_appear(), .popover(), .sheet(), .alert(), .control_style(), .animation(), and more.',
+    description: 'The ten families of modifiers that components derive, plus Placement and ShapeExt: .padding(), .frame(), .background(), .on_appear(), .popover(), .control_style(), .animation(), and more.',
   },
   {
     id: 'state',
@@ -612,7 +616,7 @@ const INTERNAL_NAMES = new Set([
 
 const DSL_NAMES = new Set([
   'elg', 'component', 'asset', 'DotValues', 'Route', 'elg_builder', 'View', 'IntoView', 'Prop',
-  'IntoProp', 'ViewModifier', 'Component', 'IntoLabel', 'IntoItemKey', 'IntoBinding',
+  'IntoProp', 'ViewModifier', 'ViewModifiers', 'ModifierFn', 'BasicView', 'Children', 'ChildrenExt', 'Component', 'IntoLabel', 'IntoItemKey', 'IntoBinding',
   'IntoImage', 'Number', 'NumberSource', 'StepperSource', 'RangeSliderSource',
 ]);
 
@@ -635,7 +639,8 @@ function categorize(name, crateName, kind, importPath) {
   if (APP_NAMES.has(name) || crateName === 'elg_app' || crateName === 'elg_core') {
     return 'app-windows';
   }
-  if (kind === 'trait' && name.endsWith('Ext')) return 'modifiers';
+  if (name === 'ChildrenExt') return 'dsl';
+  if (kind === 'trait' && (name.endsWith('Ext') || name === 'Placement')) return 'modifiers';
   if (INTERNAL_NAMES.has(name)) return 'internals';
   if (crateName === 'elg_reactive' || STATE_NAMES.has(name)) return 'state';
   if (crateName === 'elg_animation' || ANIMATION_NAMES.has(name)) return 'animation';

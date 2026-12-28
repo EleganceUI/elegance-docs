@@ -228,8 +228,8 @@ export function renderModifiersMarkdown(site: URL | undefined): string {
   const lines: string[] = [
     '# Elegance UI: All View Modifiers',
     '',
-    `> Complete index of all ${VIEW_MODIFIERS.length} chained view modifiers across all extension traits in \`eleganceui::prelude::*\`.`,
-    `> Every view implementing \`IntoView\` inherits these modifiers automatically.`,
+    `> Complete index of all ${VIEW_MODIFIERS.length} chained view modifiers, by family, in \`eleganceui::prelude::*\`.`,
+    `> The views of the framework have all of them. A component has the families it derives (\`#[derive(ViewExt)]\` for all), and always has \`Placement\`. Shapes have \`ShapeExt\`.`,
     `> Human UI: ${llmsUrl(site, 'reference/modifiers/')}`,
     '',
   ];
@@ -244,7 +244,7 @@ export function renderModifiersMarkdown(site: URL | undefined): string {
     groups.push({
       id: 'other-modifiers',
       title: 'Other Modifiers',
-      description: 'Additional extension trait modifiers.',
+      description: 'Additional modifiers.',
       traits: [],
       items: other,
     });

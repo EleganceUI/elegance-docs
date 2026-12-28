@@ -40,10 +40,10 @@ export const GET: APIRoute = async () => {
 
   const modifierDirectoryEntry = {
     title: 'All View Modifiers',
-    description: `Searchable directory of all ${VIEW_MODIFIERS.length} view modifiers (.padding, .frame, .on_appear, .background, .popover, .style, and more) across every extension trait.`,
+    description: `Searchable directory of all ${VIEW_MODIFIERS.length} view modifiers (.padding, .frame, .on_appear, .background, .popover, .style, and more) in every family.`,
     section: 'reference',
     url: withBase('reference/modifiers/'),
-    body: 'view modifiers extension traits on_appear padding frame background popover sheet alert style accessibility animation',
+    body: 'view modifiers families extension traits derive on_appear padding frame background popover sheet alert style accessibility animation',
   };
 
   const modifierEntries = VIEW_MODIFIERS.map((mod) => ({

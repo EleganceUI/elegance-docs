@@ -13,7 +13,7 @@ if (otherItems.length > 0) {
   nonEmptyGroups.push({
     id: 'other-modifiers',
     title: 'Other Modifiers',
-    description: 'Additional extension trait modifiers available in eleganceui::prelude.',
+    description: 'Additional modifiers available in eleganceui::prelude.',
     traits: [],
     items: otherItems,
   });
@@ -24,7 +24,7 @@ const toc = nonEmptyGroups.map((g) => ({ slug: g.id, text: g.title, depth: 2 }))
 
 <ReferenceLayout
   title="All View Modifiers"
-  description={`Searchable directory of all ${VIEW_MODIFIERS.length} chained view modifiers (such as .padding(), .on_appear(), .background(), .popover(), and .control_style()) available on every IntoView through eleganceui::prelude.`}
+  description={`Searchable directory of all ${VIEW_MODIFIERS.length} chained view modifiers (such as .padding(), .on_appear(), .background(), .popover(), and .control_style()) in eleganceui::prelude, grouped by family.`}
   activeSlug="modifiers"
   activeCategory="modifiers"
   breadcrumbSection="View Modifiers"
@@ -34,7 +34,7 @@ const toc = nonEmptyGroups.map((g) => ({ slug: g.id, text: g.title, depth: 2 }))
   toc={toc}
 >
   <p class="ref-cat-desc" style="margin-bottom:1.25rem;">
-    Every view in Elegance implements <code>IntoView</code> and inherits these modifiers from extension traits re-exported in <code>eleganceui::prelude::*</code>. Filter by method name (with or without a leading dot), description, or trait name.
+    Modifiers come in families, each a trait re-exported in <code>eleganceui::prelude::*</code>. Elegance's own views have all of them. A component has the families it derives, with <code>#[derive(ViewExt)]</code> for every one, and always has <code>Placement</code> (see <a href={withBase('docs/views/components/#modifiers-on-your-components')}>Modifiers on Your Components</a>). Filter by method name (with or without a leading dot), description, or family.
   </p>
 
   <div class="ref-filter-box">

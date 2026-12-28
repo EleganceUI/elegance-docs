@@ -26,91 +26,74 @@ const MODIFIER_GROUPS = [
   {
     id: 'layout-sizing',
     title: 'Layout, Padding & Frames',
-    description:
-      'Spacing, fixed and flexible frames, aspect ratio, safe areas, grid placement, split panes, and scroll snap targets.',
-    traits: ['ViewExt', 'GridExt', 'PaneExt', 'ScrollExt', 'LayoutValueExt'],
+    description: 'Spacing, fixed and flexible frames, aspect ratio, safe areas, and size or position observers.',
+    traits: ['LayoutExt'],
   },
   {
     id: 'decoration-effects',
     title: 'Backgrounds, Borders, Blur & Visual Effects',
-    description:
-      'Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows, transforms, blend modes, and redaction.',
-    traits: ['DecorationExt', 'BackdropExt', 'EffectsExt', 'RedactedExt', 'ShapeExt'],
+    description: 'Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows, transforms, filters, blend modes, tint, and redaction.',
+    traits: ['StyleExt'],
   },
   {
     id: 'typography',
     title: 'Typography & Foreground',
-    description:
-      'Fonts, weights, foreground styles, italics, line spacing, line limits, tracking, underlines, strikethrough, and text effects.',
-    traits: ['FontExt', 'TextExt'],
-  },
-  {
-    id: 'lifecycle',
-    title: 'Lifecycle, Tasks & Identity',
-    description:
-      'Mount and unmount callbacks, reactive value observers, scoped async tasks, and explicit view identity.',
-    traits: ['LifecycleExt'],
+    description: 'Fonts, weights, foreground styles, italics, line spacing, line limits, tracking, underlines, strikethrough, and text effects.',
+    traits: ['TextExt'],
   },
   {
     id: 'events-gestures',
-    title: 'Events, Gestures & Drag-and-Drop',
-    description:
-      'Clicks, hover state, pointer and keyboard handlers, gestures, cursors, window dragging, and OS or in-app drag-and-drop.',
-    traits: ['EventExt', 'DraggableExt', 'DropDestinationExt', 'DropExt', 'SelectionExt'],
-  },
-  {
-    id: 'focus',
-    title: 'Focus & Keyboard Navigation',
-    description: 'Focus scopes, modal focus traps, focus visibility, and custom focus rings.',
-    traits: ['FocusExt'],
+    title: 'Events, Gestures, Focus & Drag-and-Drop',
+    description: 'Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and rings, row selection, cursors, window dragging, and OS or in-app drag-and-drop.',
+    traits: ['EventExt'],
   },
   {
     id: 'overlays',
     title: 'Overlays, Popovers, Sheets & Menus',
-    description:
-      'Anchored popovers, window-modal sheets, confirmation alerts, tooltips, context menus, and floating panels.',
-    traits: [
-      'PopoverExt',
-      'SheetExt',
-      'AlertExt',
-      'TooltipExt',
-      'ContextMenuExt',
-      'FloatingExt',
-      'FloatingContainerExt',
-    ],
+    description: 'Anchored popovers, window-modal sheets, confirmation alerts, tooltips, context menus, and floating panels.',
+    traits: ['OverlayExt'],
+  },
+  {
+    id: 'animation',
+    title: 'Animation & Matched Geometry',
+    description: 'Implicit property animations, layout animations, keyframe timelines, and matched geometry.',
+    traits: ['AnimationExt'],
   },
   {
     id: 'styling-env',
     title: 'Control Styling, Themes & Environment',
-    description:
-      'Subtree-wide control styles, themes, color schemes, tints, design tokens, and environment values.',
-    traits: ['ControlStyleExt', 'EnvironmentExt', 'TintExt', 'TokensExt', 'LinkExt'],
+    description: 'Subtree-wide control styles, themes, color schemes, design tokens, link handlers, and environment values.',
+    traits: ['EnvironmentExt'],
   },
   {
-    id: 'animation',
-    title: 'Animation & Transitions',
-    description:
-      'Implicit property animations, layout animations, mount/unmount transitions, keyframe timelines, and matched geometry.',
-    traits: [
-      'ImplicitAnimationExt',
-      'LayoutAnimationExt',
-      'TransitionExt',
-      'KeyframeAnimatorExt',
-      'MatchedGeometryExt',
-    ],
+    id: 'lifecycle',
+    title: 'Lifecycle & Tasks',
+    description: 'Mount and unmount callbacks, reactive value observers, and scoped async tasks.',
+    traits: ['LifecycleExt'],
   },
   {
-    id: 'geometry-a11y',
-    title: 'Accessibility & Geometry Observation',
-    description:
-      'Screen reader labels, values, hints, roles, live regions, custom actions, and size/frame observers.',
-    traits: ['AccessibilityExt', 'SizeObserverExt', 'GeometryExt'],
+    id: 'accessibility',
+    title: 'Accessibility',
+    description: 'Screen reader labels, values, hints, roles, live regions, and custom actions.',
+    traits: ['AccessibilityExt'],
   },
   {
     id: 'custom-modifiers',
     title: 'Custom Modifier Composition',
-    description: 'Apply reusable ViewModifier implementations and custom modifier protocols.',
-    traits: ['ViewModifierExt', 'ModifierProtocolsExt'],
+    description: 'Apply your own ViewModifier types, a ViewModifiers value, inline functions, and low-level modifier protocols.',
+    traits: ['ModifierExt'],
+  },
+  {
+    id: 'placement',
+    title: 'Placement in the Parent',
+    description: 'What a view says to the one it is in: grid cells, split panes, scroll snap targets, layout priority, z-order, identity, and transitions. Every component has these without deriving them.',
+    traits: ['Placement'],
+  },
+  {
+    id: 'shapes',
+    title: 'Shape Fills & Strokes',
+    description: 'Fills, strokes, inset borders, and trimming for shapes such as Rectangle, Circle, and CustomShape.',
+    traits: ['ShapeExt'],
   },
 ];
 
@@ -214,6 +197,11 @@ function firstLineSummary(docs, traitName) {
   return (m ? m[0] : para).replace(/`/g, '').trim();
 }
 
+/** The one method that a family is made of (`add_layout`, `place`): not a modifier to put on a view. */
+function isFamilyMethod(name) {
+  return name === 'place' || name.startsWith('add_');
+}
+
 function loadApiData() {
   const apiRef = JSON.parse(fs.readFileSync(API_REF_FILE, 'utf8'));
   const categoryBySymbolSlug = new Map();
@@ -232,16 +220,16 @@ function loadApiData() {
   const fallbackGroup = {
     id: 'other-modifiers',
     title: 'Other Modifiers',
-    description: 'Additional view extension methods.',
+    description: 'Additional modifiers.',
     traits: [],
   };
 
   const viewModifiers = apiRef.symbols
-    .filter((sym) => sym.kind === 'trait' && (sym.category === 'modifiers' || sym.name.endsWith('Ext')))
+    .filter((sym) => sym.kind === 'trait' && sym.category === 'modifiers')
     .flatMap((sym) => {
       const group = groupByTrait.get(sym.name) ?? fallbackGroup;
       return sym.methods
-        .filter((m) => m.hasSelf)
+        .filter((m) => m.hasSelf && !isFamilyMethod(m.name))
         .map((m) => ({
           name: m.name,
           displayName: `.${m.name}()`,
@@ -461,8 +449,8 @@ function renderModifiersMarkdown(viewModifiers) {
   const lines = [
     '# Elegance UI: All View Modifiers',
     '',
-    `> Complete index of all ${viewModifiers.length} chained view modifiers across all extension traits in \`eleganceui::prelude::*\`.`,
-    '> Every view implementing `IntoView` inherits these modifiers automatically.',
+    `> Complete index of all ${viewModifiers.length} chained view modifiers in \`eleganceui::prelude::*\`, by family.`,
+    '> Built-in views have every family. A component has the families it derives (`#[derive(ViewExt)]` for all of them), and always `Placement`.',
     '',
   ];
 
@@ -476,7 +464,7 @@ function renderModifiersMarkdown(viewModifiers) {
     groups.push({
       id: 'other-modifiers',
       title: 'Other Modifiers',
-      description: 'Additional extension trait modifiers.',
+      description: 'Additional modifiers.',
       items: other,
     });
   }
@@ -563,7 +551,7 @@ function renderSkillMd(sections, docMetaBySlug, apiRef, viewModifiers) {
   const lines = [
     '---',
     `name: ${SKILL_NAME}`,
-    'description: Build, style, navigate, and test cross-platform Rust desktop and WebAssembly UI applications with the Elegance framework (`eleganceui`). Use when creating or editing Rust code that uses `eleganceui`, the `elg!` macro, `#[component]`, `#[derive(Route)]`, `State`/`Binding`/`Computed` reactivity, `ControlStyleExt`, `Tokens`/`Theme`, `eleganceui-wgpu`, or headless `elg-test` (`TestWindow`, `AppHarness`) tests—even if the user only mentions "Elegance UI" or "Rust native UI with elg!". Do NOT use for other Rust UI frameworks (egui, iced, gpui, dioxus, leptos, slint) or for modifying Elegance internal workspace crates.',
+    'description: Build, style, navigate, and test cross-platform Rust desktop and WebAssembly UI applications with the Elegance framework (`eleganceui`). Use when creating or editing Rust code that uses `eleganceui`, the `elg!` macro, `#[component]`, `#[derive(Route)]`, `State`/`Binding`/`Computed` reactivity, `#[derive(ViewExt)]` and view modifiers, `Tokens`/`Theme`, `eleganceui-wgpu`, or headless `elg-test` (`TestWindow`, `AppHarness`) tests—even if the user only mentions "Elegance UI" or "Rust native UI with elg!". Do NOT use for other Rust UI frameworks (egui, iced, gpui, dioxus, leptos, slint) or for modifying Elegance internal workspace crates.',
     'license: MPL-2.0',
     'metadata:',
     '  author: EleganceUI',
@@ -576,11 +564,14 @@ function renderSkillMd(sections, docMetaBySlug, apiRef, viewModifiers) {
     '',
     '## Key Facts',
     '',
-    '- Import everything via `use eleganceui::prelude::*;` (`elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `#[elg_builder]`, `asset!`, all views, controls, state handles, and all `*Ext` view modifier traits).',
+    '- Import everything via `use eleganceui::prelude::*;` (`elg!`, `#[component]`, `#[derive(Route)]`, `#[derive(DotValues)]`, `#[elg_builder]`, `asset!`, all views, controls, state handles, and the ten families of view modifiers: `LayoutExt`, `StyleExt`, `TextExt`, `EventExt`, `OverlayExt`, `AnimationExt`, `EnvironmentExt`, `LifecycleExt`, `AccessibilityExt`, `ModifierExt`).',
+    '- Built-in views have every modifier. A component has only the ones it derives: write `#[derive(ViewExt)]` under `#[component]` (or on a struct implementing `Component`) for all of them, or name families, as in `#[derive(LayoutExt, EventExt)]`. `Placement` (`.id`, `.transition`, `.grid_cell_columns`, `.layout_priority`, `.pane_size`, `.z_index`) is on every component without a derive.',
+    '- A helper function whose callers put modifiers on its result returns `View` (end it with `.into_view()`), not `impl IntoView`.',
+    '- A component takes a trailing `{ ... }` block with a `children: Children` prop, and a struct with a `children: Children` field and `#[derive(ChildrenExt)]`.',
     '- `App::run()` must run on the main thread; calling it off the main thread returns `Error::Usage`.',
     '- Reactive handles (`State<T>`, `Binding<T>`, `Computed<T>`, `Signal<T>`) are scoped `Copy` handles—never `.clone()` them or wrap them in `Rc<RefCell<_>>`.',
     '- `State` is not `Send`; run background work with `.task` / `.task_id` (`ctx.spawn`), never `std::thread::spawn` capturing `State`.',
-    '- Per-control styling uses inherent `.style(...)` (`Button("Save", f).style(BorderedButtonStyle)`); subtree defaults use `.control_style(...)` (`ControlStyleExt`). Only `MenuButton` exposes `.button_style(...)` + `.menu_style(...)`.',
+    '- Per-control styling uses inherent `.style(...)` (`Button("Save", f).style(BorderedButtonStyle)`); subtree defaults use `.control_style(...)` (`EnvironmentExt`). Only `MenuButton` exposes `.button_style(...)` + `.menu_style(...)`.',
     '- Read environment values with `Environment::<K>::new().get()` (e.g. `RouterKey`, `AppKey`, `ClipboardKey`); there is no `use_environment` function.',
     '- Inside `elg!`, `Image(arg)` dispatches on Rust type via `IntoImage`: `&str`/`String` = icon (`Image::system`), `asset!("...")` = embedded asset, `&Path`/`PathBuf` = file (`Image::file`), `Arc<[u8]>`/`Vec<u8>` = encoded bytes. Use `async_image` / `async_image_with` for HTTP URLs.',
     '- Constructors like `Link::to(..)` and `Progress::indeterminate()` are Rust expressions inside `elg!`—wrap them in `{ ... }` rather than element syntax. The progress indicator type is `Progress`, not `ProgressView`.',
@@ -619,7 +610,7 @@ function renderSkillMd(sections, docMetaBySlug, apiRef, viewModifiers) {
   lines.push('## Bundled API Reference (`references/reference/`)');
   lines.push('');
   lines.push(
-    `- **[All View Modifiers (${viewModifiers.length} modifiers)](references/reference/modifiers.md):** Task-grouped signatures across all \`*Ext\` traits in \`eleganceui::prelude::*\`.`,
+    `- **[All View Modifiers (${viewModifiers.length} modifiers)](references/reference/modifiers.md):** Signatures of every modifier in \`eleganceui::prelude::*\`, by family.`,
   );
 
   for (const cat of apiRef.categories) {

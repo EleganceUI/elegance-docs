@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Audits documentation guide coverage against `src/data/api-ref.json`.
- * Reports which view modifiers (`*Ext` methods), top-level functions, and public symbols
+ * Reports which view modifiers (methods of the families, `Placement` and `ShapeExt`), top-level functions, and public symbols
  * in non-internal categories are not yet mentioned in `src/content/docs/`.
  *
  * Usage:
  *   node scripts/check-coverage.mjs             # Print coverage report
- *   node scripts/check-coverage.mjs --strict    # Fail if any *Ext modifier or app fn is unmentioned
+ *   node scripts/check-coverage.mjs --strict    # Fail if any modifier or app fn is unmentioned
  */
 
 import fs from 'node:fs';
@@ -30,6 +30,11 @@ function walkMdx(dir) {
 
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** The one method that a family is made of (`add_layout`, `place`): not a modifier to put on a view. */
+function isFamilyMethod(name) {
+  return name === 'place' || name.startsWith('add_');
 }
 
 const api = JSON.parse(fs.readFileSync(API_REF_FILE, 'utf8'));
@@ -70,6 +75,7 @@ const missingMods = [];
 for (const sym of api.symbols) {
   if (sym.category !== 'modifiers') continue;
   for (const m of sym.methods || []) {
+    if (isFamilyMethod(m.name)) continue;
     modTotal++;
     const re = new RegExp(`\\.${escapeRegExp(m.name)}\\b`);
     if (re.test(allDocsText)) modMentioned++;
@@ -78,7 +84,7 @@ for (const sym of api.symbols) {
 }
 
 console.log(
-  `=== View Modifier Methods (*Ext): ${modMentioned}/${modTotal} (${Math.round((modMentioned / modTotal) * 100)}%) ===`,
+  `=== View Modifier Methods: ${modMentioned}/${modTotal} (${Math.round((modMentioned / modTotal) * 100)}%) ===`,
 );
 if (missingMods.length > 0) {
   console.log(`  Missing (${missingMods.length}): ${missingMods.join(', ')}`);

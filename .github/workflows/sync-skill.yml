@@ -1,0 +1,46 @@
+# Regenerates the self-contained `skills/eleganceui/` Agent Skill from
+# `src/content/docs/` and `src/data/api-ref.json`, then pushes any changes
+# back to `main` with `[skip ci]`.
+name: Sync Agent Skill
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'skills/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-skill-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate and validate Agent Skill
+        run: node scripts/gen-skill.mjs
+
+      - name: Commit updated skill if changed
+        run: |
+          if [ -z "$(git status --porcelain skills/eleganceui)" ]; then
+            echo "Skill is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add skills/eleganceui
+          git commit -m "Sync eleganceui Agent Skill with docs [skip ci]"
+          git push

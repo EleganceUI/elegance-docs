@@ -1,0 +1,206 @@
+# Popovers, Sheets, Alerts & Tooltips
+
+> Present anchored popovers, window-modal sheets, structured confirmation alerts, and delayed hover tooltips across desktop popup windows and the web floating layer.
+
+Elegance models temporary overlays as declarative view modifiers driven directly by reactive state (`State<bool>` or `Binding<bool>`), rather than imperative dialog queues. Attach the modifier to the view that triggers or owns the overlay, flip the boolean to `true` to present it, and let outside clicks, `Escape`, or your own buttons flip it back to `false`.
+
+## Choosing the Right Overlay
+
+| Overlay | Modifier | Blocking? | Best For |
+| --- | --- | --- | --- |
+| **Popover** | `.popover` / `.popover_with` | Soft-dismiss (outside click or `Esc`) | Quick inline editors, inspector details, filter panels anchored to a button |
+| **Sheet** | `.sheet` / `.sheet_with` | Window-modal over dimmed scrim | Focused forms, settings dialogs, multi-step tasks tied to the current window |
+| **Alert** | `.alert` / `.alert_with` | Window-modal with structured buttons | Destructive confirmations, critical warnings, concise yes/no decisions |
+| **Tooltip** | `.tooltip` / `.tooltip_with` / `.tooltip_view` | Non-blocking hover hint | Short explanations and keyboard shortcut hints for icon buttons or dense controls |
+
+## Interactive Demo: Anchored Popovers
+
+> **Live Example: Interactive Popovers** (`cargo run -p eleganceui-examples --example popover`): Click 'Edit...' or the info icon to open anchored popovers. Click outside or press Esc to dismiss.
+
+## Anchored Popovers (`.popover` & `.popover_with`)
+
+Attach `.popover(is_open, content)` to any anchor view. Each time `is_open` transitions from `false` to `true`, Elegance calls `content()` in a fresh popup environment and anchors the panel beside the view.
+
+```rust
+use eleganceui::prelude::*;
+
+#[component]
+fn RenameTrigger(name: State<String>, shared: State<bool>) -> impl IntoView {
+    let editing = State::new(false);
+
+    elg! {
+        Button("Edit...", move || editing.set(true))
+            .popover(editing, move || elg! {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Rename Item").font(.headline)
+                    TextField("Name", name)
+                    Toggle("Shared with team", shared)
+                    HStack {
+                        Spacer()
+                        Button("Done", move || editing.set(false))
+                    }
+                }
+                .frame(width: 240)
+            }, edge: .trailing)
+    }
+}
+```
+
+When you need finer control over alignment, gap spacing, boundary containment, overflow behavior, padding, or transition motion, use `.popover_with(...)`:
+
+```rust
+elg! {
+    Button("Filters", move || filters_open.toggle())
+        .popover_with(
+            filters_open,
+            move || elg! { FilterPanel() },
+            |options| {
+                options
+                    .edge(FloatingEdge::Bottom)
+                    .alignment(FloatingAlignment::Start)
+                    .overflow(FloatingOverflow::Flip)
+                    .spacing(6)
+                    .boundary(FloatingBoundary::Screen)
+                    .padded(true)
+            },
+        )
+}
+```
+
+### Placement Stability and Overflow Rules
+
+When a popover opens, Elegance picks the requested `FloatingEdge` (`Bottom`, `Top`, `Leading`, or `Trailing`) and keeps that side stable while the popover stays open so the panel never jitters back and forth as content grows or the anchor moves. By default (`FloatingOverflow::Clamp`), the panel stops at the boundary edge; pass `.overflow(FloatingOverflow::Flip)` only when you explicitly want it to flip to the opposite side if space runs out. If the anchor view is scrolled completely out of sight, the popover closes automatically (`FloatingDismiss::out_of_sight`).
+
+## Window-Modal Sheets (`.sheet` & `.sheet_with`)
+
+Use `.sheet(is_open, content)` for centered dialogs displayed over a dimmed scrim that blocks pointer interaction with the window behind it. Clicking the scrim or pressing `Escape` sets `is_open` back to `false`.
+
+When an action requires an explicit button click (such as accepting terms or finishing an export step), use `.sheet_with(...)` to disable scrim or `Escape` dismissal, remove default padding, or tint the scrim:
+
+```rust
+#[component]
+fn SettingsLauncher() -> impl IntoView {
+    let show_sheet = State::new(false);
+    let project_name = State::new(String::from("Elegance"));
+
+    elg! {
+        Button("Project Settings", move || show_sheet.set(true))
+            .sheet_with(
+                show_sheet,
+                move || elg! {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("Project Settings").font(.headline)
+                        Text("Review settings and click Save or Cancel to close.")
+                            .foreground_style(.secondary)
+                        TextField("Project name", project_name)
+                        HStack(spacing: 8) {
+                            Spacer()
+                            Button("Cancel", move || show_sheet.set(false))
+                                .style(BorderedButtonStyle)
+                            Button("Save", move || {
+                                // Persist changes, then dismiss.
+                                show_sheet.set(false);
+                            })
+                        }
+                    }
+                    .frame(width: 340)
+                },
+                |options| {
+                    options
+                        .dismiss_on_scrim(false)
+                        .dismiss_on_escape(true)
+                },
+            )
+    }
+}
+```
+
+## Confirmation Alerts (`.alert` & `.alert_with`)
+
+Use `.alert(is_open, title, message, actions)` for concise confirmation prompts. Clicking any `AlertAction` automatically runs its closure and sets `is_open` to `false`:
+
+- `AlertAction::new("Continue", || ...)`: default-role primary action.
+- `AlertAction::cancel("Cancel")`: cancel-role button that simply dismisses the alert.
+- `AlertAction::cancel_with("Cancel", || ...)`: cancel-role button that also runs cleanup logic.
+- `AlertAction::destructive("Delete", || ...)`: destructive-role action styled in the theme's destructive color.
+
+```rust
+let confirm_delete = State::new(false);
+
+elg! {
+    Button("Delete Cache", move || confirm_delete.set(true))
+        .style(BorderedButtonStyle)
+        .alert(
+            confirm_delete,
+            "Delete all cached data?",
+            "This removes temporary build outputs and cannot be undone.",
+            [
+                AlertAction::cancel("Cancel"),
+                AlertAction::destructive("Delete", move || clear_build_cache()),
+            ],
+        )
+}
+```
+
+For extra control (such as disabling `Escape` dismissal or applying a custom `AlertStyle` or `PopupMotion`), use `.alert_with(is_open, title, |options| options.message(...).actions([...]).dismiss_on_escape(false))`.
+
+## Hover Hints with `.tooltip`, `.tooltip_with`, and `.tooltip_view`
+
+Attach `.tooltip("Text")` to icon buttons or compact controls so hovering reveals a concise explanation after a short delay:
+
+```rust
+elg! {
+    HStack(spacing: 8) {
+        Button(Image("play"), run_build)
+            .style(PlainButtonStyle)
+            .accessibility_label("Run build")
+            .tooltip("Run build (F5)")
+
+        Button(Image("bug"), start_debug)
+            .style(PlainButtonStyle)
+            .accessibility_label("Debug")
+            .tooltip_with("Start debugger (Ctrl+F5)", |options| {
+                options
+                    .edge(FloatingEdge::Bottom)
+                    .delay(0.35)
+                    .overflow(FloatingOverflow::Flip)
+            })
+    }
+}
+```
+
+When a tooltip needs richer formatting (such as a title plus a shortcut badge), use `.tooltip_view(move || elg! { ... }, |options| options.delay(0.4))`.
+
+## Desktop Native Popup Windows vs. the Floating Layer
+
+Elegance automatically selects the best host for floating content (popovers, tooltips, and menus) based on the platform:
+
+- **Desktop with popup window support:** On Wayland (`xdg_popup`), macOS (non-activating child window), and Windows (owned non-activating popup), popovers, tooltips, and menus open in real native popup windows. They can extend smoothly past the edge of a compact parent window without clipping, and they never steal keyboard activation from the main window.
+- **Web and non-composited environments:** On `wasm32`, X11 without a compositor, older Wayland compositors without popup positioning, or when `FloatingBoundary::Window` is requested, Elegance renders the exact same view tree inside the window's floating layer.
+
+In both paths, keyboard input is routed directly to the deepest active popup or modal, and modal popups automatically dismiss if you click inside another window of your app.
+
+> **WARNING: Dismissal only flips the binding to false**
+> Clicking outside a popover or pressing `Escape` simply writes `false` to your `is_open` binding. Do not store side-effecting cleanup inside a button click alone if you also need to handle outside dismissal; instead, react to `is_open` transitions or read the committed state directly.
+
+### Overlay Modifiers & Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `.popover(is_open, content) / .popover_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, padded, motion, and style. |
+| `.sheet(is_open, content) / .sheet_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style. |
+| `.alert(is_open, title, msg, actions) / .alert_with(..., opts)` | `impl IntoBinding<bool>, title, message, [AlertAction]` | Structured confirmation dialog with typed AlertAction buttons that auto-dismiss on click. |
+| `.tooltip(text) / .tooltip_with(text, opts) / .tooltip_view(fn, opts)` | `impl IntoProp<String> \| impl Fn() -> impl IntoView` | Non-blocking delayed hover panel with configurable edge, delay, overflow, boundary, and style. |
+
+### Overlay & Modal APIs
+
+- [`PopoverExt`](../../reference/modifiers.md) (trait): Anchored popover modifiers (.popover, .popover_with).
+- [`PopoverOptions`](../../reference/controls.md) (struct): Placement, boundary, overflow, padding, motion, and style options for popovers.
+- [`SheetExt`](../../reference/modifiers.md) (trait): Window-modal sheet modifiers (.sheet, .sheet_with).
+- [`SheetOptions`](../../reference/controls.md) (struct): Scrim, Escape dismissal, padding, motion, and style options for sheets.
+- [`AlertExt`](../../reference/modifiers.md) (trait): Confirmation alert modifiers (.alert, .alert_with).
+- [`AlertAction`](../../reference/controls.md) (struct): Typed alert buttons: new, cancel, cancel_with, and destructive.
+- [`TooltipExt`](../../reference/modifiers.md) (trait): Hover tooltip modifiers (.tooltip, .tooltip_with, .tooltip_view).
+- [`FloatingEdge`](../../reference/layout.md) (enum): Anchor side: Bottom, Top, Leading, or Trailing.
+- [`FloatingBoundary`](../../reference/layout.md) (enum): Containment area: Screen, Window, or Container.
+- [`FloatingOverflow`](../../reference/layout.md) (enum): Overflow behavior while open: Clamp or Flip.

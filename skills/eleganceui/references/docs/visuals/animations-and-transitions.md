@@ -1,0 +1,177 @@
+# Implicit & Explicit Animations
+
+> Drive interruptible GPU motion with Animation curves and springs, implicit .animation modifiers, explicit with_animation transactions, layout animations, mount/unmount Transitions, and reduced motion.
+
+Elegance drives animations directly on the display frame clock without re-running your view builders every frame. Opacity, offsets, rotations, scales, skews, blur radii, colors, and layout frames interpolate smoothly on the GPU, retarget without snapping when interrupted mid-flight, and drop back to zero idle power the instant all active motion settles.
+
+## Choosing Between `.animation` and `with_animation`
+
+Elegance offers two ways to trigger motion, and picking the right one makes animations predictable and easy to maintain:
+
+- **Implicit `.animation(curve, watching)`:** Attach directly to a view when that view should always animate whenever a specific reactive value changes, regardless of who mutated the state.
+- **Explicit `with_animation(curve, || ...)`:** Wrap a state mutation in an event handler when a single user action (like clicking Expand, deleting a row, or switching tabs) should coordinate multiple layout changes, transitions, and property updates together on one shared curve.
+
+### Implicit Animations (`.animation`)
+
+Place `.animation(curve, watching)` below the visual modifiers it should animate. Whenever `watching` changes, Elegance interpolates changes to those modifiers along `curve`:
+
+```rust
+let expanded = State::new(false);
+
+elg! {
+    VStack(spacing: 16) {
+        RoundedRectangle(14)
+            .fill(move || {
+                if expanded.get() {
+                    Color::hex(0x3B82F6)
+                } else {
+                    Color::hex(0x64748B)
+                }
+            })
+            .frame(width: 96, height: 96)
+            .scale_effect(move || if expanded.get() { 1.2 } else { 1.0 })
+            .rotation_effect(move || if expanded.get() { 12.0 } else { 0.0 })
+            .animation(Animation::spring(0.45, 0.78), expanded)
+
+        Button("Toggle", move || expanded.toggle())
+    }
+}
+```
+
+### Explicit Transactions (`with_animation`)
+
+When you want state changes to animate layout shifts, list insertions/removals, or matched-geometry hero transitions, wrap the mutation in `with_animation`:
+
+```rust
+let details_open = State::new(false);
+
+elg! {
+    VStack(alignment: .leading, spacing: 12) {
+        Button(
+            Text(move || if details_open.get() { "Hide Details" } else { "Show Details" }.to_string()),
+            move || {
+                with_animation(Animation::spring(0.38, 0.86), move || {
+                    details_open.toggle();
+                });
+            },
+        )
+
+        if details_open.get() {
+            Text("Additional configuration options appear smoothly without snapping.")
+                .padding(12)
+                .background_in(.surface, RoundedRectangle(10))
+                .transition(Transition::opacity().combined(Transition::offset(0.0, -8.0)))
+        }
+    }
+    .animates_layout(true)
+}
+```
+
+> **WARNING: Modifier order matters for .animation(...)**
+> `.animation(curve, watching)` only animates visual modifiers attached **above** it in the chain. If you put `.scale_effect(...)` after `.animation(...)`, the scale change will snap immediately instead of interpolating. Put `.animation(...)` at the bottom of the modifiers you want animated.
+
+## Built-In Curves, Springs, and Combinators
+
+Springs are usually the best default for interactive UI because they inherit velocity when a user interrupts or reverses a gesture mid-flight. Use easing curves when you need an exact duration (like a 0.25-second fade or repeating ambient loop).
+
+### Animation Constructors & Combinators
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `Animation::spring(response, damping)` | `f64, f64` | Physically based spring preserving velocity across interruptions. Response is approximate settling time in seconds; damping 1.0 settles without bounce, while 0.65 to 0.85 adds lively overshoot. |
+| `Animation::smooth(response)` | `f64 (seconds)` | Critically damped, bounce-free spring tuned for clean panel reveals and layout rearrangements. |
+| `Animation::ease_in / ease_out / ease_in_out(duration)` | `f64 (seconds)` | Standard cubic easing curves for smooth acceleration and deceleration over a fixed duration. |
+| `Animation::linear(duration)` | `f64 (seconds)` | Constant-speed interpolation suited for continuous rotations, progress indicators, and marquees. |
+| `Animation::timing_curve(x1, y1, x2, y2, duration)` | `f64 x 5` | Custom cubic Bezier curve with control points (x1, y1) and (x2, y2). |
+| `Animation::custom(\|t\| ..., duration)` | `Fn(f64) -> f64, f64` | Arbitrary easing function mapping normalized time t in 0.0..=1.0 to progress. |
+| `.delay(secs) / .repeat_count(n, rev) / .repeat_forever(rev)` | `f64 / i32, bool` | Delays the start of an animation or repeats it a fixed number of times or indefinitely, optionally autoreversing. |
+
+## Layout Animations (`.animates_layout`)
+
+Layout changes (adding an item to a stack, changing padding, or resizing a panel) normally apply immediately so text and scroll views stay rock-steady. Opt a container or element into smooth frame interpolation with `.animates_layout(true)` (`LayoutAnimationExt`):
+
+```rust
+let wide = State::new(false);
+
+elg! {
+    VStack(spacing: 12) {
+        RoundedRectangle(12)
+            .fill(.accent)
+            .frame(width: move || if wide.get() { 260.0 } else { 110.0 }, height: 48)
+            .animates_layout(true)
+
+        Button("Resize", move || {
+            with_animation(Animation::spring(0.4, 0.82), move || wide.toggle());
+        })
+    }
+}
+```
+
+During a layout animation, Elegance tracks two frames for every element: its **target frame** (used by layout) and its **drawn frame** (interpolated each tick). Both painting and pointer hit testing use the drawn frame, so clicking a moving card always hits where it actually appears on screen.
+
+## Mount & Unmount Transitions (`.transition`)
+
+When a view enters or leaves the tree inside an `if` branch or a `ForEach` list during a `with_animation(...)` transaction, attach `.transition(...)` to define its entrance and exit animation.
+
+Elegance keeps exiting elements mounted under their parent until the exit finishes, skips them during layout so remaining siblings slide smoothly into place, and disposes their reactive scope once the animation completes.
+
+```rust
+#[component]
+fn TaskRow(id: i32, title: String, items: State<Vec<(i32, &'static str)>>) -> impl IntoView {
+    elg! {
+        HStack {
+            Text(title)
+            Spacer()
+            Button("Done", move || {
+                with_animation(Animation::smooth(0.28), move || {
+                    items.update(|list| list.retain(|entry| entry.0 != id));
+                });
+            })
+            .style(PlainButtonStyle)
+        }
+        .padding(10)
+        .background_in(.surface, RoundedRectangle(8))
+    }
+}
+
+let items = State::new(vec![(1, "Draft spec"), (2, "Review PR"), (3, "Ship release")]);
+
+let row_transition = Transition::asymmetric(
+    Transition::opacity().combined(Transition::offset(0.0, -10.0)),
+    Transition::opacity().combined(Transition::scale(0.92, Alignment::CENTER)),
+);
+
+elg! {
+    VStack(alignment: .leading, spacing: 8) {
+        ForEach(items, id: |item| item.0) { item in
+            TaskRow(id: item.0, title: item.1, items: items)
+                .transition(row_transition.clone())
+        }
+    }
+    .animates_layout(true)
+}
+```
+
+Available `Transition` constructors:
+- `Transition::opacity()`: fades alpha between `0.0` and `1.0`.
+- `Transition::scale(from, anchor)`: scales from `from` around `anchor` (for example `Alignment::CENTER`).
+- `Transition::offset(x, y)`: translates by fixed point offsets.
+- `Transition::slide()` / `Transition::slide_to(edges)`: slides in or out across the element's own size along an edge.
+- `Transition::asymmetric(insertion, removal)` and `.combined(other)`: build compound or distinct enter/exit motions.
+
+## Respecting Reduced Motion
+
+Elegance automatically reads the operating system's Reduced Motion accessibility setting. When reduced motion is active, spatial transitions automatically degrade into gentle opacity fades (`Transition::reduced()`) and bouncy curves simplify (`Animation::reduced()`).
+
+You can override reduced motion for a preview or test subtree with `.reduced_motion(true)` (`EnvironmentExt`), or opt a critical non-vestibular indicator out via `Animation::linear(1.0).ignores_reduced_motion(true)`.
+
+Ready for multi-stage choreographies, phase loops, frame-clock scenes, and shared-element hero transitions? Continue to [Keyframes, Phases & Hero Transitions](keyframes-phases-and-hero.md).
+
+### Animation & Transition APIs
+
+- [`Animation`](../../reference/animation.md) (struct): Timing curve or spring physics with delay, repeat, and reduced-motion support.
+- [`with_animation`](../../reference/animation.md) (fn): Runs state mutations inside an explicit animation transaction.
+- [`ImplicitAnimationExt`](../../reference/modifiers.md) (trait): Attaches .animation(curve, watching) to animate visual modifiers.
+- [`LayoutAnimationExt`](../../reference/modifiers.md) (trait): Enables smooth frame interpolation via .animates_layout(true).
+- [`Transition`](../../reference/animation.md) (struct): Composable mount/unmount entrance and exit effects.
+- [`TransitionExt`](../../reference/modifiers.md) (trait): Applies .transition(...) to conditional and list views.

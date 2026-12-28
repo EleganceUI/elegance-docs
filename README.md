@@ -4,6 +4,22 @@ Documentation, API reference, and interactive WebAssembly demos for [Elegance](h
 
 **Live site:** [eleganceui.github.io/elegance-docs](https://eleganceui.github.io/elegance-docs/)
 
+## Agent Skill
+
+Install the self-contained [`eleganceui`](skills/eleganceui/SKILL.md) Agent Skill (with the full handbook and API reference bundled under `references/`):
+
+```bash
+npx skills add EleganceUI/elegance-docs
+```
+
+Regenerate and validate the skill locally after editing guides or `src/data/api-ref.json`:
+
+```bash
+npm run gen:skill
+```
+
+On pushes to `main`, `.github/workflows/sync-skill.yml` regenerates `skills/eleganceui/` automatically and commits any updates with `[skip ci]`.
+
 ## Local Development
 
 ```bash

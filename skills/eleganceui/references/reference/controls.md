@@ -1,0 +1,1468 @@
+# Elegance API Reference: Controls & Inputs
+
+> Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
+> 78 public symbols.
+
+## AlertAction
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AlertAction;` | **Crate:** `elg-ui`
+- **Summary:** One action button shown at the bottom of an alert dialog.
+
+```rust
+pub struct AlertAction { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl Into<String>, action: impl FnMut() + 'static) -> Self` - A standard primary action button.
+- `pub fn cancel(label: impl Into<String>) -> Self` - A cancel button that simply dismisses the alert.
+- `pub fn cancel_with(label: impl Into<String>, action: impl FnMut() + 'static) -> Self` - A cancel button that runs `action` when chosen.
+- `pub fn destructive(label: impl Into<String>, action: impl FnMut() + 'static) -> Self` - A destructive action button (styled with a danger/red accent by default).
+- `pub fn label(&self) -> &str` - The button's label text.
+- `pub fn role(&self) -> AlertRole` - The button's semantic role.
+- `pub fn run(&self)` - Runs the button's callback.
+
+## AlertConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AlertConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What an AlertStyle draws an alert dialog from.
+
+```rust
+pub struct AlertConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn title(&self) -> Prop<String>` - The dialog's heading text.
+- `pub fn message(&self) -> Option<Prop<String>>` - Optional body message text.
+- `pub fn actions(&self) -> &[AlertAction]` - The action buttons (guaranteed non-empty; defaults to a single "OK" action).
+- `pub fn scrim(&self) -> Option<Color>` - Optional custom scrim color.
+- `pub fn dismiss(&self)` - Dismisses the alert by setting its presentation binding to `false`.
+
+## AlertOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AlertOptions;` | **Crate:** `elg-ui`
+- **Summary:** Options for configuring an alert presented via AlertExt::alert_with.
+
+```rust
+pub struct AlertOptions {
+    pub message: Option<Prop<String>>,
+    pub actions: Vec<AlertAction>,
+    pub dismiss_on_escape: bool,
+    pub scrim: Option<Color>,
+    pub motion: Option<PopupMotion>,
+    pub style: Option<AnyAlertStyle>,
+}
+```
+
+**Fields:**
+- `message: Option<Prop<String>>`: Optional explanatory body text shown below the title.
+- `actions: Vec<AlertAction>`: The action buttons; when empty, a default "OK" button is added automatically.
+- `dismiss_on_escape: bool`: Whether pressing Escape dismisses the alert (default `true`).
+- `scrim: Option<Color>`: Optional custom scrim color.
+- `motion: Option<PopupMotion>`: Enter/exit motion; unset uses the style default.
+- `style: Option<AnyAlertStyle>`: Optional style override for this alert; unset inherits `AlertStyleKey`.
+
+**Methods:**
+- `pub fn message(self, message: impl IntoProp<String>) -> Self` - Sets the explanatory message shown beneath the alert title.
+- `pub fn action(self, action: AlertAction) -> Self` - Adds an action button to the alert.
+- `pub fn actions(self, actions: impl IntoIterator<Item = AlertAction>) -> Self` - Replaces the alert's action buttons.
+- `pub fn dismiss_on_escape(self, dismiss: bool) -> Self` - Whether pressing Escape dismisses the alert.
+- `pub fn scrim(self, color: impl Into<Color>) -> Self` - Sets a custom backdrop scrim color.
+- `pub fn motion(self, motion: PopupMotion) -> Self` - Sets the alert's enter/exit motion.
+- `pub fn style(self, style: impl AlertStyle) -> Self` - Overrides the style of this alert.
+
+## AlertRole
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::AlertRole;` | **Crate:** `elg-ui`
+- **Summary:** The semantic role of an AlertAction button.
+
+```rust
+pub enum AlertRole {
+    Default,
+    Cancel,
+    Destructive,
+}
+```
+
+**Variants:**
+- `Default`
+- `Cancel`
+- `Destructive`
+
+## Button
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Button;` | **Crate:** `elg-ui`
+- **Summary:** A push button: a label that runs an action when it is clicked, or activated with Space or Enter while it has focus.
+- **`elg!` DSL:** `Button()`, `Button(impl IntoLabel, impl FnMut() + 'static)`, `Button { children... }`
+
+```rust
+pub struct Button { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self`
+- `pub fn action(self, action: impl FnMut() + 'static) -> Self` - What it does when it is clicked.
+- `pub fn label(self, label: impl IntoLabel) -> Self` - What it shows: a title or a view.
+- `pub fn title(self, title: impl IntoProp<String>) -> Self` - A title, static or reactive.
+- `pub fn style(self, style: impl ButtonStyle) -> Self` - Overrides the style of this button.
+
+## ButtonConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ButtonConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a ButtonStyle draws a button from: its label, and its state.
+
+```rust
+pub struct ButtonConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> View` - What the button shows.
+- `pub fn is_pressed(&self) -> bool` - Pressed, with the pointer still over it.
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+
+## Checkbox
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Checkbox;` | **Crate:** `elg-ui`
+- **Summary:** A box bound to a value, for choosing something, where a toggle switches something on: a click, or Space or Enter with focus, checks it or unchecks it, and checks one that is mixed.
+- **`elg!` DSL:** `Checkbox(impl IntoLabel, impl IntoBinding<bool>)`, `Checkbox(impl IntoBinding<bool>)`
+
+```rust
+pub struct Checkbox { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, is_checked: impl IntoBinding<bool>) -> Self`
+- `pub fn unlabeled(is_checked: impl IntoBinding<bool>) -> Self` - Just the box.
+- `pub fn mixed(self, mixed: impl IntoProp<bool>) -> Self` - Some of what it stands for is checked: it shows a dash, and checking it checks it fully.
+- `pub fn style(self, style: impl CheckboxStyle) -> Self` - Overrides the style of this checkbox.
+
+## CheckboxConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::CheckboxConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a CheckboxStyle draws a check box from: its label, whether it is checked or mixed, and its state.
+
+```rust
+pub struct CheckboxConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> Option<View>` - What the check box shows beside the box; none for a check box without a label.
+- `pub fn is_checked(&self) -> bool`
+- `pub fn is_mixed(&self) -> bool` - Some of what it stands for is checked.
+- `pub fn toggle(&self)` - Flips it, with the animation of the style: a box that is mixed becomes checked.
+- `pub fn is_pressed(&self) -> bool` - Pressed, with the pointer still over it.
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+
+## ColorPicker
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ColorPicker;` | **Crate:** `elg-ui`
+- **Summary:** A core color value picker bound to Color.
+- **`elg!` DSL:** `ColorPicker(impl IntoBinding<Color>)`, `ColorPicker(impl IntoLabel, impl IntoBinding<Color>)`
+
+```rust
+pub struct ColorPicker { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, color: impl IntoBinding<Color>) -> Self`
+- `pub fn unlabeled(color: impl IntoBinding<Color>) -> Self`
+- `pub fn supports_opacity(self, supports: bool) -> Self` - Whether the user can adjust the alpha channel (default `true`).
+- `pub fn style(self, style: impl ColorPickerStyle) -> Self` - Overrides the style of this color picker.
+
+## ColorPickerConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ColorPickerConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a ColorPickerStyle draws a color picker from.
+
+```rust
+pub struct ColorPickerConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> Option<View>` - The optional label beside the color swatch.
+- `pub fn color(&self) -> Color` - The current color. A tracked read.
+- `pub fn set_color(&self, color: Color)` - Writes a new color to the binding (clamping alpha to `1.0` when opacity is disabled).
+- `pub fn supports_opacity(&self) -> bool` - Whether the opacity channel is editable.
+- `pub fn is_open(&self) -> bool` - Whether the color picker popover is open. A tracked read.
+- `pub fn toggle(&self)` - Opens or closes the color picker popover.
+- `pub fn set_open(&self, open: bool)` - Explicitly sets whether the color picker popover is open (opening is ignored while disabled).
+- `pub fn open_binding(&self) -> Binding<bool>` - Binding to the popover open state, for attaching custom popovers in external styles.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## ColumnWidth
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ColumnWidth;` | **Crate:** `elg-ui`
+- **Summary:** How wide a column of a navigation split view is: at least min, at most max, and ideal before it is dragged.
+
+```rust
+pub struct ColumnWidth {
+    pub min: f32,
+    pub ideal: f32,
+    pub max: f32,
+}
+```
+
+**Fields:**
+- `min: f32`
+- `ideal: f32`
+- `max: f32`
+
+**Methods:**
+- `pub const fn new(min: f32, ideal: f32, max: f32) -> Self`
+
+## ComboBox
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ComboBox;` | **Crate:** `elg-ui`
+- **Summary:** An editable text field paired with a filterable popup list of options.
+- **`elg!` DSL:** `ComboBox(impl IntoProp<String>, impl IntoBinding<String>, impl IntoIterator<Item = S>)`
+
+```rust
+pub struct ComboBox { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new<S: Into<String>>( placeholder: impl IntoProp<String>, value: impl IntoBinding<String>, options: impl IntoIterator<Item = S>, ) -> Self`
+- `pub fn allow_custom(self, allow: bool) -> Self` - Whether arbitrary text not in `options` is kept on submit (default `true`).
+- `pub fn case_sensitive(self, sensitive: bool) -> Self` - Whether substring filtering is case-sensitive (default `false`).
+- `pub fn max_visible(self, count: usize) -> Self` - Maximum number of option rows visible before the dropdown scrolls (default `8`).
+- `pub fn style(self, style: impl ComboBoxStyle) -> Self` - Overrides the style of this combo box.
+
+## ComboBoxConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ComboBoxConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a ComboBoxStyle draws a combo box from: the editable field, dropdown state, and toggle action.
+
+```rust
+pub struct ComboBoxConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn field(&self) -> View` - The editable text field inside the combo box.
+- `pub fn is_open(&self) -> bool` - Whether the options dropdown is currently shown. A tracked read.
+- `pub fn toggle(&self)` - Toggles the dropdown open or closed.
+- `pub fn set_open(&self, open: bool)` - Explicitly sets whether the options dropdown is open (opening is ignored while disabled).
+- `pub fn open_binding(&self) -> Binding<bool>` - Binding to the dropdown open state.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## ContextMenuOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ContextMenuOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a context menu is shown.
+
+```rust
+pub struct ContextMenuOptions { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn follow<F: Fn() -> Option<Point> + 'static>( self, follow: impl Fn(Point) -> F + 'static, ) -> Self` - For a view that scrolls or zooms what is in it by itself, such as a canvas that the app draws: the menu goes where that goes. `follow` is given where the pointer opened the menu, from the top left corner of the view, and what it returns says where that is now, or `None` once it is gone, which closes the menu. It is asked in every frame while the menu is open, and must do nothing else.
+- `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this context menu.
+
+## DeepLinkChannel
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DeepLinkChannel;` | **Crate:** `elg-ui`
+- **Summary:** Broadcast channel for OS deep-link URLs (delivered by elg-app when Event::OpenUrls arrives).
+
+```rust
+pub struct DeepLinkChannel { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+- `pub fn dispatch(&self, url: &str)` - Dispatches an incoming deep-link URL to all subscribed routers.
+- `pub fn subscribe(&self, listener: impl Fn(&str) + 'static) -> HistorySubscription` - Subscribes to incoming deep-link URLs; dropping the returned guard unsubscribes.
+
+## DisclosureGroup
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DisclosureGroup;` | **Crate:** `elg-ui`
+- **Summary:** A collapsible section with a header label and expandable content.
+- **`elg!` DSL:** `DisclosureGroup(impl IntoLabel)`, `DisclosureGroup(impl IntoLabel, impl IntoBinding<bool>)`, `DisclosureGroup { children... }`
+
+```rust
+pub struct DisclosureGroup { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, is_expanded: impl IntoBinding<bool>) -> Self` - A controlled disclosure group whose expansion follows `is_expanded`.
+- `pub fn uncontrolled(label: impl IntoLabel) -> Self` - An uncontrolled disclosure group that owns its own expansion state, collapsed by default.
+- `pub fn initially_expanded(self, expanded: bool) -> Self` - Sets whether an uncontrolled disclosure group starts expanded.
+- `pub fn content(self, content: impl IntoView) -> Self` - Sets the content revealed when the group is expanded.
+- `pub fn style(self, style: impl DisclosureGroupStyle) -> Self` - Overrides the style of this disclosure group.
+
+## DisclosureGroupConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DisclosureGroupConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a DisclosureGroupStyle draws a disclosure group from: its header label, lazily mounted content, expansion state, and toggle action.
+
+```rust
+pub struct DisclosureGroupConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> View` - The header label shown next to the disclosure chevron.
+- `pub fn content(&self) -> View` - The expandable content view, mounted only while expanded.
+- `pub fn is_expanded(&self) -> bool` - Whether the group is currently expanded. A tracked read.
+- `pub fn toggle(&self)` - Flips the expansion state inside the style's animation.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## find_menu_item
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::find_menu_item;` | **Crate:** `elg-ui`
+- **Summary:** The item of menus that has id.
+
+```rust
+pub fn find_menu_item(menus: &[MenuBarItem], id: u32) -> Option<&MenuBarItem>
+```
+
+## Label
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Label;` | **Crate:** `elg-ui`
+- **Summary:** A title with an icon in front of it.
+- **`elg!` DSL:** `Label(impl IntoProp<String>, impl IntoImage)`
+
+```rust
+pub struct Label { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(title: impl IntoProp<String>, icon: Image) -> Self`
+
+## Link
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Link;` | **Crate:** `elg-ui`
+- **Summary:** A clickable link control: runs an action or opens a URL on click or Space/Enter while focused, and reports AccessRole::Link to assistive technologies.
+- **`elg!` DSL:** `Link()`, `Link(impl IntoLabel)`, `Link(impl IntoLabel, impl FnMut() + 'static)`, `Link { children... }`
+
+```rust
+pub struct Link { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self`
+- `pub fn url(label: impl IntoLabel, url: impl Into<String>) -> Self` - Creates a link that opens `url` via the environment's `OpenUrlKey` handler, or `elg_platform::desktop::open_url` by default.
+- `pub fn to<R: Routable>(label: impl IntoLabel, route: R) -> Self` - Creates a router link that navigates to typed `route` via the enclosing `Router`, exposing `LinkConfiguration::is_active` and the resolved URL for styling, accessibility, and modifier-click (new tab / new window).
+- `pub fn to_path(label: impl IntoLabel, path: impl Into<UrlPath>) -> Self` - Creates a router link that navigates to an untyped application URL path (for example `"/settings?tab=audio"`).
+- `pub fn label(self, label: impl IntoLabel) -> Self` - Replaces the label shown by the link.
+- `pub fn action(self, action: impl FnMut() + 'static) -> Self` - Replaces the action run when the link is activated.
+- `pub fn destination(self, url: impl Into<String>) -> Self` - Sets a destination URL to open when the link is activated, replacing any previous action.
+- `pub fn route<R: Routable>(self, route: R) -> Self` - Sets a typed router destination, replacing any previous action.
+- `pub fn replace(self, replace: bool) -> Self` - When `true` on a router link, clicking replaces the current history entry instead of pushing a new one.
+- `pub fn style(self, style: impl LinkStyle) -> Self` - Overrides the style of this link.
+
+## LinkConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::LinkConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a LinkStyle draws a link from: its label and interaction state.
+
+```rust
+pub struct LinkConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> View` - What the link shows.
+- `pub fn is_pressed(&self) -> bool` - Pressed, with the pointer still over it.
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+- `pub fn is_active(&self) -> bool` - Whether this link's destination route matches the active route of the enclosing `Router`. Always `false` for callback links, external URL links, or links outside any router. This is a tracked reactive read.
+- `pub fn url(&self) -> Option<String>` - Resolved destination URL of this link (external URL for `Link::url`, or the router's external URL including `base_path` / hash prefix for `Link::to`). `None` for plain callback links.
+
+## Menu
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Menu;` | **Crate:** `elg-ui`
+- **Summary:** A menu: items, one under the other, in a panel.
+- **`elg!` DSL:** `Menu()`, `Menu { children... }`
+
+```rust
+pub struct Menu { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+- `pub fn child(self, item: impl IntoView) -> Self`
+- `pub fn children(self, items: impl IntoIterator<Item = impl IntoView>) -> Self`
+- `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this menu.
+
+## menu_bar_view
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::menu_bar_view;` | **Crate:** `elg-ui`
+- **Summary:** The bar across the top of a window: a button for each menu, which opens it.
+
+```rust
+pub fn menu_bar_view(
+    menus: Prop<Vec<MenuItemShown>>,
+    command: Rc<dyn Fn(&MenuSource, u32)>,
+    checked: Rc<dyn Fn(u32) -> bool>,
+) -> View
+```
+
+## MenuBar
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuBar;` | **Crate:** `elg-ui`
+- **Summary:** The menu bar of an app, shared by its windows.
+
+```rust
+pub struct MenuBar { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+- `pub fn set(&self, menus: Vec<MenuBarItem>)` - Gives the menus, which are added to the system's standard menus where it has them (macOS) unless they are turned off. The marks that were chosen so far are forgotten.
+- `pub fn set_standard(&self, standard: bool)` - Whether the system's standard menus are shown, with the app's added to them: on macOS the app menu, File, Edit, View, Window and Help, which are there unless this turns them off; other systems have none. With them off, the app's menus are all there is, and none is none.
+- `pub fn set_placement(&self, placement: MenuBarPlacement)` - Who shows the bar. A window that draws it does so from the start.
+- `pub fn is_in_window(&self, system_shows: bool) -> bool` - Whether each window has the bar at its top, on a system that shows menus itself or not.
+- `pub fn set_style(&self, style: impl MenuBarStyle)` - How the bar looks where it is drawn in a window. A bar that is there already keeps its look.
+- `pub fn set_keymap(&self, keymap: &Keymap)` - The keymap whose keys are shown with the items that are for a command.
+- `pub fn revision(&self) -> u64` - A number that changes when what is shown changes, the marks and the keys of the items included.
+- `pub fn native_menus(&self) -> Vec<MenuEntry>` - The menus as they are shown, with the marks that choosing gave, for a system that shows them itself. Where the bar is not for the system there are none, but on macOS, which always has a bar, there are the standard ones.
+- `pub fn current_source(&self) -> MenuSource` - The menus that the shown items came from.
+- `pub fn for_window(&self) -> Self` - The same menus for a window that draws them, which is asked for what is chosen there.
+- `pub fn native_source(&self) -> MenuSource` - The menus that `native_menus` came from.
+- `pub fn take_requests(&self) -> Vec<MenuRequest>` - What is asked of the window or the app by what was chosen, since this was last called.
+- `pub fn choose(&self, source: &MenuSource, id: u32)` - Chooses the item that has `id` in `source`, which is the menus it was shown from; an id is never looked for in menus that were given since, where it may be another item.
+- `pub fn choose_shortcut(&self, shortcut: &KeyboardShortcut) -> bool` - Chooses the item of the shown menus that `shortcut` is for, or of those that the screen has beside them, which leaves to the app the keys that the app can have something else for. Gives whether there is one.
+- `pub fn wrap(&self, content: View) -> View` - The bar for the top of a window, and `content` under it.
+
+## MenuBarConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuBarConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a MenuBarStyle draws a bar from.
+
+```rust
+pub struct MenuBarConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn titles(&self) -> View` - The titles of the menus side by side. Each of them opens its menu.
+- `pub fn is_placed(&self) -> bool` - The bar is a `MenuBarView` somewhere in a window, and not across its top.
+
+## MenuBarItem
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuBarItem;` | **Crate:** `elg-ui`
+- **Summary:** An item of the menu bar: a menu, with items in it, or one of those, or a separator.
+
+```rust
+pub struct MenuBarItem {
+    pub title: String,
+    pub action: Option<Rc<dyn Fn()>>,
+    pub checked: Option<bool>,
+    pub toggled: Option<Rc<dyn Fn(bool)>>,
+    pub enabled: bool,
+    pub shortcut: Option<KeyboardShortcut>,
+    pub command: Option<Rc<str>>,
+    pub role: MenuRole,
+    pub submenu: Vec<MenuBarItem>,
+}
+```
+
+**Fields:**
+- `title: String`: Empty, with no role and no items: a separator. With a role, the title of the role.
+- `action: Option<Rc<dyn Fn()>>`
+- `checked: Option<bool>`: An item with a check mark, which choosing turns on or off.
+- `toggled: Option<Rc<dyn Fn(bool)>>`: Told the mark that choosing gave the item.
+- `enabled: bool`
+- `shortcut: Option<KeyboardShortcut>`
+- `command: Option<Rc<str>>`: The command of the keymap that choosing the item asks for.
+- `role: MenuRole`
+- `submenu: Vec<MenuBarItem>`
+
+**Methods:**
+- `pub fn new(title: impl Into<String>) -> Self`
+- `pub fn separator() -> Self`
+- `pub fn of_role(role: MenuRole) -> Self` - An item for a role, with its title and shortcut.
+- `pub fn action(self, action: impl FnMut() + 'static) -> Self`
+- `pub fn checked(self, checked: bool) -> Self`
+- `pub fn toggled(self, toggled: impl FnMut(bool) + 'static) -> Self`
+- `pub fn enabled(self, enabled: bool) -> Self`
+- `pub fn shortcut(self, shortcut: KeyboardShortcut) -> Self`
+- `pub fn command(self, command: impl Into<Rc<str>>) -> Self` - Asks for `command` as the keys do that the app's `Keymap` has for it: the views around the one with focus have it first, and then the app. The item shows the first of those keys, and no shortcut of its own.
+- `pub fn role(self, role: MenuRole) -> Self`
+- `pub fn submenu(self, items: impl IntoIterator<Item = MenuBarItem>) -> Self`
+
+## MenuBarPlacement
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::MenuBarPlacement;` | **Crate:** `elg-ui`
+- **Summary:** Who shows the menu bar of an app.
+
+```rust
+pub enum MenuBarPlacement {
+    Automatic,
+    Native,
+    InWindow,
+    Hidden,
+}
+```
+
+**Variants:**
+- `Automatic`: The system where it has menus of its own (macOS and Windows), and Elegance at the top of each window where it has none.
+- `Native`: The system, and nobody where it has none.
+- `InWindow`: Elegance, at the top of each window.
+- `Hidden`: Nobody, unless the app has a `MenuBarView` somewhere in a window, which Elegance draws. The shortcuts of the items work either way.
+
+## MenuBarTitleConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuBarTitleConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a MenuBarStyle draws the title of a menu from.
+
+```rust
+pub struct MenuBarTitleConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> View` - The title, as a text.
+- `pub fn is_open(&self) -> bool` - The menu is open.
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_pressed(&self) -> bool`
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+- `pub fn is_enabled(&self) -> bool`
+
+## MenuBarView
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuBarView;` | **Crate:** `elg-ui`
+- **Summary:** The menu bar of the app at a place of its own in a window, as in a title bar that the app draws.
+- **`elg!` DSL:** `MenuBarView()`
+
+```rust
+pub struct MenuBarView;
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+
+## MenuButton
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuButton;` | **Crate:** `elg-ui`
+- **Summary:** A button that opens a menu below it, drawn by the button style of the environment.
+- **`elg!` DSL:** `MenuButton(impl IntoLabel, impl Fn() -> V + 'static)`
+
+```rust
+pub struct MenuButton { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, menu: impl Fn() -> View + 'static) -> Self`
+- `pub fn options(self, options: MenuButtonOptions) -> Self`
+- `pub fn button_style(self, style: impl ButtonStyle) -> Self` - Overrides the button style of this menu button's trigger.
+- `pub fn menu_style(self, style: impl MenuStyle) -> Self` - Overrides the menu style of the popup menu opened by this button.
+
+## MenuButtonOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuButtonOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a menu button is made.
+
+```rust
+pub struct MenuButtonOptions {
+    pub placement: FloatingPlacement,
+    pub shows_indicator: Prop<bool>,
+    pub motion: Option<PopupMotion>,
+}
+```
+
+**Fields:**
+- `placement: FloatingPlacement`: Below the button, a little away from it, and above it when there is no room.
+- `shows_indicator: Prop<bool>`: A chevron after the label.
+- `motion: Option<PopupMotion>`: How the menu comes and goes; with none, what the menu style says.
+
+## MenuConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a MenuStyle draws a menu from.
+
+```rust
+pub struct MenuConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn items(&self) -> View` - The items of the menu, one under the other.
+
+## MenuItem
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuItem;` | **Crate:** `elg-ui`
+- **Summary:** An item of a menu: a label (text or any view) that runs an action when it is chosen, by a click, or by Enter or Space while it has focus.
+- **`elg!` DSL:** `MenuItem()`, `MenuItem(impl IntoLabel, impl FnMut() + 'static)`, `MenuItem { children... }`
+
+```rust
+pub struct MenuItem { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self`
+- `pub fn label(self, label: impl IntoLabel) -> Self` - What it shows: a title or any view.
+- `pub fn action(self, action: impl FnMut() + 'static) -> Self` - What it does when it is chosen.
+- `pub fn shortcut(self, shortcut: impl IntoProp<String>) -> Self` - A hint at the end of the row, such as "Ctrl+R". It binds no keys.
+- `pub fn destructive(self, destructive: impl IntoProp<bool>) -> Self` - Marks the item as destructive, colouring it in the colour of danger and setting `MenuItemDestructiveKey` for views inside its label.
+- `pub fn image(self, image: Image) -> Self` - An icon in front, after the check mark if there is one: 16 points square, in the font of an icon of 15 points.
+- `pub fn checked(self, checked: impl IntoProp<bool>) -> Self` - A check mark in front while `checked` is true.
+
+## MenuItemConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuItemConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a MenuStyle draws a menu item from.
+
+```rust
+pub struct MenuItemConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn title(&self) -> View` - The label of the item: text or any view.
+- `pub fn leading(&self) -> View` - What goes before the title, such as a check mark; the empty view if nothing does.
+- `pub fn trailing(&self) -> View` - What goes after the title, such as a shortcut; the empty view if nothing does.
+- `pub fn is_highlighted(&self) -> bool` - The pointer is over the item, or it has focus.
+- `pub fn is_enabled(&self) -> bool`
+- `pub fn is_destructive(&self) -> bool`
+
+## MenuItemShown
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuItemShown;` | **Crate:** `elg-ui`
+- **Summary:** An item as it is shown, with what the platform makes of it.
+
+```rust
+pub struct MenuItemShown {
+    pub id: u32,
+    pub title: String,
+    pub separator: bool,
+    pub enabled: bool,
+    pub checked: Option<bool>,
+    pub shortcut: Option<KeyboardShortcut>,
+    pub keys: Option<KeySequence>,
+    pub command: Option<Rc<str>>,
+    pub role: MenuRole,
+    pub submenu: Vec<MenuItemShown>,
+    pub source: Option<MenuSource>,
+}
+```
+
+**Fields:**
+- `id: u32`: Where it is in the menus the app gave, counting from 1 in a walk that goes down into each item before the next; 0 for separators and for menus that were added.
+- `title: String`
+- `separator: bool`
+- `enabled: bool`
+- `checked: Option<bool>`
+- `shortcut: Option<KeyboardShortcut>`: The shortcut that chooses the item. One that is for a command has none: its keys are the keymap's.
+- `keys: Option<KeySequence>`: The keys that are shown with the item.
+- `command: Option<Rc<str>>`
+- `role: MenuRole`
+- `submenu: Vec<MenuItemShown>`
+- `source: Option<MenuSource>`: The menus it was shown from, in which its id is that of its item.
+
+## MenuRequest
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::MenuRequest;` | **Crate:** `elg-ui`
+- **Summary:** What a chosen item asks of the window or the app, beyond what it does by its own action.
+
+```rust
+pub enum MenuRequest {
+    Quit,
+    Minimize,
+    Zoom,
+    CloseWindow,
+    Key(KeyboardShortcut),
+    Command(Rc<str>),
+}
+```
+
+**Variants:**
+- `Quit`
+- `Minimize`
+- `Zoom`
+- `CloseWindow`
+- `Key(KeyboardShortcut)`: The key to give the view with focus.
+- `Command(Rc<str>)`: The command to do.
+
+## MenuRole
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::MenuRole;` | **Crate:** `elg-ui`
+- **Summary:** What a menu item is for, which gives it a title, a shortcut and something to do where it has none of its own.
+
+```rust
+pub enum MenuRole {
+    None,
+    App,
+    Window,
+    Help,
+    About,
+    Settings,
+    Quit,
+    Hide,
+    HideOthers,
+    ShowAll,
+    Undo,
+    Redo,
+    Cut,
+    Copy,
+    Paste,
+    SelectAll,
+    Minimize,
+    Zoom,
+    ToggleFullscreen,
+    Services,
+    CloseWindow,
+    BringAllToFront,
+}
+```
+
+**Variants:**
+- `None`
+- `App`
+- `Window`
+- `Help`
+- `About`
+- `Settings`
+- `Quit`
+- `Hide`
+- `HideOthers`
+- `ShowAll`
+- `Undo`
+- `Redo`
+- `Cut`
+- `Copy`
+- `Paste`
+- `SelectAll`
+- `Minimize`
+- `Zoom`
+- `ToggleFullscreen`
+- `Services`: The menu that the system fills with the services that take what is selected (macOS).
+- `CloseWindow`
+- `BringAllToFront`
+
+## MenuSource
+
+- **Kind:** `type` | **Import:** `use eleganceui::prelude::MenuSource;` | **Crate:** `elg-ui`
+- **Summary:** The menus an app gave, shared by the items that came from them.
+
+```rust
+pub type MenuSource = Rc<Vec<MenuBarItem>>;
+```
+
+## NumberInput
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberInput;` | **Crate:** `elg-ui`
+- **Summary:** A number that is typed, stepped with the arrows or Up and Down (Shift for ten steps), or scrubbed by dragging sideways on it while it is not being edited.
+- **`elg!` DSL:** `NumberInput(impl NumberSource)`
+
+```rust
+pub struct NumberInput { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(value: impl IntoBinding<f64>) -> Self` - A number input of a number of floating point.
+- `pub fn float(value: impl IntoBinding<f32>) -> Self` - One of a number of `f32`.
+- `pub fn integer(value: impl IntoBinding<i32>) -> Self` - One of a whole number: it is set to whole numbers only, and shows no decimals.
+- `pub fn min(self, min: impl IntoProp<f64>) -> Self` - The smallest number; there is none by default.
+- `pub fn max(self, max: impl IntoProp<f64>) -> Self` - The largest number; there is none by default.
+- `pub fn step(self, step: impl IntoProp<f64>) -> Self` - What the arrows, Up and Down (Shift for ten), and each few points scrubbed change it by; 1 by default.
+- `pub fn decimals(self, decimals: impl IntoProp<i32>) -> Self` - The digits after the point; -1, the default, for as many as the number needs, up to 6.
+- `pub fn format( self, format: impl Fn(f64) -> String + 'static, parse: impl Fn(&str) -> Option<f64> + 'static, ) -> Self` - The text of a number, and the number of a text (none for what is not one), for units for example.
+- `pub fn formatter(self, format: impl Fn(f64) -> String + 'static) -> Self` - The text of a number, and the default way of reading a text back as a number: for a field that shows a number its own way and takes plain numbers.
+- `pub fn parser(self, parse: impl Fn(&str) -> Option<f64> + 'static) -> Self` - The number of a text (none for what is not one), and the default way of writing a number: for a field that takes more than plain numbers and shows them as it does by default.
+- `pub fn live(self, live: impl IntoProp<bool>) -> Self` - Applies each valid number in range as it is typed, and not when the field is left.
+- `pub fn shows_buttons(self, shows: impl IntoProp<bool>) -> Self` - Whether the style shows the buttons of the steps; they are by default.
+- `pub fn scrubs(self, scrubs: impl IntoProp<bool>) -> Self` - Whether dragging sideways on the field, while it is not being edited, changes the number; it does by default. A press that does not drag edits it.
+- `pub fn style(self, style: impl NumberInputStyle) -> Self` - Overrides the style of this number input.
+
+## NumberInputConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberInputConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.
+
+```rust
+pub struct NumberInputConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn field(&self) -> View` - The text of the number, which a style places.
+- `pub fn increment(&self)` - Steps the number up by one step.
+- `pub fn decrement(&self)` - Steps it down.
+- `pub fn can_increment(&self) -> bool` - Whether it is below the largest number. A tracked read.
+- `pub fn can_decrement(&self) -> bool`
+- `pub fn shows_buttons(&self) -> bool` - Whether the app wants the buttons of the steps shown.
+- `pub fn is_focused(&self) -> bool`
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_enabled(&self) -> bool`
+
+## Picker
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Picker;` | **Crate:** `elg-ui`
+- **Summary:** One of several options.
+- **`elg!` DSL:** `Picker(impl IntoBinding<T>, impl IntoIterator<Item = (T, S)>)`
+
+```rust
+pub struct Picker<T: 'static> { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new<S: Into<String>>( selection: impl IntoBinding<T>, options: impl IntoIterator<Item = (T, S)>, ) -> Self`
+- `pub fn style(self, style: impl PickerStyle) -> Self` - Overrides the style of this picker.
+
+## PickerConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PickerConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a PickerStyle draws from: the labels of the options, which one is chosen, choosing one, and whether the picker is enabled.
+
+```rust
+pub struct PickerConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn labels(&self) -> &[String]` - The labels of the options, in order.
+- `pub fn selected(&self) -> Option<usize>` - The index of the chosen option, or none while the value matches no option. A tracked read.
+- `pub fn select(&self, index: usize)` - Chooses the option at `index`. An index past the last option chooses nothing.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## PopoverConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PopoverConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a PopoverStyle draws a popover from.
+
+```rust
+pub struct PopoverConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn content(&self) -> View` - What the popover shows.
+- `pub fn is_padded(&self) -> bool` - Whether the content has space around it. A tracked read.
+
+## PopoverOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PopoverOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a popover is shown.
+
+```rust
+pub struct PopoverOptions {
+    pub placement: FloatingPlacement,
+    pub boundary: FloatingBoundary,
+    pub padded: Prop<bool>,
+    pub motion: Option<PopupMotion>,
+    pub style: Option<AnyPopoverStyle>,
+}
+```
+
+**Fields:**
+- `placement: FloatingPlacement`: Below the view, centred on it, and the opposite side when there is no room.
+- `boundary: FloatingBoundary`
+- `padded: Prop<bool>`: Whether the content has space around it.
+- `motion: Option<PopupMotion>`: What it does as it comes and goes; unset, what the style says, and `PopupMotion::none()` for none whatever the style says.
+- `style: Option<AnyPopoverStyle>`: Optional style override for this popover; unset inherits `PopoverStyleKey`.
+
+**Methods:**
+- `pub fn placement( self, placement: impl FnOnce(FloatingPlacement) -> FloatingPlacement, ) -> Self` - Where it goes, as `placement` changes the placement it has.
+- `pub fn edge(self, edge: impl Into<FloatingEdge>) -> Self` - The side of the view it is on.
+- `pub fn alignment(self, alignment: impl Into<FloatingAlignment>) -> Self` - How it lines up with the view along that side.
+- `pub fn overflow(self, overflow: impl Into<FloatingOverflow>) -> Self` - What it does when the room on that side runs out while it is open.
+- `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
+- `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
+- `pub fn position(self, position: impl Into<Point>) -> Self` - Where its top leading corner is, in the view's coordinates, instead of at a side.
+- `pub fn boundary(self, boundary: impl Into<FloatingBoundary>) -> Self` - Where it is drawn and kept within.
+- `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
+- `pub fn padded(self, padded: impl IntoProp<bool>) -> Self` - Whether the content has space around it.
+- `pub fn style(self, style: impl PopoverStyle) -> Self` - Overrides the style of this popover.
+
+## Progress
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Progress;` | **Crate:** `elg-ui`
+- **Summary:** How far along something is, or that it is busy.
+- **`elg!` DSL:** `Progress()`, `Progress(impl IntoProp<f32>)`
+
+```rust
+pub struct Progress { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(fraction: impl IntoProp<f32>) -> Self` - A progress that is `fraction` of the way, from 0 to 1.
+- `pub fn optional(fraction: impl IntoProp<Option<f32>>) -> Self` - A progress that is `fraction` of the way, or busy while that is none.
+- `pub fn indeterminate() -> Self` - A progress that shows activity of unknown length.
+- `pub fn style(self, style: impl ProgressStyle) -> Self` - Overrides the style of this progress indicator.
+
+## ProgressConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ProgressConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a ProgressStyle draws from.
+
+```rust
+pub struct ProgressConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn fraction(&self) -> Option<f32>` - How far along it is, from 0 to 1; none while that is not known. A tracked read.
+- `pub fn fraction_prop(&self) -> Prop<Option<f32>>` - The fraction as a prop, to give to what draws it.
+
+## RangeSlider
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::RangeSlider;` | **Crate:** `elg-ui`
+- **Summary:** A dual-thumb slider bound to an interval (RangeInclusive<f32> or (f32, f32)).
+- **`elg!` DSL:** `RangeSlider(impl RangeSliderSource)`
+
+```rust
+pub struct RangeSlider { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(range: impl IntoBinding<RangeInclusive<f32>>) -> Self` - Creates a range slider bound to a `RangeInclusive<f32>` state or binding.
+- `pub fn tuple(range: impl IntoBinding<(f32, f32)>) -> Self` - Creates a range slider bound directly to a `(f32, f32)` state or binding.
+- `pub fn min(self, min: impl IntoProp<f32>) -> Self` - The value at the leading end (defaults to `0.0`).
+- `pub fn max(self, max: impl IntoProp<f32>) -> Self` - The value at the trailing end (defaults to `1.0`).
+- `pub fn step(self, step: impl IntoProp<f32>) -> Self` - Step granularity between allowed values; `0.0` for continuous.
+- `pub fn min_distance(self, distance: impl IntoProp<f32>) -> Self` - Minimum allowed gap between low and high values (defaults to `0.0`).
+- `pub fn on_editing_changed(self, action: impl FnMut(bool) + 'static) -> Self` - Called with `true` when dragging begins and `false` when it ends.
+- `pub fn style(self, style: impl RangeSliderStyle) -> Self` - Overrides the style of this range slider.
+
+## RangeSliderConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::RangeSliderConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a RangeSliderStyle draws its track, active fill, and thumbs from.
+
+```rust
+pub struct RangeSliderConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn low_fraction(&self) -> f32` - Leading thumb position in `0.0..=1.0`. A tracked read.
+- `pub fn high_fraction(&self) -> f32` - Trailing thumb position in `0.0..=1.0`. A tracked read.
+- `pub fn active_thumb(&self) -> RangeThumb` - Which thumb currently owns keyboard/drag focus. A tracked read.
+- `pub fn is_thumb_pressed(&self, thumb: RangeThumb) -> bool` - Whether `thumb` is currently being dragged. A tracked read.
+- `pub fn is_pressed(&self) -> bool`
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_focused(&self) -> bool`
+- `pub fn is_enabled(&self) -> bool`
+
+## RangeThumb
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::RangeThumb;` | **Crate:** `elg-ui`
+- **Summary:** Which thumb of a RangeSlider is being interacted with.
+
+```rust
+pub enum RangeThumb {
+    Low,
+    High,
+}
+```
+
+**Variants:**
+- `Low`
+- `High`
+
+## resolve_menus
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::resolve_menus;` | **Crate:** `elg-ui`
+- **Summary:** The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.
+
+```rust
+pub fn resolve_menus(menus: &MenuSource, macos: bool) -> Vec<MenuItemShown>
+```
+
+## RowConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::RowConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a style of rows draws a row from: its content, and its state.
+
+```rust
+pub struct RowConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn content(&self) -> View` - What the item of the list is.
+- `pub fn axis(&self) -> Axis` - The axis of the stack: rows usually span across it.
+- `pub fn is_selected(&self) -> bool`
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_focused(&self) -> bool` - The row that keys act on, while the stack has keyboard focus.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+
+## SelectionController
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::SelectionController;` | **Crate:** `elg-ui`
+- **Summary:** Connects a selectable stack (via SelectionOptions::controller) with a TextField or TextArea (via TextField::selection_controller or TextArea::selection_controller).
+
+```rust
+pub struct SelectionController { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self` - Creates an unbound controller to pass to a selectable stack and a text field.
+- `pub fn is_attached(&self) -> bool` - Whether a mounted selectable stack is currently attached to this controller.
+- `pub fn handle_key(&self, event: &KeyEvent) -> bool` - Routes Up, Down, Page Up, Page Down, and Enter to the attached selectable list. Returns `true` if the list consumed the key.
+- `pub fn reveal_selected(&self)` - Scrolls the attached list's active or selected row into view, if any.
+
+## SheetConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::SheetConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a SheetStyle draws a sheet from.
+
+```rust
+pub struct SheetConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn content(&self) -> View` - The content presented inside the sheet.
+- `pub fn is_padded(&self) -> bool` - Whether the sheet wants standard inner padding. A tracked read.
+- `pub fn dismiss_on_scrim(&self) -> bool` - Whether clicking outside the sheet card should dismiss it.
+- `pub fn scrim(&self) -> Option<Color>` - Optional caller-provided scrim color override.
+- `pub fn dismiss(&self)` - Dismisses the sheet by setting its presentation binding to `false`.
+
+## SheetInFront
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::SheetInFront;` | **Crate:** `elg-ui`
+- **Summary:** A sheet or an alert in front of what floated in its window before it opened.
+
+```rust
+pub struct SheetInFront {
+    pub sheet: u64,
+    pub leaving: bool,
+}
+```
+
+**Fields:**
+- `sheet: u64`: Its name in the layer, for `Inlay::under`.
+- `leaving: bool`: It is closed, and drawn until its motion is over: nothing is its own any more.
+
+## SheetOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::SheetOptions;` | **Crate:** `elg-ui`
+- **Summary:** Options controlling how a modal sheet behaves and looks.
+
+```rust
+pub struct SheetOptions {
+    pub dismiss_on_scrim: bool,
+    pub dismiss_on_escape: bool,
+    pub padded: Prop<bool>,
+    pub scrim: Option<Color>,
+    pub motion: Option<PopupMotion>,
+    pub style: Option<AnySheetStyle>,
+}
+```
+
+**Fields:**
+- `dismiss_on_scrim: bool`: Whether clicking the dimmed backdrop outside the sheet closes it (default `true`).
+- `dismiss_on_escape: bool`: Whether pressing Escape closes the sheet (default `true`).
+- `padded: Prop<bool>`: Whether the default style adds inner padding around the sheet's content (default `true`).
+- `scrim: Option<Color>`: Override color for the backdrop scrim, or `None` for the style default.
+- `motion: Option<PopupMotion>`: Enter/exit motion; unset uses the style's default, and `PopupMotion::none()` disables it.
+- `style: Option<AnySheetStyle>`: Optional style override for this sheet; unset inherits `SheetStyleKey`.
+
+**Methods:**
+- `pub fn dismiss_on_scrim(self, dismiss: bool) -> Self` - Whether clicking the dimmed backdrop closes the sheet.
+- `pub fn dismiss_on_escape(self, dismiss: bool) -> Self` - Whether pressing Escape closes the sheet.
+- `pub fn padded(self, padded: impl IntoProp<bool>) -> Self` - Whether the sheet style pads its content.
+- `pub fn scrim(self, color: impl Into<Color>) -> Self` - Sets a custom backdrop scrim color.
+- `pub fn motion(self, motion: PopupMotion) -> Self` - Sets the sheet's enter/exit motion.
+- `pub fn style(self, style: impl SheetStyle) -> Self` - Overrides the style of this sheet.
+
+## Slider
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Slider;` | **Crate:** `elg-ui`
+- **Summary:** A value in a range, picked by dragging a thumb along a track, or with the arrow keys, Page Up and Page Down, Home and End while it has focus.
+- **`elg!` DSL:** `Slider(impl IntoBinding<f32>)`
+
+```rust
+pub struct Slider { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(value: impl IntoBinding<f32>) -> Self` - A slider from 0 to 1.
+- `pub fn min(self, min: impl IntoProp<f32>) -> Self` - The value at the leading end.
+- `pub fn max(self, max: impl IntoProp<f32>) -> Self` - The value at the trailing end; one that is not above the smallest is the smallest plus 1.
+- `pub fn step(self, step: impl IntoProp<f32>) -> Self` - The distance between the values it can take; 0 for any.
+- `pub fn on_editing_changed(self, action: impl FnMut(bool) + 'static) -> Self` - Called with true when a drag starts and with false when it ends, for example to do what is costly only once.
+- `pub fn style(self, style: impl SliderStyle) -> Self` - Overrides the style of this slider.
+
+## SliderConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::SliderConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a SliderStyle draws its parts from: where the value is and the state of the slider.
+
+```rust
+pub struct SliderConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn fraction(&self) -> f32` - Where the value is between the smallest and the largest, from 0 to 1.
+- `pub fn is_pressed(&self) -> bool` - Being dragged.
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+
+## SortOrder
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::SortOrder;` | **Crate:** `elg-ui`
+- **Summary:** Column sort direction.
+
+```rust
+pub enum SortOrder {
+    Ascending,
+    Descending,
+}
+```
+
+**Variants:**
+- `Ascending`
+- `Descending`
+
+**Methods:**
+- `pub fn toggled(self) -> Self` - Returns the opposite direction.
+
+## Stepper
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Stepper;` | **Crate:** `elg-ui`
+- **Summary:** A discrete increment/decrement control bound to a numeric value.
+- **`elg!` DSL:** `Stepper(impl StepperSource)`, `Stepper(impl IntoLabel, impl StepperSource)`
+
+```rust
+pub struct Stepper { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(value: impl IntoBinding<f64>) -> Self` - A stepper editing a `f64` binding without a label.
+- `pub fn float(value: impl IntoBinding<f32>) -> Self` - A stepper editing an `f32` binding.
+- `pub fn integer(value: impl IntoBinding<i32>) -> Self` - A stepper editing an `i32` binding.
+- `pub fn label(self, label: impl IntoLabel) -> Self` - Sets the label shown beside the stepper buttons.
+- `pub fn min(self, min: impl Number) -> Self` - Sets the lower bound.
+- `pub fn max(self, max: impl Number) -> Self` - Sets the upper bound.
+- `pub fn range(self, range: RangeInclusive<f64>) -> Self` - Sets both minimum and maximum bounds from an inclusive range.
+- `pub fn step(self, step: impl Number) -> Self` - Sets the increment/decrement amount (defaults to `1.0`).
+- `pub fn wrap(self, wrap: bool) -> Self` - When true (and both `min` and `max` are set), stepping past one end wraps to the other.
+- `pub fn style(self, style: impl StepperStyle) -> Self` - Overrides the style of this stepper.
+
+## StepperConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::StepperConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a StepperStyle draws a stepper from: its optional label, step actions, and bounds availability.
+
+```rust
+pub struct StepperConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> Option<View>` - The optional label beside the step buttons.
+- `pub fn increment(&self)` - Increases the value by one step.
+- `pub fn decrement(&self)` - Decreases the value by one step.
+- `pub fn can_increment(&self) -> bool` - Whether incrementing is currently allowed. A tracked read.
+- `pub fn can_decrement(&self) -> bool` - Whether decrementing is currently allowed. A tracked read.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## Submenu
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Submenu;` | **Crate:** `elg-ui`
+- **Summary:** A row of a menu that opens a menu beside it: by a click, Enter, Space or Right, or after the pointer rests on it.
+- **`elg!` DSL:** `Submenu(impl IntoLabel, impl Fn() -> V + 'static)`
+
+```rust
+pub struct Submenu { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, menu: impl Fn() -> View + 'static) -> Self`
+
+## Tab
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Tab;` | **Crate:** `elg-ui`
+- **Summary:** One tab inside a TabView, carrying a selection value, a label, and its content view.
+- **`elg!` DSL:** `Tab(impl 'static, impl IntoLabel)`, `Tab { children... }`
+
+```rust
+pub struct Tab<T: 'static> { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(value: T, label: impl IntoLabel) -> Self`
+- `pub fn content(self, content: impl IntoView) -> Self` - Sets the content shown while this tab is selected.
+
+## Table
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Table;` | **Crate:** `elg-ui`
+- **Summary:** A virtualized multi-column data table with sortable and resizable columns.
+- **`elg!` DSL:** `Table(impl IntoProp<Vec<T>>, impl Fn(&T) -> K + 'static)`, `Table { children... }`
+
+```rust
+pub struct Table<T: Clone + PartialEq + 'static> { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new<K: IntoItemKey>( items: impl IntoProp<Vec<T>>, id: impl Fn(&T) -> K + 'static, ) -> Self`
+- `pub fn column(self, column: TableColumn<T>) -> Self` - Appends a `TableColumn`.
+- `pub fn columns(self, views: impl IntoIterator<Item = View>) -> Self` - Extracts `TableColumn` children placed in a `Table(...) { ... }` block.
+- `pub fn sort(self, sort: impl IntoBinding<Option<TableSort>>) -> Self` - Binds the active sort column and direction externally.
+- `pub fn selection<S: Selection + Clone + 'static>(self, selection: S) -> Self` - Connects row selection (single `State<Option<K>>` or multi `State<BTreeSet<K>>`).
+- `pub fn row_height(self, height: impl Number) -> Self` - Sets an explicit row height in points; unset sizes rows to their content.
+- `pub fn separators(self, show: bool) -> Self` - Whether subtle horizontal hairlines are drawn between rows (default `true`).
+- `pub fn style(self, style: impl TableStyle) -> Self` - Overrides the style of this table.
+
+## TableColumn
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TableColumn;` | **Crate:** `elg-ui`
+- **Summary:** One column specification of a Table.
+- **`elg!` DSL:** `TableColumn(impl Into<String>, impl Fn(&T) -> V + 'static)`
+
+```rust
+pub struct TableColumn<T: 'static> { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new<V: IntoView>( title: impl Into<String>, cell: impl Fn(&T) -> V + 'static, ) -> Self`
+- `pub fn width(self, width: TableWidth) -> Self` - Sets the initial width rule of this column.
+- `pub fn min_width(self, width: impl Number) -> Self` - Sets the minimum width when resizing or shrinking (defaults to `48.0`).
+- `pub fn alignment(self, alignment: impl Into<HorizontalAlignment>) -> Self` - Horizontal alignment of header and cell contents within this column.
+- `pub fn resizable(self, resizable: bool) -> Self` - Whether dragging this column's trailing header divider resizes it (default `true`).
+- `pub fn sort_by(self, compare: impl Fn(&T, &T) -> Ordering + 'static) -> Self` - Enables clicking this column's header to sort rows using `compare`.
+
+## TableConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TableConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a TableStyle draws a table from: the sticky header bar and the virtualized scrollable body.
+
+```rust
+pub struct TableConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn header(&self) -> View` - The column header bar with sort indicators and resize handles.
+- `pub fn body(&self) -> View` - The virtualized scrollable rows body.
+
+## TableSort
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TableSort;` | **Crate:** `elg-ui`
+- **Summary:** Active sort state: which column index is sorted and in which direction.
+
+```rust
+pub struct TableSort {
+    pub column: usize,
+    pub order: SortOrder,
+}
+```
+
+**Fields:**
+- `column: usize`
+- `order: SortOrder`
+
+## TableWidth
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::TableWidth;` | **Crate:** `elg-ui`
+- **Summary:** How a TableColumn sizes horizontally within a Table.
+
+```rust
+pub enum TableWidth {
+    Fixed(f32),
+    Flex(f32),
+    Min(f32),
+}
+```
+
+**Variants:**
+- `Fixed(f32)`: Exact pixel/point width (resizable by the user when resizing is enabled).
+- `Flex(f32)`: Proportional share of remaining space, with an optional minimum width.
+- `Min(f32)`: Minimum width that also takes a `1.0` proportional share of remaining space.
+
+## TabPlacement
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::TabPlacement;` | **Crate:** `elg-ui`
+- **Summary:** Which side of the content the tab bar is placed on.
+
+```rust
+pub enum TabPlacement {
+    Top,
+    Bottom,
+    Leading,
+    Trailing,
+}
+```
+
+**Variants:**
+- `Top`
+- `Bottom`
+- `Leading`
+- `Trailing`
+
+**Methods:**
+- `pub fn is_horizontal(self) -> bool` - Whether tabs are laid out side-by-side in a horizontal bar.
+
+## TabView
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabView;` | **Crate:** `elg-ui`
+- **Summary:** A tabbed container bound to a selection value T, displaying one tab's content at a time.
+- **`elg!` DSL:** `TabView(impl IntoBinding<T>)`, `TabView { children... }`
+
+```rust
+pub struct TabView<T: 'static> { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(selection: impl IntoBinding<T>) -> Self`
+- `pub fn placement(self, placement: impl Into<TabPlacement>) -> Self` - Sets which side of the content the tab bar is placed on.
+- `pub fn tab(self, value: T, label: impl IntoLabel, content: impl IntoView) -> Self` - Appends a tab with `value`, `label`, and `content`.
+- `pub fn tabs(self, views: impl IntoIterator<Item = View>) -> Self` - Appends tabs built as `Tab` views (used by `TabView(selected) { Tab(..) { .. } }` in `elg!`).
+- `pub fn style(self, style: impl TabViewStyle) -> Self` - Overrides the style of this tab view.
+
+## TabViewConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabViewConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a TabViewStyle draws a tab view from: the tab labels, the active tab index, selection callback, placement, and the lazily mounted active content view.
+
+```rust
+pub struct TabViewConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn labels(&self) -> &[View]` - The tab labels, in order.
+- `pub fn placement(&self) -> TabPlacement` - Which side of the content the tab bar sits on.
+- `pub fn selected(&self) -> Option<usize>` - The index of the currently selected tab, or none if the selection matches no tab. A tracked read.
+- `pub fn select(&self, index: usize)` - Selects the tab at `index`. Out-of-bounds indices are ignored.
+- `pub fn content(&self) -> View` - The active tab's content view, switching dynamically as the selection changes.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## TextArea
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextArea;` | **Crate:** `elg-ui`
+- **Summary:** Several lines of text that are edited, for notes and messages: it edits like a TextField, takes the height it is offered, and scrolls through longer text.
+- **`elg!` DSL:** `TextArea(impl IntoProp<String>, impl IntoBinding<String>)`
+
+```rust
+pub struct TextArea { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(placeholder: impl IntoProp<String>, text: impl IntoBinding<String>) -> Self`
+- `pub fn on_submit(self, action: impl FnMut() + 'static) -> Self`
+- `pub fn read_only(self, read_only: impl IntoProp<bool>) -> Self` - Prevents editing while keeping the area focusable, selectable, and copyable.
+- `pub fn selection(self, selection: impl IntoBinding<TextSelection>) -> Self` - Binds the caret and selection range (UTF-8 byte offsets) so code can read and control them.
+- `pub fn max_length(self, max_length: impl IntoProp<usize>) -> Self` - Limits inserted text so the area holds at most `max_length` Unicode characters.
+- `pub fn on_input_filter( self, filter: impl FnMut(&TextEdit<'_>) -> Option<String> + 'static, ) -> Self` - Validates or transforms inserted text before committing it to the buffer (typing, paste, and IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject.
+- `pub fn on_key(self, action: impl FnMut(&KeyEvent) -> bool + 'static) -> Self`
+- `pub fn selection_controller(self, controller: SelectionController) -> Self` - Connects this text area to a selectable stack via `controller` so Up, Down, Page Up, Page Down, and Enter act on the list while the text area keeps focus and its caret.
+- `pub fn styler(self, styler: impl Fn(&str) -> Vec<TextSpan> + 'static) -> Self` - As `TextField::styler`.
+- `pub fn style(self, style: impl TextFieldStyle) -> Self` - Overrides the style of this text area.
+
+## TextField
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextField;` | **Crate:** `elg-ui`
+- **Summary:** A line of text, or a few, that is edited.
+- **`elg!` DSL:** `TextField(impl IntoProp<String>, impl IntoBinding<String>)`
+
+```rust
+pub struct TextField { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(placeholder: impl IntoProp<String>, text: impl IntoBinding<String>) -> Self` - A field that shows `placeholder` while it is empty.
+- `pub fn on_submit(self, action: impl FnMut() + 'static) -> Self` - Runs `action` on Enter.
+- `pub fn secure(self, secure: impl IntoProp<bool>) -> Self` - A secret, as a password is. The field is one line, and throws a usage error if it is given a line limit.
+- `pub fn read_only(self, read_only: impl IntoProp<bool>) -> Self` - Prevents editing while keeping the field focusable, selectable, and copyable.
+- `pub fn selection(self, selection: impl IntoBinding<TextSelection>) -> Self` - Binds the caret and selection range (UTF-8 byte offsets) so code can read and control them.
+- `pub fn line_limit(self, lines: impl IntoProp<usize>) -> Self` - More than 1: the field wraps and grows up to this many lines, and then scrolls.
+- `pub fn max_length(self, max_length: impl IntoProp<usize>) -> Self` - Limits inserted text so the field holds at most `max_length` Unicode characters.
+- `pub fn on_input_filter( self, filter: impl FnMut(&TextEdit<'_>) -> Option<String> + 'static, ) -> Self` - Validates or transforms inserted text before committing it to the buffer (typing, paste, and IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject.
+- `pub fn styler(self, styler: impl Fn(&str) -> Vec<TextSpan> + 'static) -> Self` - Styles the text: `styler` is given the text each time it changes, and says which stretches of it have a font, a colour, a background or lines of their own. Ranges that are outside the text, empty, or overlap an earlier one are left out, and ones that end inside a character end before it. It is app code: what it throws leaves the text unstyled. A secure field is never styled.
+- `pub fn on_key(self, action: impl FnMut(&KeyEvent) -> bool + 'static) -> Self` - Sees the keys before the field does; one that it takes the field does not see, as for the arrows of a list of what the text completes to.
+- `pub fn selection_controller(self, controller: SelectionController) -> Self` - Connects this field to a selectable stack via `controller`: while connected, Up, Down, Page Up, Page Down, and Enter act on the list while this field keeps keyboard focus and its caret, and screen readers receive the active row as `active_descendant`.
+- `pub fn style(self, style: impl TextFieldStyle) -> Self` - Overrides the style of this text field.
+
+## TextFieldConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextFieldConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a TextFieldStyle draws a field from: the text, and the state of the field.
+
+```rust
+pub struct TextFieldConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn field(&self) -> View` - The editable text, which takes the font and the colours of where the style puts it.
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+- `pub fn is_hovered(&self) -> bool` - The pointer is over it.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+- `pub fn is_read_only(&self) -> bool` - True while `.read_only(true)` prevents edits.
+
+## Toggle
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Toggle;` | **Crate:** `elg-ui`
+- **Summary:** An on and off control bound to a value: a click, or Space or Enter with focus, flips it.
+- **`elg!` DSL:** `Toggle(impl IntoLabel, impl IntoBinding<bool>)`, `Toggle(impl IntoBinding<bool>)`
+
+```rust
+pub struct Toggle { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, is_on: impl IntoBinding<bool>) -> Self`
+- `pub fn unlabeled(is_on: impl IntoBinding<bool>) -> Self` - Just the switch.
+- `pub fn style(self, style: impl ToggleStyle) -> Self` - Overrides the style of this toggle.
+
+## ToggleConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ToggleConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a ToggleStyle draws a toggle from: its label, whether it is on, and its state.
+
+```rust
+pub struct ToggleConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> Option<View>` - What the toggle shows beside the switch; none for a toggle without a label.
+- `pub fn is_on(&self) -> bool`
+- `pub fn toggle(&self)` - Flips it, with the animation of the style.
+- `pub fn is_pressed(&self) -> bool` - Pressed, with the pointer still over it.
+- `pub fn is_hovered(&self) -> bool`
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
+- `pub fn is_focused(&self) -> bool` - Has keyboard focus.
+
+## TooltipConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TooltipConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a TooltipStyle draws a tooltip from.
+
+```rust
+pub struct TooltipConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn content(&self) -> View` - What the tooltip shows.
+
+## TooltipOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TooltipOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a tooltip is shown.
+
+```rust
+pub struct TooltipOptions {
+    pub placement: FloatingPlacement,
+    pub boundary: FloatingBoundary,
+    pub delay: f64,
+    pub motion: Option<PopupMotion>,
+    pub style: Option<AnyTooltipStyle>,
+}
+```
+
+**Fields:**
+- `placement: FloatingPlacement`: Below the view, a little away from it, and above it when there is no room.
+- `boundary: FloatingBoundary`
+- `delay: f64`: How long the pointer rests on the view before the tooltip shows, in seconds.
+- `motion: Option<PopupMotion>`: What it does as it comes and goes; unset, what the style says, and `PopupMotion::none()` for none whatever the style says.
+- `style: Option<AnyTooltipStyle>`: Optional style override for this tooltip; unset inherits `TooltipStyleKey`.
+
+**Methods:**
+- `pub fn placement( self, placement: impl FnOnce(FloatingPlacement) -> FloatingPlacement, ) -> Self` - Where it goes, as `placement` changes the placement it has.
+- `pub fn edge(self, edge: impl Into<FloatingEdge>) -> Self` - The side of the view it is on.
+- `pub fn alignment(self, alignment: impl Into<FloatingAlignment>) -> Self` - How it lines up with the view along that side.
+- `pub fn overflow(self, overflow: impl Into<FloatingOverflow>) -> Self` - What it does when the room on that side runs out while it is open.
+- `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
+- `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
+- `pub fn position(self, position: impl Into<Point>) -> Self` - Where its top leading corner is, in the view's coordinates, instead of at a side.
+- `pub fn boundary(self, boundary: impl Into<FloatingBoundary>) -> Self` - Where it is drawn and kept within.
+- `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
+- `pub fn delay(self, seconds: f64) -> Self` - How long the pointer rests on the view before the tooltip shows, in seconds.
+- `pub fn style(self, style: impl TooltipStyle) -> Self` - Overrides the style of this tooltip.
+
+## WindowControls
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::WindowControls;` | **Crate:** `elg-ui`
+- **Summary:** Which window controls show, and how they look.
+- **`elg!` DSL:** `WindowControls()`
+
+```rust
+pub struct WindowControls { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new() -> Self`
+- `pub fn style(self, style: impl Into<WindowControlsStyle>) -> Self`
+- `pub fn minimize(self, show: bool) -> Self` - Whether the minimize button shows.
+- `pub fn maximize(self, show: bool) -> Self` - Whether the maximize and restore button shows. It is not hidden for a window that cannot be resized: say so.

@@ -10,6 +10,8 @@
     "build:demos": "node scripts/build-demos.mjs",
     "rust:json": "node scripts/gen-rust-json.mjs",
     "gen:api": "node scripts/gen-api.mjs",
+    "gen:skill": "node scripts/gen-skill.mjs",
+    "check:skill": "node scripts/gen-skill.mjs --check",
     "preview": "astro preview",
     "astro": "astro"
   },

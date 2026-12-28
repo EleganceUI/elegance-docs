@@ -77,7 +77,9 @@ elg! {
 | --- | --- | --- |
 | `.font(font) / .font_family(name) / .font_weight(weight)` | `impl IntoProp<Font> / String / Weight` | Sets a semantic preset (.large_title, .title, .title2, .title3, .headline, .body, .callout, .subheadline, .footnote, .caption, .caption2), an explicit Font, or overrides just the family or weight while keeping the rest. |
 | `.foreground_style(style) / .highlight(color)` | `impl IntoProp<ShapeStyle> / Color` | Fills glyphs and icons with a semantic ThemeColor (.primary, .secondary, .accent, .danger), a Color, or any gradient, or draws a rounded marker highlight behind text that wraps across lines. |
-| `.italic(bool) / .monospaced_digits()` | `bool` | Switches to italic shaping or enables tabular lining figures (tnum) so live timers and financial columns stay aligned. |
+| `.italic(bool) / .monospaced_digits() / .font_feature(f) / .font_features(list)` | `bool / FontFeature / Vec<FontFeature>` | Switches to italic shaping, enables tabular figures (tnum), or toggles arbitrary OpenType feature tags. |
+| `.dynamic_type_scale(s) / .text_scale(s)` | `impl IntoProp<f32>` | Scales semantic text styles (.dynamic_type_scale) or applies a direct text scale factor (.text_scale) across a subtree. |
+| `.text_shadow(shadow) / .text_shadow_with(\|s\| ...) / .text_stroke / .text_outline` | `TextShadow / Color, f32` | Adds GPU drop shadows or outer glyph strokes/outlines to display headings. |
 | `.line_limit(n) / .truncation_mode(mode)` | `usize / TruncationMode` | Caps the maximum number of wrapped lines and places the ellipsis at .tail, .head, or .middle. |
 | `.line_spacing(pts) / .line_height(pts) / .line_height_multiple(m)` | `f32` | Adjusts vertical rhythm between wrapped lines by extra points, an exact line box height, or a multiplier. |
 | `.tracking(pts) / .multiline_text_alignment(align)` | `f32 / TextAlignment` | Adds extra inter-character spacing and aligns wrapped lines (.leading, .center, .trailing). |
@@ -179,8 +181,9 @@ fn register_brand_fonts() {
     // Or fetch lazily over HTTP in WebAssembly builds
     register_font_url("/fonts/PlusJakartaSans-Variable.ttf");
 
-    // Register a custom color emoji fallback font if desired
+    // Register a custom color emoji fallback font from disk or embedded bytes
     register_emoji_font_file("assets/fonts/NotoColorEmoji.ttf");
+    register_emoji_font_data(Arc::from(&include_bytes!("../assets/fonts/NotoColorEmoji.ttf")[..]));
 }
 ```
 

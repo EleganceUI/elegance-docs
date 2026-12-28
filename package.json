@@ -12,6 +12,7 @@
     "gen:api": "node scripts/gen-api.mjs",
     "gen:skill": "node scripts/gen-skill.mjs",
     "check:skill": "node scripts/gen-skill.mjs --check",
+    "check:coverage": "node scripts/check-coverage.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:46:03.679Z",
+  "generatedAt": "2026-12-28T08:18:18.280Z",
   "symbolCount": 870,
   "categories": [
     {
@@ -200,13 +200,6 @@
         "methodCount": 5
       },
       {
-        "name": "find_menu_item",
-        "slug": "find-menu-item",
-        "kind": "fn",
-        "summary": "The item of menus that has id.",
-        "methodCount": 0
-      },
-      {
         "name": "Label",
         "slug": "label",
         "kind": "struct",
@@ -233,13 +226,6 @@
         "kind": "struct",
         "summary": "A menu: items, one under the other, in a panel.",
         "methodCount": 4
-      },
-      {
-        "name": "menu_bar_view",
-        "slug": "menu-bar-view",
-        "kind": "fn",
-        "summary": "The bar across the top of a window: a button for each menu, which opens it.",
-        "methodCount": 0
       },
       {
         "name": "MenuBar",
@@ -421,13 +407,6 @@
         "slug": "rangethumb",
         "kind": "enum",
         "summary": "Which thumb of a RangeSlider is being interacted with.",
-        "methodCount": 0
-      },
-      {
-        "name": "resolve_menus",
-        "slug": "resolve-menus",
-        "kind": "fn",
-        "summary": "The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.",
         "methodCount": 0
       },
       {
@@ -629,20 +608,6 @@
     ],
     "layout": [
       {
-        "name": "aligned_position",
-        "slug": "aligned-position",
-        "kind": "fn",
-        "summary": "Where a view of size goes in container so that it is aligned there (left-to-right).",
-        "methodCount": 0
-      },
-      {
-        "name": "aligned_position_in",
-        "slug": "aligned-position-in",
-        "kind": "fn",
-        "summary": "Where a view of size goes in container so that it is aligned there for direction.",
-        "methodCount": 0
-      },
-      {
         "name": "AspectRatioOptions",
         "slug": "aspectratiooptions",
         "kind": "struct",
@@ -809,13 +774,6 @@
         "kind": "struct",
         "summary": "A table: its GridRows are rows, and a column is as wide as its widest cell.",
         "methodCount": 6
-      },
-      {
-        "name": "grid_tracks_length",
-        "slug": "grid-tracks-length",
-        "kind": "fn",
-        "summary": "The space all of tracks take, with the spacing between them.",
-        "methodCount": 0
       },
       {
         "name": "GridCell",
@@ -1084,25 +1042,11 @@
         "methodCount": 0
       },
       {
-        "name": "place_floating",
-        "slug": "place-floating",
-        "kind": "fn",
-        "summary": "Where content of size goes by anchor, inside area.",
-        "methodCount": 0
-      },
-      {
         "name": "RelativeFrameOptions",
         "slug": "relativeframeoptions",
         "kind": "struct",
         "summary": "Options for fractional sizing relative to the offered container size: .relative_frame(width: 0.5, alignment: .leading).",
         "methodCount": 3
-      },
-      {
-        "name": "resolve_grid_tracks",
-        "slug": "resolve-grid-tracks",
-        "kind": "fn",
-        "summary": "The tracks items make in length points.",
-        "methodCount": 0
       },
       {
         "name": "Routable",
@@ -1620,32 +1564,11 @@
         "methodCount": 0
       },
       {
-        "name": "begin_transaction",
-        "slug": "begin-transaction",
-        "kind": "fn",
-        "summary": "Starts a transaction: effects scheduled by writes made until end_transaction carry transaction and run with it as current_transaction.",
-        "methodCount": 0
-      },
-      {
         "name": "Binding",
         "slug": "binding",
         "kind": "struct",
         "summary": "A read-write view of a value: a getter and a setter.",
         "methodCount": 8
-      },
-      {
-        "name": "cancel_all_timers",
-        "slug": "cancel-all-timers",
-        "kind": "fn",
-        "summary": "Stops every timer.",
-        "methodCount": 0
-      },
-      {
-        "name": "clear_lifecycle_actions",
-        "slug": "clear-lifecycle-actions",
-        "kind": "fn",
-        "summary": "Drops the queued lifecycle actions unrun.",
-        "methodCount": 0
       },
       {
         "name": "computed",
@@ -1662,34 +1585,6 @@
         "methodCount": 9
       },
       {
-        "name": "current_scope_ref",
-        "slug": "current-scope-ref",
-        "kind": "fn",
-        "summary": "The scope that is current, if there is one.",
-        "methodCount": 0
-      },
-      {
-        "name": "current_transaction",
-        "slug": "current-transaction",
-        "kind": "fn",
-        "summary": "The transaction of the effect that is running, if it was scheduled inside one.",
-        "methodCount": 0
-      },
-      {
-        "name": "current_update",
-        "slug": "current-update",
-        "kind": "fn",
-        "summary": "The number of the current update: one frame's flushes share it, and end_update ends it.",
-        "methodCount": 0
-      },
-      {
-        "name": "DeferEffects",
-        "slug": "defereffects",
-        "kind": "struct",
-        "summary": "Holds back flushes while it lives, like a batch that never flushes when it ends.",
-        "methodCount": 1
-      },
-      {
         "name": "effect",
         "slug": "effect",
         "kind": "fn",
@@ -1697,52 +1592,10 @@
         "methodCount": 0
       },
       {
-        "name": "end_transaction",
-        "slug": "end-transaction",
-        "kind": "fn",
-        "summary": "Ends a transaction, restoring the one begin_transaction returned.",
-        "methodCount": 0
-      },
-      {
-        "name": "end_update",
-        "slug": "end-update",
-        "kind": "fn",
-        "summary": "Ends the current update, after a frame's layout.",
-        "methodCount": 0
-      },
-      {
         "name": "every",
         "slug": "every",
         "kind": "fn",
         "summary": "Runs action every seconds.",
-        "methodCount": 0
-      },
-      {
-        "name": "flush_effects",
-        "slug": "flush-effects",
-        "kind": "fn",
-        "summary": "Runs the scheduled effects now, unless a batch, a running effect or computed value, or another flush forbids it, in which case they stay scheduled.",
-        "methodCount": 0
-      },
-      {
-        "name": "has_lifecycle_actions",
-        "slug": "has-lifecycle-actions",
-        "kind": "fn",
-        "summary": "Whether any lifecycle action is queued.",
-        "methodCount": 0
-      },
-      {
-        "name": "has_scheduled_effects",
-        "slug": "has-scheduled-effects",
-        "kind": "fn",
-        "summary": "Whether any effect is scheduled to run.",
-        "methodCount": 0
-      },
-      {
-        "name": "has_scope",
-        "slug": "has-scope",
-        "kind": "fn",
-        "summary": "Whether a scope is current.",
         "methodCount": 0
       },
       {
@@ -1758,13 +1611,6 @@
         "kind": "struct",
         "summary": "The states of a body that runs again, such as that of a view: what State::new makes while run runs the body is kept here, and the next run gets each state back where it makes one at the same place in the source, of the same type and as many states of that type into the run.",
         "methodCount": 2
-      },
-      {
-        "name": "next_timer_due",
-        "slug": "next-timer-due",
-        "kind": "fn",
-        "summary": "The earliest time a timer is due, if any timer has a finite one.",
-        "methodCount": 0
       },
       {
         "name": "ObservedValue",
@@ -1788,31 +1634,10 @@
         "methodCount": 1
       },
       {
-        "name": "queue_lifecycle_action",
-        "slug": "queue-lifecycle-action",
-        "kind": "fn",
-        "summary": "Queues an on_appear or on_disappear action for the next run_lifecycle_actions.",
-        "methodCount": 0
-      },
-      {
         "name": "ReadRef",
         "slug": "readref",
         "kind": "struct",
         "summary": "A value held by reference, from State::read or Computed::read.",
-        "methodCount": 0
-      },
-      {
-        "name": "run_due_timers",
-        "slug": "run-due-timers",
-        "kind": "fn",
-        "summary": "Runs the timers that are due at now, earliest first.",
-        "methodCount": 0
-      },
-      {
-        "name": "run_lifecycle_actions",
-        "slug": "run-lifecycle-actions",
-        "kind": "fn",
-        "summary": "Runs the queued lifecycle actions, including ones that actions queue.",
         "methodCount": 0
       },
       {
@@ -1837,13 +1662,6 @@
         "methodCount": 1
       },
       {
-        "name": "set_effects_waker",
-        "slug": "set-effects-waker",
-        "kind": "fn",
-        "summary": "Installs a function called when the first effect is scheduled while none was.",
-        "methodCount": 0
-      },
-      {
         "name": "Signal",
         "slug": "signal",
         "kind": "struct",
@@ -1851,25 +1669,11 @@
         "methodCount": 5
       },
       {
-        "name": "start_effect",
-        "slug": "start-effect",
-        "kind": "fn",
-        "summary": "Like effect.",
-        "methodCount": 0
-      },
-      {
         "name": "State",
         "slug": "state",
         "kind": "struct",
         "summary": "A reactive value.",
         "methodCount": 15
-      },
-      {
-        "name": "take_flush_transaction",
-        "slug": "take-flush-transaction",
-        "kind": "fn",
-        "summary": "The latest transaction an effect ran with since the last call, and forgets it.",
-        "methodCount": 0
       },
       {
         "name": "TaskContext",
@@ -2100,24 +1904,10 @@
         "methodCount": 1
       },
       {
-        "name": "current_animation",
-        "slug": "current-animation",
-        "kind": "fn",
-        "summary": "The animation the running effect was scheduled with, if any.",
-        "methodCount": 0
-      },
-      {
         "name": "DEFAULT_DECAY_RATE",
         "slug": "default-decay-rate",
         "kind": "constant",
         "summary": "Exponential deceleration rate (1/s), equivalent to ~0.998 per millisecond.",
-        "methodCount": 0
-      },
-      {
-        "name": "frame_time",
-        "slug": "frame-time",
-        "kind": "fn",
-        "summary": "The time of the frame being built, in seconds.",
         "methodCount": 0
       },
       {
@@ -2133,13 +1923,6 @@
         "kind": "trait",
         "summary": "A value that can be blended between two states.",
         "methodCount": 1
-      },
-      {
-        "name": "keyframe_tracks_from_views",
-        "slug": "keyframe-tracks-from-views",
-        "kind": "fn",
-        "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
-        "methodCount": 0
       },
       {
         "name": "KeyframePlayback",
@@ -2174,20 +1957,6 @@
         "slug": "keyframevalues",
         "kind": "struct",
         "summary": "The combined visual values sampled from a KeyframeTimeline at a moment in time.",
-        "methodCount": 1
-      },
-      {
-        "name": "layout_animation",
-        "slug": "layout-animation",
-        "kind": "fn",
-        "summary": "The animation that layout changes in this frame run with, if any.",
-        "methodCount": 0
-      },
-      {
-        "name": "LayoutAnimationScope",
-        "slug": "layoutanimationscope",
-        "kind": "struct",
-        "summary": "Makes animation the layout animation until dropped, then restores the previous one.",
         "methodCount": 1
       },
       {
@@ -2317,25 +2086,11 @@
         "methodCount": 12
       },
       {
-        "name": "set_frame_time",
-        "slug": "set-frame-time",
-        "kind": "fn",
-        "summary": "Sets the time of the frame being built.",
-        "methodCount": 0
-      },
-      {
         "name": "Spring",
         "slug": "spring",
         "kind": "struct",
         "summary": "Physical parameters of a damped spring for KeyframeSegment::Spring and Animation::spring.",
         "methodCount": 5
-      },
-      {
-        "name": "take_flush_animation",
-        "slug": "take-flush-animation",
-        "kind": "fn",
-        "summary": "The latest animation an effect ran with since the last call, and forgets it.",
-        "methodCount": 0
       },
       {
         "name": "TimelineCadence",
@@ -2709,20 +2464,6 @@
         "kind": "enum",
         "summary": "The horizontal reading and layout direction of a user interface.",
         "methodCount": 1
-      },
-      {
-        "name": "linear_premultiplied_to_srgb",
-        "slug": "linear-premultiplied-to-srgb",
-        "kind": "fn",
-        "summary": "Converts a linear premultiplied colour back to straight sRGB.",
-        "methodCount": 0
-      },
-      {
-        "name": "linear_to_srgb",
-        "slug": "linear-to-srgb",
-        "kind": "fn",
-        "summary": "Converts a linear-light channel (0 to 1) to its sRGB encoding.",
-        "methodCount": 0
       },
       {
         "name": "LinearGradient",
@@ -4733,13 +4474,6 @@
     ],
     "events-a11y": [
       {
-        "name": "access_id",
-        "slug": "access-id",
-        "kind": "fn",
-        "summary": "A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.",
-        "methodCount": 0
-      },
-      {
         "name": "AccessibilityAction",
         "slug": "accessibilityaction",
         "kind": "struct",
@@ -4768,38 +4502,10 @@
         "methodCount": 1
       },
       {
-        "name": "AccessNode",
-        "slug": "accessnode",
-        "kind": "struct",
-        "summary": "A node of the tree: an element, or the window.",
-        "methodCount": 0
-      },
-      {
         "name": "AccessRole",
         "slug": "accessrole",
         "kind": "enum",
         "summary": "What a node is.",
-        "methodCount": 0
-      },
-      {
-        "name": "AccessTarget",
-        "slug": "accesstarget",
-        "kind": "struct",
-        "summary": "What can be done for a node besides what its element does.",
-        "methodCount": 0
-      },
-      {
-        "name": "AccessTree",
-        "slug": "accesstree",
-        "kind": "struct",
-        "summary": "The tree for one window, as it was when it was built.",
-        "methodCount": 1
-      },
-      {
-        "name": "build_accessibility_tree",
-        "slug": "build-accessibility-tree",
-        "kind": "fn",
-        "summary": "The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.",
         "methodCount": 0
       },
       {
@@ -4843,27 +4549,6 @@
         "kind": "struct",
         "summary": "A smooth cubic-spline keyframe moving to target over duration seconds.",
         "methodCount": 2
-      },
-      {
-        "name": "default_format",
-        "slug": "default-format",
-        "kind": "fn",
-        "summary": "The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.",
-        "methodCount": 0
-      },
-      {
-        "name": "default_parse",
-        "slug": "default-parse",
-        "kind": "fn",
-        "summary": "The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.",
-        "methodCount": 0
-      },
-      {
-        "name": "DispatchGuard",
-        "slug": "dispatchguard",
-        "kind": "struct",
-        "summary": "While it lives, removals wait.",
-        "methodCount": 0
       },
       {
         "name": "DragActivation",
@@ -4927,20 +4612,6 @@
         "kind": "struct",
         "summary": "What a view does with what is dropped on it.",
         "methodCount": 7
-      },
-      {
-        "name": "edit_key",
-        "slug": "edit-key",
-        "kind": "fn",
-        "summary": "The key that an item of a role gives the view with focus: what editing is done with.",
-        "methodCount": 0
-      },
-      {
-        "name": "element_of_access_id",
-        "slug": "element-of-access-id",
-        "kind": "fn",
-        "summary": "The element a number names, if it is live and within root's subtree.",
-        "methodCount": 0
       },
       {
         "name": "EventBinding",
@@ -5290,13 +4961,6 @@
         "slug": "open-url",
         "kind": "fn",
         "summary": "Opens url in the system's default browser or handler (or a new browser tab on the web).",
-        "methodCount": 0
-      },
-      {
-        "name": "perform_access_request",
-        "slug": "perform-access-request",
-        "kind": "fn",
-        "summary": "Does what a screen reader asked of a node of tree, which was built from the elements under root.",
         "methodCount": 0
       },
       {
@@ -5975,10 +5639,66 @@
     ],
     "internals": [
       {
+        "name": "access_id",
+        "slug": "access-id",
+        "kind": "fn",
+        "summary": "A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.",
+        "methodCount": 0
+      },
+      {
+        "name": "AccessNode",
+        "slug": "accessnode",
+        "kind": "struct",
+        "summary": "A node of the tree: an element, or the window.",
+        "methodCount": 0
+      },
+      {
+        "name": "AccessTarget",
+        "slug": "accesstarget",
+        "kind": "struct",
+        "summary": "What can be done for a node besides what its element does.",
+        "methodCount": 0
+      },
+      {
+        "name": "AccessTree",
+        "slug": "accesstree",
+        "kind": "struct",
+        "summary": "The tree for one window, as it was when it was built.",
+        "methodCount": 1
+      },
+      {
+        "name": "aligned_position",
+        "slug": "aligned-position",
+        "kind": "fn",
+        "summary": "Where a view of size goes in container so that it is aligned there (left-to-right).",
+        "methodCount": 0
+      },
+      {
+        "name": "aligned_position_in",
+        "slug": "aligned-position-in",
+        "kind": "fn",
+        "summary": "Where a view of size goes in container so that it is aligned there for direction.",
+        "methodCount": 0
+      },
+      {
+        "name": "begin_transaction",
+        "slug": "begin-transaction",
+        "kind": "fn",
+        "summary": "Starts a transaction: effects scheduled by writes made until end_transaction carry transaction and run with it as current_transaction.",
+        "methodCount": 0
+      },
+      {
         "name": "BoxMetrics",
         "slug": "boxmetrics",
         "kind": "struct",
         "summary": "Structured box-model and transform metrics reported by an element for the inspector's Layout and Properties panels.",
+        "methodCount": 0
+      },
+      {
+        "name": "build_accessibility_tree",
+        "slug": "build-accessibility-tree",
+        "kind": "fn",
+        "summary": "The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.",
         "methodCount": 0
       },
       {
@@ -5996,10 +5716,24 @@
         "methodCount": 0
       },
       {
+        "name": "cancel_all_timers",
+        "slug": "cancel-all-timers",
+        "kind": "fn",
+        "summary": "Stops every timer.",
+        "methodCount": 0
+      },
+      {
         "name": "Change",
         "slug": "change",
         "kind": "enum",
         "summary": "What changing a property of an element asks for.",
+        "methodCount": 0
+      },
+      {
+        "name": "clear_lifecycle_actions",
+        "slug": "clear-lifecycle-actions",
+        "kind": "fn",
+        "summary": "Drops the queued lifecycle actions unrun.",
         "methodCount": 0
       },
       {
@@ -6017,6 +5751,55 @@
         "methodCount": 0
       },
       {
+        "name": "current_animation",
+        "slug": "current-animation",
+        "kind": "fn",
+        "summary": "The animation the running effect was scheduled with, if any.",
+        "methodCount": 0
+      },
+      {
+        "name": "current_scope_ref",
+        "slug": "current-scope-ref",
+        "kind": "fn",
+        "summary": "The scope that is current, if there is one.",
+        "methodCount": 0
+      },
+      {
+        "name": "current_transaction",
+        "slug": "current-transaction",
+        "kind": "fn",
+        "summary": "The transaction of the effect that is running, if it was scheduled inside one.",
+        "methodCount": 0
+      },
+      {
+        "name": "current_update",
+        "slug": "current-update",
+        "kind": "fn",
+        "summary": "The number of the current update: one frame's flushes share it, and end_update ends it.",
+        "methodCount": 0
+      },
+      {
+        "name": "default_format",
+        "slug": "default-format",
+        "kind": "fn",
+        "summary": "The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.",
+        "methodCount": 0
+      },
+      {
+        "name": "default_parse",
+        "slug": "default-parse",
+        "kind": "fn",
+        "summary": "The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.",
+        "methodCount": 0
+      },
+      {
+        "name": "DeferEffects",
+        "slug": "defereffects",
+        "kind": "struct",
+        "summary": "Holds back flushes while it lives, like a batch that never flushes when it ends.",
+        "methodCount": 1
+      },
+      {
         "name": "DETAIL_LIMIT",
         "slug": "detail-limit",
         "kind": "constant",
@@ -6031,11 +5814,32 @@
         "methodCount": 0
       },
       {
+        "name": "DispatchGuard",
+        "slug": "dispatchguard",
+        "kind": "struct",
+        "summary": "While it lives, removals wait.",
+        "methodCount": 0
+      },
+      {
         "name": "DisplayList",
         "slug": "displaylist",
         "kind": "struct",
         "summary": "The commands of one frame, in logical points, and what is known about them while they are made.",
         "methodCount": 2
+      },
+      {
+        "name": "edit_key",
+        "slug": "edit-key",
+        "kind": "fn",
+        "summary": "The key that an item of a role gives the view with focus: what editing is done with.",
+        "methodCount": 0
+      },
+      {
+        "name": "element_of_access_id",
+        "slug": "element-of-access-id",
+        "kind": "fn",
+        "summary": "The element a number names, if it is live and within root's subtree.",
+        "methodCount": 0
       },
       {
         "name": "ElementId",
@@ -6052,10 +5856,73 @@
         "methodCount": 41
       },
       {
+        "name": "end_transaction",
+        "slug": "end-transaction",
+        "kind": "fn",
+        "summary": "Ends a transaction, restoring the one begin_transaction returned.",
+        "methodCount": 0
+      },
+      {
+        "name": "end_update",
+        "slug": "end-update",
+        "kind": "fn",
+        "summary": "Ends the current update, after a frame's layout.",
+        "methodCount": 0
+      },
+      {
+        "name": "find_menu_item",
+        "slug": "find-menu-item",
+        "kind": "fn",
+        "summary": "The item of menus that has id.",
+        "methodCount": 0
+      },
+      {
+        "name": "flush_effects",
+        "slug": "flush-effects",
+        "kind": "fn",
+        "summary": "Runs the scheduled effects now, unless a batch, a running effect or computed value, or another flush forbids it, in which case they stay scheduled.",
+        "methodCount": 0
+      },
+      {
         "name": "Frame",
         "slug": "frame",
         "kind": "struct",
         "summary": "What a frame made, and whether the window needs another one because something animates.",
+        "methodCount": 0
+      },
+      {
+        "name": "frame_time",
+        "slug": "frame-time",
+        "kind": "fn",
+        "summary": "The time of the frame being built, in seconds.",
+        "methodCount": 0
+      },
+      {
+        "name": "grid_tracks_length",
+        "slug": "grid-tracks-length",
+        "kind": "fn",
+        "summary": "The space all of tracks take, with the spacing between them.",
+        "methodCount": 0
+      },
+      {
+        "name": "has_lifecycle_actions",
+        "slug": "has-lifecycle-actions",
+        "kind": "fn",
+        "summary": "Whether any lifecycle action is queued.",
+        "methodCount": 0
+      },
+      {
+        "name": "has_scheduled_effects",
+        "slug": "has-scheduled-effects",
+        "kind": "fn",
+        "summary": "Whether any effect is scheduled to run.",
+        "methodCount": 0
+      },
+      {
+        "name": "has_scope",
+        "slug": "has-scope",
+        "kind": "fn",
+        "summary": "Whether a scope is current.",
         "methodCount": 0
       },
       {
@@ -6094,6 +5961,41 @@
         "methodCount": 0
       },
       {
+        "name": "keyframe_tracks_from_views",
+        "slug": "keyframe-tracks-from-views",
+        "kind": "fn",
+        "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
+        "methodCount": 0
+      },
+      {
+        "name": "layout_animation",
+        "slug": "layout-animation",
+        "kind": "fn",
+        "summary": "The animation that layout changes in this frame run with, if any.",
+        "methodCount": 0
+      },
+      {
+        "name": "LayoutAnimationScope",
+        "slug": "layoutanimationscope",
+        "kind": "struct",
+        "summary": "Makes animation the layout animation until dropped, then restores the previous one.",
+        "methodCount": 1
+      },
+      {
+        "name": "linear_premultiplied_to_srgb",
+        "slug": "linear-premultiplied-to-srgb",
+        "kind": "fn",
+        "summary": "Converts a linear premultiplied colour back to straight sRGB.",
+        "methodCount": 0
+      },
+      {
+        "name": "linear_to_srgb",
+        "slug": "linear-to-srgb",
+        "kind": "fn",
+        "summary": "Converts a linear-light channel (0 to 1) to its sRGB encoding.",
+        "methodCount": 0
+      },
+      {
         "name": "LowerContext",
         "slug": "lowercontext",
         "kind": "struct",
@@ -6101,11 +6003,25 @@
         "methodCount": 11
       },
       {
+        "name": "menu_bar_view",
+        "slug": "menu-bar-view",
+        "kind": "fn",
+        "summary": "The bar across the top of a window: a button for each menu, which opens it.",
+        "methodCount": 0
+      },
+      {
         "name": "Mount",
         "slug": "mount",
         "kind": "struct",
         "summary": "A view mounted in a tree.",
         "methodCount": 2
+      },
+      {
+        "name": "next_timer_due",
+        "slug": "next-timer-due",
+        "kind": "fn",
+        "summary": "The earliest time a timer is due, if any timer has a finite one.",
+        "methodCount": 0
       },
       {
         "name": "OpenedFrom",
@@ -6129,6 +6045,20 @@
         "methodCount": 0
       },
       {
+        "name": "perform_access_request",
+        "slug": "perform-access-request",
+        "kind": "fn",
+        "summary": "Does what a screen reader asked of a node of tree, which was built from the elements under root.",
+        "methodCount": 0
+      },
+      {
+        "name": "place_floating",
+        "slug": "place-floating",
+        "kind": "fn",
+        "summary": "Where content of size goes by anchor, inside area.",
+        "methodCount": 0
+      },
+      {
         "name": "PopupHost",
         "slug": "popuphost",
         "kind": "trait",
@@ -6147,6 +6077,76 @@
         "slug": "popuprequest",
         "kind": "struct",
         "summary": "Content that is to float in a window of its own.",
+        "methodCount": 0
+      },
+      {
+        "name": "queue_lifecycle_action",
+        "slug": "queue-lifecycle-action",
+        "kind": "fn",
+        "summary": "Queues an on_appear or on_disappear action for the next run_lifecycle_actions.",
+        "methodCount": 0
+      },
+      {
+        "name": "resolve_grid_tracks",
+        "slug": "resolve-grid-tracks",
+        "kind": "fn",
+        "summary": "The tracks items make in length points.",
+        "methodCount": 0
+      },
+      {
+        "name": "resolve_menus",
+        "slug": "resolve-menus",
+        "kind": "fn",
+        "summary": "The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.",
+        "methodCount": 0
+      },
+      {
+        "name": "run_due_timers",
+        "slug": "run-due-timers",
+        "kind": "fn",
+        "summary": "Runs the timers that are due at now, earliest first.",
+        "methodCount": 0
+      },
+      {
+        "name": "run_lifecycle_actions",
+        "slug": "run-lifecycle-actions",
+        "kind": "fn",
+        "summary": "Runs the queued lifecycle actions, including ones that actions queue.",
+        "methodCount": 0
+      },
+      {
+        "name": "set_effects_waker",
+        "slug": "set-effects-waker",
+        "kind": "fn",
+        "summary": "Installs a function called when the first effect is scheduled while none was.",
+        "methodCount": 0
+      },
+      {
+        "name": "set_frame_time",
+        "slug": "set-frame-time",
+        "kind": "fn",
+        "summary": "Sets the time of the frame being built.",
+        "methodCount": 0
+      },
+      {
+        "name": "start_effect",
+        "slug": "start-effect",
+        "kind": "fn",
+        "summary": "Like effect.",
+        "methodCount": 0
+      },
+      {
+        "name": "take_flush_animation",
+        "slug": "take-flush-animation",
+        "kind": "fn",
+        "summary": "The latest animation an effect ran with since the last call, and forgets it.",
+        "methodCount": 0
+      },
+      {
+        "name": "take_flush_transaction",
+        "slug": "take-flush-transaction",
+        "kind": "fn",
+        "summary": "The latest transaction an effect ran with since the last call, and forgets it.",
         "methodCount": 0
       },
       {
@@ -6205,7 +6205,7 @@
       "name": "access_id",
       "slug": "access-id",
       "kind": "fn",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::access_id",
       "summary": "A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.",
@@ -6690,7 +6690,7 @@
       "name": "AccessNode",
       "slug": "accessnode",
       "kind": "struct",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-platform",
       "importPath": "eleganceui::prelude::AccessNode",
       "summary": "A node of the tree: an element, or the window.",
@@ -6890,7 +6890,7 @@
       "name": "AccessTarget",
       "slug": "accesstarget",
       "kind": "struct",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::AccessTarget",
       "summary": "What can be done for a node besides what its element does.",
@@ -6917,7 +6917,7 @@
       "name": "AccessTree",
       "slug": "accesstree",
       "kind": "struct",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::AccessTree",
       "summary": "The tree for one window, as it was when it was built.",
@@ -7451,7 +7451,7 @@
       "name": "aligned_position",
       "slug": "aligned-position",
       "kind": "fn",
-      "category": "layout",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::aligned_position",
       "summary": "Where a view of size goes in container so that it is aligned there (left-to-right).",
@@ -7483,7 +7483,7 @@
       "name": "aligned_position_in",
       "slug": "aligned-position-in",
       "kind": "fn",
-      "category": "layout",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::aligned_position_in",
       "summary": "Where a view of size goes in container so that it is aligned there for direction.",
@@ -10471,7 +10471,7 @@
       "name": "begin_transaction",
       "slug": "begin-transaction",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::begin_transaction",
       "summary": "Starts a transaction: effects scheduled by writes made until end_transaction carry transaction and run with it as current_transaction.",
@@ -11676,7 +11676,7 @@
       "name": "build_accessibility_tree",
       "slug": "build-accessibility-tree",
       "kind": "fn",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::build_accessibility_tree",
       "summary": "The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.",
@@ -12476,7 +12476,7 @@
       "name": "cancel_all_timers",
       "slug": "cancel-all-timers",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::cancel_all_timers",
       "summary": "Stops every timer.",
@@ -13082,7 +13082,7 @@
       "name": "clear_lifecycle_actions",
       "slug": "clear-lifecycle-actions",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::clear_lifecycle_actions",
       "summary": "Drops the queued lifecycle actions unrun.",
@@ -16100,7 +16100,7 @@
       "name": "current_animation",
       "slug": "current-animation",
       "kind": "fn",
-      "category": "animation",
+      "category": "internals",
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::current_animation",
       "summary": "The animation the running effect was scheduled with, if any.",
@@ -16116,7 +16116,7 @@
       "name": "current_scope_ref",
       "slug": "current-scope-ref",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::current_scope_ref",
       "summary": "The scope that is current, if there is one.",
@@ -16132,7 +16132,7 @@
       "name": "current_transaction",
       "slug": "current-transaction",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::current_transaction",
       "summary": "The transaction of the effect that is running, if it was scheduled inside one.",
@@ -16148,7 +16148,7 @@
       "name": "current_update",
       "slug": "current-update",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::current_update",
       "summary": "The number of the current update: one frame's flushes share it, and end_update ends it.",
@@ -16968,7 +16968,7 @@
       "name": "default_format",
       "slug": "default-format",
       "kind": "fn",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::default_format",
       "summary": "The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.",
@@ -17011,7 +17011,7 @@
       "name": "default_parse",
       "slug": "default-parse",
       "kind": "fn",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::default_parse",
       "summary": "The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.",
@@ -17363,7 +17363,7 @@
       "name": "DeferEffects",
       "slug": "defereffects",
       "kind": "struct",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::DeferEffects",
       "summary": "Holds back flushes while it lives, like a batch that never flushes when it ends.",
@@ -17702,7 +17702,7 @@
       "name": "DispatchGuard",
       "slug": "dispatchguard",
       "kind": "struct",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::DispatchGuard",
       "summary": "While it lives, removals wait.",
@@ -18831,7 +18831,7 @@
       "name": "edit_key",
       "slug": "edit-key",
       "kind": "fn",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::edit_key",
       "summary": "The key that an item of a role gives the view with focus: what editing is done with.",
@@ -19635,7 +19635,7 @@
       "name": "element_of_access_id",
       "slug": "element-of-access-id",
       "kind": "fn",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::element_of_access_id",
       "summary": "The element a number names, if it is live and within root's subtree.",
@@ -20446,7 +20446,7 @@
       "name": "end_transaction",
       "slug": "end-transaction",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::end_transaction",
       "summary": "Ends a transaction, restoring the one begin_transaction returned.",
@@ -20468,7 +20468,7 @@
       "name": "end_update",
       "slug": "end-update",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::end_update",
       "summary": "Ends the current update, after a frame's layout.",
@@ -23433,7 +23433,7 @@
       "name": "find_menu_item",
       "slug": "find-menu-item",
       "kind": "fn",
-      "category": "controls",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::find_menu_item",
       "summary": "The item of menus that has id.",
@@ -24326,7 +24326,7 @@
       "name": "flush_effects",
       "slug": "flush-effects",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::flush_effects",
       "summary": "Runs the scheduled effects now, unless a batch, a running effect or computed value, or another flush forbids it, in which case they stay scheduled.",
@@ -26170,7 +26170,7 @@
       "name": "frame_time",
       "slug": "frame-time",
       "kind": "fn",
-      "category": "animation",
+      "category": "internals",
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::frame_time",
       "summary": "The time of the frame being built, in seconds.",
@@ -27406,7 +27406,7 @@
       "name": "grid_tracks_length",
       "slug": "grid-tracks-length",
       "kind": "fn",
-      "category": "layout",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::grid_tracks_length",
       "summary": "The space all of tracks take, with the spacing between them.",
@@ -27923,7 +27923,7 @@
       "name": "has_lifecycle_actions",
       "slug": "has-lifecycle-actions",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::has_lifecycle_actions",
       "summary": "Whether any lifecycle action is queued.",
@@ -27939,7 +27939,7 @@
       "name": "has_scheduled_effects",
       "slug": "has-scheduled-effects",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::has_scheduled_effects",
       "summary": "Whether any effect is scheduled to run.",
@@ -27955,7 +27955,7 @@
       "name": "has_scope",
       "slug": "has-scope",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::has_scope",
       "summary": "Whether a scope is current.",
@@ -31184,7 +31184,7 @@
       "name": "keyframe_tracks_from_views",
       "slug": "keyframe-tracks-from-views",
       "kind": "fn",
-      "category": "animation",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::keyframe_tracks_from_views",
       "summary": "Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.",
@@ -32859,7 +32859,7 @@
       "name": "layout_animation",
       "slug": "layout-animation",
       "kind": "fn",
-      "category": "animation",
+      "category": "internals",
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::layout_animation",
       "summary": "The animation that layout changes in this frame run with, if any.",
@@ -32905,7 +32905,7 @@
       "name": "LayoutAnimationScope",
       "slug": "layoutanimationscope",
       "kind": "struct",
-      "category": "animation",
+      "category": "internals",
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::LayoutAnimationScope",
       "summary": "Makes animation the layout animation until dropped, then restores the previous one.",
@@ -33833,7 +33833,7 @@
       "name": "linear_premultiplied_to_srgb",
       "slug": "linear-premultiplied-to-srgb",
       "kind": "fn",
-      "category": "paint-shapes",
+      "category": "internals",
       "crate": "elg-paint",
       "importPath": "eleganceui::prelude::linear_premultiplied_to_srgb",
       "summary": "Converts a linear premultiplied colour back to straight sRGB.",
@@ -33855,7 +33855,7 @@
       "name": "linear_to_srgb",
       "slug": "linear-to-srgb",
       "kind": "fn",
-      "category": "paint-shapes",
+      "category": "internals",
       "crate": "elg-paint",
       "importPath": "eleganceui::prelude::linear_to_srgb",
       "summary": "Converts a linear-light channel (0 to 1) to its sRGB encoding.",
@@ -35502,7 +35502,7 @@
       "name": "menu_bar_view",
       "slug": "menu-bar-view",
       "kind": "fn",
-      "category": "controls",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::menu_bar_view",
       "summary": "The bar across the top of a window: a button for each menu, which opens it.",
@@ -38340,7 +38340,7 @@
       "name": "next_timer_due",
       "slug": "next-timer-due",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::next_timer_due",
       "summary": "The earliest time a timer is due, if any timer has a finite one.",
@@ -40017,7 +40017,7 @@
       "name": "perform_access_request",
       "slug": "perform-access-request",
       "kind": "fn",
-      "category": "events-a11y",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::perform_access_request",
       "summary": "Does what a screen reader asked of a node of tree, which was built from the elements under root.",
@@ -40785,7 +40785,7 @@
       "name": "place_floating",
       "slug": "place-floating",
       "kind": "fn",
-      "category": "layout",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::place_floating",
       "summary": "Where content of size goes by anchor, inside area.",
@@ -42745,7 +42745,7 @@
       "name": "queue_lifecycle_action",
       "slug": "queue-lifecycle-action",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::queue_lifecycle_action",
       "summary": "Queues an on_appear or on_disappear action for the next run_lifecycle_actions.",
@@ -44215,7 +44215,7 @@
       "name": "resolve_grid_tracks",
       "slug": "resolve-grid-tracks",
       "kind": "fn",
-      "category": "layout",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::resolve_grid_tracks",
       "summary": "The tracks items make in length points.",
@@ -44247,7 +44247,7 @@
       "name": "resolve_menus",
       "slug": "resolve-menus",
       "kind": "fn",
-      "category": "controls",
+      "category": "internals",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::resolve_menus",
       "summary": "The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.",
@@ -45071,7 +45071,7 @@
       "name": "run_due_timers",
       "slug": "run-due-timers",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::run_due_timers",
       "summary": "Runs the timers that are due at now, earliest first.",
@@ -45093,7 +45093,7 @@
       "name": "run_lifecycle_actions",
       "slug": "run-lifecycle-actions",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::run_lifecycle_actions",
       "summary": "Runs the queued lifecycle actions, including ones that actions queue.",
@@ -46887,7 +46887,7 @@
       "name": "set_effects_waker",
       "slug": "set-effects-waker",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::set_effects_waker",
       "summary": "Installs a function called when the first effect is scheduled while none was.",
@@ -46909,7 +46909,7 @@
       "name": "set_frame_time",
       "slug": "set-frame-time",
       "kind": "fn",
-      "category": "animation",
+      "category": "internals",
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::set_frame_time",
       "summary": "Sets the time of the frame being built.",
@@ -49179,7 +49179,7 @@
       "name": "start_effect",
       "slug": "start-effect",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::start_effect",
       "summary": "Like effect.",
@@ -51430,7 +51430,7 @@
       "name": "take_flush_animation",
       "slug": "take-flush-animation",
       "kind": "fn",
-      "category": "animation",
+      "category": "internals",
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::take_flush_animation",
       "summary": "The latest animation an effect ran with since the last call, and forgets it.",
@@ -51446,7 +51446,7 @@
       "name": "take_flush_transaction",
       "slug": "take-flush-transaction",
       "kind": "fn",
-      "category": "state",
+      "category": "internals",
       "crate": "elg-reactive",
       "importPath": "eleganceui::prelude::take_flush_transaction",
       "summary": "The latest transaction an effect ran with since the last call, and forgets it.",

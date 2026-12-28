@@ -595,6 +595,19 @@ const INTERNAL_NAMES = new Set([
   'InspectRow', 'InspectBadges', 'Inlay', 'DETAIL_LIMIT', 'detail_of', 'build_frame',
   'cached_container', 'container', 'WindowHost', 'WindowRef', 'PopupHost', 'PopupMotion',
   'PopupRequest', 'OpenedFrom', 'OpenUrlHandler', 'OpenInNewWindowHandler', 'window_layer',
+  // Reactive, animation, layout, and accessibility runtime plumbing
+  'begin_transaction', 'end_transaction', 'current_transaction', 'take_flush_transaction',
+  'current_update', 'end_update', 'current_scope_ref', 'has_scope', 'start_effect',
+  'flush_effects', 'has_scheduled_effects', 'set_effects_waker', 'DeferEffects',
+  'clear_lifecycle_actions', 'has_lifecycle_actions', 'queue_lifecycle_action',
+  'run_lifecycle_actions', 'run_due_timers', 'next_timer_due', 'cancel_all_timers',
+  'current_animation', 'layout_animation', 'LayoutAnimationScope', 'take_flush_animation',
+  'frame_time', 'set_frame_time', 'keyframe_tracks_from_views',
+  'access_id', 'build_accessibility_tree', 'element_of_access_id', 'perform_access_request',
+  'AccessNode', 'AccessTarget', 'AccessTree', 'DispatchGuard',
+  'place_floating', 'aligned_position', 'aligned_position_in', 'grid_tracks_length',
+  'resolve_grid_tracks', 'resolve_menus', 'menu_bar_view', 'find_menu_item',
+  'default_format', 'default_parse', 'edit_key', 'linear_to_srgb', 'linear_premultiplied_to_srgb',
 ]);
 
 const DSL_NAMES = new Set([

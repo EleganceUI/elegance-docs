@@ -1,16 +1,7 @@
 # Elegance API Reference: Events, Focus & Accessibility
 
 > Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
-> 102 public symbols.
-
-## access_id
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::access_id;` | **Crate:** `elg-ui`
-- **Summary:** A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.
-
-```rust
-pub fn access_id(element: ElementId) -> u64
-```
+> 91 public symbols.
 
 ## AccessibilityAction
 
@@ -160,26 +151,6 @@ pub struct AccessibilitySpec {
 **Methods:**
 - `pub fn in_environment(self, environment: EnvironmentValues) -> Self` - Where the view is: what its settings read comes from the environment there.
 
-## AccessNode
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AccessNode;` | **Crate:** `elg-platform`
-- **Summary:** A node of the tree: an element, or the window.
-
-```rust
-pub struct AccessNode {
-    pub id: u64,
-    pub info: AccessibilityInfo,
-    pub bounds: Rect,
-    pub children: Vec<u64>,
-}
-```
-
-**Fields:**
-- `id: u64`: The same for as long as the element lives, and no other element of the process has it.
-- `info: AccessibilityInfo`
-- `bounds: Rect`: Where it is in the window, in points.
-- `children: Vec<u64>`
-
 ## AccessRole
 
 - **Kind:** `enum` | **Import:** `use eleganceui::prelude::AccessRole;` | **Crate:** `elg-platform`
@@ -245,58 +216,6 @@ pub enum AccessRole {
 - `MenuItem`
 - `PopupButton`: A button that opens a menu.
 - `Separator`
-
-## AccessTarget
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AccessTarget;` | **Crate:** `elg-ui`
-- **Summary:** What can be done for a node besides what its element does.
-
-```rust
-pub struct AccessTarget {
-    pub action: Option<Rc<dyn Fn()>>,
-    pub disabled: bool,
-}
-```
-
-**Fields:**
-- `action: Option<Rc<dyn Fn()>>`: What a click does where the view has an action of its own.
-- `disabled: bool`: A click does nothing: a disabled control, or an action of a disabled view.
-
-## AccessTree
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AccessTree;` | **Crate:** `elg-ui`
-- **Summary:** The tree for one window, as it was when it was built.
-
-```rust
-pub struct AccessTree {
-    pub nodes: Vec<AccessNode>,
-    pub focus: u64,
-    pub targets: HashMap<u64, AccessTarget>,
-}
-```
-
-**Fields:**
-- `nodes: Vec<AccessNode>`: The window first, then the rest, each after what is inside it.
-- `focus: u64`: The node with focus, or the window.
-- `targets: HashMap<u64, AccessTarget>`: One for each node that was added; valid until the tree is built again.
-
-**Methods:**
-- `pub fn snapshot(&self) -> AccessSnapshot` - What the platform is given: the nodes and the focus.
-
-## build_accessibility_tree
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::build_accessibility_tree;` | **Crate:** `elg-ui`
-- **Summary:** The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.
-
-```rust
-pub fn build_accessibility_tree(
-    tree: &TreeRef,
-    root: ElementId,
-    title: &str,
-    size: Size,
-    focused: Option<ElementId>,
-) -> AccessTree
-```
 
 ## ClickEvent
 
@@ -418,33 +337,6 @@ pub struct CubicKeyframe { /* private fields */ }
 **Methods:**
 - `pub fn new(target: impl Number, duration: impl Number) -> Self` - Creates a cubic keyframe moving to `target` over `duration` seconds.
 - `pub fn duration(self, seconds: impl Number) -> Self` - Sets the duration in seconds (for `CubicKeyframe(target, duration: 0.3)` in `elg!`).
-
-## default_format
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::default_format;` | **Crate:** `elg-ui`
-- **Summary:** The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.
-
-```rust
-pub fn default_format(value: f64, decimals: Option<usize>) -> String
-```
-
-## default_parse
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::default_parse;` | **Crate:** `elg-ui`
-- **Summary:** The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.
-
-```rust
-pub fn default_parse(text: &str) -> Option<f64>
-```
-
-## DispatchGuard
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DispatchGuard;` | **Crate:** `elg-ui`
-- **Summary:** While it lives, removals wait.
-
-```rust
-pub struct DispatchGuard { /* private fields */ }
-```
 
 ## DragActivation
 
@@ -637,28 +529,6 @@ pub struct DropOptions { /* private fields */ }
 - `pub fn is_targeted(self, is_targeted: impl IntoBinding<bool>) -> Self` - Binding counterpart to `targeted`: automatically set to true while a matching drag hovers over this view and cleared to false on leave, cancel, or drop.
 - `pub fn accepts_files(&self) -> bool` - Whether these options handle dropped files.
 - `pub fn accepts_text(&self) -> bool` - Whether these options handle dropped text.
-
-## edit_key
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::edit_key;` | **Crate:** `elg-ui`
-- **Summary:** The key that an item of a role gives the view with focus: what editing is done with.
-
-```rust
-pub fn edit_key(role: MenuRole) -> Option<KeyboardShortcut>
-```
-
-## element_of_access_id
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::element_of_access_id;` | **Crate:** `elg-ui`
-- **Summary:** The element a number names, if it is live and within root's subtree.
-
-```rust
-pub fn element_of_access_id(
-    id: u64,
-    tree: &TreeRef,
-    root: ElementId,
-) -> Option<ElementId>
-```
 
 ## EventBinding
 
@@ -1602,22 +1472,6 @@ pub fn open_path(path: impl AsRef<Path>) -> Result<(), Error>
 
 ```rust
 pub fn open_url(url: &str) -> Result<(), Error>
-```
-
-## perform_access_request
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::perform_access_request;` | **Crate:** `elg-ui`
-- **Summary:** Does what a screen reader asked of a node of tree, which was built from the elements under root.
-
-```rust
-pub fn perform_access_request(
-    elements: &TreeRef,
-    root: ElementId,
-    focus: &FocusManager,
-    tree: &AccessTree,
-    target: u64,
-    action: &AccessibilityAction,
-) -> bool
 ```
 
 ## PhasedGesture

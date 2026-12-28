@@ -99,7 +99,7 @@ fn setup_custom_icons() -> Result<(), Error> {
 }
 ```
 
-Once registered, reference icons either with an explicit prefix (`Image("brand.rocket")`) or unqualified after calling `set_default_icon_set("brand")`. If your custom set provides multiple weights or styles, populate `weights` or `variants` (`IconVariant`) inside `IconSetOptions`.
+Once registered, reference icons either with an explicit prefix (`Image("brand.rocket")`) or unqualified after calling `set_default_icon_set("brand")`. If your custom set provides multiple weights or styles, populate `weights` or `variants` (`IconVariant`) inside `IconSetOptions`. When managing a custom `FontLibrary` directly (such as in headless tests or custom render pipelines), call `register_icon_fonts(&mut library)` to register the built-in Phosphor icon fonts into it.
 
 ## Rendering Vector SVGs (`Svg` & `Image::svg`)
 

@@ -194,11 +194,13 @@ Available `Transition` constructors:
 - `Transition::slide()` / `Transition::slide_to(edges)`: slides in or out across the element's own size along an edge.
 - `Transition::asymmetric(insertion, removal)` and `.combined(other)`: build compound or distinct enter/exit motions.
 
-## Respecting Reduced Motion
+## Respecting Reduced Motion & Overscroll Physics
 
-Elegance automatically reads the operating system's Reduced Motion accessibility setting. When reduced motion is active, spatial transitions automatically degrade into gentle opacity fades (`Transition::reduced()`) and bouncy curves simplify (`Animation::reduced()`).
+Elegance automatically reads the operating system's Reduced Motion accessibility setting. When reduced motion is active, spatial transitions automatically degrade into gentle opacity fades (`Transition::reduced()`) and bouncy curves simplify (`Animation::reduced()`). Call `reduced_motion_active()` whenever custom procedural animations or gestures need to check the current reduced-motion state directly.
 
 You can override reduced motion for a preview or test subtree with `.reduced_motion(true)` (`EnvironmentExt`), or opt a critical non-vestibular indicator out via `Animation::linear(1.0).ignores_reduced_motion(true)`.
+
+For custom drag physics and overscroll interactions (such as pull-to-refresh or rubber-banding custom canvases), `rubber_band(offset, min, max, dimension)` damps coordinates smoothly past a boundary and `unrubber_band(visual, min, max, dimension)` recovers the linear offset.
 
 Ready for multi-stage choreographies, phase loops, frame-clock scenes, and shared-element hero transitions? Continue to [Keyframes, Phases & Hero Transitions](../keyframes-phases-and-hero/).
 

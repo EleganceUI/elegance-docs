@@ -1,7 +1,7 @@
 # Elegance API Reference: State & Reactivity
 
 > Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
-> 51 public symbols.
+> 31 public symbols.
 
 ## after
 
@@ -30,15 +30,6 @@ pub struct BackgroundFuture<R> { /* private fields */ }
 pub fn batch<R>(f: impl FnOnce() -> R) -> R
 ```
 
-## begin_transaction
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::begin_transaction;` | **Crate:** `elg-reactive`
-- **Summary:** Starts a transaction: effects scheduled by writes made until end_transaction carry transaction and run with it as current_transaction.
-
-```rust
-pub fn begin_transaction(transaction: Option<Transaction>) -> Option<Transaction>
-```
-
 ## Binding
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Binding;` | **Crate:** `elg-reactive`
@@ -57,24 +48,6 @@ pub struct Binding<T: 'static> { /* private fields */ }
 - `pub fn read_only(getter: impl Fn() -> T + 'static) -> Self` - A binding that reads through `getter` and ignores writes.
 - `pub fn update(&self, f: impl FnOnce(&mut T))` - Reads, changes in place and writes back: `binding.update(|value| value.push(1))`. The three steps are not atomic.
 - `pub fn constant(value: T) -> Self` - A binding that always reads `value` and ignores writes.
-
-## cancel_all_timers
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::cancel_all_timers;` | **Crate:** `elg-reactive`
-- **Summary:** Stops every timer.
-
-```rust
-pub fn cancel_all_timers()
-```
-
-## clear_lifecycle_actions
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::clear_lifecycle_actions;` | **Crate:** `elg-reactive`
-- **Summary:** Drops the queued lifecycle actions unrun.
-
-```rust
-pub fn clear_lifecycle_actions()
-```
 
 ## computed
 
@@ -107,45 +80,6 @@ pub struct Computed<T: 'static> { /* private fields */ }
 - `pub fn get(&self) -> T` - A copy of the value, depending on it.
 - `pub fn peek(&self) -> T` - A copy of the value without depending on it.
 
-## current_scope_ref
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_scope_ref;` | **Crate:** `elg-reactive`
-- **Summary:** The scope that is current, if there is one.
-
-```rust
-pub fn current_scope_ref() -> Option<ScopeRef>
-```
-
-## current_transaction
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_transaction;` | **Crate:** `elg-reactive`
-- **Summary:** The transaction of the effect that is running, if it was scheduled inside one.
-
-```rust
-pub fn current_transaction() -> Option<Transaction>
-```
-
-## current_update
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_update;` | **Crate:** `elg-reactive`
-- **Summary:** The number of the current update: one frame's flushes share it, and end_update ends it.
-
-```rust
-pub fn current_update() -> u64
-```
-
-## DeferEffects
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DeferEffects;` | **Crate:** `elg-reactive`
-- **Summary:** Holds back flushes while it lives, like a batch that never flushes when it ends.
-
-```rust
-pub struct DeferEffects(/* private */);
-```
-
-**Methods:**
-- `pub fn new() -> Self` - Starts deferring flushes.
-
 ## effect
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::effect;` | **Crate:** `elg-reactive`
@@ -155,24 +89,6 @@ pub struct DeferEffects(/* private */);
 pub fn effect(f: impl FnMut() + 'static)
 ```
 
-## end_transaction
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::end_transaction;` | **Crate:** `elg-reactive`
-- **Summary:** Ends a transaction, restoring the one begin_transaction returned.
-
-```rust
-pub fn end_transaction(previous: Option<Transaction>)
-```
-
-## end_update
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::end_update;` | **Crate:** `elg-reactive`
-- **Summary:** Ends the current update, after a frame's layout.
-
-```rust
-pub fn end_update()
-```
-
 ## every
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::every;` | **Crate:** `elg-reactive`
@@ -180,42 +96,6 @@ pub fn end_update()
 
 ```rust
 pub fn every(seconds: f64, action: impl FnMut() + 'static) -> Timer
-```
-
-## flush_effects
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::flush_effects;` | **Crate:** `elg-reactive`
-- **Summary:** Runs the scheduled effects now, unless a batch, a running effect or computed value, or another flush forbids it, in which case they stay scheduled.
-
-```rust
-pub fn flush_effects()
-```
-
-## has_lifecycle_actions
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::has_lifecycle_actions;` | **Crate:** `elg-reactive`
-- **Summary:** Whether any lifecycle action is queued.
-
-```rust
-pub fn has_lifecycle_actions() -> bool
-```
-
-## has_scheduled_effects
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::has_scheduled_effects;` | **Crate:** `elg-reactive`
-- **Summary:** Whether any effect is scheduled to run.
-
-```rust
-pub fn has_scheduled_effects() -> bool
-```
-
-## has_scope
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::has_scope;` | **Crate:** `elg-reactive`
-- **Summary:** Whether a scope is current.
-
-```rust
-pub fn has_scope() -> bool
 ```
 
 ## ItemKey
@@ -246,15 +126,6 @@ pub struct KeptStates { /* private fields */ }
 **Methods:**
 - `pub fn new() -> Self` - No states yet. They end with this, and with its clones.
 - `pub fn run<R>(&self, body: impl FnOnce() -> R) -> R` - Runs `body`, whose states are kept here: those it makes where the last run made them are given back. Those the last run made and this one does not are ended once it is over, if it ends well.
-
-## next_timer_due
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::next_timer_due;` | **Crate:** `elg-reactive`
-- **Summary:** The earliest time a timer is due, if any timer has a finite one.
-
-```rust
-pub fn next_timer_due() -> Option<f64>
-```
 
 ## ObservedValue
 
@@ -294,15 +165,6 @@ pub struct OnChangeOptions {
 **Methods:**
 - `pub fn initial(self, initial: bool) -> Self` - Runs the action once on mount with the initial value as both `old` and `new`.
 
-## queue_lifecycle_action
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::queue_lifecycle_action;` | **Crate:** `elg-reactive`
-- **Summary:** Queues an on_appear or on_disappear action for the next run_lifecycle_actions.
-
-```rust
-pub fn queue_lifecycle_action(action: impl FnOnce() + 'static)
-```
-
 ## ReadRef
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ReadRef;` | **Crate:** `elg-reactive`
@@ -310,24 +172,6 @@ pub fn queue_lifecycle_action(action: impl FnOnce() + 'static)
 
 ```rust
 pub struct ReadRef<T: 'static> { /* private fields */ }
-```
-
-## run_due_timers
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::run_due_timers;` | **Crate:** `elg-reactive`
-- **Summary:** Runs the timers that are due at now, earliest first.
-
-```rust
-pub fn run_due_timers(now: f64) -> bool
-```
-
-## run_lifecycle_actions
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::run_lifecycle_actions;` | **Crate:** `elg-reactive`
-- **Summary:** Runs the queued lifecycle actions, including ones that actions queue.
-
-```rust
-pub fn run_lifecycle_actions() -> bool
 ```
 
 ## Scope
@@ -365,15 +209,6 @@ pub struct ScopeRef { /* private fields */ }
 **Methods:**
 - `pub fn run<R>(&self, f: impl FnOnce() -> R) -> Option<R>` - Runs `f` with the scope current, if it is still there; none when it has ended.
 
-## set_effects_waker
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::set_effects_waker;` | **Crate:** `elg-reactive`
-- **Summary:** Installs a function called when the first effect is scheduled while none was.
-
-```rust
-pub fn set_effects_waker(waker: Option<Rc<dyn Fn()>>)
-```
-
 ## Signal
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Signal;` | **Crate:** `elg-reactive`
@@ -389,15 +224,6 @@ pub struct Signal<T: 'static> { /* private fields */ }
 - `pub fn is_alive(&self) -> bool` - Whether this signal has not been disposed of.
 - `pub fn get(&self) -> T` - Reads the value.
 - `pub fn constant(value: T) -> Self` - A signal that always reads `value`.
-
-## start_effect
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::start_effect;` | **Crate:** `elg-reactive`
-- **Summary:** Like effect.
-
-```rust
-pub fn start_effect(f: impl FnMut() + 'static, priority: bool)
-```
 
 ## State
 
@@ -424,15 +250,6 @@ pub struct State<T: 'static> { /* private fields */ }
 - `pub fn peek(&self) -> T` - A copy of the value without depending on it.
 - `pub fn toggle(&self)` - Flips a `bool`, or anything with `!`.
 - `pub fn set(&self, value: T)` - Replaces the value. Counts as a change only when the new value differs from the old one.
-
-## take_flush_transaction
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::take_flush_transaction;` | **Crate:** `elg-reactive`
-- **Summary:** The latest transaction an effect ran with since the last call, and forgets it.
-
-```rust
-pub fn take_flush_transaction() -> Option<Transaction>
-```
 
 ## TaskContext
 

@@ -208,6 +208,14 @@ fn on_sign_out() {
 }
 ```
 
+### Direct Image Probing, Decoding & Texture Limits
+
+When you need image metadata or decoded pixels directly in Rust (for example validating uploads before saving or building custom `Canvas` / `wgpu` pipelines), use the low-level image helpers with an `ImageLimits` guard:
+
+- `probe_image(bytes, &limits)` reads format and dimensions (`ImageInfo`) without decoding full RGBA pixel buffers.
+- `decode_image(bytes, &limits)` decodes a single RGBA image, and `decode_image_frames(bytes, &limits)` decodes animated GIF, APNG, or WebP frame sequences (`DecodedImage`).
+- `max_texture_side()` and `set_max_texture_side(side)` inspect or cap the maximum GPU texture dimension used when uploading images.
+
 When you need audio playback, video players, or live camera streams, move on to [Audio, Video & Camera](../audio-video-and-camera/).
 
 <TopicList

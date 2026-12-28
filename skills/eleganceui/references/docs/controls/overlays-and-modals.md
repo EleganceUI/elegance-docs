@@ -174,6 +174,32 @@ elg! {
 
 When a tooltip needs richer formatting (such as a title plus a shortcut badge), use `.tooltip_view(move || elg! { ... }, |options| options.delay(0.4))`.
 
+## Custom Floating Panels (`FloatingExt` & `FloatingContainerExt`)
+
+Popovers, menus, and tooltips are all built on Elegance's lower-level floating primitive. When you need a custom anchored surface without popover chrome or padding (such as a custom autocomplete panel, floating toolbar, or inspector callout), use `.floating(is_presented, content, options)` or `.floating_with(is_presented, content, |o| ...)` from `FloatingExt`:
+
+```rust
+let show_toolbar = State::new(false);
+
+elg! {
+    Text("Select to format")
+        .on_click(move |_| show_toolbar.toggle())
+        .floating_with(
+            show_toolbar,
+            move || elg! { FormattingToolbar() }.into_view(),
+            |options| {
+                options
+                    .edge(FloatingEdge::Top)
+                    .alignment(FloatingAlignment::Center)
+                    .spacing(6)
+                    .boundary(FloatingBoundary::Container)
+            },
+        )
+}
+```
+
+When using `FloatingBoundary::Container`, mark the enclosing clipping boundary (for example, a split pane or card) with `.floating_container()` (`FloatingContainerExt`) so floating panels clamp or flip inside that container instead of the full window or screen.
+
 ## Desktop Native Popup Windows vs. the Floating Layer
 
 Elegance automatically selects the best host for floating content (popovers, tooltips, and menus) based on the platform:
@@ -194,6 +220,7 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 | `.sheet(is_open, content) / .sheet_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style. |
 | `.alert(is_open, title, msg, actions) / .alert_with(..., opts)` | `impl IntoBinding<bool>, title, message, [AlertAction]` | Structured confirmation dialog with typed AlertAction buttons that auto-dismiss on click. |
 | `.tooltip(text) / .tooltip_with(text, opts) / .tooltip_view(fn, opts)` | `impl IntoProp<String> \| impl Fn() -> impl IntoView` | Non-blocking delayed hover panel with configurable edge, delay, overflow, boundary, and style. |
+| `.floating(open, fn, opts) / .floating_with(open, fn, opts) / .floating_container()` | `impl IntoBinding<bool>, FloatingOptions` | Low-level custom anchored floating panel primitive and container boundary marker. |
 
 ### Overlay & Modal APIs
 
@@ -204,6 +231,8 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 - [`AlertExt`](../../reference/modifiers.md) (trait): Confirmation alert modifiers (.alert, .alert_with).
 - [`AlertAction`](../../reference/controls.md) (struct): Typed alert buttons: new, cancel, cancel_with, and destructive.
 - [`TooltipExt`](../../reference/modifiers.md) (trait): Hover tooltip modifiers (.tooltip, .tooltip_with, .tooltip_view).
+- [`FloatingExt`](../../reference/modifiers.md) (trait): Custom anchored floating panel modifiers (.floating, .floating_with).
+- [`FloatingContainerExt`](../../reference/modifiers.md) (trait): Marks a subtree as the containment boundary for FloatingBoundary::Container (.floating_container).
 - [`FloatingEdge`](../../reference/layout.md) (enum): Anchor side: Bottom, Top, Leading, or Trailing.
 - [`FloatingBoundary`](../../reference/layout.md) (enum): Containment area: Screen, Window, or Container.
 - [`FloatingOverflow`](../../reference/layout.md) (enum): Overflow behavior while open: Clamp or Flip.

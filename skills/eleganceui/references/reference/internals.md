@@ -1,7 +1,105 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 32 public symbols.
+> 80 public symbols.
+
+## access_id
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::access_id;` | **Crate:** `elg-ui`
+- **Summary:** A number that names an element for as long as it lives: the window is 1, and elements are told apart from it.
+
+```rust
+pub fn access_id(element: ElementId) -> u64
+```
+
+## AccessNode
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AccessNode;` | **Crate:** `elg-platform`
+- **Summary:** A node of the tree: an element, or the window.
+
+```rust
+pub struct AccessNode {
+    pub id: u64,
+    pub info: AccessibilityInfo,
+    pub bounds: Rect,
+    pub children: Vec<u64>,
+}
+```
+
+**Fields:**
+- `id: u64`: The same for as long as the element lives, and no other element of the process has it.
+- `info: AccessibilityInfo`
+- `bounds: Rect`: Where it is in the window, in points.
+- `children: Vec<u64>`
+
+## AccessTarget
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AccessTarget;` | **Crate:** `elg-ui`
+- **Summary:** What can be done for a node besides what its element does.
+
+```rust
+pub struct AccessTarget {
+    pub action: Option<Rc<dyn Fn()>>,
+    pub disabled: bool,
+}
+```
+
+**Fields:**
+- `action: Option<Rc<dyn Fn()>>`: What a click does where the view has an action of its own.
+- `disabled: bool`: A click does nothing: a disabled control, or an action of a disabled view.
+
+## AccessTree
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AccessTree;` | **Crate:** `elg-ui`
+- **Summary:** The tree for one window, as it was when it was built.
+
+```rust
+pub struct AccessTree {
+    pub nodes: Vec<AccessNode>,
+    pub focus: u64,
+    pub targets: HashMap<u64, AccessTarget>,
+}
+```
+
+**Fields:**
+- `nodes: Vec<AccessNode>`: The window first, then the rest, each after what is inside it.
+- `focus: u64`: The node with focus, or the window.
+- `targets: HashMap<u64, AccessTarget>`: One for each node that was added; valid until the tree is built again.
+
+**Methods:**
+- `pub fn snapshot(&self) -> AccessSnapshot` - What the platform is given: the nodes and the focus.
+
+## aligned_position
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::aligned_position;` | **Crate:** `elg-ui`
+- **Summary:** Where a view of size goes in container so that it is aligned there (left-to-right).
+
+```rust
+pub fn aligned_position(container: Rect, size: Size, alignment: Alignment) -> Point
+```
+
+## aligned_position_in
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::aligned_position_in;` | **Crate:** `elg-ui`
+- **Summary:** Where a view of size goes in container so that it is aligned there for direction.
+
+```rust
+pub fn aligned_position_in(
+    container: Rect,
+    size: Size,
+    alignment: Alignment,
+    direction: LayoutDirection,
+) -> Point
+```
+
+## begin_transaction
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::begin_transaction;` | **Crate:** `elg-reactive`
+- **Summary:** Starts a transaction: effects scheduled by writes made until end_transaction carry transaction and run with it as current_transaction.
+
+```rust
+pub fn begin_transaction(transaction: Option<Transaction>) -> Option<Transaction>
+```
 
 ## BoxMetrics
 
@@ -31,6 +129,21 @@ pub struct BoxMetrics {
 - `opacity: Option<f32>`
 - `guide: Option<LayoutGuideKind>`
 
+## build_accessibility_tree
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::build_accessibility_tree;` | **Crate:** `elg-ui`
+- **Summary:** The tree of the window: the window with title and size, and what is in root, with focused, the element with focus, as the node that has it or the nearest around it.
+
+```rust
+pub fn build_accessibility_tree(
+    tree: &TreeRef,
+    root: ElementId,
+    title: &str,
+    size: Size,
+    focused: Option<ElementId>,
+) -> AccessTree
+```
+
 ## build_frame
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::build_frame;` | **Crate:** `elg-ui`
@@ -55,6 +168,15 @@ pub fn build_frame(
 pub fn cached_container(layout: impl CachedLayout, children: Vec<View>) -> View
 ```
 
+## cancel_all_timers
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::cancel_all_timers;` | **Crate:** `elg-reactive`
+- **Summary:** Stops every timer.
+
+```rust
+pub fn cancel_all_timers()
+```
+
 ## Change
 
 - **Kind:** `enum` | **Import:** `use eleganceui::prelude::Change;` | **Crate:** `elg-ui`
@@ -74,6 +196,15 @@ pub enum Change {
 - `Paint`: What it draws is different, so a frame is needed; layout is as it was.
 - `Layout`: Its size, or where its children go, may be different: sizes kept for it and what is above it are dropped, and the next layout visits them.
 - `LayoutSnapping`: The same, and the place it moves to is not glided to: for content that cannot morph, as text whose characters changed.
+
+## clear_lifecycle_actions
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::clear_lifecycle_actions;` | **Crate:** `elg-reactive`
+- **Summary:** Drops the queued lifecycle actions unrun.
+
+```rust
+pub fn clear_lifecycle_actions()
+```
 
 ## ColorScheme
 
@@ -100,6 +231,72 @@ pub enum ColorScheme {
 pub fn container(layout: impl ContainerLayout, children: Vec<View>) -> View
 ```
 
+## current_animation
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_animation;` | **Crate:** `elg-animation`
+- **Summary:** The animation the running effect was scheduled with, if any.
+
+```rust
+pub fn current_animation() -> Option<Rc<Animation>>
+```
+
+## current_scope_ref
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_scope_ref;` | **Crate:** `elg-reactive`
+- **Summary:** The scope that is current, if there is one.
+
+```rust
+pub fn current_scope_ref() -> Option<ScopeRef>
+```
+
+## current_transaction
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_transaction;` | **Crate:** `elg-reactive`
+- **Summary:** The transaction of the effect that is running, if it was scheduled inside one.
+
+```rust
+pub fn current_transaction() -> Option<Transaction>
+```
+
+## current_update
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_update;` | **Crate:** `elg-reactive`
+- **Summary:** The number of the current update: one frame's flushes share it, and end_update ends it.
+
+```rust
+pub fn current_update() -> u64
+```
+
+## default_format
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::default_format;` | **Crate:** `elg-ui`
+- **Summary:** The text for value with decimals digits after the point, or as many as it needs, up to 6, for none.
+
+```rust
+pub fn default_format(value: f64, decimals: Option<usize>) -> String
+```
+
+## default_parse
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::default_parse;` | **Crate:** `elg-ui`
+- **Summary:** The number that text is, ignoring spaces and tabs around it; none for what is not a finite number.
+
+```rust
+pub fn default_parse(text: &str) -> Option<f64>
+```
+
+## DeferEffects
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DeferEffects;` | **Crate:** `elg-reactive`
+- **Summary:** Holds back flushes while it lives, like a batch that never flushes when it ends.
+
+```rust
+pub struct DeferEffects(/* private */);
+```
+
+**Methods:**
+- `pub fn new() -> Self` - Starts deferring flushes.
+
 ## DETAIL_LIMIT
 
 - **Kind:** `constant` | **Import:** `use eleganceui::prelude::DETAIL_LIMIT;` | **Crate:** `elg-ui`
@@ -116,6 +313,15 @@ pub fn container(layout: impl ContainerLayout, children: Vec<View>) -> View
 
 ```rust
 pub fn detail_of(text: &str) -> String
+```
+
+## DispatchGuard
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DispatchGuard;` | **Crate:** `elg-ui`
+- **Summary:** While it lives, removals wait.
+
+```rust
+pub struct DispatchGuard { /* private fields */ }
 ```
 
 ## DisplayList
@@ -142,6 +348,28 @@ pub struct DisplayList {
 **Methods:**
 - `pub fn new(scale: f32) -> Self`
 - `pub fn wake_at(&mut self, time: f64)` - Asks for a frame at `time`, in seconds; the earliest of the requests counts.
+
+## edit_key
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::edit_key;` | **Crate:** `elg-ui`
+- **Summary:** The key that an item of a role gives the view with focus: what editing is done with.
+
+```rust
+pub fn edit_key(role: MenuRole) -> Option<KeyboardShortcut>
+```
+
+## element_of_access_id
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::element_of_access_id;` | **Crate:** `elg-ui`
+- **Summary:** The element a number names, if it is live and within root's subtree.
+
+```rust
+pub fn element_of_access_id(
+    id: u64,
+    tree: &TreeRef,
+    root: ElementId,
+) -> Option<ElementId>
+```
 
 ## ElementId
 
@@ -207,6 +435,42 @@ pub trait ElementKind: Any
 - `fn layout_invalidated(&mut self)` - The sizes kept for the element were dropped: it, or something inside it, changed. Runs inside a borrow of the tree, so it must only set what the element remembers.
 - `fn arrange( &mut self, _layout: &mut Layout<'_>, _element: ElementId, _bounds: Rect, _proposal: ProposedSize, )` - Places the children of the element. `bounds` is where the element was placed.
 
+## end_transaction
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::end_transaction;` | **Crate:** `elg-reactive`
+- **Summary:** Ends a transaction, restoring the one begin_transaction returned.
+
+```rust
+pub fn end_transaction(previous: Option<Transaction>)
+```
+
+## end_update
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::end_update;` | **Crate:** `elg-reactive`
+- **Summary:** Ends the current update, after a frame's layout.
+
+```rust
+pub fn end_update()
+```
+
+## find_menu_item
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::find_menu_item;` | **Crate:** `elg-ui`
+- **Summary:** The item of menus that has id.
+
+```rust
+pub fn find_menu_item(menus: &[MenuBarItem], id: u32) -> Option<&MenuBarItem>
+```
+
+## flush_effects
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::flush_effects;` | **Crate:** `elg-reactive`
+- **Summary:** Runs the scheduled effects now, unless a batch, a running effect or computed value, or another flush forbids it, in which case they stay scheduled.
+
+```rust
+pub fn flush_effects()
+```
+
 ## Frame
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Frame;` | **Crate:** `elg-ui`
@@ -224,6 +488,51 @@ pub struct Frame {
 - `scene: Scene`
 - `animating: bool`
 - `wake_at: Option<f64>`: When the window needs a frame, though nothing animates: a caret blinks.
+
+## frame_time
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::frame_time;` | **Crate:** `elg-animation`
+- **Summary:** The time of the frame being built, in seconds.
+
+```rust
+pub fn frame_time() -> f64
+```
+
+## grid_tracks_length
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::grid_tracks_length;` | **Crate:** `elg-ui`
+- **Summary:** The space all of tracks take, with the spacing between them.
+
+```rust
+pub fn grid_tracks_length(tracks: &[GridTrack]) -> f32
+```
+
+## has_lifecycle_actions
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::has_lifecycle_actions;` | **Crate:** `elg-reactive`
+- **Summary:** Whether any lifecycle action is queued.
+
+```rust
+pub fn has_lifecycle_actions() -> bool
+```
+
+## has_scheduled_effects
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::has_scheduled_effects;` | **Crate:** `elg-reactive`
+- **Summary:** Whether any effect is scheduled to run.
+
+```rust
+pub fn has_scheduled_effects() -> bool
+```
+
+## has_scope
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::has_scope;` | **Crate:** `elg-reactive`
+- **Summary:** Whether a scope is current.
+
+```rust
+pub fn has_scope() -> bool
+```
 
 ## Inlay
 
@@ -351,6 +660,56 @@ pub struct InspectRow {
 - `target_frame: Option<Rect>`: Where its layout placed it to end up (differs from `frame` while an animated layout glides).
 - `proposal: Option<ProposedSize>`: What its layout was last asked for.
 
+## keyframe_tracks_from_views
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::keyframe_tracks_from_views;` | **Crate:** `elg-ui`
+- **Summary:** Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.
+
+```rust
+pub fn keyframe_tracks_from_views(
+    views: impl IntoIterator<Item = View>,
+) -> Vec<PropertyTrack>
+```
+
+## layout_animation
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::layout_animation;` | **Crate:** `elg-animation`
+- **Summary:** The animation that layout changes in this frame run with, if any.
+
+```rust
+pub fn layout_animation() -> Option<Rc<Animation>>
+```
+
+## LayoutAnimationScope
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::LayoutAnimationScope;` | **Crate:** `elg-animation`
+- **Summary:** Makes animation the layout animation until dropped, then restores the previous one.
+
+```rust
+pub struct LayoutAnimationScope { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(animation: Option<Rc<Animation>>) -> Self` - Sets the layout animation for the guard's lifetime.
+
+## linear_premultiplied_to_srgb
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::linear_premultiplied_to_srgb;` | **Crate:** `elg-paint`
+- **Summary:** Converts a linear premultiplied colour back to straight sRGB.
+
+```rust
+pub fn linear_premultiplied_to_srgb([r, g, b, a]: [f32; 4]) -> Color
+```
+
+## linear_to_srgb
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::linear_to_srgb;` | **Crate:** `elg-paint`
+- **Summary:** Converts a linear-light channel (0 to 1) to its sRGB encoding.
+
+```rust
+pub fn linear_to_srgb(c: f32) -> f32
+```
+
 ## LowerContext
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::LowerContext;` | **Crate:** `elg-ui`
@@ -373,6 +732,19 @@ pub struct LowerContext { /* private fields */ }
 - `pub fn bind<K: ElementKind, T: Clone + 'static>( &self, id: ElementId, prop: Prop<T>, apply: impl Fn(&mut K, T) -> Change + 'static, )` - Ties a property of the element, which is of kind `K`, to `prop`: `apply` sets it now, and again whenever the prop is reactive and what it reads changes, and says what that asks for. The prop is read outside the tree's borrow, and nothing is done for an element that has gone.
 - `pub fn bind_animated<K: ElementKind, T: Clone + 'static>( &self, id: ElementId, prop: Prop<T>, apply: impl Fn(&mut K, T, Option<&Animation>) -> Change + 'static, )` - Like `bind`, for a property that can glide: `apply` is given the animation that the change is in, if there is one: that of the `with_animation` the change was made in, or else that of an implicit `.animation` around the element whose watched value changed in the same update. The first value is where the element starts and is never animated, so a view made inside an animation does not slide in from nothing.
 
+## menu_bar_view
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::menu_bar_view;` | **Crate:** `elg-ui`
+- **Summary:** The bar across the top of a window: a button for each menu, which opens it.
+
+```rust
+pub fn menu_bar_view(
+    menus: Prop<Vec<MenuItemShown>>,
+    command: Rc<dyn Fn(&MenuSource, u32)>,
+    checked: Rc<dyn Fn(u32) -> bool>,
+) -> View
+```
+
 ## Mount
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Mount;` | **Crate:** `elg-ui`
@@ -385,6 +757,15 @@ pub struct Mount { /* private fields */ }
 **Methods:**
 - `pub fn new(tree: &TreeRef, view: &View, environment: EnvironmentValues) -> Self` - Mounts `view` in `tree`, in `environment`.
 - `pub fn root(&self) -> ElementId`
+
+## next_timer_due
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::next_timer_due;` | **Crate:** `elg-reactive`
+- **Summary:** The earliest time a timer is due, if any timer has a finite one.
+
+```rust
+pub fn next_timer_due() -> Option<f64>
+```
 
 ## OpenedFrom
 
@@ -411,6 +792,36 @@ pub type OpenInNewWindowHandler = Rc<dyn Fn(&str)>;
 
 ```rust
 pub type OpenUrlHandler = Rc<dyn Fn(&str)>;
+```
+
+## perform_access_request
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::perform_access_request;` | **Crate:** `elg-ui`
+- **Summary:** Does what a screen reader asked of a node of tree, which was built from the elements under root.
+
+```rust
+pub fn perform_access_request(
+    elements: &TreeRef,
+    root: ElementId,
+    focus: &FocusManager,
+    tree: &AccessTree,
+    target: u64,
+    action: &AccessibilityAction,
+) -> bool
+```
+
+## place_floating
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::place_floating;` | **Crate:** `elg-ui`
+- **Summary:** Where content of size goes by anchor, inside area.
+
+```rust
+pub fn place_floating(
+    size: Size,
+    anchor: Rect,
+    placement: &FloatingPlacement,
+    area: Rect,
+) -> Point
 ```
 
 ## PopupHost
@@ -483,6 +894,100 @@ pub struct PopupRequest {
 - `motion: Option<PopupMotion>`
 - `since: u64`: What `FloatingLayer::next` said in the window as it was asked for: a sheet that opens there later is in front of it.
 - `on_close: Rc<dyn Fn()>`: Called when the user closes it, by a press outside it or by Escape. It is not called when the view closes it with `PopupHost::close`.
+
+## queue_lifecycle_action
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::queue_lifecycle_action;` | **Crate:** `elg-reactive`
+- **Summary:** Queues an on_appear or on_disappear action for the next run_lifecycle_actions.
+
+```rust
+pub fn queue_lifecycle_action(action: impl FnOnce() + 'static)
+```
+
+## resolve_grid_tracks
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::resolve_grid_tracks;` | **Crate:** `elg-ui`
+- **Summary:** The tracks items make in length points.
+
+```rust
+pub fn resolve_grid_tracks(
+    items: &[GridItem],
+    length: Option<f32>,
+    spacing: Option<f32>,
+) -> Vec<GridTrack>
+```
+
+## resolve_menus
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::resolve_menus;` | **Crate:** `elg-ui`
+- **Summary:** The menus as they are shown: what is only for macOS and has nothing to do elsewhere is left out, roles have their titles and shortcuts, and elsewhere the items of the app menu join the first menu, ahead of its own.
+
+```rust
+pub fn resolve_menus(menus: &MenuSource, macos: bool) -> Vec<MenuItemShown>
+```
+
+## run_due_timers
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::run_due_timers;` | **Crate:** `elg-reactive`
+- **Summary:** Runs the timers that are due at now, earliest first.
+
+```rust
+pub fn run_due_timers(now: f64) -> bool
+```
+
+## run_lifecycle_actions
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::run_lifecycle_actions;` | **Crate:** `elg-reactive`
+- **Summary:** Runs the queued lifecycle actions, including ones that actions queue.
+
+```rust
+pub fn run_lifecycle_actions() -> bool
+```
+
+## set_effects_waker
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::set_effects_waker;` | **Crate:** `elg-reactive`
+- **Summary:** Installs a function called when the first effect is scheduled while none was.
+
+```rust
+pub fn set_effects_waker(waker: Option<Rc<dyn Fn()>>)
+```
+
+## set_frame_time
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::set_frame_time;` | **Crate:** `elg-animation`
+- **Summary:** Sets the time of the frame being built.
+
+```rust
+pub fn set_frame_time(seconds: f64)
+```
+
+## start_effect
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::start_effect;` | **Crate:** `elg-reactive`
+- **Summary:** Like effect.
+
+```rust
+pub fn start_effect(f: impl FnMut() + 'static, priority: bool)
+```
+
+## take_flush_animation
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::take_flush_animation;` | **Crate:** `elg-animation`
+- **Summary:** The latest animation an effect ran with since the last call, and forgets it.
+
+```rust
+pub fn take_flush_animation() -> Option<Rc<Animation>>
+```
+
+## take_flush_transaction
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::take_flush_transaction;` | **Crate:** `elg-reactive`
+- **Summary:** The latest transaction an effect ran with since the last call, and forgets it.
+
+```rust
+pub fn take_flush_transaction() -> Option<Transaction>
+```
 
 ## Tree
 

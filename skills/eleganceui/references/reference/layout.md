@@ -1,30 +1,7 @@
 # Elegance API Reference: Layout, Navigation & Routing
 
 > Stacks, wrapping flows, grids, scroll views, lazy containers, split views, navigation stacks, and URL-path routing.
-> 97 public symbols.
-
-## aligned_position
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::aligned_position;` | **Crate:** `elg-ui`
-- **Summary:** Where a view of size goes in container so that it is aligned there (left-to-right).
-
-```rust
-pub fn aligned_position(container: Rect, size: Size, alignment: Alignment) -> Point
-```
-
-## aligned_position_in
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::aligned_position_in;` | **Crate:** `elg-ui`
-- **Summary:** Where a view of size goes in container so that it is aligned there for direction.
-
-```rust
-pub fn aligned_position_in(
-    container: Rect,
-    size: Size,
-    alignment: Alignment,
-    direction: LayoutDirection,
-) -> Point
-```
+> 92 public symbols.
 
 ## AspectRatioOptions
 
@@ -491,15 +468,6 @@ pub struct Grid { /* private fields */ }
 - `pub fn vertical_spacing(self, spacing: impl Number) -> Self` - The space between rows, instead of the default.
 - `pub fn child(self, child: impl IntoView) -> Self` - Adds a row, or a view across the whole width, after the others.
 - `pub fn children(self, children: impl IntoIterator<Item = View>) -> Self` - Adds views after the others.
-
-## grid_tracks_length
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::grid_tracks_length;` | **Crate:** `elg-ui`
-- **Summary:** The space all of tracks take, with the spacing between them.
-
-```rust
-pub fn grid_tracks_length(tracks: &[GridTrack]) -> f32
-```
 
 ## GridCell
 
@@ -1217,20 +1185,6 @@ pub enum PageTransition {
 - `Fade`
 - `None`: At once.
 
-## place_floating
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::place_floating;` | **Crate:** `elg-ui`
-- **Summary:** Where content of size goes by anchor, inside area.
-
-```rust
-pub fn place_floating(
-    size: Size,
-    anchor: Rect,
-    placement: &FloatingPlacement,
-    area: Rect,
-) -> Point
-```
-
 ## RelativeFrameOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::RelativeFrameOptions;` | **Crate:** `elg-ui`
@@ -1253,19 +1207,6 @@ pub struct RelativeFrameOptions {
 - `pub fn width(self, fraction: impl IntoProp<f32>) -> Self`
 - `pub fn height(self, fraction: impl IntoProp<f32>) -> Self`
 - `pub fn alignment(self, alignment: impl Into<Alignment>) -> Self`
-
-## resolve_grid_tracks
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::resolve_grid_tracks;` | **Crate:** `elg-ui`
-- **Summary:** The tracks items make in length points.
-
-```rust
-pub fn resolve_grid_tracks(
-    items: &[GridItem],
-    length: Option<f32>,
-    spacing: Option<f32>,
-) -> Vec<GridTrack>
-```
 
 ## Routable
 

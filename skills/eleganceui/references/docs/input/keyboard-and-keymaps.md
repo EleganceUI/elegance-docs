@@ -139,7 +139,7 @@ keymap.set_own(vec![
 ]);
 ```
 
-Because `Keymap` is reactive, calling `keymap.keys_of("file.save")` inside a view or menu tracks changes automatically. Each `KeySequence::text()` formats itself cleanly for the active OS (`Cmd+S` / `⌘S` on macOS, `Ctrl+S` elsewhere). When you wire a menu item with `MenuBarItem::new("Save").command("file.save")`, the [Menu Bar](../platform/menus-and-desktop-services.md) automatically displays the active keymap binding and dispatches that command when clicked.
+Because `Keymap` is reactive, calling `keymap.keys_of("file.save")` inside a view or menu tracks changes automatically. Each `KeySequence::text()` formats itself cleanly for the active OS (`Cmd+S` / `⌘S` on macOS, `Ctrl+S` elsewhere). For standalone shortcuts outside a `Keymap`, Elegance also provides `shortcut_text(&shortcut)` (OS-formatted display label), `standard_shortcut(MenuRole::...)` (standard platform shortcut for Cut/Copy/Paste/Undo/etc.), and `match_shortcut(&menus, &shortcut)` (looking up which menu item matches a pressed shortcut). When you wire a menu item with `MenuBarItem::new("Save").command("file.save")`, the [Menu Bar](../platform/menus-and-desktop-services.md) automatically displays the active keymap binding and dispatches that command when clicked.
 
 > **TIP: Plain single-key shortcuts inside text editors**
 > Single unmodified keys like `j`, `k`, or `y y` are suppressed while a text field is accepting typed characters so users can type normally. If you are building a modal editor (for example Vim normal mode) where unmodified letters should trigger commands even on a text-capable surface, toggle `.plain_shortcuts(true)` while normal mode is active.
@@ -148,9 +148,9 @@ Because `Keymap` is reactive, calling `keymap.keys_of("file.save")` inside a vie
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `.on_key_press(key, cb)` | `impl Into<Key>, impl FnMut()` | Runs a callback when a specific key is pressed down while the view or a descendant is focused. |
+| `.on_key_press(key, cb) / .on_key_press_capture(key, cb)` | `impl Into<Key>, impl FnMut()` | Runs a callback when a specific key is pressed down (bubble phase, or top-down capture phase before focused descendants). |
 | `.on_key(cb) / .on_key_capture(cb)` | `impl FnMut(&KeyEvent) -> bool` | Low-level key down/up handler with modifiers and repeat flags. Return true to consume the event. |
-| `.on_text_input(cb)` | `impl FnMut(&TextInputEvent) -> bool` | Receives committed Unicode text and IME composition updates. |
+| `.on_text_input(cb) / .on_text_input_capture(cb)` | `impl FnMut(&TextInputEvent) -> bool` | Receives committed Unicode text and IME composition updates (bubble or top-down capture phase). |
 | `.key_context(words)` | `impl IntoProp<String>` | Attaches space-separated reactive context tags used by KeyBinding::context expressions. |
 | `.on_command(name, cb) / .on_commands(cb)` | `impl Into<String>, FnMut() / FnMut(&str) -> bool` | Handles one named keymap command or dispatches multiple commands from a single closure. |
 

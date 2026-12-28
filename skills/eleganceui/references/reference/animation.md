@@ -1,7 +1,7 @@
 # Elegance API Reference: Animation & Transitions
 
 > Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
-> 49 public symbols.
+> 42 public symbols.
 
 ## Animated
 
@@ -60,15 +60,6 @@ pub trait AnimationValue: 'static
 **Methods:**
 - `fn into_watcher(self) -> Box<dyn FnMut() -> bool>` - Reads the value, tracked, and says whether it is not what it was at the read before.
 
-## current_animation
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::current_animation;` | **Crate:** `elg-animation`
-- **Summary:** The animation the running effect was scheduled with, if any.
-
-```rust
-pub fn current_animation() -> Option<Rc<Animation>>
-```
-
 ## DEFAULT_DECAY_RATE
 
 - **Kind:** `constant` | **Import:** `use eleganceui::prelude::DEFAULT_DECAY_RATE;` | **Crate:** `elg-animation`
@@ -76,15 +67,6 @@ pub fn current_animation() -> Option<Rc<Animation>>
 
 ```rust
 
-```
-
-## frame_time
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::frame_time;` | **Crate:** `elg-animation`
-- **Summary:** The time of the frame being built, in seconds.
-
-```rust
-pub fn frame_time() -> f64
 ```
 
 ## ImplicitAnimation
@@ -118,17 +100,6 @@ pub trait Interpolate: Clone
 
 **Methods:**
 - `fn interpolate(&self, to: &Self, t: f64) -> Self` - The value `t` of the way from `self` to `to`. `t` may leave 0..=1 for springs.
-
-## keyframe_tracks_from_views
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::keyframe_tracks_from_views;` | **Crate:** `elg-ui`
-- **Summary:** Extracts PropertyTracks built as KeyframeTrack views inside elg! { KeyframeTimeline { ... } }.
-
-```rust
-pub fn keyframe_tracks_from_views(
-    views: impl IntoIterator<Item = View>,
-) -> Vec<PropertyTrack>
-```
 
 ## KeyframePlayback
 
@@ -259,27 +230,6 @@ pub struct KeyframeValues {
 
 **Methods:**
 - `pub fn is_identity(&self) -> bool` - Whether every property is at its neutral identity value.
-
-## layout_animation
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::layout_animation;` | **Crate:** `elg-animation`
-- **Summary:** The animation that layout changes in this frame run with, if any.
-
-```rust
-pub fn layout_animation() -> Option<Rc<Animation>>
-```
-
-## LayoutAnimationScope
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::LayoutAnimationScope;` | **Crate:** `elg-animation`
-- **Summary:** Makes animation the layout animation until dropped, then restores the previous one.
-
-```rust
-pub struct LayoutAnimationScope { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn new(animation: Option<Rc<Animation>>) -> Self` - Sets the layout animation for the guard's lifetime.
 
 ## MatchedGeometryOptions
 
@@ -567,15 +517,6 @@ pub struct ScrollMotion { /* private fields */ }
 - `pub fn start(&mut self, pos: f32, vel: f32, max: f32, now: f64)` - Begins inertial coasting or boundary snap-back from `pos` with release velocity `vel` (points per second) at time `now` (seconds) within bounds `0.0..=max`.
 - `pub fn sample(&mut self, max: f32, now: f64) -> Option<f32>` - Evaluates the motion at `now` (seconds) within current bounds `0.0..=max`, returning `Some(new_position)` while active (and on the final settling step), or `None` when idle.
 
-## set_frame_time
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::set_frame_time;` | **Crate:** `elg-animation`
-- **Summary:** Sets the time of the frame being built.
-
-```rust
-pub fn set_frame_time(seconds: f64)
-```
-
 ## Spring
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Spring;` | **Crate:** `elg-animation`
@@ -598,15 +539,6 @@ pub struct Spring {
 - `pub const fn snappy() -> Self` - Quick, crisp spring with subtle overshoot (`response = 0.35`, `damping = 0.85`).
 - `pub const fn bouncy() -> Self` - Playful, bouncy spring (`response = 0.5`, `damping = 0.7`).
 - `pub fn step(self, pos: f64, vel: f64, target: f64, dt: f64) -> (f64, f64)` - Advances a 1D spring from `(pos, vel)` toward `target` by `dt` seconds, returning `(new_pos, new_vel)`.
-
-## take_flush_animation
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::take_flush_animation;` | **Crate:** `elg-animation`
-- **Summary:** The latest animation an effect ran with since the last call, and forgets it.
-
-```rust
-pub fn take_flush_animation() -> Option<Rc<Animation>>
-```
 
 ## TimelineCadence
 

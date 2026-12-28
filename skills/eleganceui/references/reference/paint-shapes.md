@@ -1,7 +1,7 @@
 # Elegance API Reference: Shapes, Paint & Geometry
 
 > Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
-> 78 public symbols.
+> 76 public symbols.
 
 ## Alignment
 
@@ -862,24 +862,6 @@ pub enum LayoutDirection {
 
 **Methods:**
 - `pub const fn is_rtl(self) -> bool` - Whether this direction is right-to-left.
-
-## linear_premultiplied_to_srgb
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::linear_premultiplied_to_srgb;` | **Crate:** `elg-paint`
-- **Summary:** Converts a linear premultiplied colour back to straight sRGB.
-
-```rust
-pub fn linear_premultiplied_to_srgb([r, g, b, a]: [f32; 4]) -> Color
-```
-
-## linear_to_srgb
-
-- **Kind:** `fn` | **Import:** `use eleganceui::prelude::linear_to_srgb;` | **Crate:** `elg-paint`
-- **Summary:** Converts a linear-light channel (0 to 1) to its sRGB encoding.
-
-```rust
-pub fn linear_to_srgb(c: f32) -> f32
-```
 
 ## LinearGradient
 

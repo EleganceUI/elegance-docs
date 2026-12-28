@@ -1,7 +1,7 @@
 # Elegance API Reference: Styles & Design Tokens
 
 > Semantic theme tokens, environment values, and customizable control style protocols.
-> 182 public symbols.
+> 181 public symbols.
 
 ## AlertStyle
 
@@ -718,7 +718,7 @@ pub struct DisclosureGroupStyleKey;
 ## DynamicTypeScaleKey
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::DynamicTypeScaleKey;` | **Crate:** `elg-ui`
-- **Summary:** Dynamic accessibility text scale multiplier applied to Text, StyledText, and TextField font sizes (defaults to 1.0).
+- **Summary:** Dynamic accessibility text scale multiplier applied to Text and TextField font sizes (defaults to 1.0).
 
 ```rust
 pub struct DynamicTypeScaleKey;
@@ -1560,54 +1560,6 @@ pub trait RowStyle: 'static
 ```rust
 pub struct RowStyleKey;
 ```
-
-## RunStyle
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::RunStyle;` | **Crate:** `elg-ui`
-- **Summary:** How a run of text differs from the text around it.
-- **`elg!` DSL:** `RunStyle()`
-
-```rust
-pub struct RunStyle {
-    pub weight: Option<Weight>,
-    pub italic: bool,
-    pub family: String,
-    pub color: Option<Color>,
-    pub fill: Option<ShapeStyle>,
-    pub background: Option<Color>,
-    pub underline: bool,
-    pub strikethrough: bool,
-    pub keep_together: bool,
-    pub features: Vec<FontFeature>,
-}
-```
-
-**Fields:**
-- `weight: Option<Weight>`
-- `italic: bool`: Slanted. Only where the family has a face that is: nothing is slanted by force.
-- `family: String`: The family; empty is the text's own.
-- `color: Option<Color>`
-- `fill: Option<ShapeStyle>`: Fill style override (such as a gradient); takes precedence over `color` when set.
-- `background: Option<Color>`: A rounded highlight behind the run.
-- `underline: bool`
-- `strikethrough: bool`
-- `keep_together: bool`: No line breaks inside the run. A run with a background is kept together too.
-- `features: Vec<FontFeature>`: OpenType font features applied to this run on top of the text's font features.
-
-**Methods:**
-- `pub fn new() -> Self`
-- `pub fn weight(self, weight: impl Into<Weight>) -> Self`
-- `pub fn italic(self, italic: bool) -> Self`
-- `pub fn family(self, family: impl Into<String>) -> Self`
-- `pub fn color(self, color: impl Into<Color>) -> Self`
-- `pub fn foreground_style(self, style: impl Into<ShapeStyle>) -> Self` - Sets the fill style (colour, gradient, or backdrop) of this run.
-- `pub fn background(self, color: impl Into<Color>) -> Self`
-- `pub fn underline(self, underline: bool) -> Self`
-- `pub fn strikethrough(self, strikethrough: bool) -> Self`
-- `pub fn keep_together(self, keep: bool) -> Self`
-- `pub fn monospaced_digits(self) -> Self` - Uses tabular (equal-width) figures (`tnum = 1`) for this run.
-- `pub fn feature(self, feature: FontFeature) -> Self` - Sets an OpenType feature on this run, replacing any earlier entry with the same tag.
-- `pub fn features(self, features: impl IntoIterator<Item = FontFeature>) -> Self` - Sets multiple OpenType features on this run.
 
 ## SafeAreaInsetsKey
 

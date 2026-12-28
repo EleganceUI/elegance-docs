@@ -564,7 +564,7 @@ const ANIMATION_NAMES = new Set([
 const TEXT_MEDIA_NAMES = new Set([
   'Text', 'Font', 'FontWeight', 'FontStyle', 'Fonts', 'Image', 'ImageSource', 'ImageRenderingMode',
   'ImageCacheOptions', 'clear_image_cache', 'set_image_cache', 'TextAlignment', 'LineLimit',
-  'LineHeight', 'TruncationMode', 'Weight', 'StyledText', 'TextSpan', 'TextRun', 'TextEdit',
+  'LineHeight', 'TruncationMode', 'Weight', 'TextFormat', 'TextEdit',
   'TextInputState', 'TextSelection', 'Svg', 'SvgDocument', 'SvgSource', 'Icon', 'icon', 'IconFont',
   'IconFontDownloads', 'IconNames', 'IconSetOptions', 'IconVariant', 'register_font_data',
   'register_font_file', 'register_font_url', 'register_emoji_font_data', 'register_emoji_font_file',

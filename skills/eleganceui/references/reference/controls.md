@@ -367,6 +367,7 @@ pub struct LinkConfiguration { /* private fields */ }
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
 - `pub fn is_focused(&self) -> bool` - Has keyboard focus.
 - `pub fn is_active(&self) -> bool` - Whether this link's destination route matches the active route of the enclosing `Router`. Always `false` for callback links, external URL links, or links outside any router. This is a tracked reactive read.
+- `pub fn is_in_text(&self) -> bool` - Whether the link is in a `Text`, where it is part of what is written. A style that adds nothing around the `label` has it flow and wrap with the words around it; one that does makes the link one piece in its line.
 - `pub fn url(&self) -> Option<String>` - Resolved destination URL of this link (external URL for `Link::url`, or the router's external URL including `base_path` / hash prefix for `Link::to`). `None` for plain callback links.
 
 ## Menu
@@ -1328,7 +1329,7 @@ pub struct TextArea { /* private fields */ }
 - `pub fn on_input_filter( self, filter: impl FnMut(&TextEdit<'_>) -> Option<String> + 'static, ) -> Self` - Validates or transforms inserted text before committing it to the buffer (typing, paste, and IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject.
 - `pub fn on_key(self, action: impl FnMut(&KeyEvent) -> bool + 'static) -> Self`
 - `pub fn selection_controller(self, controller: SelectionController) -> Self` - Connects this text area to a selectable stack via `controller` so Up, Down, Page Up, Page Down, and Enter act on the list while the text area keeps focus and its caret.
-- `pub fn styler(self, styler: impl Fn(&str) -> Vec<TextSpan> + 'static) -> Self` - As `TextField::styler`.
+- `pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self` - As `TextField::format`.
 - `pub fn style(self, style: impl TextFieldStyle) -> Self` - Overrides the style of this text area.
 
 ## TextField
@@ -1350,7 +1351,7 @@ pub struct TextField { /* private fields */ }
 - `pub fn line_limit(self, lines: impl IntoProp<usize>) -> Self` - More than 1: the field wraps and grows up to this many lines, and then scrolls.
 - `pub fn max_length(self, max_length: impl IntoProp<usize>) -> Self` - Limits inserted text so the field holds at most `max_length` Unicode characters.
 - `pub fn on_input_filter( self, filter: impl FnMut(&TextEdit<'_>) -> Option<String> + 'static, ) -> Self` - Validates or transforms inserted text before committing it to the buffer (typing, paste, and IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject.
-- `pub fn styler(self, styler: impl Fn(&str) -> Vec<TextSpan> + 'static) -> Self` - Styles the text: `styler` is given the text each time it changes, and says which stretches of it have a font, a colour, a background or lines of their own. Ranges that are outside the text, empty, or overlap an earlier one are left out, and ones that end inside a character end before it. It is app code: what it throws leaves the text unstyled. A secure field is never styled.
+- `pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self` - Has `format` say what is different about parts of the text: what is styled, and what a view is in the place of (`TextFormat`). It runs again when the text changes, or state that it reads, and the text stays what it is: what the binding holds, and what is copied. A secret is not formatted.
 - `pub fn on_key(self, action: impl FnMut(&KeyEvent) -> bool + 'static) -> Self` - Sees the keys before the field does; one that it takes the field does not see, as for the arrows of a list of what the text completes to.
 - `pub fn selection_controller(self, controller: SelectionController) -> Self` - Connects this field to a selectable stack via `controller`: while connected, Up, Down, Page Up, Page Down, and Enter act on the list while this field keeps keyboard focus and its caret, and screen readers receive the active row as `active_descendant`.
 - `pub fn style(self, style: impl TextFieldStyle) -> Self` - Overrides the style of this text field.

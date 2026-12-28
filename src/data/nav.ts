@@ -381,7 +381,7 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'Text', kind: 'struct' },
-          { name: 'StyledText', kind: 'struct' },
+          { name: 'TextFormat', kind: 'struct' },
           { name: 'Font', kind: 'struct' },
         ],
       },

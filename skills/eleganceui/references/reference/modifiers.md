@@ -245,7 +245,7 @@ Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows
 
 Fonts, weights, foreground styles, italics, line spacing, line limits, tracking, underlines, strikethrough, and text effects.
 
-- **`.dynamic_type_scale()`** (`TextExt`): Scales font sizes of Text, StyledText, and TextField views in this subtree by scale (defaults to 1.0).
+- **`.dynamic_type_scale()`** (`TextExt`): Scales font sizes of Text and TextField views in this subtree by scale (defaults to 1.0).
   `fn dynamic_type_scale(self, scale: impl IntoProp<f32>) -> View`
 - **`.font()`** (`FontExt`): The font of the text inside, unless it is given another.
   `fn font(self, font: impl IntoProp<Font>) -> View`

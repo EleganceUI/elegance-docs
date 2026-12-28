@@ -150,8 +150,8 @@ cargo run -p eleganceui-examples --example animation
 cargo run -p eleganceui-examples --example grids
 ```
 
-> **TIP: Trying an example in your browser**
-> To compile and serve any workspace example as WebAssembly, add the `wasm32-unknown-unknown` target with `rustup target add wasm32-unknown-unknown`, install the matching `wasm-bindgen-cli` version, and run `cargo xtask web counter --release --serve`. See [Deploying to the Web](../platform/web-and-wasm.md) for the complete bundling guide.
+> **TIP: Running your app or an example in the browser**
+> Add the `wasm32-unknown-unknown` target (`rustup target add wasm32-unknown-unknown`), install the matching `wasm-bindgen-cli` and `cargo-elegance` (`cargo install --git https://github.com/EleganceUI/elegance cargo-elegance`), and run `cargo elegance web --release --serve` inside any Elegance project—or `cargo xtask web counter --release --serve` inside the Elegance workspace. See [Deploying to the Web](../platform/web-and-wasm.md) for the complete bundling guide.
 
 ## Next Steps
 

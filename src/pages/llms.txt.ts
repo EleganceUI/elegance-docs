@@ -23,6 +23,8 @@ export const GET: APIRoute = async ({ site }) => {
     '- Inside `elg!`, `Image(arg)` dispatches purely on Rust type via `IntoImage`: `&str`/`String` = icon (`Image::system`), `asset!("...")` = embedded asset (`ImageSource`), `&Path`/`PathBuf` = file (`Image::file`), `Arc<[u8]>`/`Vec<u8>` = encoded bytes.',
     '- Progress indicator type is `Progress` (e.g. `Progress()`, `Progress(fraction)`, `Progress::indeterminate()`), not `ProgressView`.',
     '- `NavigationDirection` variants are `Forward`, `Back`, `Replace`; `NavigateAnswer` variants are `Proceed`, `Stay`, `Redirect(UrlPath)`.',
+    '- Rich text uses `Text { ... }` (flowing `Text`/`Link` children plus inline views) and `.format(|text: &TextFormat| ...)` on `Text`, `TextField`, and `TextArea` (`StyledText`, `TextRun`, `TextSpan`, `RunStyle`, and `.styler(...)` were removed).',
+    '- Build and serve any standalone app for WebAssembly with `cargo elegance web [--release] [--serve [PORT]]`, configured in `[package.metadata.web]`.',
     '',
     '## Quick Links',
     '',

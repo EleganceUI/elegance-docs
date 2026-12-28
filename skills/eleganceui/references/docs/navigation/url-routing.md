@@ -224,8 +224,11 @@ The [`router` example](https://github.com/EleganceUI/elegance/blob/main/examples
 # On the desktop
 cargo run -p eleganceui-examples --example router
 
-# In the browser, with real URLs
+# In the browser, with real URLs (workspace example)
 cargo xtask web router --serve
+
+# In your own project (with base = "/" in [package.metadata.web])
+cargo elegance web --serve
 ```
 
 ### Key Router Configuration Methods

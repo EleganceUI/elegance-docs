@@ -23,6 +23,8 @@ Elegance is a declarative, fine-grained reactive, GPU-rendered UI framework for 
 - Constructors like `Link::to(..)` and `Progress::indeterminate()` are Rust expressions inside `elg!`—wrap them in `{ ... }` rather than element syntax. The progress indicator type is `Progress`, not `ProgressView`.
 - App-defined design tokens must start with `app.` (non-`app.` custom tokens panic).
 - Always read OS-dropped files with `eleganceui::desktop::read_file(&path)` so desktop and WebAssembly behave identically.
+- Rich text and live input formatting both use `Text`: nest flowing `Text`/`Link` children and inline views inside `Text { ... }`, or call `.format(|text: &TextFormat| ...)` (`text.style(range, |t| ...)` / `text.replace(range, view)`) on `Text`, `TextField`, and `TextArea`. There is no `StyledText`, `TextRun`, `TextSpan`, `RunStyle`, or `.styler(...)`.
+- Build and serve any standalone Elegance app for WebAssembly with `cargo elegance web [--release] [--serve [PORT]]`, configured via `[package.metadata.web]` (`title`, `lang`, `base`, `assets`, `icon`, `features`, `early-fonts`, `background-light`, `background-dark`).
 - Verify UI behavior headlessly with `eleganceui::test::TestWindow` (`features = ["test-utils"]`); advance animations with `TestClock::advance` (`settle` does not move the clock).
 
 ## Quickstart
@@ -59,8 +61,8 @@ Load only the specific guide(s) relevant to the current task:
 - **[Macros & View Core (17)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
 - **[Animation & Transitions (49)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
 - **[Shapes, Paint & Geometry (78)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
-- **[Text, Fonts & Media (72)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
-- **[Styles & Design Tokens (182)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
+- **[Text, Fonts & Media (70)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
+- **[Styles & Design Tokens (181)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
 - **[Events, Focus & Accessibility (102)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
 - **[App & Windows (20)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
 - **[Desktop Services (16)](references/reference/desktop.md):** Native file dialogs, desktop notifications, system tray icons, and taskbar/dock badges.

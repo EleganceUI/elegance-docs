@@ -74,7 +74,7 @@ A path parameter or a query field can be any type with `FromStr` and `Display`, 
 
 ```rust
 #[derive(RouteParam, Clone, Copy, PartialEq, Default)]
-enum SortOrder {
+enum FileSort {
     #[default]
     Name,
     DateAdded,
@@ -83,7 +83,7 @@ enum SortOrder {
 }
 ```
 
-Each variant is written as its name in kebab-case, so `SortOrder::DateAdded` is `?sort=date-added`. `#[param("...")]` gives it another name.
+Each variant is written as its name in kebab-case, so `FileSort::DateAdded` is `?sort=date-added`. `#[param("...")]` gives it another name.
 
 The two derives have similar names and different jobs:
 
@@ -280,15 +280,15 @@ A control can keep its value in the URL. `nav.query_binding::<T>("key")` returns
 fn FileList() -> impl IntoView {
     let nav = Environment::<RouterKey>::new().get();
     let search = nav.query_binding::<String>("q");
-    let sort = nav.push_query_binding::<SortOrder>("sort");
+    let sort = nav.push_query_binding::<FileSort>("sort");
 
     elg! {
         VStack(alignment: .leading, spacing: 12) {
             TextField("Search files", search)
             Picker(sort, [
-                (SortOrder::Name, "Name"),
-                (SortOrder::DateAdded, "Date added"),
-                (SortOrder::FileSize, "Size"),
+                (FileSort::Name, "Name"),
+                (FileSort::DateAdded, "Date added"),
+                (FileSort::FileSize, "Size"),
             ])
             FileRows(search: search, sort: sort)
         }

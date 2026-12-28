@@ -102,7 +102,7 @@ elg! {
 
 When you want columns to size themselves automatically to their content (just like a lightweight spreadsheet or inspector summary), use `Grid` with `GridRow`. Unlike `VGrid`, you do not predeclare column widths: `Grid` measures every column and sizes it to fit its widest cell.
 
-Use the modifiers from `GridExt` to fine-tune alignment and column spanning:
+Use the grid modifiers from `Placement`, which every view and component has, to fine-tune alignment and column spanning:
 
 - **`.grid_column_alignment(HorizontalAlignment)`**: sets the horizontal alignment for the **entire column** (the first cell in that column that specifies it wins). Great for right-aligning numeric columns on the header row.
 - **`.grid_cell_alignment(Alignment)`**: overrides alignment for a single cell.
@@ -154,4 +154,4 @@ elg! {
 - [`GridItem`](../../reference/layout.md) (struct): Track sizing definition: fixed, flexible, flexible_between, adaptive, and adaptive_between.
 - [`Grid`](../../reference/layout.md) (struct): Structured 2D grid whose columns size automatically to their widest cells.
 - [`GridRow`](../../reference/layout.md) (struct): Defines one row of cells inside a structured Grid.
-- [`GridExt`](../../reference/modifiers.md) (trait): Cell and column modifiers: .grid_cell_columns, .grid_cell_alignment, and .grid_column_alignment.
+- [`Placement`](../../reference/modifiers.md) (trait): Cell and column modifiers on every view and component: .grid_cell_columns, .grid_cell_alignment, and .grid_column_alignment.

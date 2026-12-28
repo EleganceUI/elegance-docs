@@ -58,7 +58,7 @@ Every `Shape` exposes fine-grained stroke builders via `ShapeExt`:
 - `.stroke_alignment(StrokeAlignment::Inside | Center | Outside)` and `.stroke_width(width)` adjust an existing stroke (supporting reactive widths and `BorderWidth::Hairline` for crisp 1-physical-pixel strokes).
 - `.paint_order(StrokePaintOrder::BelowFill)` paints the stroke behind the fill so thick outlines never encroach on the shape's interior.
 
-For arbitrary views (not just `Shape`), `DecorationExt` offers matching border, outline, background, overlay, and mask helpers:
+For arbitrary views (not just `Shape`), `StyleExt` offers matching border, outline, background, overlay, and mask helpers:
 
 - **Per-edge & styled borders:** `.border_edges(edges, style, width)`, `.hairline_border_edges(edges, style)`, `.border_with(style, width, |o| ...)`, `.border_styled(style, stroke)`, `.border_styled_in(style, stroke, shape)`, `.border_styled_with(style, stroke, |o| ...)`, plus outer outlines with `.outline_styled(style, stroke)` and `.outline_styled_with(style, stroke, |o| ...)`.
 - **Aligned layers & masks:** `.background_aligned(view, alignment)`, `.background_view_with(view, |o| ...)`, `.overlay_aligned(view, alignment)`, `.mask_aligned(view, alignment)`, and `.mask_with(mask, |o| ...)`.
@@ -223,7 +223,6 @@ When adjusting `.opacity(...)` on a group of overlapping children, add `.composi
 - [`AngularGradient`](../../reference/paint-shapes.md) (struct): Conic sweep gradient around a center UnitPoint.
 - [`EllipticalGradient`](../../reference/paint-shapes.md) (struct): Fractional-radius elliptical gradient around a center UnitPoint.
 - [`ColorFilter`](../../reference/paint-shapes.md) (enum): Custom GPU color filter including ColorMatrix transforms.
-- [`BackdropExt`](../../reference/modifiers.md) (trait): Frosted glass backdrop blur modifiers.
-- [`EffectsExt`](../../reference/modifiers.md) (trait): Transforms, shadows, Gaussian blur, blend modes, and color filters.
+- [`StyleExt`](../../reference/modifiers.md) (trait): The family with transforms, shadows, Gaussian and backdrop blur, blend modes, and color filters.
 - [`Transform2D`](../../reference/paint-shapes.md) (struct): Composable 2D affine matrix with inversion and path transformation.
 - [`BlendMode`](../../reference/paint-shapes.md) (enum): Porter-Duff and separable GPU compositing blend modes.

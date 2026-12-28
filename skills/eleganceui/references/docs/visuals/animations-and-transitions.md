@@ -88,7 +88,7 @@ Springs are usually the best default for interactive UI because they inherit vel
 
 ## Layout Animations (`.animates_layout`)
 
-Layout changes (adding an item to a stack, changing padding, or resizing a panel) normally apply immediately so text and scroll views stay rock-steady. Opt a container or element into smooth frame interpolation with `.animates_layout(true)` (`LayoutAnimationExt`):
+Layout changes (adding an item to a stack, changing padding, or resizing a panel) normally apply immediately so text and scroll views stay rock-steady. Opt a container or element into smooth frame interpolation with `.animates_layout(true)` (`AnimationExt`):
 
 ```rust
 let wide = State::new(false);
@@ -173,7 +173,6 @@ Ready for multi-stage choreographies, phase loops, frame-clock scenes, and share
 
 - [`Animation`](../../reference/animation.md) (struct): Timing curve or spring physics with delay, repeat, and reduced-motion support.
 - [`with_animation`](../../reference/animation.md) (fn): Runs state mutations inside an explicit animation transaction.
-- [`ImplicitAnimationExt`](../../reference/modifiers.md) (trait): Attaches .animation(curve, watching) to animate visual modifiers.
-- [`LayoutAnimationExt`](../../reference/modifiers.md) (trait): Enables smooth frame interpolation via .animates_layout(true).
+- [`AnimationExt`](../../reference/modifiers.md) (trait): The family with .animation(curve, watching) for visual modifiers and .animates_layout(true) for frames.
 - [`Transition`](../../reference/animation.md) (struct): Composable mount/unmount entrance and exit effects.
-- [`TransitionExt`](../../reference/modifiers.md) (trait): Applies .transition(...) to conditional and list views.
+- [`Placement`](../../reference/modifiers.md) (trait): Has .transition(...), which every view and component can take in a condition or a list.

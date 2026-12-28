@@ -428,7 +428,7 @@ pub struct FrameOptions {
 ## GeometryProxy
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::GeometryProxy;` | **Crate:** `elg-ui`
-- **Summary:** Reactive logical geometry handle for a view, given to GeometryReader and GeometryExt::on_geometry_change_of.
+- **Summary:** Reactive logical geometry handle for a view, given to GeometryReader and LayoutExt::on_geometry_change_of.
 
 ```rust
 pub struct GeometryProxy { /* private fields */ }
@@ -455,7 +455,7 @@ pub struct GeometryReader { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Grid;` | **Crate:** `elg-ui`
 - **Summary:** A table: its GridRows are rows, and a column is as wide as its widest cell.
-- **`elg!` DSL:** `Grid()`, `Grid { children... }`
+- **`elg!` DSL:** `Grid { children... }`, `Grid()`
 
 ```rust
 pub struct Grid { /* private fields */ }
@@ -543,7 +543,7 @@ pub enum GridKind {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::GridRow;` | **Crate:** `elg-ui`
 - **Summary:** A row of a [Grid]: its views are the cells.
-- **`elg!` DSL:** `GridRow()`, `GridRow { children... }`
+- **`elg!` DSL:** `GridRow { children... }`, `GridRow()`
 
 ```rust
 pub struct GridRow { /* private fields */ }
@@ -601,7 +601,7 @@ pub struct GuardHandle { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::HFlow;` | **Crate:** `elg-ui`
 - **Summary:** Children left to right, wrapping onto new rows when they exceed the available width.
-- **`elg!` DSL:** `HFlow()`, `HFlow { children... }`
+- **`elg!` DSL:** `HFlow { children... }`, `HFlow()`
 
 ```rust
 pub struct HFlow { /* private fields */ }
@@ -640,7 +640,7 @@ pub struct HFlowLayout {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::HGrid;` | **Crate:** `elg-ui`
 - **Summary:** Children in rows, a column after the other: the rows are the tracks, and the column is as wide as its widest cell.
-- **`elg!` DSL:** `HGrid(impl IntoIterator<Item = GridItem>)`, `HGrid { children... }`
+- **`elg!` DSL:** `HGrid { children... }`, `HGrid(impl IntoIterator<Item = GridItem>)`
 
 ```rust
 pub struct HGrid { /* private fields */ }
@@ -657,7 +657,7 @@ pub struct HGrid { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::HSplitView;` | **Crate:** `elg-ui`
 - **Summary:** Panes from left to right, with a divider between each two that can be dragged.
-- **`elg!` DSL:** `HSplitView()`, `HSplitView { children... }`
+- **`elg!` DSL:** `HSplitView { children... }`, `HSplitView()`
 
 ```rust
 pub struct HSplitView { /* private fields */ }
@@ -673,7 +673,7 @@ pub struct HSplitView { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::HStack;` | **Crate:** `elg-ui`
 - **Summary:** Children left to right.
-- **`elg!` DSL:** `HStack()`, `HStack { children... }`
+- **`elg!` DSL:** `HStack { children... }`, `HStack()`
 
 ```rust
 pub struct HStack { /* private fields */ }
@@ -1000,7 +1000,7 @@ pub type NavigationGuard = Rc<dyn Fn(&NavigateRequest) -> NavigateAnswer>;
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationSplitView;` | **Crate:** `elg-ui`
 - **Summary:** A sidebar and a detail side by side, or a sidebar, a content column and a detail, in resizable columns.
-- **`elg!` DSL:** `NavigationSplitView()`, `NavigationSplitView { children... }`
+- **`elg!` DSL:** `NavigationSplitView { children... }`, `NavigationSplitView()`
 
 ```rust
 pub struct NavigationSplitView { /* private fields */ }
@@ -1049,7 +1049,7 @@ pub struct NavigationSplitViewOptions {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::NavigationStack;` | **Crate:** `elg-ui`
 - **Summary:** A root view and the pages that a path of routes puts on it.
-- **`elg!` DSL:** `NavigationStack(impl IntoBinding<Vec<R>>, impl IntoView, impl Fn(&R) -> W + 'static)`, `NavigationStack(impl IntoBinding<Vec<R>>)`, `NavigationStack { children... }`
+- **`elg!` DSL:** `NavigationStack { children... }`, `NavigationStack(impl IntoBinding<Vec<R>>, impl IntoView, impl Fn(&R) -> W + 'static)`, `NavigationStack(impl IntoBinding<Vec<R>>)`
 
 ```rust
 pub struct NavigationStack<Route: 'static> { /* private fields */ }
@@ -1424,7 +1424,7 @@ pub struct ScrollSnapRequest {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ScrollView;` | **Crate:** `elg-ui`
 - **Summary:** Content that is shown through a window of its own, which is all the room that the scroll view is offered: the content has its ideal size along the axes that scroll, and what is offered across.
-- **`elg!` DSL:** `ScrollView()`, `ScrollView(impl IntoView)`, `ScrollView { children... }`
+- **`elg!` DSL:** `ScrollView { children... }`, `ScrollView()`, `ScrollView(impl IntoView)`
 
 ```rust
 pub struct ScrollView { /* private fields */ }
@@ -1445,7 +1445,7 @@ pub struct ScrollView { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Section;` | **Crate:** `elg-ui`
 - **Summary:** A grouped section of views with an optional header and footer.
-- **`elg!` DSL:** `Section()`, `Section { children... }`
+- **`elg!` DSL:** `Section { children... }`, `Section()`
 
 ```rust
 pub struct Section { /* private fields */ }
@@ -1600,7 +1600,7 @@ pub struct UrlPath { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::VFlow;` | **Crate:** `elg-ui`
 - **Summary:** Children top to bottom, wrapping onto new columns when they exceed the available height.
-- **`elg!` DSL:** `VFlow()`, `VFlow { children... }`
+- **`elg!` DSL:** `VFlow { children... }`, `VFlow()`
 
 ```rust
 pub struct VFlow { /* private fields */ }
@@ -1639,7 +1639,7 @@ pub struct VFlowLayout {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::VGrid;` | **Crate:** `elg-ui`
 - **Summary:** Children in columns, a row after the other: the columns are the tracks, and the row is as tall as its tallest cell.
-- **`elg!` DSL:** `VGrid(impl IntoIterator<Item = GridItem>)`, `VGrid { children... }`
+- **`elg!` DSL:** `VGrid { children... }`, `VGrid(impl IntoIterator<Item = GridItem>)`
 
 ```rust
 pub struct VGrid { /* private fields */ }
@@ -1656,7 +1656,7 @@ pub struct VGrid { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ViewThatFits;` | **Crate:** `elg-ui`
 - **Summary:** Displays the first child view whose ideal size fits within the offered space along axes.
-- **`elg!` DSL:** `ViewThatFits()`, `ViewThatFits(impl Into<LayoutAxes>)`, `ViewThatFits { children... }`
+- **`elg!` DSL:** `ViewThatFits { children... }`, `ViewThatFits()`, `ViewThatFits(impl Into<LayoutAxes>)`
 
 ```rust
 pub struct ViewThatFits { /* private fields */ }
@@ -1673,7 +1673,7 @@ pub struct ViewThatFits { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::VSplitView;` | **Crate:** `elg-ui`
 - **Summary:** Panes from top to bottom: like HSplitView, turned.
-- **`elg!` DSL:** `VSplitView()`, `VSplitView { children... }`
+- **`elg!` DSL:** `VSplitView { children... }`, `VSplitView()`
 
 ```rust
 pub struct VSplitView { /* private fields */ }
@@ -1689,7 +1689,7 @@ pub struct VSplitView { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::VStack;` | **Crate:** `elg-ui`
 - **Summary:** Children top to bottom.
-- **`elg!` DSL:** `VStack()`, `VStack { children... }`
+- **`elg!` DSL:** `VStack { children... }`, `VStack()`
 
 ```rust
 pub struct VStack { /* private fields */ }
@@ -1722,7 +1722,7 @@ pub struct VStackLayout {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ZStack;` | **Crate:** `elg-ui`
 - **Summary:** Children on top of each other, the first at the back.
-- **`elg!` DSL:** `ZStack()`, `ZStack { children... }`
+- **`elg!` DSL:** `ZStack { children... }`, `ZStack()`
 
 ```rust
 pub struct ZStack { /* private fields */ }

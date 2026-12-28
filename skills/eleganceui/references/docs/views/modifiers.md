@@ -1,8 +1,8 @@
 # View Modifiers & Chaining
 
-> Understand modifier order, named options, concrete vs. subtree control styling, lifecycle hooks, conditional modifiers, and building reusable ViewModifier types.
+> Understand modifier order, named options, concrete vs. subtree control styling, modifier families, lifecycle hooks, conditional modifiers, and building reusable modifiers.
 
-In Elegance, styling, layout sizing, visual effects, event handlers, lifecycle hooks, and accessibility metadata are all applied by chaining **view modifiers** onto any view. Every modifier is a method on an extension trait implemented for `IntoView` (all re-exported in `eleganceui::prelude::*`) that wraps the receiver and returns a `View`.
+In Elegance, styling, layout sizing, visual effects, event handlers, lifecycle hooks, and accessibility metadata are all applied by chaining **view modifiers** onto any view. Every modifier wraps the view it is called on. On Elegance's own views it returns a `View`, and on a component it returns the component with the modifier around it. The modifiers come from a small set of traits, all re-exported in `eleganceui::prelude::*`.
 
 ## Why Modifier Order Matters
 
@@ -46,7 +46,7 @@ elg! {
 
 ### Concrete Control `.style(...)` vs. Subtree `.control_style(...)`
 
-Concrete controls (`Button`, `TextField`, `Toggle`, `Checkbox`, `Progress`, `Slider`, `Picker`) expose an inherent `.style(...)` method typed specifically to that control's style trait (such as `ButtonStyle` or `ProgressStyle`). Because general view modifiers return a type-erased `View`, **call `.style(...)` directly on the control first**:
+Concrete controls (`Button`, `TextField`, `Toggle`, `Checkbox`, `Progress`, `Slider`, `Picker`) expose an inherent `.style(...)` method typed specifically to that control's style trait (such as `ButtonStyle` or `ProgressStyle`). Because general modifiers on a control return a type-erased `View`, **call `.style(...)` directly on the control first**:
 
 ```rust
 elg! {
@@ -91,20 +91,29 @@ elg! {
 
 Outside `elg!`, call the `_with` methods directly: `.frame_with(|f| f.max_width(f32::INFINITY).alignment(Alignment::LEADING))`.
 
-## Modifier Categories at a Glance
+## Modifier Families at a Glance
 
-Elegance groups its modifiers into focused extension traits, all in `eleganceui::prelude::*`:
+Elegance groups its modifiers into ten **families**. Each is a trait in `eleganceui::prelude::*`, and a derive of the same name that gives the family to a component:
 
-- **Layout & sizing (`ViewExt`, `GridExt`, `PaneExt`, `ScrollExt`):** `.padding`, `.frame`, `.relative_frame`, `.container_relative_frame`, `.fixed_size`, `.aspect_ratio`, `.layout_priority`, `.safe_area_padding`, `.ignores_safe_area`, `.grid_cell_columns`, `.pane_size`, `.scroll_target`.
-- **Backgrounds, borders & effects (`DecorationExt`, `BackdropExt`, `EffectsExt`, `RedactedExt`):** `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.hairline_border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.scale_effect`, `.rotation_effect`, `.skew_effect`, `.blend_mode`, `.z_index`, `.allows_hit_testing`, `.content_shape`.
-- **Typography (`FontExt`, `TextExt`):** `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_limit`, `.line_spacing`, `.tracking`, `.underline`, `.strikethrough`.
-- **Events & focus (`EventExt`, `FocusExt`, `DraggableExt`, `DropDestinationExt`, `DropExt`):** `.on_click`, `.on_double_click`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_drag`, `.on_long_press`, `.disabled`, `.focused`, `.focusable`, `.focus_scope`, `.focus_trap`, `.pointer_style`.
-- **Lifecycle, tasks & identity (`LifecycleExt`):** `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id`, `.id`.
-- **Themes, styles & environment (`ControlStyleExt`, `EnvironmentExt`, `TintExt`, `TokensExt`):** `.control_style`, `.theme`, `.color_scheme`, `.tint`, `.tokens`, `.environment`, `.layout_direction`, `.reduced_motion`.
-- **Overlays & animations (`PopoverExt`, `SheetExt`, `AlertExt`, `TooltipExt`, `ContextMenuExt`, `TransitionExt`, `ImplicitAnimationExt`, `LayoutAnimationExt`, `KeyframeAnimatorExt`, `MatchedGeometryExt`):** `.popover`, `.sheet`, `.alert`, `.tooltip`, `.context_menu`, `.transition`, `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry`.
-- **Accessibility & geometry (`AccessibilityExt`, `SizeObserverExt`, `GeometryExt`):** `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`, `.on_size_change`, `.on_geometry_change`.
+- **Layout & sizing (`LayoutExt`):** `.padding`, `.frame`, `.relative_frame`, `.container_relative_frame`, `.fixed_size`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`.
+- **Backgrounds, borders & effects (`StyleExt`):** `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.hairline_border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.scale_effect`, `.rotation_effect`, `.skew_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted`.
+- **Typography (`TextExt`):** `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_limit`, `.line_spacing`, `.tracking`, `.underline`, `.strikethrough`.
+- **Events, focus & drag-and-drop (`EventExt`):** `.on_click`, `.on_double_click`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_drag`, `.on_long_press`, `.disabled`, `.focused`, `.focusable`, `.focus_scope`, `.focus_trap`, `.pointer_style`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection`.
+- **Overlays (`OverlayExt`):** `.popover`, `.sheet`, `.alert`, `.tooltip`, `.context_menu`, `.floating`.
+- **Animation (`AnimationExt`):** `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry`.
+- **Themes, styles & environment (`EnvironmentExt`):** `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.layout_direction`, `.reduced_motion`.
+- **Lifecycle & tasks (`LifecycleExt`):** `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id`.
+- **Accessibility (`AccessibilityExt`):** `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`.
+- **Your own modifiers (`ModifierExt`):** `.modifier`, `.modifiers`, `.apply`, `.layout_modifier`.
+
+`ViewExt` stands for all ten at once.
+
+One more trait, **`Placement`**, holds what a view says to the one it is in: `.id`, `.transition`, `.z_index`, `.layout_priority`, `.grid_cell_columns`, `.pane_size`, `.pane_visible`, `.scroll_target`, and `.layout_value`. Every view and every component has it.
 
 Browse every modifier with full signatures in the [View Modifiers Reference](../../reference/modifiers.md).
+
+> **INFO: Your own components choose their modifiers**
+> Elegance's own views have every family. A component has the ones it derives: `#[derive(ViewExt)]` for all of them, `#[derive(LayoutExt, EventExt)]` for some, and `#[ext(only(...))]` for single modifiers. See [Modifiers on Your Components](components.md#modifiers-on-your-components).
 
 ## Lifecycle Hooks and Conditional Modifiers
 
@@ -140,7 +149,7 @@ fn SearchPanel(query: State<String>, results: State<Vec<String>>) -> impl IntoVi
 
 ### Applying a Modifier Conditionally with `.apply(...)`
 
-When you want to attach a modifier only under a Rust condition without breaking a fluent chain, use `ViewExt::apply`:
+When you want to attach a modifier only under a Rust condition without breaking a fluent chain, use `.apply(...)` from `ModifierExt`:
 
 ```rust
 let highlighted = true;
@@ -148,7 +157,7 @@ let highlighted = true;
 elg! {
     Text("Item")
         .padding(12)
-        .apply(|view| {
+        .apply(move |view| {
             if highlighted {
                 view.background_in(.accent, RoundedRectangle(8))
                     .foreground_style(.on_accent)
@@ -164,9 +173,33 @@ elg! {
 
 ## Writing Your Own Reusable Modifiers
 
+### Sharing a Look with `ViewModifiers`
+
+When several views need the same chain, build it once as a `ViewModifiers` value and put it on each of them with `.modifiers(...)`:
+
+```rust
+use eleganceui::prelude::*;
+
+fn members() -> View {
+    let panel = ViewModifiers::new()
+        .padding(16.0)
+        .background_in(ThemeColor::Surface, RoundedRectangle(12.0));
+
+    elg! {
+        VStack(spacing: 12) {
+            Text("Ada").modifiers(panel.clone())
+            Text("Grace").modifiers(panel)
+        }
+    }
+    .into_view()
+}
+```
+
+A `ViewModifiers` has every family itself, so anything you can chain onto a view you can chain onto it, and it applies its modifiers in the order you gave them. You can also pass one to a component as an ordinary prop. The same type collects the modifiers that callers put on a component, when the component [places them itself](components.md#putting-modifiers-where-you-want-them).
+
 ### Composing Modifiers with `ViewModifier`
 
-Whenever you repeat the same combination of padding, background, border, and shadow across components, extract it into a `ViewModifier`:
+When a shared look has parameters of its own, such as a corner radius, extract it into a `ViewModifier`:
 
 ```rust
 use eleganceui::prelude::*;
@@ -236,6 +269,8 @@ pub trait Outlined: IntoView + Sized {
 impl<V: IntoView> Outlined for V {}
 ```
 
+The trait is implemented for every `V: IntoView`, so it reaches all views and components, including those that derive nothing. That is why its methods start with `self.into_view()`: a bare `IntoView` has no modifiers of its own.
+
 Now any file that imports `Outlined` can write `.outlined()` or `.outlined(color: .accent, radius: 12, width: 2)` inside `elg!` with full dot-shorthand support and IDE completion.
 
 ### Low-Level Modifier Protocols
@@ -249,15 +284,21 @@ When composing existing modifiers is not enough, Elegance also exposes four low-
 
 ### Modifier Traits & Protocols
 
-- [`ViewExt`](../../reference/modifiers.md) (trait): Core layout modifiers: padding, frames, aspect ratio, fixed size, and apply.
-- [`DecorationExt`](../../reference/modifiers.md) (trait): Backgrounds, overlays, borders, outlines, and masks.
-- [`EffectsExt`](../../reference/modifiers.md) (trait): Opacity, corner radius, clips, shadows, blur, transforms, and blend modes.
-- [`LifecycleExt`](../../reference/modifiers.md) (trait): Mount/unmount callbacks, on_change observers, scoped tasks, and .id() identity.
-- [`ControlStyleExt`](../../reference/modifiers.md) (trait): Applies a ControlStyle to matching controls across an entire view subtree.
+- [`ViewExt`](../../reference/modifiers.md) (trait): Every family of modifiers. Derive it to give a component all of them.
+- [`LayoutExt`](../../reference/modifiers.md) (trait): Padding, frames, aspect ratio, fixed size, safe areas, and geometry observers.
+- [`StyleExt`](../../reference/modifiers.md) (trait): Backgrounds, overlays, borders, masks, clips, shadows, filters, transforms, and tint.
+- [`TextExt`](../../reference/modifiers.md) (trait): Fonts, foreground styles, line limits, spacing, and text decorations.
+- [`EventExt`](../../reference/modifiers.md) (trait): Clicks, hover, keys, gestures, focus, drag and drop, and row selection.
+- [`OverlayExt`](../../reference/modifiers.md) (trait): Popovers, sheets, alerts, tooltips, context menus, and floating content.
+- [`AnimationExt`](../../reference/modifiers.md) (trait): Implicit and layout animations, keyframes, and matched geometry.
+- [`EnvironmentExt`](../../reference/modifiers.md) (trait): Environment values, themes, tokens, and subtree-wide control styles.
+- [`LifecycleExt`](../../reference/modifiers.md) (trait): Mount/unmount callbacks, on_change observers, and scoped tasks.
+- [`AccessibilityExt`](../../reference/modifiers.md) (trait): Screen reader labels, values, hints, roles, live regions, and actions.
+- [`ModifierExt`](../../reference/modifiers.md) (trait): Applies your own modifiers: ViewModifier, ViewModifiers, functions, and the low-level protocols.
+- [`Placement`](../../reference/modifiers.md) (trait): What a view says to its parent: grid cell, pane size, priority, z-order, .id() identity, and transitions.
+- [`ViewModifiers`](../../reference/dsl.md) (struct): A chain of modifiers as a value, applied with .modifiers(...).
 - [`ViewModifier`](../../reference/dsl.md) (trait): Composable modifier protocol built from existing view modifiers.
-- [`ViewModifierExt`](../../reference/modifiers.md) (trait): Applies a ViewModifier via .modifier(...).
-- [`ModifierProtocolsExt`](../../reference/modifiers.md) (trait): Applies custom DecorationModifier, EffectModifier, and EventModifier types.
 
 ## Where to Go Next
 
-Continue to [Custom Builders & Dot Shorthands](custom-dsl-builders.md) to learn how `#[derive(DotValues)]`, `#[elg_builder]`, `ElgNew`, and `ElgChildren` let your own components support child blocks and leading-dot enums.
+Continue to [Custom Builders & Dot Shorthands](custom-dsl-builders.md) to learn how `#[derive(DotValues)]`, `#[elg_builder]`, `ElgNew`, and `ChildrenExt` let your own components support child blocks and leading-dot enums.

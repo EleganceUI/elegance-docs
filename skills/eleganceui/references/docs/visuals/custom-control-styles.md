@@ -11,7 +11,7 @@ That split lets you restyle a single toolbar button or overhaul an entire design
 Elegance offers two deliberately distinct ways to apply control styles:
 
 1. **Concrete `.style(...)` on a control:** Every stylable control (`Button`, `Toggle`, `Checkbox`, `Slider`, `Picker`, `Progress`, `TextField`, `TabView`, `Link`, and more) defines an inherent `.style(...)` method typed to its own style trait. Passing a `CheckboxStyle` to a `Button` fails at compile time.
-2. **Subtree `.control_style(...)` (`ControlStyleExt`):** Propagates a style down through `EnvironmentValues` so every matching descendant adopts it automatically without repeating `.style(...)` on each control.
+2. **Subtree `.control_style(...)` (`EnvironmentExt`):** Propagates a style down through `EnvironmentValues` so every matching descendant adopts it automatically without repeating `.style(...)` on each control.
 
 ```rust
 elg! {
@@ -169,7 +169,7 @@ For built-in control usage and interactive state bindings, see [Buttons, Toggles
 ### Control Styling APIs
 
 - [`ControlStyle`](../../reference/styles-tokens.md) (trait): Marks a style as applicable across a whole subtree via .control_style(...).
-- [`ControlStyleExt`](../../reference/modifiers.md) (trait): Provides .control_style(...) on every view.
+- [`EnvironmentExt`](../../reference/modifiers.md) (trait): The family with .control_style(...), on every built-in view and on components that derive it.
 - [`ButtonStyle`](../../reference/styles-tokens.md) (trait): Custom appearance trait for Button.
 - [`ButtonConfiguration`](../../reference/controls.md) (struct): Label and reactive interaction flags passed to ButtonStyle::make_body.
 - [`ToggleStyle`](../../reference/styles-tokens.md) (trait): Custom appearance trait for Toggle.

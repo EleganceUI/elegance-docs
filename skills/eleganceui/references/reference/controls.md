@@ -40,7 +40,7 @@ pub struct AlertConfiguration { /* private fields */ }
 ## AlertOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::AlertOptions;` | **Crate:** `elg-ui`
-- **Summary:** Options for configuring an alert presented via AlertExt::alert_with.
+- **Summary:** Options for configuring an alert presented via OverlayExt::alert_with.
 
 ```rust
 pub struct AlertOptions {
@@ -92,7 +92,7 @@ pub enum AlertRole {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Button;` | **Crate:** `elg-ui`
 - **Summary:** A push button: a label that runs an action when it is clicked, or activated with Space or Enter while it has focus.
-- **`elg!` DSL:** `Button()`, `Button(impl IntoLabel, impl FnMut() + 'static)`, `Button { children... }`
+- **`elg!` DSL:** `Button { children... }`, `Button()`, `Button(impl IntoLabel, impl FnMut() + 'static)`
 
 ```rust
 pub struct Button { /* private fields */ }
@@ -278,7 +278,7 @@ pub struct DeepLinkChannel { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::DisclosureGroup;` | **Crate:** `elg-ui`
 - **Summary:** A collapsible section with a header label and expandable content.
-- **`elg!` DSL:** `DisclosureGroup(impl IntoLabel)`, `DisclosureGroup(impl IntoLabel, impl IntoBinding<bool>)`, `DisclosureGroup { children... }`
+- **`elg!` DSL:** `DisclosureGroup { children... }`, `DisclosureGroup(impl IntoLabel)`, `DisclosureGroup(impl IntoLabel, impl IntoBinding<bool>)`
 
 ```rust
 pub struct DisclosureGroup { /* private fields */ }
@@ -324,7 +324,7 @@ pub struct Label { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Link;` | **Crate:** `elg-ui`
 - **Summary:** A clickable link control: runs an action or opens a URL on click or Space/Enter while focused, and reports AccessRole::Link to assistive technologies.
-- **`elg!` DSL:** `Link()`, `Link(impl IntoLabel)`, `Link(impl IntoLabel, impl FnMut() + 'static)`, `Link { children... }`
+- **`elg!` DSL:** `Link { children... }`, `Link()`, `Link(impl IntoLabel)`, `Link(impl IntoLabel, impl FnMut() + 'static)`
 
 ```rust
 pub struct Link { /* private fields */ }
@@ -365,7 +365,7 @@ pub struct LinkConfiguration { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Menu;` | **Crate:** `elg-ui`
 - **Summary:** A menu: items, one under the other, in a panel.
-- **`elg!` DSL:** `Menu()`, `Menu { children... }`
+- **`elg!` DSL:** `Menu { children... }`, `Menu()`
 
 ```rust
 pub struct Menu { /* private fields */ }
@@ -560,7 +560,7 @@ pub struct MenuConfiguration { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuItem;` | **Crate:** `elg-ui`
 - **Summary:** An item of a menu: a label (text or any view) that runs an action when it is chosen, by a click, or by Enter or Space while it has focus.
-- **`elg!` DSL:** `MenuItem()`, `MenuItem(impl IntoLabel, impl FnMut() + 'static)`, `MenuItem { children... }`
+- **`elg!` DSL:** `MenuItem { children... }`, `MenuItem()`, `MenuItem(impl IntoLabel, impl FnMut() + 'static)`
 
 ```rust
 pub struct MenuItem { /* private fields */ }
@@ -1127,7 +1127,7 @@ pub struct Submenu { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Tab;` | **Crate:** `elg-ui`
 - **Summary:** One tab inside a TabView, carrying a selection value, a label, and its content view.
-- **`elg!` DSL:** `Tab(impl 'static, impl IntoLabel)`, `Tab { children... }`
+- **`elg!` DSL:** `Tab { children... }`, `Tab(impl 'static, impl IntoLabel)`
 
 ```rust
 pub struct Tab<T: 'static> { /* private fields */ }
@@ -1141,7 +1141,7 @@ pub struct Tab<T: 'static> { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Table;` | **Crate:** `elg-ui`
 - **Summary:** A virtualized multi-column data table with sortable and resizable columns.
-- **`elg!` DSL:** `Table(impl IntoProp<Vec<T>>, impl Fn(&T) -> K + 'static)`, `Table { children... }`
+- **`elg!` DSL:** `Table { children... }`, `Table(impl IntoProp<Vec<T>>, impl Fn(&T) -> K + 'static)`
 
 ```rust
 pub struct Table<T: Clone + PartialEq + 'static> { /* private fields */ }
@@ -1249,7 +1249,7 @@ pub enum TabPlacement {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::TabView;` | **Crate:** `elg-ui`
 - **Summary:** A tabbed container bound to a selection value T, displaying one tab's content at a time.
-- **`elg!` DSL:** `TabView(impl IntoBinding<T>)`, `TabView { children... }`
+- **`elg!` DSL:** `TabView { children... }`, `TabView(impl IntoBinding<T>)`
 
 ```rust
 pub struct TabView<T: 'static> { /* private fields */ }

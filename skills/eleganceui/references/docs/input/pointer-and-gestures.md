@@ -2,7 +2,7 @@
 
 > Handle clicks, hover feedback, raw pointer and scroll streams, hit testing, and multi-touch or drag gestures in Elegance.
 
-Every interactive view in Elegance responds to mice, trackpads, styluses, and touch screens through composable modifiers from `EventExt` (plus `.allows_hit_testing` from `EffectsExt`), all re-exported in `eleganceui::prelude::*`.
+Every interactive view in Elegance responds to mice, trackpads, styluses, and touch screens through composable modifiers from `EventExt` (plus `.allows_hit_testing` from `StyleExt`), all re-exported in `eleganceui::prelude::*`.
 
 Rather than wiring a single monolithic event loop, you attach the exact level of input handling a view needs:
 
@@ -218,6 +218,7 @@ When a parent container and a child view both attach gestures (for example a swi
 
 ```rust
 elg! {
+    // DrawerContent derives EventExt
     DrawerContent()
         .recognize_with(edge_drag, |opts| {
             opts.priority(GesturePriority::High).simultaneous(false)
@@ -240,7 +241,7 @@ elg! {
 
 ### Pointer & Gesture APIs
 
-- [`EventExt`](../../reference/modifiers.md) (trait): Click, hover, pointer, scroll, gesture, cursor style, and disabled modifiers.
+- [`EventExt`](../../reference/modifiers.md) (trait): The family of click, hover, pointer, scroll, gesture, cursor style, and disabled modifiers.
 - [`DragGesture`](../../reference/events-a11y.md) (struct): Configurable drag recognizer with minimum distance, axis locking, velocity, and phases.
 - [`LongPressGesture`](../../reference/events-a11y.md) (struct): Press-and-hold recognizer with configurable duration and movement tolerance.
 - [`MagnifyGesture`](../../reference/events-a11y.md) (type): Phased pinch-to-zoom gesture recognizer.

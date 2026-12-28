@@ -948,7 +948,7 @@ pub enum SvgSource {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Text;` | **Crate:** `elg-ui`
 - **Summary:** Text in the font and the foreground colour of its environment, unless it is given others.
-- **`elg!` DSL:** `Text(impl IntoProp<String>)`, `Text()`, `Text { children... }`
+- **`elg!` DSL:** `Text { children... }`, `Text(impl IntoProp<String>)`, `Text()`
 
 ```rust
 pub struct Text { /* private fields */ }

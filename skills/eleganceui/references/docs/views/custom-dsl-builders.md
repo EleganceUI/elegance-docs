@@ -1,6 +1,6 @@
 # Custom Builders & Dot Shorthands
 
-> Extend the elg! DSL with your own leading-dot enums, typed builder methods, positional constructors, child blocks, and component-specific modifiers.
+> Extend the elg! DSL with your own leading-dot enums, typed builder methods, positional constructors, child blocks, component-specific modifiers, and modifier families written by hand.
 
 Elegance's built-in views (`VStack`, `Text`, `Button`, `ForEach`) do not use any compiler magic inside `elg!`. They are built on a small public set of traits and macros that your own app or component library can implement directly. That means your design-system components (`Card`, `Badge`, `CalloutBanner`, `SplitPane`) can support leading-dot shorthands, named options, positional arguments, and trailing `{ ... }` child blocks just like the standard library.
 
@@ -76,17 +76,17 @@ Why does `#[elg_builder]` matter? For every public method in the `impl`, `#[elg_
 
 ## Building a Struct Component with Children: `Card`
 
-When you want a reusable container component that accepts named props, a trailing `{ ... }` block of child views, and its own component-specific modifier, combine `#[elg_builder(constructor)]`, `ElgChildren`, and `Component`:
+When you want a reusable container component that accepts named props, a trailing `{ ... }` block of child views, and its own component-specific modifier, combine `#[elg_builder(constructor)]`, `#[derive(ChildrenExt)]`, and `Component`. Derive the families of built-in modifiers that callers may use as well:
 
 ```rust
-use eleganceui::dsl::ElgChildren;
 use eleganceui::prelude::*;
 
+#[derive(ChildrenExt, LayoutExt, StyleExt)]
 pub struct Card {
     title: String,
     density: Density,
     highlight: Option<Highlight>,
-    children: Vec<View>,
+    children: Children,
 }
 
 #[elg_builder(constructor)]
@@ -96,7 +96,7 @@ impl Card {
             title: String::new(),
             density: Density::Comfortable,
             highlight: None,
-            children: Vec::new(),
+            children: Children::new(),
         }
     }
 
@@ -119,15 +119,6 @@ impl Card {
     /// Enables `.highlighted()` with default options.
     pub fn highlighted(self) -> Self {
         self.highlighted_with(|options| options)
-    }
-}
-
-impl ElgChildren for Card {
-    type Out = Card;
-
-    fn elg_children(mut self, children: Vec<View>) -> Card {
-        self.children = children;
-        self
     }
 }
 
@@ -177,10 +168,115 @@ elg! {
 }
 ```
 
-Notice two subtle details in that usage:
+Notice three subtle details in that usage:
 
 - `#[elg_builder(constructor)]` automatically implements `ElgNew<()>` by delegating to `pub fn new() -> Self` (the `new` method must be safe, synchronous, non-generic, take zero arguments, and return `Self`).
-- `.highlighted(...)` is an inherent method on `Card`, so call it **before** general `View` modifiers like `.padding(16)` or `.clipped()`, which erase `Card` into a `View`.
+- `#[derive(ChildrenExt)]` puts the views of the block into the field `children: Children`. The field must have that name and type.
+- `.highlighted(...)` is an inherent method on `Card`, so call it **before** modifiers like `.padding(16)` or `.clipped()`. Those go around the card and return a wrapper that has the card's modifier families but not its own methods.
+
+`Card` derives `LayoutExt` and `StyleExt`, so callers can pad and clip it but not, say, attach a click handler. Derive `ViewExt` to allow everything. [Modifiers on Your Components](components.md#modifiers-on-your-components) covers `#[ext(except(...))]` and `#[ext(only(...))]`, which work the same way on a struct.
+
+### Placing Modifiers Inside a Struct
+
+Give a struct `ViewModifiers` fields to decide where its modifiers go. As in a `#[component]` function, `#[ext(...)]` on a field names the families it takes, and one field without it takes the rest:
+
+```rust
+use eleganceui::prelude::*;
+
+#[derive(Default, ViewExt)]
+pub struct SearchBox {
+    query: Option<State<String>>,
+    modifiers: ViewModifiers,
+    #[ext(EventExt, AccessibilityExt)]
+    field: ViewModifiers,
+}
+
+#[elg_builder(constructor)]
+impl SearchBox {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn query(mut self, query: State<String>) -> Self {
+        self.query = Some(query);
+        self
+    }
+}
+
+impl Component for SearchBox {
+    fn body(&self) -> impl IntoView {
+        let query = self.query.unwrap_or_else(|| State::new(String::new()));
+
+        elg! {
+            HStack(spacing: 8) {
+                Image("magnifying-glass").accessibility_hidden(true)
+                TextField("Search", query).modifiers(self.field.clone())
+            }
+            .modifiers(self.modifiers.clone())
+        }
+    }
+}
+```
+
+Because the modifiers are kept in the struct, a `SearchBox` is still a `SearchBox` after `.padding(8)`, and its own methods can come before or after them. Only the `Placement` modifiers, such as `.id(...)`, wrap it.
+
+### Writing a Family by Hand
+
+Each family is a trait with a single required method (`add_layout`, `add_style`, `add_event`, and so on). Every modifier of the family is built on it, so implementing that one method gives you all of them. It takes an `impl ModifierFn`, which is a function from a `View` to a `View` with the modifier on it:
+
+```rust
+use eleganceui::prelude::*;
+
+#[derive(Default)]
+pub struct Swatch {
+    locked: bool,
+    input: ViewModifiers,
+}
+
+impl EventExt for Swatch {
+    fn add_event(mut self, modifier: impl ModifierFn) -> Self {
+        // A locked swatch ignores every click, hover, and key handler.
+        if !self.locked {
+            self.input.push(modifier);
+        }
+
+        self
+    }
+}
+
+impl Component for Swatch {
+    fn body(&self) -> impl IntoView {
+        elg! {
+            RoundedRectangle(6)
+                .fill(.accent)
+                .frame(64, 28)
+                .modifiers(self.input.clone())
+        }
+    }
+}
+```
+
+`Swatch::default().on_click(...)`, `.on_hover_change(...)`, `.disabled(...)`, and the rest of `EventExt` now all go through `add_event`.
+
+### Taking a Block by Hand
+
+`ChildrenExt` is one method too. Implement it instead of deriving it when the views go into a field of another name or type:
+
+```rust
+use eleganceui::prelude::*;
+
+#[derive(Default)]
+pub struct Shelf {
+    books: Vec<View>,
+}
+
+impl ChildrenExt for Shelf {
+    fn children(mut self, children: Children) -> Self {
+        self.books = children.into_vec();
+        self
+    }
+}
+```
 
 ## Supporting Positional Arguments with `ElgNew<Args>`
 
@@ -222,7 +318,7 @@ Now `Metric("Active Users", "{active_count}")` works right inside `elg!`. Do not
 
 ## Supporting Content Closures (`{ item in ... }`)
 
-If your custom builder takes a closure block like `ForEach` or `GeometryReader` instead of a static child list, add an inherent `pub fn elg_content(...)` method rather than implementing `ElgChildren`:
+If your custom builder takes a closure block like `ForEach` or `GeometryReader` instead of a static child list, add an inherent `pub fn elg_content(...)` method rather than taking `Children`:
 
 ```rust
 impl<T: 'static> DataBox<T> {
@@ -245,6 +341,8 @@ Whenever `elg!` parses `DataBox(value) { item in Text("{item}") }`, it expands t
 | `#[elg_builder]` | `attribute macro` | Generates dot-shorthand and *_with option metadata for public methods on an impl block or trait. |
 | `#[elg_builder(constructor)]` | `attribute macro` | Same as #[elg_builder], plus implements ElgNew<()> using a zero-arg pub fn new() -> Self. |
 | `ElgNew<Args>` | `trait` | Enables Name(a, b) positional construction in elg! (one impl per argument tuple overload). |
+| `#[derive(ViewExt)]` | `derive macro` | Gives a component every built-in modifier, or those chosen with #[ext(except(...))] or #[ext(only(...))]. Derive LayoutExt, StyleExt, and the others for single families. |
+| `#[ext(Family)]` | `field attribute` | On a ViewModifiers field or prop: the families whose modifiers it takes. |
 | `<name>_with` | `method convention` | Enables .name(opt1: val1, opt2: val2) named options on modifiers and builders in elg!. |
 
 ### Custom Builder APIs
@@ -252,6 +350,8 @@ Whenever `elg!` parses `DataBox(value) { item in Text("{item}") }`, it expands t
 - [`#[derive(DotValues)]`](../../reference/dsl.md) (macro): Derive macro turning enum unit variants into typed leading-dot shorthands.
 - [`#[elg_builder]`](../../reference/dsl.md) (macro): Attribute macro adding dot-shorthand lookup and optional constructor registration.
 - [`Component`](../../reference/dsl.md) (trait): Trait implemented by custom struct views to define body() and same_as().
+- [`ViewModifiers`](../../reference/dsl.md) (struct): Modifiers as a value, collected by a component and put on a view with .modifiers(...).
+- [`ModifierFn`](../../reference/dsl.md) (trait): A function from a View to a View with a modifier, taken by the add_* method of each family.
 - [`ViewModifier`](../../reference/dsl.md) (trait): Protocol for reusable modifier structs paired with #[elg_builder] extension traits.
 
 ## Where to Go Next

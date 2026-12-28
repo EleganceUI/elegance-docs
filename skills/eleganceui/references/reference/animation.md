@@ -182,7 +182,7 @@ pub enum KeyframeSegment<T> {
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::KeyframeTimeline;` | **Crate:** `elg-animation`
 - **Summary:** A collection of parallel PropertyTracks that play together on one timeline.
-- **`elg!` DSL:** `KeyframeTimeline()`, `KeyframeTimeline { children... }`
+- **`elg!` DSL:** `KeyframeTimeline { children... }`, `KeyframeTimeline()`
 
 ```rust
 pub struct KeyframeTimeline { /* private fields */ }
@@ -234,7 +234,7 @@ pub struct KeyframeValues {
 ## MatchedGeometryOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::MatchedGeometryOptions;` | **Crate:** `elg-ui`
-- **Summary:** Configuration for MatchedGeometryExt::matched_geometry_with.
+- **Summary:** Configuration for AnimationExt::matched_geometry_with.
 
 ```rust
 pub struct MatchedGeometryOptions {

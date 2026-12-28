@@ -141,6 +141,7 @@ When a workflow has several sequential stages (for example: check cache, fetch m
 
 ```rust
 elg! {
+    // ReportView derives LifecycleExt
     ReportView(report: report)
         .task_id(report_id, move |ctx| {
             let id = report_id.peek();
@@ -181,7 +182,7 @@ Because `spawn_future` runs on the UI thread, you can freely read and write `Sta
 
 ## View Lifecycle Modifiers
 
-Alongside `.task` and `.task_id`, `LifecycleExt` offers three focused modifiers for tying actions to a view's mount lifecycle:
+Alongside `.task` and `.task_id`, three focused modifiers tie actions to a view's mount lifecycle. The first two are in `LifecycleExt`, and `.id` is in `Placement`:
 
 - **`.on_appear(move || ...)`**: runs once after the view mounts into the element tree.
 - **`.on_disappear(move || ...)`**: runs when the view is removed from the tree.
@@ -202,4 +203,5 @@ Alongside `.task` and `.task_id`, `LifecycleExt` offers three focused modifiers 
 - [`Timer`](../../reference/state.md) (struct): Handle to a running timer supporting manual .cancel() and .active() checks.
 - [`TaskContext`](../../reference/state.md) (struct): Launches cancellable background work and local futures inside .task and .task_id.
 - [`TaskToken`](../../reference/state.md) (struct): Thread-safe cancellation token passed to background task closures.
-- [`LifecycleExt`](../../reference/modifiers.md) (trait): Provides .on_appear, .on_disappear, .on_change, .task, .task_id, and .id.
+- [`LifecycleExt`](../../reference/modifiers.md) (trait): Provides .on_appear, .on_disappear, .on_change, .task, and .task_id.
+- [`Placement`](../../reference/modifiers.md) (trait): Provides .id, which ties the identity of a view to a key.

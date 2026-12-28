@@ -1,6 +1,6 @@
 # Stacks & Split Views
 
-> Build drill-down navigation with NavigationStack and resizable multi-pane desktop layouts with NavigationSplitView, HSplitView, VSplitView, and PaneExt.
+> Build drill-down navigation with NavigationStack and resizable multi-pane desktop layouts with NavigationSplitView, HSplitView, and VSplitView.
 
 When users work inside a workspace rather than jumping across full web pages, two layout containers do most of the heavy lifting: **`NavigationStack`** for hierarchical push/pop drill-down, and **`NavigationSplitView` / `HSplitView` / `VSplitView`** for simultaneous resizable panes.
 
@@ -113,7 +113,7 @@ When `sidebar_visible` is bound to a writable `State<bool>` or `Binding<bool>`, 
 
 ## Custom Multi-Pane Workspaces with `HSplitView` and `VSplitView`
 
-For IDEs, audio workstations, or dashboards where you want nested horizontal and vertical splits with full control over each pane's size and visibility, compose `HSplitView` and `VSplitView` with the `PaneExt` modifiers:
+For IDEs, audio workstations, or dashboards where you want nested horizontal and vertical splits with full control over each pane's size and visibility, compose `HSplitView` and `VSplitView` with the pane modifiers, which are in `Placement` and so on every view and component:
 
 - **`.pane_size(State<Option<f32>>)`:** Reads and writes a pane's explicit size in logical points. When `None`, the pane starts at its ideal size; dragging a divider writes the new `Some(points)` value back so you can persist user layout preferences.
 - **`.pane_visible(State<bool>)`:** Controls whether a pane is shown or collapsed.
@@ -126,6 +126,7 @@ fn CodeWorkbench() -> impl IntoView {
     let terminal_height = State::new(Some(180.0_f32));
     let terminal_open = State::new(true);
 
+    // The panes derive LayoutExt for .frame. Every component has .pane_size and .pane_visible.
     elg! {
         HSplitView(dividers: |o| o.thickness(1).active_thickness(3)) {
             FileExplorer()
@@ -174,8 +175,8 @@ Split views ship with desktop-grade divider interactions out of the box:
 | `NavigationStack(path, destination: fn)` | `impl IntoBinding<Vec<R>>, impl Fn(&R) -> impl IntoView` | Drives a push/pop page stack from a reactive route vector. Accepts root_title, title, transition, animation, and back_gestures. |
 | `ColumnWidth::new(min, ideal, max)` | `f32, f32, f32` | Sets minimum, initial ideal, and maximum width for NavigationSplitView columns. |
 | `.dividers(\|o\| ...)` | `impl FnOnce(SplitViewOptions) -> SplitViewOptions` | Customizes divider color, active hover/drag color, thickness, and active_thickness. |
-| `.pane_size(size)` | `impl IntoBinding<Option<f32>>` | PaneExt modifier binding a split pane width or height in points. None falls back to ideal size. |
-| `.pane_visible(visible)` | `impl IntoBinding<bool>` | PaneExt modifier controlling visibility and enabling drag-to-close/reopen when writable. |
+| `.pane_size(size)` | `impl IntoBinding<Option<f32>>` | Placement modifier binding a split pane width or height in points. None falls back to ideal size. |
+| `.pane_visible(visible)` | `impl IntoBinding<bool>` | Placement modifier controlling visibility and enabling drag-to-close/reopen when writable. |
 
 ### Stack & Split View APIs
 
@@ -185,5 +186,5 @@ Split views ship with desktop-grade divider interactions out of the box:
 - [`ColumnWidth`](../../reference/controls.md) (struct): Minimum, ideal, and maximum column width bounds for NavigationSplitView.
 - [`HSplitView`](../../reference/layout.md) (struct): Horizontal resizable multi-pane container with draggable dividers.
 - [`VSplitView`](../../reference/layout.md) (struct): Vertical resizable multi-pane container with draggable dividers.
-- [`PaneExt`](../../reference/modifiers.md) (trait): View modifiers .pane_size and .pane_visible for split view panes.
+- [`Placement`](../../reference/modifiers.md) (trait): Has .pane_size and .pane_visible for split view panes.
 - [`SplitViewOptions`](../../reference/layout.md) (struct): Divider color and thickness configuration for split containers.

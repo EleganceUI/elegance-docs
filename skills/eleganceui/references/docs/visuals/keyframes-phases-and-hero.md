@@ -48,9 +48,9 @@ elg! {
 
 Notice `anchor: .bottom` above: anchoring the squash-and-stretch to the bottom edge makes the card compress against the floor before launching upward.
 
-### Playback Modes (`KeyframeAnimatorExt`)
+### Playback Modes
 
-Attach any `KeyframeTimeline` with the playback mode that fits your interaction:
+Attach any `KeyframeTimeline` with the playback mode that fits your interaction. All three modifiers are in `AnimationExt`:
 
 - **`.keyframe_animator(timeline, ...)` / `.keyframe_animator_with(timeline, |o| ...)`:** Starts automatically on mount. Supports `repeating: true`, `repeat_count: n`, `autoreverses: true`, `delay: secs`, and `anchor: UnitPoint`.
 - **`.keyframe_animator_on(timeline, trigger, ...)` / `.keyframe_animator_on_with(timeline, trigger, |o| ...)`:** Replays from time `0.0` each time a `State` or `Binding` changes. Ideal for shaking an invalid password field or popping a "Like" icon on click.
@@ -226,9 +226,8 @@ The [`motion` example](https://github.com/EleganceUI/elegance/blob/main/examples
 - [`KeyframeTimeline`](../../reference/animation.md) (struct): Parallel per-property keyframe tracks evaluated on the frame clock.
 - [`KeyframeTrack`](../../reference/events-a11y.md) (struct): Sequential track of Linear, Cubic, Spring, and Move keyframes for one property.
 - [`Spring`](../../reference/animation.md) (struct): Damped spring presets (.smooth, .snappy, .bouncy) and custom Spring::new(response, damping).
-- [`KeyframeAnimatorExt`](../../reference/modifiers.md) (trait): Modifiers .keyframe_animator, .keyframe_animator_on, and .keyframe_animator_when.
+- [`AnimationExt`](../../reference/modifiers.md) (trait): The family with .keyframe_animator, .keyframe_animator_on, .keyframe_animator_when, and .matched_geometry.
 - [`ValueTimeline`](../../reference/animation.md) (struct): Generic keyframe timeline sampling custom Interpolate types.
 - [`PhaseAnimator`](../../reference/animation.md) (struct): Cycles a view through discrete phases with per-phase curves and dwell times.
 - [`TimelineView`](../../reference/animation.md) (struct): Drives frame-rate or periodic time-based views with reduced-motion policies.
 - [`Namespace`](../../reference/animation.md) (struct): Shared identifier scope connecting matched_geometry hero views.
-- [`MatchedGeometryExt`](../../reference/modifiers.md) (trait): Provides .matched_geometry and .matched_geometry_with hero transitions.

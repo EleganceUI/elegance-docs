@@ -38,7 +38,7 @@ fn main() -> Result<std::process::ExitCode, Error> {
 }
 ```
 
-An id is in reverse-DNS form: two or more parts with dots between them, made of ASCII letters, digits, `-`, and `_`. Upper and lower case make no difference. For an app in a macOS bundle, use the bundle identifier.
+An id is in reverse-DNS form: two or more parts with dots between them, made of ASCII letters, digits, `-`, and `_`. Ids that differ only in upper and lower case are the same id, but spell it the same way in every version: on a Mac whose disk tells the two apart, settings may not be found under another spelling. For an app in a macOS bundle, use the bundle identifier.
 
 <Callout type="warning" title="Keep the id for good">
   Under another id your app no longer finds what it saved. The name of the executable does not matter, so you can rename that freely. Two apps with different ids never see each other's values, even when one website serves both.
@@ -460,7 +460,7 @@ fn remember(id: &str) -> Result<(), Error> {
 
 `storage::web` is in every build, so shared code needs no `#[cfg]`. On desktop each call returns an `ErrorKind::Platform` error.
 
-A cookie's name is used as it is, without the id of your app, so that a server finds it. Unless you call `path`, `domain`, `same_site`, `max_age`, or `expires`, a cookie is for the whole site (`Path=/`), has `SameSite=Lax`, and ends with the browser session. Values are percent-encoded where needed and decoded when you read them.
+A cookie's name is used as it is, without the id of your app, so that a server finds it. Unless you call `path`, `domain`, `same_site`, `max_age`, or `expires`, a cookie is for the whole site (`Path=/`), has `SameSite=Lax`, and ends with the browser session. To end a cookie some time from now, use `max_age`, since `SystemTime::now()` panics in a browser. `expires` is for a date you already have, such as `UNIX_EPOCH + Duration::from_secs(seconds)`. Values are percent-encoded where needed and decoded when you read them.
 
 Browsers drop a cookie they do not accept without saying so, but `set` tells you. A combination that browsers refuse, such as `SameSite::None` without `secure`, is a `Usage` error, and a cookie that is not there after it was set is a `Platform` error. The one case it cannot check is a cookie whose path the page is not under.
 

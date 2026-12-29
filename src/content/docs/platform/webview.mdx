@@ -34,7 +34,8 @@ Rather than bundling a heavy browser engine into your binary, `WebView` delegate
 | --- | --- | --- |
 | **Windows** | Edge WebView2 (`ICoreWebView2`) | Full support: native child host, persistent profiles, `HttpOnly` cookie jar, `localStorage`/`sessionStorage`, custom protocols, DevTools, and JS IPC. Requires the Evergreen WebView2 Runtime (preinstalled on Windows 10/11). |
 | **Web (`wasm32`)** | Sandboxed `<iframe>` overlay | Supported: loads URLs (`src`) and inline HTML (`srcdoc`), tracks layout bounds, and supports same-origin JS evaluation, `document.cookie`, and web storage. Cross-origin frames cannot expose DOM internals or `HttpOnly` cookies and report `WebViewError::Unsupported`. |
-| **macOS / Linux** | `WKWebView` / `WebKitGTK` | Planned. Currently degrades cleanly by setting `WebViewError::Unavailable` on `handle.last_error()` without panicking. |
+| **macOS** | `WKWebView` | Full support: native AppKit child host, persistent and ephemeral profiles, `HttpOnly` cookie jar, `localStorage`/`sessionStorage`, custom protocols, Web Inspector (`devtools`), and JS IPC. |
+| **Linux** | `WebKitGTK` | Planned. Currently degrades cleanly by setting `WebViewError::Unavailable` on `handle.last_error()` without panicking. |
 
 ### Layout, Clipping, Focus & Overlay Occlusion
 

@@ -1,7 +1,7 @@
 # Elegance API Reference: Storage
 
 > Settings, session values, secrets, cookies, and databases that an app saves under its id.
-> 30 public symbols.
+> 31 public symbols.
 
 ## Answer
 
@@ -382,6 +382,23 @@ pub struct SecureStorage { /* private fields */ }
 ```rust
 pub fn session() -> KeyValueStore
 ```
+
+## Storage
+
+- **Kind:** `struct` | **Import:** `use eleganceui::storage::Storage;` | **Crate:** `elg-platform`
+- **Summary:** What an app saves, on any thread and in a program that runs no app: a service, a command line tool, or a thread that works beside the window.
+
+```rust
+pub struct Storage { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(id: &str) -> Result<Self>` - The storage of the app with this id, which has the form that `App::id` takes: `com.example.notes`. Another is a usage error.
+- `pub fn folder(self, folder: impl AsRef<Path>) -> Self` - The same app with its saved values and its databases in `folder`, apart from those that it has elsewhere: for a second copy of an app, or a test that is to leave no trace. They are in a folder in it with the id of the app, which is made as something is saved. A path that is relative begins where the program is now.
+- `pub fn kv(&self) -> KeyValueStore` - The values that are there the next time the app runs, as `kv` gives them.
+- `pub fn session(&self) -> KeyValueStore` - The values that last as long as the program runs, as `session` gives them. They go when the app ends, where there is one.
+- `pub fn secure(&self) -> SecureStorage` - The secrets, as `secure` gives them.
+- `pub fn database( &self, name: &str, schema: Schema, ) -> impl Future<Output = Result<Database, DatabaseError>> + use<>` - Opens the database `name`, as `database` does.
 
 ## Transaction
 

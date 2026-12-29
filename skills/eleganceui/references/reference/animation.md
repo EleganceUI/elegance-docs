@@ -508,11 +508,13 @@ pub struct ScrollMotion { /* private fields */ }
 - `pub fn is_active(&self) -> bool` - Whether momentum coasting, snapping, or spring snap-back is still active.
 - `pub fn is_bouncing(&self) -> bool` - Whether the motion is currently springing back from overscroll past content bounds.
 - `pub fn is_snapping(&self) -> bool` - Whether the motion is currently settling onto a snap target.
+- `pub fn is_drifting(&self) -> bool` - Whether the motion goes on at a steady speed.
 - `pub fn target(&self) -> Option<f32>` - The target position when bouncing or snapping, or `None` when coasting freely or idle.
 - `pub fn projected_position(pos: f32, vel: f32, max: f32) -> f32` - Projects where natural exponential decay from `(pos, vel)` would come to rest within `0.0..=max`.
 - `pub fn velocity(&self) -> f32` - Current velocity in points per second (0 when idle).
 - `pub fn stop(&mut self)` - Stops any active motion immediately.
 - `pub fn shift(&mut self, delta: f32)` - Shifts all stored positions by `delta` (for lazy-list anchor shifts while coasting or bouncing).
+- `pub fn drift(&mut self, pos: f32, vel: f32)` - Goes on from `pos` at `vel` points per second until it is stopped or comes to an end of the content. Of a motion that does so already only the speed changes.
 - `pub fn start_to(&mut self, pos: f32, vel: f32, target: f32, max: f32, now: f64)` - Begins a smooth critically damped spring from `pos` with carry-over velocity `vel` onto `target` (clamped to `0.0..=max`). When released outside bounds, enters the bounce phase.
 - `pub fn start(&mut self, pos: f32, vel: f32, max: f32, now: f64)` - Begins inertial coasting or boundary snap-back from `pos` with release velocity `vel` (points per second) at time `now` (seconds) within bounds `0.0..=max`.
 - `pub fn sample(&mut self, max: f32, now: f64) -> Option<f32>` - Evaluates the motion at `now` (seconds) within current bounds `0.0..=max`, returning `Some(new_position)` while active (and on the final settling step), or `None` when idle.

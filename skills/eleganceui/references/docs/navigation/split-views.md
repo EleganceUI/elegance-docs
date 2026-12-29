@@ -169,6 +169,7 @@ Choosing a message goes to `/inbox/42`. The lists stay where they are, and Back 
 Every split view has these interactions without any setup:
 
 - **Only the neighbors change:** Dragging a divider resizes the two panes beside it, within the smallest and largest sizes of their frames.
+- **When there is no room for every least size:** A pane is never smaller than its content's least size (`.frame(min_width: ...)` or `min_height`). If the split view itself has less room than the sum of its panes' least sizes, panes give way in the same priority order they take spare room in, and each pane is clipped cleanly where its room ends.
 - **Drag to close, and to open again:** Dragging the divider well past the smallest size of a pane with `.pane_visible(...)` closes it and sets the binding to `false`. Dragging back in the same drag opens it again. A pane that is opened again has the size it had before it closed.
 - **Panes that cannot be closed:** With no `.pane_visible(...)`, or a read-only binding such as `Binding::read_only(|| true)`, dragging stops at the smallest size.
 - **Double-click to reset:** A double click on a divider puts the two panes beside it back at their ideal sizes. The other panes stay as they are.

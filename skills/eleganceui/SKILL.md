@@ -74,7 +74,7 @@ Load only the specific guide(s) relevant to the current task:
 - **[Events, Focus & Accessibility (88)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
 - **[App & Windows (20)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
 - **[Files & Platform Services (21)](references/reference/desktop.md):** File and folder pickers and reading what was chosen, notifications, tray icons, taskbar/dock badges, and opening URLs.
-- **[Storage (30)](references/reference/storage.md):** Settings, session values, secrets, cookies, and databases that an app saves under its id.
+- **[Storage (31)](references/reference/storage.md):** Settings, session values, secrets, cookies, and databases that an app saves under its id.
 - **[Embedded WebView (27)](references/reference/webview.md):** Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.
 - **[Testing Utilities (34)](references/reference/testing.md):** Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, FakeWebViewHost, and AppHarness behind the test-utils feature.
 - **[Direct wgpu Integration (9)](references/reference/wgpu.md):** Zero-copy shared GPU textures between custom wgpu render threads and Elegance views.

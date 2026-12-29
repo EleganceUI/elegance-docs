@@ -93,10 +93,11 @@ elg! {
 
 Both `TextField` and `TextArea` support rich inline styling and inline view replacement through `.format(|text: &TextFormat| ...)`—the exact same formatting function you can pass to read-only [`Text::format`](../media/typography-and-fonts.md#formatting-dynamic-strings-with-formattextformat). Whenever the buffer (or any reactive `State` read inside the formatter) changes, Elegance calls your formatter once rather than on every frame.
 
-`TextFormat` dereferences to `&str` and offers two primitives over any UTF-8 byte `RangeBounds<usize>`:
+`TextFormat` dereferences to `&str` and offers three primitives over any UTF-8 byte `RangeBounds<usize>`:
 
 - **`text.style(range, |t| ...)`** applies any character-level `Text` modifier (`.bold()`, `.italic()`, `.font(...)`, `.font_family(...)`, `.font_weight(...)`, `.foreground_style(...)`, `.highlight(...)`, `.tracking(...)`, `.underline(...)`, `.strikethrough(...)`). Overlapping ranges compose automatically, with later calls winning on conflicting properties.
 - **`text.replace(range, view)`** renders an arbitrary Elegance view (such as a mention pill or tag chip) in place of `range` while keeping the underlying plain text intact for your `State<String>` binding and clipboard copy. Inside an input, the caret steps around the replaced view as a single atomic unit and `Backspace` deletes the whole range at once.
+- **`text.hang(range)`** creates a hanging indent so wrapped lines in that paragraph start where `range` ends—useful for bulleted or numbered lists where wrapped text should align under the first word rather than under the bullet.
 
 ```rust
 #[component]
@@ -285,6 +286,15 @@ fn MentionComposer() -> impl IntoView {
 - **Uninterrupted typing:** The input retains keyboard focus while the panel is open, so the user keeps typing and you can pair `.popover_at(...)` with `.selection_controller(...)` to drive a suggestion list with the arrow keys. Pressing `Escape` or clicking outside sets `at` to `None`.
 - **Options & offset safety:** `.popover_at` accepts the same `PopoverOptions` as `.popover` (for example `.popover_at(at, content, padded: false, spacing: 6)`). Offsets past the end clamp to the end of the text, mid-character offsets snap to the character start, and the field does not auto-shift `at` on earlier edits—update `at` in `.on_change(selection, ...)` as shown in [`examples/rich-text.rs`](https://github.com/EleganceUI/elegance/blob/main/examples/rich-text.rs).
 
+### Querying Character Bounds with `TextGeometry`
+
+When you need exact character coordinates or hit-testing inside event handlers (for custom overlays, drag-to-caret placement, or moving the caret programmatically), create a `TextGeometry::new()` and attach it with `.geometry(geometry)`:
+
+- `geometry.rect_at(byte) -> Option<Rect>`: returns the window-space bounding rectangle of the character (or replaced inline view) at `byte`.
+- `geometry.byte_at(point) -> Option<usize>`: returns the nearest UTF-8 byte offset to a window-space `Point`.
+
+`TextGeometry` is `Copy` like `State` and answers from the latest completed layout without creating a reactive dependency.
+
 > **TIP: Intercept custom shortcuts with .on_key(...)**
 > Attach `.on_key(|event: &KeyEvent| -> bool)` when you need field-specific key handling such as `Tab` completion or `Ctrl+Enter` message sending in a `TextArea`. Return `true` to consume the key event or `false` to let the editor process it normally.
 
@@ -301,13 +311,15 @@ fn MentionComposer() -> impl IntoView {
 | `.selection(binding)` | `impl IntoBinding<TextSelection>` | - | Two-way binding for caret position and selected UTF-8 byte range. |
 | `.selection_controller(controller)` | `SelectionController` | - | Forwards list-navigation keys to a .selection_with(...) stack while keeping focus in the field. |
 | `.popover_at(at, content) / .popover_at_with(...)` | `impl IntoBinding<Option<usize>>, impl Fn() -> V` | - | Anchors a popover panel to a UTF-8 byte offset in the text (for @mentions or slash commands) while keeping focus in the field. |
+| `.geometry(TextGeometry)` | `TextGeometry` | - | Attaches a handle for querying character rectangles (rect_at) and point-to-byte hit-testing (byte_at) from event handlers. |
 
 ### Text Input APIs
 
 - [`TextField`](../../reference/controls.md) (struct): Single-line or line-limited editable text field.
 - [`TextArea`](../../reference/controls.md) (struct): Scrollable multi-line text editor with styling and selection bindings.
 - [`TextEdit`](../../reference/text-media.md) (struct): Proposed edit payload passed to .on_input_filter(...).
-- [`TextFormat`](../../reference/text-media.md) (struct): Formatter passed to .format(...) for styling byte ranges and embedding atomic inline views.
+- [`TextFormat`](../../reference/text-media.md) (struct): Formatter passed to .format(...) for styling byte ranges, hanging indents, and embedding atomic inline views.
+- [`TextGeometry`](../../reference/internals.md) (struct): Copy handle attached via .geometry(...) to query character rects (rect_at) and hit-test points (byte_at).
 - [`TextSelection`](../../reference/text-media.md) (struct): Caret and selection anchor in UTF-8 byte offsets.
 - [`SelectionController`](../../reference/controls.md) (struct): Links a TextField or TextArea to a selectable ForEach stack.
 - [`Accessibility & Live Regions`](../input/accessibility-and-live-regions.md) (article): Learn how text fields, active_descendant, and validation messages announce to assistive technology.

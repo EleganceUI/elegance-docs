@@ -283,7 +283,7 @@ pub struct FakeStorage { /* private fields */ }
 - `pub fn set_secret_error(&self, error: Option<SecretError>)` - Makes every use of the secure storage alone fail with `error`, as a keychain that is locked does, or work again with `None`.
 - `pub fn set_database_error(&self, error: Option<DatabaseError>)` - Makes every use of the databases alone fail with `error`, those that are open included, or work again with `None`.
 - `pub fn cookies(&self) -> Vec<Cookie>` - The cookies that are set and not over, with all that they were set with, which a page does not see. A cookie is over by the time of the `TestClock`.
-- `pub fn restart(&self)` - Does what the end of the app does: the values of the session go, and those that were saved stay.
+- `pub fn restart(&self)` - Does what the end of the app does: the values of the session go, and those that were saved stay. The session of a `Storage` that is in a folder is its own, and goes with it.
 
 ## FakeWebView
 

@@ -129,6 +129,10 @@ Use `DraggableOptions` inside `.draggable_with` or `.draggable_from_with` to tun
 
 The `.on_end` callback reports a `DragOutcome`: `DragOutcome::Dropped` (a target's `on_drop` returned `true`), `DragOutcome::Missed` (released over no valid target, or `on_drop` returned `false`), or `DragOutcome::Cancelled`.
 
+### Auto-Scrolling During In-App Drags
+
+A `ScrollView` scrolls automatically while a drag is held near its edge whenever the drag began inside that scroll view or can be dropped into it. If the dragged item lives inside a lazy list (`LazyVStack` / `LazyHStack` / `LazyVGrid`), the drag continues even after its source row scrolls out of view, and cancels only if the item is removed from the list.
+
 ### In-App Drag & Drop Options
 
 | Option | Type | Description |

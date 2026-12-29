@@ -40,6 +40,41 @@ An id is in reverse-DNS form: two or more parts with dots between them, made of 
 
 An app without an id runs, but every use of the storage returns an `ErrorKind::Usage` error. If the id is not a valid one, `App::run` returns that error too.
 
+## On Another Thread & Without a Window (`Storage`)
+
+The free functions (`storage::kv()`, `storage::session()`, `storage::secure()`, `storage::database::database`) save for the app on the UI thread. Any background thread—or a program that runs no app at all, such as a service or CLI tool—uses a `Storage` handle:
+
+```rust
+use eleganceui::prelude::*;
+use eleganceui::storage::Storage;
+
+fn remember_the_sync() -> Result<(), Error> {
+    let storage = Storage::new("com.example.notes")?;
+    let other = storage.clone();
+
+    std::thread::spawn(move || other.kv().set("last_sync", 42));
+
+    Ok(())
+}
+```
+
+`Storage` exposes `.kv()`, `.session()`, `.secure()`, and `.database(name, schema)` with the same semantics as the free functions. Two handles with the same id address the same storage, so the UI app sees what a background `Storage::new` saved and vice versa. Async calls (`secure()`, `database(...)`) return standard futures that any executor (`tokio`, `pollster::block_on`, etc.) can drive—never block the UI thread awaiting them. On the web, `Storage` works on the page thread as well.
+
+## Storing Data in a Custom Folder
+
+Call `.folder(path)` on a `Storage` to place an app's saved values and databases into a directory you choose instead of the OS default—useful for isolated profiles, portable copies, or temporary workspaces:
+
+```rust
+let storage = Storage::new("com.example.notes")?.folder("/tmp/try-out");
+
+storage.kv().set("theme", "dark")?;
+
+// Sets both the storage location and the app id (replacing App::id).
+app.storage(storage);
+```
+
+Inside the custom folder, each app gets a subdirectory named after its id (`/tmp/try-out/com.example.notes/values` on macOS as well, with `database-<name>.sqlite` beside it). Session values stay scoped to that `Storage` and its clones. Secrets always remain in the OS keychain under the app id (use a distinct id to isolate secrets). On the web, where there are no filesystem folders, `kv()` and `database(...)` on a folder-backed `Storage` return an error, and an empty path is an `ErrorKind::Usage` error.
+
 ## Settings with `storage::kv()`
 
 `storage::kv()` and `storage::session()` have the same methods. Calls are synchronous, and a value is saved when `set` returns:
@@ -261,7 +296,7 @@ async fn latest(notes: &Database) -> Result<Vec<Record>, DatabaseError> {
 
 Every call answers later. On desktop a database has a thread of its own, and a browser reads a large answer in parts, so your app keeps drawing meanwhile. As with secrets, a call begins before you await it, and calls are carried out in their order.
 
-Keep the `Database` for as long as you need it, for example in a `State`. A clone is the same database, and it closes when the last clone is dropped:
+Keep the `Database` for as long as you need it, for example in a `State`. A clone is the same database (including across threads), and it closes when the last clone is dropped. If another dependency in your workspace also links SQLite (`rusqlite` or `sqlx`), Elegance accepts `rusqlite` `0.39` through `0.44` so Cargo can unify on a single version (`cargo update -p rusqlite --precise 0.39.0` if needed):
 
 ```rust
 #[component]
@@ -439,7 +474,7 @@ A page cannot do everything a server can:
 
 ## Testing What You Save
 
-A `TestWindow` and an `AppHarness` save to a `FakeStorage` in memory, never to your own data. Give the same one to two windows to check that the second finds what the first saved:
+A `TestWindow` and an `AppHarness` save to a `FakeStorage` in memory, never to your own data. A `Storage` created on the test thread also uses that `FakeStorage`—create it on the test thread and pass clones to any worker threads your test spawns. Give the same `FakeStorage` to two windows to check that the second finds what the first saved:
 
 ```rust
 use eleganceui::prelude::*;
@@ -477,6 +512,7 @@ fn the_count_is_there_after_a_restart() {
 
 ### Storage APIs
 
+- [`Storage`](../../reference/storage.md) (struct): Thread-safe storage handle for background threads, headless tools, and custom folders (App::storage).
 - [`kv`](../../reference/storage.md) (fn): The values an app saves: settings and other small ones.
 - [`session`](../../reference/storage.md) (fn): Values that last as long as the app runs, or as long as the browser tab.
 - [`KeyValueStore`](../../reference/storage.md) (struct): What kv() and session() return: get, set, remove, keys, and clear.

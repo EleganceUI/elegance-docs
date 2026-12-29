@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T22:58:14.742Z",
-  "symbolCount": 916,
+  "generatedAt": "2026-12-29T11:03:31.034Z",
+  "symbolCount": 917,
   "categories": [
     {
       "id": "controls",
@@ -1890,7 +1890,7 @@
         "slug": "scrollmotion",
         "kind": "struct",
         "summary": "1D scroll momentum and rubber-band snap-back controller.",
-        "methodCount": 12
+        "methodCount": 14
       },
       {
         "name": "Spring",
@@ -5351,6 +5351,13 @@
         "methodCount": 0
       },
       {
+        "name": "Storage",
+        "slug": "storage",
+        "kind": "struct",
+        "summary": "What an app saves, on any thread and in a program that runs no app: a service, a command line tool, or a thread that works beside the window.",
+        "methodCount": 6
+      },
+      {
         "name": "Transaction",
         "slug": "transaction-struct",
         "kind": "struct",
@@ -8625,7 +8632,7 @@
       "crate": "elg-platform",
       "importPath": "eleganceui::storage::Answer",
       "summary": "What a storage that can take its time answers with: a future of a T.",
-      "docs": "What a storage that can take its time answers with: a future of a `T`.\n\nWhat was asked for has begun before this is awaited, in the order of the calls, and goes on when this is dropped.\nAwait it in a future of the UI thread, such as one of `TaskContext::spawn_future`.",
+      "docs": "What a storage that can take its time answers with: a future of a `T`.\n\nWhat was asked for has begun before this is awaited, in the order of the calls, and goes on when this is dropped.\nAwait it in a future of the UI thread, such as one of `TaskContext::spawn_future`, or with the executor that another\nthread has.",
       "declaration": "pub struct Answer<T> { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -16895,7 +16902,7 @@
       "crate": "elg-platform",
       "importPath": "eleganceui::storage::database::Database",
       "summary": "An open database, which database gives.",
-      "docs": "An open database, which `database` gives. A clone is the same one; it is closed when the last is dropped.\n\nOn a desktop its thread closes the file, a moment after that. Windows removes no file that is open, so a test that\nremoves the folder at once can fail there.\n\nEvery call answers later: on a desktop the database has a thread of its own, so that a large query holds up no\nframe. A call begins before it is awaited, and the calls are carried out in their order.",
+      "docs": "An open database, which `database` gives. A clone is the same one; it is closed when the last is dropped.\n\nOn a desktop its thread closes the file, a moment after that. Windows removes no file that is open, so a test that\nremoves the folder at once can fail there.\n\nEvery call answers later: on a desktop the database has a thread of its own, so that a large query holds up no\nframe. A call begins before it is awaited, and the calls are carried out in their order. Any thread can call it but\nin a browser, where it stays on that of the page.",
       "declaration": "pub struct Database { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -21995,7 +22002,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Makes the view draggable with a cloneable `payload` value."
+          "docs": "Makes the view draggable with a cloneable `payload` value. A scroll view that it comes from, or can be dropped in,\nscrolls while the drag is near its edge."
         },
         {
           "name": "draggable_with",
@@ -23391,7 +23398,7 @@
           "params": [],
           "returns": null,
           "hasSelf": true,
-          "docs": "Does what the end of the app does: the values of the session go, and those that were saved stay."
+          "docs": "Does what the end of the app does: the values of the session go, and those that were saved stay. The session of\na `Storage` that is in a folder is its own, and goes with it."
         }
       ],
       "traits": [
@@ -32503,7 +32510,6 @@
       ],
       "traits": [
         "Clone",
-        "Copy",
         "Debug",
         "Eq",
         "PartialEq"
@@ -46815,6 +46821,14 @@
           "docs": "Whether the motion is currently settling onto a snap target."
         },
         {
+          "name": "is_drifting",
+          "signature": "pub fn is_drifting(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the motion goes on at a steady speed."
+        },
+        {
           "name": "target",
           "signature": "pub fn target(&self) -> Option<f32>",
           "params": [],
@@ -46871,6 +46885,23 @@
           "returns": null,
           "hasSelf": true,
           "docs": "Shifts all stored positions by `delta` (for lazy-list anchor shifts while coasting or bouncing)."
+        },
+        {
+          "name": "drift",
+          "signature": "pub fn drift(&mut self, pos: f32, vel: f32)",
+          "params": [
+            {
+              "name": "pos",
+              "type": "f32"
+            },
+            {
+              "name": "vel",
+              "type": "f32"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Goes on from `pos` at `vel` points per second until it is stopped or comes to an end of the content. Of a motion\nthat does so already only the speed changes."
         },
         {
           "name": "start_to",
@@ -47707,7 +47738,6 @@
       ],
       "traits": [
         "Clone",
-        "Copy",
         "Debug"
       ]
     },
@@ -50978,6 +51008,95 @@
         "Clone",
         "Debug",
         "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "Storage",
+      "slug": "storage",
+      "kind": "struct",
+      "category": "storage",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::storage::Storage",
+      "summary": "What an app saves, on any thread and in a program that runs no app: a service, a command line tool, or a thread that works beside the window.",
+      "docs": "What an app saves, on any thread and in a program that runs no app: a service, a command line tool, or a thread\nthat works beside the window.\n\nTwo with the same id are the same storage, and so is that of an app which has it: `kv`,\n`session`, `secure` and `database` are the\nshorter way to it on the UI thread. A clone costs next to nothing.\n\n```rust\nlet storage = Storage::new(\"com.example.notes\")?;\nlet other = storage.clone();\n\nstd::thread::spawn(move || other.kv().set(\"last_sync\", 42));\n```",
+      "declaration": "pub struct Storage { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(id: &str) -> Result<Self>",
+          "params": [
+            {
+              "name": "id",
+              "type": "&str"
+            }
+          ],
+          "returns": "Result<Self>",
+          "hasSelf": false,
+          "docs": "The storage of the app with this id, which has the form that `App::id` takes: `com.example.notes`. Another is a\nusage error.\n\nIn a test it is the `FakeStorage` of the thread that this is called on, as for what a view saves."
+        },
+        {
+          "name": "folder",
+          "signature": "pub fn folder(self, folder: impl AsRef<Path>) -> Self",
+          "params": [
+            {
+              "name": "folder",
+              "type": "impl AsRef<Path>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The same app with its saved values and its databases in `folder`, apart from those that it has elsewhere: for a\nsecond copy of an app, or a test that is to leave no trace. They are in a folder in it with the id of the app,\nwhich is made as something is saved. A path that is relative begins where the program is now.\n\nThe values of its session belong to this storage and its clones. Secrets stay in the keychain of the system,\nunder the id alone, as they are saved in no less safe place.\n\nA browser has no folders: there the saved values and the databases answer with an error. Where the path is no\ngood, as an empty one is, the values of the session do so too: a usage error, or that of the system.\n\n```rust\nlet storage = Storage::new(\"com.example.notes\")?.folder(\"/tmp/try-out\");\n\nstorage.kv().set(\"theme\", \"dark\")?;\n```"
+        },
+        {
+          "name": "kv",
+          "signature": "pub fn kv(&self) -> KeyValueStore",
+          "params": [],
+          "returns": "KeyValueStore",
+          "hasSelf": true,
+          "docs": "The values that are there the next time the app runs, as `kv` gives them."
+        },
+        {
+          "name": "session",
+          "signature": "pub fn session(&self) -> KeyValueStore",
+          "params": [],
+          "returns": "KeyValueStore",
+          "hasSelf": true,
+          "docs": "The values that last as long as the program runs, as `session` gives them. They go when the\napp ends, where there is one."
+        },
+        {
+          "name": "secure",
+          "signature": "pub fn secure(&self) -> SecureStorage",
+          "params": [],
+          "returns": "SecureStorage",
+          "hasSelf": true,
+          "docs": "The secrets, as `secure` gives them."
+        },
+        {
+          "name": "database",
+          "signature": "pub fn database(\n    &self,\n    name: &str,\n    schema: Schema,\n) -> impl Future<Output = Result<Database, DatabaseError>> + use<>",
+          "params": [
+            {
+              "name": "name",
+              "type": "&str"
+            },
+            {
+              "name": "schema",
+              "type": "Schema"
+            }
+          ],
+          "returns": "impl Future<Output = Result<Database, DatabaseError>> + use<>",
+          "hasSelf": true,
+          "docs": "Opens the database `name`, as `database` does."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Eq",
         "PartialEq"
       ]
     },
@@ -65222,7 +65341,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::WebViewHostKey",
       "summary": "The webview backend for the current window, if embedded webviews are supported.",
-      "docs": "The webview backend for the current window, if embedded webviews are supported.\n\nDesktop windows inject a native OS backend (WebView2 on Windows, etc.), WebAssembly windows\ninject the DOM `<iframe>` backend, and headless `TestWindow` instances can inject a\n`FakeWebView` backend.",
+      "docs": "The webview backend for the current window, if embedded webviews are supported.\n\nDesktop windows inject a native OS backend (WebView2 on Windows, WKWebView on macOS, etc.),\nWebAssembly windows inject the DOM `<iframe>` backend, and headless `TestWindow` instances can\ninject a `FakeWebView` backend.",
       "declaration": "pub struct WebViewHostKey;",
       "dslOverloads": [],
       "fields": [],

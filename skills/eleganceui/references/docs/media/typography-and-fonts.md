@@ -159,7 +159,7 @@ elg! {
 }
 ```
 
-`TextFormat` dereferences to `&str` and tracks reactive reads automatically, re-running whenever the text or any `State` read inside the formatter changes. Overlapping `.style(...)` ranges compose together (later calls win on conflicting properties). See the [`rich-text` example](https://github.com/EleganceUI/elegance/blob/main/examples/rich-text.rs) and [Text Input & Rich Editing](../controls/text-input.md#step-3-live-formatting-and-inline-views-with-format) for using `.format(...)` in editors.
+`TextFormat` dereferences to `&str` and tracks reactive reads automatically, re-running whenever the text or any `State` read inside the formatter changes. Overlapping `.style(...)` ranges compose together (later calls win on conflicting properties), and `text.hang(range)` sets a hanging indent so wrapped lines in that paragraph begin where `range` ends (ideal for bulleted or numbered lists). See the [`rich-text` example](https://github.com/EleganceUI/elegance/blob/main/examples/rich-text.rs) and [Text Input & Rich Editing](../controls/text-input.md#step-3-live-formatting-and-inline-views-with-format) for using `.format(...)` in editors.
 
 ## Registering Custom & Emoji Fonts
 

@@ -78,7 +78,7 @@ elg! {
         // Positional uniform padding vs. named edge options
         .padding(horizontal: 20, vertical: 12)
         // Flexible frame options
-        .frame(min_width: 180, max_width: .infinity, alignment: .leading)
+        .frame(width: .fill, min_width: 180, alignment: .leading)
         // Border with corner radius option
         .border(.outline, 1.0, corner_radius: 10)
         // Overlay positioned at a specific corner
@@ -89,17 +89,17 @@ elg! {
 }
 ```
 
-Outside `elg!`, call the `_with` methods directly: `.frame_with(|f| f.max_width(f32::INFINITY).alignment(Alignment::LEADING))`.
+Outside `elg!`, call the `_with` methods directly: `.frame_with(|f| f.width(Length::Fill).alignment(Alignment::LEADING))`.
 
 ## Modifier Families at a Glance
 
 Elegance groups its modifiers into ten **families**. Each is a trait in `eleganceui::prelude::*`, and a derive of the same name that gives the family to a component:
 
-- **Layout & sizing (`LayoutExt`):** `.padding`, `.frame`, `.relative_frame`, `.container_relative_frame`, `.fixed_size`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`.
+- **Layout & sizing (`LayoutExt`):** `.padding`, `.frame`, `.container_relative_frame`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`.
 - **Backgrounds, borders & effects (`StyleExt`):** `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.hairline_border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.scale_effect`, `.rotation_effect`, `.skew_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted`.
 - **Typography (`TextExt`):** `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_limit`, `.line_spacing`, `.tracking`, `.underline`, `.strikethrough`.
 - **Events, focus & drag-and-drop (`EventExt`):** `.on_click`, `.on_double_click`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_drag`, `.on_long_press`, `.disabled`, `.focused`, `.focusable`, `.focus_scope`, `.focus_trap`, `.pointer_style`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection`.
-- **Overlays (`OverlayExt`):** `.popover`, `.sheet`, `.alert`, `.tooltip`, `.context_menu`, `.floating`.
+- **Overlays (`OverlayExt`):** `.popover`, `.menu`, `.sheet`, `.alert`, `.tooltip`, `.context_menu`, `.floating`.
 - **Animation (`AnimationExt`):** `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry`.
 - **Themes, styles & environment (`EnvironmentExt`):** `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.layout_direction`, `.reduced_motion`.
 - **Lifecycle & tasks (`LifecycleExt`):** `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id`.
@@ -279,7 +279,7 @@ Now any file that imports `Outlined` can write `.outlined()` or `.outlined(color
 
 When composing existing modifiers is not enough, Elegance also exposes four low-level modifier traits:
 
-- **`LayoutModifier` (`.layout_modifier(...)`):** Custom measurement and child placement around a single child.
+- **`LayoutModifier` (`.layout_modifier(...)`):** Custom measurement and child placement around a single child, [laid out again](../layout/adaptive-and-custom-layouts.md#layouts-that-read-state) when state that it reads changes.
 - **`DecorationModifier` (`.decoration_modifier(...)`):** Attach a background, overlay, or alpha mask sized to the content without affecting layout.
 - **`EffectModifier` (`.effect_modifier(...)`):** Configure visual and hit-testing `Effects` directly on the element.
 - **`EventModifier` (`.event_modifier(...)`):** Attach a stateful `EventHandler` per mounted view instance.
@@ -287,11 +287,11 @@ When composing existing modifiers is not enough, Elegance also exposes four low-
 ### Modifier Traits & Protocols
 
 - [`ViewExt`](../../reference/modifiers.md) (trait): Every family of modifiers. Derive it to give a component all of them.
-- [`LayoutExt`](../../reference/modifiers.md) (trait): Padding, frames, aspect ratio, fixed size, safe areas, and geometry observers.
+- [`LayoutExt`](../../reference/modifiers.md) (trait): Padding, frames, aspect ratio, safe areas, and geometry observers.
 - [`StyleExt`](../../reference/modifiers.md) (trait): Backgrounds, overlays, borders, masks, clips, shadows, filters, transforms, and tint.
 - [`TextExt`](../../reference/modifiers.md) (trait): Fonts, foreground styles, line limits, spacing, and text decorations.
 - [`EventExt`](../../reference/modifiers.md) (trait): Clicks, hover, keys, gestures, focus, drag and drop, and row selection.
-- [`OverlayExt`](../../reference/modifiers.md) (trait): Popovers, sheets, alerts, tooltips, context menus, and floating content.
+- [`OverlayExt`](../../reference/modifiers.md) (trait): Popovers, menus, sheets, alerts, tooltips, context menus, and floating content.
 - [`AnimationExt`](../../reference/modifiers.md) (trait): Implicit and layout animations, keyframes, and matched geometry.
 - [`EnvironmentExt`](../../reference/modifiers.md) (trait): Environment values, themes, tokens, and subtree-wide control styles.
 - [`LifecycleExt`](../../reference/modifiers.md) (trait): Mount/unmount callbacks, on_change observers, and scoped tasks.

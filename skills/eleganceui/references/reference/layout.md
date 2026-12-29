@@ -1,7 +1,7 @@
 # Elegance API Reference: Layout, Navigation & Routing
 
 > Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
-> 84 public symbols.
+> 86 public symbols.
 
 ## AspectRatioOptions
 
@@ -140,41 +140,6 @@ pub const DEFAULT_STACK_SPACING: f32 = 8.0;
 ```rust
 pub struct EmptyView { /* private fields */ }
 ```
-
-## FlexibleFrameOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::FlexibleFrameOptions;` | **Crate:** `elg-ui`
-- **Summary:** A frame whose size is a range: the offer clamped to the bounds, and a bound that is not set taken from the content.
-
-```rust
-pub struct FlexibleFrameOptions {
-    pub min_width: Option<Prop<f32>>,
-    pub ideal_width: Option<Prop<f32>>,
-    pub max_width: Option<Prop<f32>>,
-    pub min_height: Option<Prop<f32>>,
-    pub ideal_height: Option<Prop<f32>>,
-    pub max_height: Option<Prop<f32>>,
-    pub alignment: Alignment,
-}
-```
-
-**Fields:**
-- `min_width: Option<Prop<f32>>`
-- `ideal_width: Option<Prop<f32>>`
-- `max_width: Option<Prop<f32>>`
-- `min_height: Option<Prop<f32>>`
-- `ideal_height: Option<Prop<f32>>`
-- `max_height: Option<Prop<f32>>`
-- `alignment: Alignment`
-
-**Methods:**
-- `pub fn min_width(self, width: impl IntoProp<f32>) -> Self`
-- `pub fn ideal_width(self, width: impl IntoProp<f32>) -> Self`
-- `pub fn max_width(self, width: impl IntoProp<f32>) -> Self`
-- `pub fn min_height(self, height: impl IntoProp<f32>) -> Self`
-- `pub fn ideal_height(self, height: impl IntoProp<f32>) -> Self`
-- `pub fn max_height(self, height: impl IntoProp<f32>) -> Self`
-- `pub fn alignment(self, alignment: impl Into<Alignment>) -> Self`
 
 ## FloatingAlignment
 
@@ -374,43 +339,43 @@ pub struct ForEach { /* private fields */ }
 ## FrameOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::FrameOptions;` | **Crate:** `elg-ui`
-- **Summary:** What a frame of fixed dimensions is made of: set dimensions are the frame's and what the content is offered, unset ones follow the content.
+- **Summary:** How long a view is on each axis, and where it sits in its frame.
 
 ```rust
 pub struct FrameOptions {
-    pub width: Option<Prop<f32>>,
-    pub height: Option<Prop<f32>>,
-    pub alignment: Alignment,
+    pub width: Option<Prop<Length>>,
     pub min_width: Option<Prop<f32>>,
     pub ideal_width: Option<Prop<f32>>,
     pub max_width: Option<Prop<f32>>,
+    pub height: Option<Prop<Length>>,
     pub min_height: Option<Prop<f32>>,
     pub ideal_height: Option<Prop<f32>>,
     pub max_height: Option<Prop<f32>>,
+    pub alignment: Alignment,
 }
 ```
 
 **Fields:**
-- `width: Option<Prop<f32>>`
-- `height: Option<Prop<f32>>`
-- `alignment: Alignment`
+- `width: Option<Prop<Length>>`
 - `min_width: Option<Prop<f32>>`
 - `ideal_width: Option<Prop<f32>>`
 - `max_width: Option<Prop<f32>>`
+- `height: Option<Prop<Length>>`
 - `min_height: Option<Prop<f32>>`
 - `ideal_height: Option<Prop<f32>>`
 - `max_height: Option<Prop<f32>>`
+- `alignment: Alignment`
 
 **Methods:**
-- `pub fn width(self, width: impl IntoProp<f32>) -> Self`
-- `pub fn height(self, height: impl IntoProp<f32>) -> Self`
-- `pub fn alignment(self, alignment: impl Into<Alignment>) -> Self`
+- `pub fn width(self, width: impl IntoProp<Length>) -> Self` - This wide: a number, `.fill`, `.hug`, `.ideal` or `.fraction(0.5)`.
 - `pub fn min_width(self, width: impl IntoProp<f32>) -> Self` - At least this wide.
-- `pub fn ideal_width(self, width: impl IntoProp<f32>) -> Self` - The width taken where nothing is offered.
-- `pub fn max_width(self, width: impl IntoProp<f32>) -> Self` - At most this wide; `.infinity` fills what is offered.
-- `pub fn min_height(self, height: impl IntoProp<f32>) -> Self`
-- `pub fn ideal_height(self, height: impl IntoProp<f32>) -> Self`
-- `pub fn max_height(self, height: impl IntoProp<f32>) -> Self`
+- `pub fn ideal_width(self, width: impl IntoProp<f32>) -> Self` - The width that the view would like, in the place of its own: what it has where nothing is offered.
+- `pub fn max_width(self, width: impl IntoProp<f32>) -> Self` - At most this wide.
+- `pub fn height(self, height: impl IntoProp<Length>) -> Self` - This high: a number, `.fill`, `.hug`, `.ideal` or `.fraction(0.5)`.
+- `pub fn min_height(self, height: impl IntoProp<f32>) -> Self` - At least this high.
+- `pub fn ideal_height(self, height: impl IntoProp<f32>) -> Self` - The height that the view would like, in the place of its own: what it has where nothing is offered.
+- `pub fn max_height(self, height: impl IntoProp<f32>) -> Self` - At most this high.
+- `pub fn alignment(self, alignment: impl Into<Alignment>) -> Self` - Where the view sits in a frame that is not its size.
 
 ## GeometryProxy
 
@@ -732,7 +697,7 @@ pub struct Layout<'a> { /* private fields */ }
 - `pub fn paint_order(&mut self, id: ElementId) -> Vec<ElementId>` - The children of the element as a layout around them sees them, back to front: by z-index, and in the order they are in where that is the same.
 - `pub fn z_index(&mut self, id: ElementId) -> f32` - Where the element is in front of or behind the others of its parent.
 - `pub fn layout_priority(&mut self, id: ElementId) -> f32` - How much room a stack gives the element before others: higher first.
-- `pub fn pane_size(&mut self, id: ElementId) -> Option<Binding<Option<f32>>>` - The size that the view in `id`'s place keeps as a pane of a split view; see `ElementKind::pane_size`.
+- `pub fn pane_size(&mut self, id: ElementId) -> Option<PaneSize>` - The size that the view in `id`'s place keeps as a pane of a split view; see `ElementKind::pane_size`.
 - `pub fn pane_visible(&mut self, id: ElementId) -> Option<Binding<bool>>` - Whether the view in `id`'s place shows as a pane of a split view; see `ElementKind::pane_visible`.
 - `pub fn grid_cell(&mut self, id: ElementId) -> GridCell` - What a grid reads of the view in `id`'s place; see `ElementKind::grid_cell`.
 - `pub fn is_spacer(&mut self, id: ElementId) -> bool` - Whether the element is flexible space.
@@ -830,7 +795,7 @@ pub trait LayoutModifier: 'static
 - `fn size_that_fits( &self, layout: &mut Layout<'_>, proposal: ProposedSize, content: LayoutChild, ) -> Size` - The size of the modified view for `proposal`, usually from measuring `content`.
 - `fn place( &self, layout: &mut Layout<'_>, bounds: Rect, proposal: ProposedSize, content: LayoutChild, )` - Places `content` within `bounds`, which has the size this modifier reported for `proposal`.
 - `fn layout_priority(&self) -> Option<f32>` - A priority of its own for the modified view, which otherwise has its content's.
-- `fn pane_size(&self) -> Option<Binding<Option<f32>>>` - The size that the modified view keeps as a pane of a split view, which otherwise is its content's.
+- `fn pane_size(&self) -> Option<PaneSize>` - The size that the modified view keeps as a pane of a split view, which otherwise is its content's.
 - `fn pane_visible(&self) -> Option<Binding<bool>>` - Whether the modified view shows as a pane of a split view, which otherwise is its content's.
 - `fn grid_cell(&self) -> Option<GridCell>` - What a grid reads of the view that it adds to what its content has.
 - `fn text_baseline( &self, layout: &mut Layout<'_>, proposal: ProposedSize, content: LayoutChild, last: bool, ) -> Option<f32>` - Distance from this modified view's top edge to its first (`last == false`) or last (`last == true`) text baseline for `proposal`, or `None` when it has none.
@@ -890,6 +855,40 @@ pub struct LazyVStack(/* private */);
 - `pub fn separators(self, separators: StackSeparators) -> Self` - Lines between the items.
 - `pub fn alignment(self, alignment: HorizontalAlignment) -> Self` - Where an item is in the room across the stack, where it is not as wide.
 - `pub fn pinned_headers(self, is_header: impl Fn(&ItemKey) -> bool + 'static) -> Self` - Pins items whose keys match `is_header` to the leading edge of an enclosing `ScrollView` while their section is in sight, pushing each header out smoothly when the next matching header approaches.
+
+## Length
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::Length;` | **Crate:** `elg-ui`
+- **Summary:** How long something is on one axis: a number of points, or what it goes by.
+
+```rust
+pub enum Length {
+    Points(f32),
+    Fill,
+    Hug,
+    Ideal,
+    Fraction(f32),
+}
+```
+
+**Variants:**
+- `Points(f32)`: That many points.
+- `Fill`: All that is offered, and the length of the content where nothing is.
+- `Hug`: The length that the content would like, and no more than is offered.
+- `Ideal`: The length that the content would like, also where that is more than is offered.
+- `Fraction(f32)`: That part of what is offered, `0.5` being half of it. Along an axis that scrolls, where nothing is offered, it is a part of what shows of the scroll view.
+
+## Match
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Match;` | **Crate:** `elg-ui`
+- **Summary:** Shows what arms makes for the current value.
+
+```rust
+pub struct Match<T> { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new<V: IntoView>( value: impl Fn() -> T + 'static, arms: impl Fn(&T) -> V + 'static, ) -> Self`
 
 ## MAX_PATH_SEGMENTS
 
@@ -1049,28 +1048,25 @@ pub struct PaddingOptions {
 - `pub fn vertical(self, length: impl Number) -> Self` - Top and bottom.
 - `pub fn all(self, length: impl Number) -> Self` - Every side.
 
-## RelativeFrameOptions
+## PaneSizeOptions
 
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::RelativeFrameOptions;` | **Crate:** `elg-ui`
-- **Summary:** Options for fractional sizing relative to the offered container size: .relative_frame(width: 0.5, alignment: .leading).
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PaneSizeOptions;` | **Crate:** `elg-ui`
+- **Summary:** How small and how large a divider can make a pane, in the place of what its content can be.
 
 ```rust
-pub struct RelativeFrameOptions {
-    pub width: Option<Prop<f32>>,
-    pub height: Option<Prop<f32>>,
-    pub alignment: Alignment,
+pub struct PaneSizeOptions {
+    pub min: Option<Prop<f32>>,
+    pub max: Option<Prop<f32>>,
 }
 ```
 
 **Fields:**
-- `width: Option<Prop<f32>>`: Fraction of the container's offered width (e.g. `0.5` for 50%).
-- `height: Option<Prop<f32>>`: Fraction of the container's offered height (e.g. `0.5` for 50%).
-- `alignment: Alignment`: Alignment of the content inside the computed frame.
+- `min: Option<Prop<f32>>`: The least the pane can be.
+- `max: Option<Prop<f32>>`: The most it can be.
 
 **Methods:**
-- `pub fn width(self, fraction: impl IntoProp<f32>) -> Self`
-- `pub fn height(self, fraction: impl IntoProp<f32>) -> Self`
-- `pub fn alignment(self, alignment: impl Into<Alignment>) -> Self`
+- `pub fn min(self, size: impl IntoProp<f32>) -> Self` - At least this large.
+- `pub fn max(self, size: impl IntoProp<f32>) -> Self` - At most this large. A least size above it wins.
 
 ## Routable
 
@@ -1169,6 +1165,24 @@ pub enum ScrollAxes {
 - `Vertical`
 - `Horizontal`
 - `Both`
+
+## ScrollFit
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::ScrollFit;` | **Crate:** `elg-ui`
+- **Summary:** How a ScrollView and its content share the room along the axes that scroll.
+
+```rust
+pub enum ScrollFit {
+    Ideal,
+    Fill,
+    Hug,
+}
+```
+
+**Variants:**
+- `Ideal`: The view takes the room it is offered, and the content its ideal size.
+- `Fill`: The view takes the room it is offered, and offers it to content that is no longer than that, so that a spacer in it has something to fill.
+- `Hug`: As `Fill`, and the view is no longer than its content.
 
 ## ScrollMetrics
 
@@ -1293,6 +1307,7 @@ pub struct ScrollView { /* private fields */ }
 - `pub fn new(content: impl IntoView) -> Self` - A scroll view that scrolls up and down.
 - `pub fn content(self, content: impl IntoView) -> Self` - What it scrolls, instead of what it was made with.
 - `pub fn axes(self, axes: impl Into<ScrollAxes>) -> Self`
+- `pub fn fit(self, fit: impl Into<ScrollFit>) -> Self` - How the view and its content share the room along the axes that scroll; by default (`ScrollFit::Ideal`) the view takes all of it and the content its ideal size.
 - `pub fn shows_indicators(self, shows: impl IntoProp<bool>) -> Self` - Whether scroll bars show, while it scrolls or the pointer is over it; they do by default.
 - `pub fn sticks_to_end(self, sticks: impl IntoProp<bool>) -> Self` - For logs: it starts at the end, and while it is scrolled to the end it stays there as the content grows, without animating. Scrolled back, it stays where it is.
 - `pub fn position(self, position: ScrollPosition) -> Self` - A position to scroll it from code with.

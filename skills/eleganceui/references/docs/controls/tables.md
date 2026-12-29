@@ -1,6 +1,6 @@
 # Virtualized Data Tables
 
-> Display and interact with large multi-column datasets using Table, TableColumn, TableSort, SortOrder, and TableWidth with O(1) row virtualization, sorting, resizing, and selection.
+> Display and interact with large multi-column datasets using Table, TableColumn, TableSort, and SortOrder with O(1) row virtualization, sorting, resizing, and selection.
 
 When an application displays hundreds or tens of thousands of structured records (files, log entries, build artifacts, database rows), building a manual `VStack` of rows creates elements for every record upfront and slows down layout. `Table` solves this by virtualizing its rows: it computes which rows intersect the scroll viewport from a fixed `row_height` and mounts only the visible slice, while giving users a sticky header bar, clickable column sorting, draggable column dividers, and keyboard row selection out of the box.
 
@@ -48,20 +48,19 @@ fn FileBrowserTable(rows: State<Vec<FileRow>>) -> impl IntoView {
                         Text(r.name.clone())
                     }
                 })
-                .width(TableWidth::Flex(2.0))
                 .min_width(140)
                 .sort_by(|a, b| a.name.cmp(&b.name))
 
                 TableColumn("Kind", |r: &FileRow| elg! {
                     Text(r.kind.clone()).foreground_style(.secondary)
                 })
-                .width(TableWidth::Fixed(110.0))
+                .width(110)
                 .sort_by(|a, b| a.kind.cmp(&b.kind))
 
                 TableColumn("Size", |r: &FileRow| elg! {
                     Text(r.size_label.clone()).foreground_style(.secondary)
                 })
-                .width(TableWidth::Fixed(100.0))
+                .width(100)
                 .alignment(.trailing)
                 .sort_by(|a, b| a.bytes.cmp(&b.bytes))
             }
@@ -76,15 +75,17 @@ Look closely at what happens automatically here:
 - **Any view inside a cell:** Each `TableColumn`'s cell closure returns any `impl IntoView`, so cells can combine icons, status badges, buttons, or aligned numbers.
 - **Stable keys:** The key closure `|r: &FileRow| r.id` identifies rows across sorting, filtering, and insertions. Never use a row's slice index as its key when rows can be sorted or filtered.
 
-## Sizing and Resizing Columns (`TableWidth`)
+## Sizing and Resizing Columns
 
-Every `TableColumn` declares how it shares horizontal space via `.width(TableWidth)`:
+A `TableColumn` takes the lengths of a [frame](../layout/layout-system.md#how-large-a-view-is-frame) with `.width(...)`:
 
-- **`TableWidth::Fixed(px)`:** Occupies an exact logical width in points (great for numeric counts, dates, or action icons).
-- **`TableWidth::Flex(weight)`:** Shares remaining horizontal space proportionally with other `Flex` columns (for example, `Flex(2.0)` receives twice the leftover width of `Flex(1.0)`).
-- **`TableWidth::Min(px)`:** Sets a minimum starting width that can grow to claim space.
+- **`110`:** That many points (great for numeric counts, dates, or action icons).
+- **`.fraction(0.25)`:** That part of the width of the table.
+- **`.fill`** (the default): An even share of what the other columns leave.
 
-Pair `.width(...)` with `.min_width(points)` so users cannot crush a column into unreadable ellipses when dragging dividers. By default, columns are user-resizable by dragging the header divider; call `.resizable(false)` on columns whose width should stay locked (such as a narrow icon or checkbox column).
+`.hug` and `.ideal` come to the least width of the column, because a table does not make the rows that are out of sight and so cannot know how wide they would like to be.
+
+`.min_width(points)` and `.max_width(points)` are the limits, also when the user drags a divider, so a column is never crushed into unreadable ellipses. The least width is `48` points unless you set it. By default, columns are user-resizable by dragging the header divider; call `.resizable(false)` on columns whose width should stay locked (such as a narrow icon or checkbox column).
 
 ## Sorting Behavior (`TableSort` and `SortOrder`)
 
@@ -135,11 +136,10 @@ fn SearchableAuditLog(all_entries: State<Vec<FileRow>>) -> impl IntoView {
                 separators: true,
             ) {
                 TableColumn("Name", |r: &FileRow| elg! { Text(r.name.clone()) })
-                    .width(TableWidth::Flex(2.0))
                     .min_width(140)
                     .sort_by(|a, b| a.name.cmp(&b.name))
                 TableColumn("Size", |r: &FileRow| elg! { Text(r.size_label.clone()) })
-                    .width(TableWidth::Fixed(96.0))
+                    .width(96)
                     .alignment(.trailing)
                     .sort_by(|a, b| a.bytes.cmp(&b.bytes))
             }
@@ -168,7 +168,8 @@ Pass any `Selection` binding (such as `State<Option<K>>` for single selection or
 | `selection / .selection(binding)` | `impl Selection` | - | Tracks selected row key(s) for pointer clicks and Up/Down keyboard navigation. |
 | `row_height / .row_height(h)` | `impl Number` | `32.0` | Fixed height in logical points per row, used for O(1) virtualized range calculations. |
 | `.separators(bool)` | `bool` | - | Shows or hides subtle horizontal dividers between data rows. |
-| `TableColumn::width / .min_width / .alignment / .resizable / .sort_by` | `TableWidth, Number, HorizontalAlignment, bool, Fn(&T, &T) -> Ordering` | - | Configures column sizing, minimum drag width, horizontal alignment, divider resizing, and sorting. |
+| `TableColumn::width / .min_width / .max_width` | `impl IntoProp<Length>, impl IntoProp<f32>` | `.fill, 48.0, none` | How wide the column is until it is dragged, and the limits of that and of a drag. |
+| `TableColumn::alignment / .resizable / .sort_by` | `HorizontalAlignment, bool, Fn(&T, &T) -> Ordering` | - | Configures horizontal alignment, divider resizing, and sorting. |
 
 ### Table APIs
 
@@ -176,5 +177,5 @@ Pass any `Selection` binding (such as `State<Option<K>>` for single selection or
 - [`TableColumn`](../../reference/controls.md) (struct): Column definition specifying header title, cell view builder, sizing, and comparator.
 - [`TableSort`](../../reference/controls.md) (struct): Active sort column index and SortOrder.
 - [`SortOrder`](../../reference/controls.md) (enum): Ascending or Descending sort direction with .toggled().
-- [`TableWidth`](../../reference/controls.md) (enum): Column width rule: Fixed(f32), Flex(f32), or Min(f32).
+- [`Length`](../../reference/layout.md) (enum): How wide a column is: points, .fraction(n), or .fill.
 - [`TableStyle`](../../reference/styles-tokens.md) (trait): Custom style trait for the table frame, header bar, and dividers.

@@ -1,7 +1,7 @@
 # Elegance API Reference: Controls & Inputs
 
 > Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-> 77 public symbols.
+> 75 public symbols.
 
 ## AlertAction
 
@@ -206,7 +206,7 @@ pub struct ComboBox { /* private fields */ }
 - `pub fn new<S: Into<String>>( placeholder: impl IntoProp<String>, value: impl IntoBinding<String>, options: impl IntoIterator<Item = S>, ) -> Self`
 - `pub fn allow_custom(self, allow: bool) -> Self` - Whether arbitrary text not in `options` is kept on submit (default `true`).
 - `pub fn case_sensitive(self, sensitive: bool) -> Self` - Whether substring filtering is case-sensitive (default `false`).
-- `pub fn max_visible(self, count: usize) -> Self` - Maximum number of option rows visible before the dropdown scrolls (default `8`).
+- `pub fn max_height(self, height: impl IntoProp<f32>) -> Self` - The list of options is no higher than this and scrolls where it has more: `240` unless set.
 - `pub fn style(self, style: impl ComboBoxStyle) -> Self` - Overrides the style of this combo box.
 
 ## ComboBoxConfiguration
@@ -355,6 +355,7 @@ pub struct Menu { /* private fields */ }
 - `pub fn new() -> Self`
 - `pub fn child(self, item: impl IntoView) -> Self`
 - `pub fn children(self, items: impl IntoIterator<Item = impl IntoView>) -> Self`
+- `pub fn max_height(self, height: impl IntoProp<f32>) -> Self` - The items take no more height than this and scroll where they need more. What the style puts around them comes on top.
 - `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this menu.
 
 ## MenuBar
@@ -490,40 +491,6 @@ pub struct MenuBarView;
 **Methods:**
 - `pub fn new() -> Self`
 
-## MenuButton
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuButton;` | **Crate:** `elg-ui`
-- **Summary:** A button that opens a menu below it, drawn by the button style of the environment.
-- **`elg!` DSL:** `MenuButton(impl IntoLabel, impl Fn() -> V + 'static)`
-
-```rust
-pub struct MenuButton { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn new(label: impl IntoLabel, menu: impl Fn() -> View + 'static) -> Self`
-- `pub fn options(self, options: MenuButtonOptions) -> Self`
-- `pub fn button_style(self, style: impl ButtonStyle) -> Self` - Overrides the button style of this menu button's trigger.
-- `pub fn menu_style(self, style: impl MenuStyle) -> Self` - Overrides the menu style of the popup menu opened by this button.
-
-## MenuButtonOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuButtonOptions;` | **Crate:** `elg-ui`
-- **Summary:** How a menu button is made.
-
-```rust
-pub struct MenuButtonOptions {
-    pub placement: FloatingPlacement,
-    pub shows_indicator: Prop<bool>,
-    pub motion: Option<PopupMotion>,
-}
-```
-
-**Fields:**
-- `placement: FloatingPlacement`: Below the button, a little away from it, and above it when there is no room.
-- `shows_indicator: Prop<bool>`: A chevron after the label.
-- `motion: Option<PopupMotion>`: How the menu comes and goes; with none, what the menu style says.
-
 ## MenuConfiguration
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuConfiguration;` | **Crate:** `elg-ui`
@@ -605,6 +572,34 @@ pub struct MenuItemShown {
 - `role: MenuRole`
 - `submenu: Vec<MenuItemShown>`
 - `source: Option<MenuSource>`: The menus it was shown from, in which its id is that of its item.
+
+## MenuOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::MenuOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a menu that opens near a view is shown.
+
+```rust
+pub struct MenuOptions {
+    pub placement: FloatingPlacement,
+    pub motion: Option<PopupMotion>,
+    pub style: Option<AnyMenuStyle>,
+}
+```
+
+**Fields:**
+- `placement: FloatingPlacement`: Below the view, a little away from it, and above it when there is no room.
+- `motion: Option<PopupMotion>`: How the menu comes and goes; with none, what the menu style says.
+- `style: Option<AnyMenuStyle>`: Optional style override for this menu; unset inherits `MenuStyleKey`.
+
+**Methods:**
+- `pub fn placement( self, placement: impl FnOnce(FloatingPlacement) -> FloatingPlacement, ) -> Self` - Where it goes, as `placement` changes the placement it has.
+- `pub fn edge(self, edge: impl Into<FloatingEdge>) -> Self` - The side of the view it is on.
+- `pub fn alignment(self, alignment: impl Into<FloatingAlignment>) -> Self` - How it lines up with the view along that side.
+- `pub fn overflow(self, overflow: impl Into<FloatingOverflow>) -> Self` - What it does when the room on that side runs out while it is open.
+- `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
+- `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
+- `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
+- `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this menu.
 
 ## MenuRequest
 
@@ -792,6 +787,7 @@ pub struct PopoverConfiguration { /* private fields */ }
 pub struct PopoverOptions {
     pub placement: FloatingPlacement,
     pub boundary: FloatingBoundary,
+    pub frame: FrameOptions,
     pub padded: Prop<bool>,
     pub motion: Option<PopupMotion>,
     pub style: Option<AnyPopoverStyle>,
@@ -801,6 +797,7 @@ pub struct PopoverOptions {
 **Fields:**
 - `placement: FloatingPlacement`: Below the view, centred on it, and the opposite side when there is no room.
 - `boundary: FloatingBoundary`
+- `frame: FrameOptions`: How large the content is, without the space around it.
 - `padded: Prop<bool>`: Whether the content has space around it.
 - `motion: Option<PopupMotion>`: What it does as it comes and goes; unset, what the style says, and `PopupMotion::none()` for none whatever the style says.
 - `style: Option<AnyPopoverStyle>`: Optional style override for this popover; unset inherits `PopoverStyleKey`.
@@ -817,6 +814,12 @@ pub struct PopoverOptions {
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn padded(self, padded: impl IntoProp<bool>) -> Self` - Whether the content has space around it.
 - `pub fn style(self, style: impl PopoverStyle) -> Self` - Overrides the style of this popover.
+- `pub fn width(self, width: impl IntoProp<Length>) -> Self` - How wide what it shows is, as in `frame`. What the style puts around that comes on top, for this and the others.
+- `pub fn min_width(self, width: impl IntoProp<f32>) -> Self` - What it shows is at least this wide.
+- `pub fn max_width(self, width: impl IntoProp<f32>) -> Self` - What it shows is at most this wide.
+- `pub fn height(self, height: impl IntoProp<Length>) -> Self` - How high what it shows is, as in `frame`.
+- `pub fn min_height(self, height: impl IntoProp<f32>) -> Self` - What it shows is at least this high.
+- `pub fn max_height(self, height: impl IntoProp<f32>) -> Self` - What it shows is at most this high.
 
 ## Progress
 
@@ -975,6 +978,7 @@ pub struct SheetInFront {
 pub struct SheetOptions {
     pub dismiss_on_scrim: bool,
     pub dismiss_on_escape: bool,
+    pub frame: FrameOptions,
     pub padded: Prop<bool>,
     pub scrim: Option<Color>,
     pub motion: Option<PopupMotion>,
@@ -985,6 +989,7 @@ pub struct SheetOptions {
 **Fields:**
 - `dismiss_on_scrim: bool`: Whether clicking the dimmed backdrop outside the sheet closes it (default `true`).
 - `dismiss_on_escape: bool`: Whether pressing Escape closes the sheet (default `true`).
+- `frame: FrameOptions`: How large the content is, without the space around it.
 - `padded: Prop<bool>`: Whether the default style adds inner padding around the sheet's content (default `true`).
 - `scrim: Option<Color>`: Override color for the backdrop scrim, or `None` for the style default.
 - `motion: Option<PopupMotion>`: Enter/exit motion; unset uses the style's default, and `PopupMotion::none()` disables it.
@@ -997,6 +1002,12 @@ pub struct SheetOptions {
 - `pub fn scrim(self, color: impl Into<Color>) -> Self` - Sets a custom backdrop scrim color.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - Sets the sheet's enter/exit motion.
 - `pub fn style(self, style: impl SheetStyle) -> Self` - Overrides the style of this sheet.
+- `pub fn width(self, width: impl IntoProp<Length>) -> Self` - How wide what it shows is, as in `frame`. What the style puts around that comes on top, for this and the others.
+- `pub fn min_width(self, width: impl IntoProp<f32>) -> Self` - What it shows is at least this wide.
+- `pub fn max_width(self, width: impl IntoProp<f32>) -> Self` - What it shows is at most this wide.
+- `pub fn height(self, height: impl IntoProp<Length>) -> Self` - How high what it shows is, as in `frame`.
+- `pub fn min_height(self, height: impl IntoProp<f32>) -> Self` - What it shows is at least this high.
+- `pub fn max_height(self, height: impl IntoProp<f32>) -> Self` - What it shows is at most this high.
 
 ## Slider
 
@@ -1134,6 +1145,9 @@ pub struct TabBar<T: 'static = ()> { /* private fields */ }
 - `pub fn new(selection: impl IntoBinding<T>) -> Self`
 - `pub fn placement(self, placement: impl Into<TabPlacement>) -> Self` - The side of the content that the bar is on: tabs are side by side at the top and the bottom, and one below the other at the sides.
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The gap between what is in the bar.
+- `pub fn min_tab_width(self, width: impl IntoProp<f32>) -> Self` - No tab is less wide than this; its label is in the middle of what is over.
+- `pub fn max_tab_width(self, width: impl IntoProp<f32>) -> Self` - No tab is wider than this; a label that does not fit is cut off with an ellipsis.
+- `pub fn fit(self, fit: impl Into<ScrollFit>) -> Self` - How the bar and what is in it share the room along it. By default (`ScrollFit::Hug`) it is only as long as what is in it; with `ScrollFit::Fill` it takes all that it is offered, also without a spacer.
 - `pub fn item(self, item: impl IntoView) -> Self` - Appends a view: a tab, or anything that goes among them.
 - `pub fn items(self, items: impl IntoIterator<Item = View>) -> Self` - Appends views: tabs, and anything that goes among them.
 - `pub fn style(self, style: impl TabStyle) -> Self` - Overrides the style of the tabs and their bar.
@@ -1170,6 +1184,7 @@ pub struct TabConfiguration { /* private fields */ }
 - `pub fn is_focused(&self) -> bool` - Has keyboard focus.
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
 - `pub fn placement(&self) -> TabPlacement` - The side of the content that the bar is on.
+- `pub fn is_limited(&self) -> bool` - Whether the bar says how wide its tabs can be. The body is offered the width that the tab comes to then, and has to fill it; what it is drawn from has its own width otherwise.
 - `pub fn select(&self)` - Selects the tab, as a press on it does.
 - `pub fn is_closable(&self) -> bool` - Whether the tab has an `on_close`.
 - `pub fn close(&self)` - Does what closes the tab, if it can be closed: what a button for it does.
@@ -1225,8 +1240,9 @@ pub struct TableColumn<T: 'static> { /* private fields */ }
 
 **Methods:**
 - `pub fn new<V: IntoView>( title: impl Into<String>, cell: impl Fn(&T) -> V + 'static, ) -> Self`
-- `pub fn width(self, width: TableWidth) -> Self` - Sets the initial width rule of this column.
-- `pub fn min_width(self, width: impl Number) -> Self` - Sets the minimum width when resizing or shrinking (defaults to `48.0`).
+- `pub fn width(self, width: impl IntoProp<Length>) -> Self` - How wide the column is until it is dragged: a number, `.fraction(0.5)` of the table, or `.fill`, the default, for an even share of what the other columns leave. `.hug` and `.ideal` come to its least width: a table does not make the rows that are out of sight, so nothing says how wide they would like to be.
+- `pub fn min_width(self, width: impl IntoProp<f32>) -> Self` - No less wide than this, also when it is dragged: `48` unless set, and at least `24`.
+- `pub fn max_width(self, width: impl IntoProp<f32>) -> Self` - No wider than this, also when it is dragged.
 - `pub fn alignment(self, alignment: impl Into<HorizontalAlignment>) -> Self` - Horizontal alignment of header and cell contents within this column.
 - `pub fn resizable(self, resizable: bool) -> Self` - Whether dragging this column's trailing header divider resizes it (default `true`).
 - `pub fn sort_by(self, compare: impl Fn(&T, &T) -> Ordering + 'static) -> Self` - Enables clicking this column's header to sort rows using `compare`.
@@ -1259,24 +1275,6 @@ pub struct TableSort {
 **Fields:**
 - `column: usize`
 - `order: SortOrder`
-
-## TableWidth
-
-- **Kind:** `enum` | **Import:** `use eleganceui::prelude::TableWidth;` | **Crate:** `elg-ui`
-- **Summary:** How a TableColumn sizes horizontally within a Table.
-
-```rust
-pub enum TableWidth {
-    Fixed(f32),
-    Flex(f32),
-    Min(f32),
-}
-```
-
-**Variants:**
-- `Fixed(f32)`: Exact pixel/point width (resizable by the user when resizing is enabled).
-- `Flex(f32)`: Proportional share of remaining space, with an optional minimum width.
-- `Min(f32)`: Minimum width that also takes a `1.0` proportional share of remaining space.
 
 ## TabPlacement
 
@@ -1315,6 +1313,9 @@ pub struct TabView<T: 'static> { /* private fields */ }
 - `pub fn new(selection: impl IntoBinding<T>) -> Self`
 - `pub fn placement(self, placement: impl Into<TabPlacement>) -> Self` - Sets which side of the content the tab bar is placed on.
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The gap between what is in the bar.
+- `pub fn min_tab_width(self, width: impl IntoProp<f32>) -> Self` - No tab is less wide than this (see `TabBar::min_tab_width`).
+- `pub fn max_tab_width(self, width: impl IntoProp<f32>) -> Self` - No tab is wider than this (see `TabBar::max_tab_width`).
+- `pub fn fit(self, fit: impl Into<ScrollFit>) -> Self` - How the bar and what is in it share the room along it. By default (`ScrollFit::Fill`) it is as long as the side of the content that it is on; with `ScrollFit::Hug` it is only as long as what is in it.
 - `pub fn tab(self, value: T, label: impl IntoLabel, content: impl IntoView) -> Self` - Appends a tab with `value`, `label`, and `content`.
 - `pub fn tabs(self, views: impl IntoIterator<Item = View>) -> Self` - Appends the views of the bar: `Tab`s, lists of them, and any other views to go among them.
 - `pub fn style(self, style: impl TabStyle) -> Self` - Overrides the style of the tabs and their bar.
@@ -1334,6 +1335,7 @@ pub struct TextArea { /* private fields */ }
 - `pub fn on_submit(self, action: impl FnMut() + 'static) -> Self`
 - `pub fn read_only(self, read_only: impl IntoProp<bool>) -> Self` - Prevents editing while keeping the area focusable, selectable, and copyable.
 - `pub fn selection(self, selection: impl IntoBinding<TextSelection>) -> Self` - Binds the caret and selection range (UTF-8 byte offsets) so code can read and control them.
+- `pub fn min_lines(self, lines: impl IntoProp<usize>) -> Self` - It is at least this many lines high, also where it is offered less or the text has fewer. With `.frame(height: .hug, max_height: 200)` it grows with its text from there on.
 - `pub fn max_length(self, max_length: impl IntoProp<usize>) -> Self` - Limits inserted text so the area holds at most `max_length` Unicode characters.
 - `pub fn on_input_filter( self, filter: impl FnMut(&TextEdit<'_>) -> Option<String> + 'static, ) -> Self` - Validates or transforms inserted text before committing it to the buffer (typing, paste, and IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject.
 - `pub fn on_key(self, action: impl FnMut(&KeyEvent) -> bool + 'static) -> Self`
@@ -1361,6 +1363,7 @@ pub struct TextField { /* private fields */ }
 - `pub fn read_only(self, read_only: impl IntoProp<bool>) -> Self` - Prevents editing while keeping the field focusable, selectable, and copyable.
 - `pub fn selection(self, selection: impl IntoBinding<TextSelection>) -> Self` - Binds the caret and selection range (UTF-8 byte offsets) so code can read and control them.
 - `pub fn line_limit(self, lines: impl IntoProp<usize>) -> Self` - More than 1: the field wraps and grows up to this many lines, and then scrolls.
+- `pub fn min_lines(self, lines: impl IntoProp<usize>) -> Self` - For a field with a `line_limit` over 1: it is at least this many lines high, also where the text has fewer.
 - `pub fn max_length(self, max_length: impl IntoProp<usize>) -> Self` - Limits inserted text so the field holds at most `max_length` Unicode characters.
 - `pub fn on_input_filter( self, filter: impl FnMut(&TextEdit<'_>) -> Option<String> + 'static, ) -> Self` - Validates or transforms inserted text before committing it to the buffer (typing, paste, and IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject.
 - `pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self` - Has `format` say what is different about parts of the text: what is styled, and what a view is in the place of (`TextFormat`). It runs again when the text changes, or state that it reads, and the text stays what it is: what the binding holds, and what is copied. A secret is not formatted.

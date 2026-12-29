@@ -52,7 +52,7 @@ fn GameGallery(games: Vec<Game>) -> impl IntoView {
                         .foreground_style(.secondary)
                 }
                 .padding(14)
-                .frame(max_width: .infinity, alignment: .leading)
+                .frame(width: .fill, alignment: .leading)
                 .background_in(.surface, RoundedRectangle(10))
             }
         }

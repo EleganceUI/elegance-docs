@@ -52,6 +52,20 @@ A label is any `impl IntoLabel`: a string such as `"General"`, or a title with a
 - **`.top`** (default) and **`.bottom`:** The tabs are side by side.
 - **`.leading`** and **`.trailing`:** The tabs are one below the other, which suits a settings window with many sections.
 
+### How Wide a Tab Is
+
+A tab is as wide as what is in it. `min_tab_width:` and `max_tab_width:` limit all tabs of a `TabView` or a `TabBar`, and a label that does not fit ends in an ellipsis:
+
+```rust
+elg! {
+    TabBar(open, min_tab_width: 80, max_tab_width: 200, style: CardTabStyle) {
+        ForEach(docs, id: |doc| doc.id) { doc in
+            TabItem(doc.id) { Text(doc.title.clone()) }
+        }
+    }
+}
+```
+
 ## What the Tabs Select
 
 `TabView` and `TabBar` take any binding, so you decide where the selection lives.
@@ -231,7 +245,7 @@ impl TabStyle for DotTabStyle {
 }
 ```
 
-`TabConfiguration` has `label()`, `is_selected()`, `is_hovered()`, `is_pressed()`, `is_focused()`, `is_enabled()`, `is_closable()`, and `close()` for a close button of your own. The body of a tab is made once, so read the state inside closures, as above. The bar itself handles the pointer, the keys, focus, and scrolling. See [Custom Control Styles](../visuals/custom-control-styles.md).
+`TabConfiguration` has `label()`, `is_selected()`, `is_hovered()`, `is_pressed()`, `is_focused()`, `is_enabled()`, `is_closable()`, and `close()` for a close button of your own. Where `is_limited()` is true, the bar has a `min_tab_width` or a `max_tab_width`, and the body has to fill the width it is offered, for example with `.frame(width: .fill)`. The body of a tab is made once, so read the state inside closures, as above. The bar itself handles the pointer, the keys, focus, and scrolling. See [Custom Control Styles](../visuals/custom-control-styles.md).
 
 ## Collapsible Sections with `DisclosureGroup`
 

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T11:03:31.034Z",
-  "symbolCount": 917,
+  "generatedAt": "2026-12-29T17:00:54.609Z",
+  "symbolCount": 921,
   "categories": [
     {
       "id": "controls",
@@ -228,7 +228,7 @@
         "slug": "menu",
         "kind": "struct",
         "summary": "A menu: items, one under the other, in a panel.",
-        "methodCount": 4
+        "methodCount": 5
       },
       {
         "name": "MenuBar",
@@ -273,20 +273,6 @@
         "methodCount": 1
       },
       {
-        "name": "MenuButton",
-        "slug": "menubutton",
-        "kind": "struct",
-        "summary": "A button that opens a menu below it, drawn by the button style of the environment.",
-        "methodCount": 4
-      },
-      {
-        "name": "MenuButtonOptions",
-        "slug": "menubuttonoptions",
-        "kind": "struct",
-        "summary": "How a menu button is made.",
-        "methodCount": 0
-      },
-      {
         "name": "MenuConfiguration",
         "slug": "menuconfiguration",
         "kind": "struct",
@@ -313,6 +299,13 @@
         "kind": "struct",
         "summary": "An item as it is shown, with what the platform makes of it.",
         "methodCount": 0
+      },
+      {
+        "name": "MenuOptions",
+        "slug": "menuoptions",
+        "kind": "struct",
+        "summary": "How a menu that opens near a view is shown.",
+        "methodCount": 8
       },
       {
         "name": "MenuRequest",
@@ -375,7 +368,7 @@
         "slug": "popoveroptions",
         "kind": "struct",
         "summary": "How a popover is shown.",
-        "methodCount": 11
+        "methodCount": 17
       },
       {
         "name": "Progress",
@@ -445,7 +438,7 @@
         "slug": "sheetoptions",
         "kind": "struct",
         "summary": "Options controlling how a modal sheet behaves and looks.",
-        "methodCount": 6
+        "methodCount": 12
       },
       {
         "name": "Slider",
@@ -501,7 +494,7 @@
         "slug": "tabbar",
         "kind": "struct",
         "summary": "A bar of tabs over a selection.",
-        "methodCount": 7
+        "methodCount": 10
       },
       {
         "name": "TabBarConfiguration",
@@ -515,7 +508,7 @@
         "slug": "tabconfiguration",
         "kind": "struct",
         "summary": "What a TabStyle draws one tab from: its label, and its state.",
-        "methodCount": 11
+        "methodCount": 12
       },
       {
         "name": "TabItem",
@@ -536,7 +529,7 @@
         "slug": "tablecolumn",
         "kind": "struct",
         "summary": "One column specification of a Table.",
-        "methodCount": 6
+        "methodCount": 7
       },
       {
         "name": "TableConfiguration",
@@ -553,13 +546,6 @@
         "methodCount": 0
       },
       {
-        "name": "TableWidth",
-        "slug": "tablewidth",
-        "kind": "enum",
-        "summary": "How a TableColumn sizes horizontally within a Table.",
-        "methodCount": 0
-      },
-      {
         "name": "TabPlacement",
         "slug": "tabplacement",
         "kind": "enum",
@@ -571,21 +557,21 @@
         "slug": "tabview",
         "kind": "struct",
         "summary": "A TabBar with the content of the tab that is selected, which is the only one that is mounted.",
-        "methodCount": 6
+        "methodCount": 9
       },
       {
         "name": "TextArea",
         "slug": "textarea",
         "kind": "struct",
         "summary": "Several lines of text that are edited, for notes and messages: it edits like a TextField, takes the height it is offered, and scrolls through longer text.",
-        "methodCount": 13
+        "methodCount": 14
       },
       {
         "name": "TextField",
         "slug": "textfield",
         "kind": "struct",
         "summary": "A line of text, or a few, that is edited.",
-        "methodCount": 15
+        "methodCount": 16
       },
       {
         "name": "TextFieldConfiguration",
@@ -688,13 +674,6 @@
         "methodCount": 0
       },
       {
-        "name": "FlexibleFrameOptions",
-        "slug": "flexibleframeoptions",
-        "kind": "struct",
-        "summary": "A frame whose size is a range: the offer clamped to the bounds, and a bound that is not set taken from the content.",
-        "methodCount": 7
-      },
-      {
         "name": "FloatingAlignment",
         "slug": "floatingalignment",
         "kind": "enum",
@@ -768,7 +747,7 @@
         "name": "FrameOptions",
         "slug": "frameoptions",
         "kind": "struct",
-        "summary": "What a frame of fixed dimensions is made of: set dimensions are the frame's and what the content is offered, unset ones follow the content.",
+        "summary": "How long a view is on each axis, and where it sits in its frame.",
         "methodCount": 9
       },
       {
@@ -954,6 +933,20 @@
         "methodCount": 5
       },
       {
+        "name": "Length",
+        "slug": "length",
+        "kind": "enum",
+        "summary": "How long something is on one axis: a number of points, or what it goes by.",
+        "methodCount": 0
+      },
+      {
+        "name": "Match",
+        "slug": "match",
+        "kind": "struct",
+        "summary": "Shows what arms makes for the current value.",
+        "methodCount": 1
+      },
+      {
         "name": "MAX_PATH_SEGMENTS",
         "slug": "max-path-segments",
         "kind": "constant",
@@ -1017,11 +1010,11 @@
         "methodCount": 7
       },
       {
-        "name": "RelativeFrameOptions",
-        "slug": "relativeframeoptions",
+        "name": "PaneSizeOptions",
+        "slug": "panesizeoptions",
         "kind": "struct",
-        "summary": "Options for fractional sizing relative to the offered container size: .relative_frame(width: 0.5, alignment: .leading).",
-        "methodCount": 3
+        "summary": "How small and how large a divider can make a pane, in the place of what its content can be.",
+        "methodCount": 2
       },
       {
         "name": "Routable",
@@ -1056,6 +1049,13 @@
         "slug": "scrollaxes",
         "kind": "enum",
         "summary": "Which ways a scroll view scrolls.",
+        "methodCount": 0
+      },
+      {
+        "name": "ScrollFit",
+        "slug": "scrollfit",
+        "kind": "enum",
+        "summary": "How a ScrollView and its content share the room along the axes that scroll.",
         "methodCount": 0
       },
       {
@@ -1098,7 +1098,7 @@
         "slug": "scrollview",
         "kind": "struct",
         "summary": "Content that is shown through a window of its own, which is all the room that the scroll view is offered: the content has its ideal size along the axes that scroll, and what is offered across.",
-        "methodCount": 9
+        "methodCount": 10
       },
       {
         "name": "Section",
@@ -1254,7 +1254,7 @@
         "slug": "layoutext",
         "kind": "trait",
         "summary": "Padding, frames and ratios, and what tells the size and the place that a view was given.",
-        "methodCount": 23
+        "methodCount": 17
       },
       {
         "name": "LifecycleExt",
@@ -1275,14 +1275,14 @@
         "slug": "overlayext",
         "kind": "trait",
         "summary": "Popovers, sheets, alerts, tooltips, context menus, and floating content of any kind.",
-        "methodCount": 15
+        "methodCount": 17
       },
       {
         "name": "Placement",
         "slug": "placement",
         "kind": "trait",
         "summary": "What a view says to the one it is in: its cell in a grid, its size in a split view, how important it is to a layout, which view it is, and how it comes and goes.",
-        "methodCount": 12
+        "methodCount": 13
       },
       {
         "name": "ShapeExt",
@@ -1494,7 +1494,7 @@
         "slug": "tracker",
         "kind": "struct",
         "summary": "A place to read state in, on demand: what Tracker::track reads is what the tracker depends on, and once any of it changes, the tracker tells that, once, and depends on nothing until it is asked to track again.",
-        "methodCount": 1
+        "methodCount": 2
       },
       {
         "name": "Transaction",
@@ -1607,7 +1607,7 @@
         "name": "IntoImage",
         "slug": "intoimage",
         "kind": "trait",
-        "summary": "Something that is a picture: an Image, the name of an icon, a file, an ImageSource or encoded data.",
+        "summary": "Something that is a picture: an Image, the name of an icon, a closure or a state that has one, a file, an ImageSource or encoded data.",
         "methodCount": 1
       },
       {
@@ -4288,6 +4288,13 @@
         "methodCount": 0
       },
       {
+        "name": "apple_keys",
+        "slug": "apple-keys",
+        "kind": "fn",
+        "summary": "Whether the keyboard is used as on Apple's systems: Command makes shortcuts, Option moves by words, and shortcuts are written with Apple's symbols.",
+        "methodCount": 0
+      },
+      {
         "name": "ClickEvent",
         "slug": "clickevent",
         "kind": "struct",
@@ -4411,7 +4418,7 @@
         "slug": "eventhandler",
         "kind": "trait",
         "summary": "Receives the events of one mounted view.",
-        "methodCount": 24
+        "methodCount": 27
       },
       {
         "name": "EventModifier",
@@ -4586,7 +4593,7 @@
         "slug": "keyboardshortcut",
         "kind": "struct",
         "summary": "A key with the modifiers held for it.",
-        "methodCount": 1
+        "methodCount": 2
       },
       {
         "name": "KeyContext",
@@ -4768,6 +4775,13 @@
         "slug": "pointerstyle",
         "kind": "enum",
         "summary": "The shape of the mouse pointer over a view.",
+        "methodCount": 0
+      },
+      {
+        "name": "primary_modifier",
+        "slug": "primary-modifier",
+        "kind": "fn",
+        "summary": "The modifier that the shortcuts of the system are made with: Command with Apple's keys, Control elsewhere.",
         "methodCount": 0
       },
       {
@@ -4994,7 +5008,7 @@
         "slug": "windowdesc",
         "kind": "struct",
         "summary": "How a window is asked for.",
-        "methodCount": 12
+        "methodCount": 13
       },
       {
         "name": "WindowHandle",
@@ -6304,6 +6318,13 @@
         "methodCount": 0
       },
       {
+        "name": "PaneSize",
+        "slug": "panesize",
+        "kind": "struct",
+        "summary": "What a view says about its size as a pane of a split view: see Placement::pane_size_with.",
+        "methodCount": 0
+      },
+      {
         "name": "perform_access_request",
         "slug": "perform-access-request",
         "kind": "fn",
@@ -6316,6 +6337,13 @@
         "kind": "fn",
         "summary": "Where content of size goes by anchor, inside area.",
         "methodCount": 0
+      },
+      {
+        "name": "PopupExit",
+        "slug": "popupexit",
+        "kind": "struct",
+        "summary": "How the content of a popup goes, which the host waits for before it takes the window away.",
+        "methodCount": 2
       },
       {
         "name": "PopupHost",
@@ -9790,6 +9818,22 @@
       ]
     },
     {
+      "name": "apple_keys",
+      "slug": "apple-keys",
+      "kind": "fn",
+      "category": "events-a11y",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::apple_keys",
+      "summary": "Whether the keyboard is used as on Apple's systems: Command makes shortcuts, Option moves by words, and shortcuts are written with Apple's symbols.",
+      "docs": "Whether the keyboard is used as on Apple's systems: Command makes shortcuts, Option moves by words, and shortcuts\nare written with Apple's symbols. It is on macOS, and in a page in a browser on a Mac, an iPhone or an iPad, as the\nbrowser says; a program for the web is the same on every system, so a build cannot say.",
+      "declaration": "pub fn apple_keys() -> bool",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
       "name": "AspectRatioOptions",
       "slug": "aspectratiooptions",
       "kind": "struct",
@@ -12397,7 +12441,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::CachedLayout",
       "summary": "A layout with a cache of its own: a value that it makes from its children once and keeps, so that measuring and placing, and the passes after, need not work it out again.",
-      "docs": "A layout with a cache of its own: a value that it makes from its children once and keeps, so that\nmeasuring and placing, and the passes after, need not work it out again.\n\nEach view has one cache. It is made the first time the layout is asked for a size or to place the\nchildren, and is brought up to date (`update_cache`) when the layout of the\nview, or of something inside it, has been invalidated since: a child came, went or changed its\nsize. It is not refreshed when only the proposal changes, so it must depend on nothing but the\nchildren.",
+      "docs": "A layout with a cache of its own: a value that it makes from its children once and keeps, so that\nmeasuring and placing, and the passes after, need not work it out again.\n\nEach view has one cache. It is made the first time the layout is asked for a size or to place the\nchildren, and is brought up to date (`update_cache`) when the layout of the\nview, or of something inside it, has been invalidated since: a child came, went or changed its\nsize, or state that the layout read changed. It is not refreshed when only the proposal changes,\nso it must depend on nothing but the children and state.",
       "declaration": "pub trait CachedLayout: 'static",
       "dslOverloads": [],
       "fields": [],
@@ -14919,17 +14963,17 @@
           "docs": "Whether substring filtering is case-sensitive (default `false`)."
         },
         {
-          "name": "max_visible",
-          "signature": "pub fn max_visible(self, count: usize) -> Self",
+          "name": "max_height",
+          "signature": "pub fn max_height(self, height: impl IntoProp<f32>) -> Self",
           "params": [
             {
-              "name": "count",
-              "type": "usize"
+              "name": "height",
+              "type": "impl IntoProp<f32>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Maximum number of option rows visible before the dropdown scrolls (default `8`)."
+          "docs": "The list of options is no higher than this and scrolls where it has more: `240` unless set."
         },
         {
           "name": "style",
@@ -15358,7 +15402,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ContainerLayout",
       "summary": "Arranges the children of a view: what size they take together, and where each goes.",
-      "docs": "Arranges the children of a view: what size they take together, and where each goes.\n\nWhat a layout answers is kept for each proposal until the layout of the view or of something\ninside it is invalidated, so it must depend on nothing but the proposal and what it asks of its\nchildren.",
+      "docs": "Arranges the children of a view: what size they take together, and where each goes.\n\nWhat a layout answers is kept for each proposal until the layout of the view or of something\ninside it is invalidated, or until any state that the layout read changes. So it must depend on\nnothing but the proposal, state, and what it asks of its children.",
       "declaration": "pub trait ContainerLayout: 'static",
       "dslOverloads": [],
       "fields": [],
@@ -19558,7 +19602,7 @@
         },
         {
           "name": "pane_size",
-          "signature": "fn pane_size(\n    &mut self,\n    layout: &mut Layout<'_>,\n    element: ElementId,\n) -> Option<Binding<Option<f32>>>",
+          "signature": "fn pane_size(&mut self, layout: &mut Layout<'_>, element: ElementId) -> Option<PaneSize>",
           "params": [
             {
               "name": "layout",
@@ -19569,7 +19613,7 @@
               "type": "ElementId"
             }
           ],
-          "returns": "Option<Binding<Option<f32>>>",
+          "returns": "Option<PaneSize>",
           "hasSelf": true,
           "docs": "The size that the view in this place keeps as a pane of a split view, where it was given one. An element that\nwraps a view says what the view does."
         },
@@ -21622,7 +21666,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Runs `action` on the second click, and lets the first one go on to the views outside."
+          "docs": "Runs `action` on the second click, and lets the first one go on to the views outside. On a control, such as a\nbutton, the first click is the control's, and the second is not."
         },
         {
           "name": "on_activate",
@@ -22376,6 +22420,35 @@
           "returns": "Option<HoverDelay>",
           "hasSelf": true,
           "docs": "The delay of this handler alone; `None` uses the environment's."
+        },
+        {
+          "name": "hover_ends_on_press",
+          "signature": "fn hover_ends_on_press(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether a press on the view ends its hover, also while it waits to be told of it: it is not hovered again\nbefore the pointer left."
+        },
+        {
+          "name": "yields_double_click",
+          "signature": "fn yields_double_click(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the view leaves a second click to a handler of double clicks that is on nothing but this view."
+        },
+        {
+          "name": "takes_double_click",
+          "signature": "fn takes_double_click(&self, _event: &PointerEvent) -> bool",
+          "params": [
+            {
+              "name": "_event",
+              "type": "&PointerEvent"
+            }
+          ],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the press of `event` is the last of the clicks that this handler of several waits for."
         },
         {
           "name": "covers_frame",
@@ -24220,155 +24293,6 @@
       "variants": [],
       "methods": [],
       "traits": []
-    },
-    {
-      "name": "FlexibleFrameOptions",
-      "slug": "flexibleframeoptions",
-      "kind": "struct",
-      "category": "layout",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::FlexibleFrameOptions",
-      "summary": "A frame whose size is a range: the offer clamped to the bounds, and a bound that is not set taken from the content.",
-      "docs": "A frame whose size is a range: the offer clamped to the bounds, and a bound that is not set\ntaken from the content. The content is offered the clamped offer, or the ideal length where\nthere is no offer, and is aligned in the frame. Each bound accepts a static number or reactive\nprop.",
-      "declaration": "pub struct FlexibleFrameOptions {\n    pub min_width: Option<Prop<f32>>,\n    pub ideal_width: Option<Prop<f32>>,\n    pub max_width: Option<Prop<f32>>,\n    pub min_height: Option<Prop<f32>>,\n    pub ideal_height: Option<Prop<f32>>,\n    pub max_height: Option<Prop<f32>>,\n    pub alignment: Alignment,\n}",
-      "dslOverloads": [],
-      "fields": [
-        {
-          "name": "min_width",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "ideal_width",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "max_width",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "min_height",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "ideal_height",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "max_height",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "alignment",
-          "type": "Alignment",
-          "docs": ""
-        }
-      ],
-      "variants": [],
-      "methods": [
-        {
-          "name": "min_width",
-          "signature": "pub fn min_width(self, width: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "width",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "ideal_width",
-          "signature": "pub fn ideal_width(self, width: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "width",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "max_width",
-          "signature": "pub fn max_width(self, width: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "width",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "min_height",
-          "signature": "pub fn min_height(self, height: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "height",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "ideal_height",
-          "signature": "pub fn ideal_height(self, height: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "height",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "max_height",
-          "signature": "pub fn max_height(self, height: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "height",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "alignment",
-          "signature": "pub fn alignment(self, alignment: impl Into<Alignment>) -> Self",
-          "params": [
-            {
-              "name": "alignment",
-              "type": "impl Into<Alignment>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        }
-      ],
-      "traits": [
-        "Clone",
-        "Debug",
-        "Default",
-        "PartialEq"
-      ]
     },
     {
       "name": "FloatingAlignment",
@@ -26695,24 +26619,14 @@
       "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FrameOptions",
-      "summary": "What a frame of fixed dimensions is made of: set dimensions are the frame's and what the content is offered, unset ones follow the content.",
-      "docs": "What a frame of fixed dimensions is made of: set dimensions are the frame's and what the content\nis offered, unset ones follow the content. The content is aligned in it. Dimensions accept\nstatic numbers or reactive props (`State<f32>`, closures, `Prop<f32>`).\n\nA range on an axis, from a minimum, an ideal or a maximum length, makes it a flexible frame\n(see `FlexibleFrameOptions`) in which a set width or height is both bounds of that axis.",
-      "declaration": "pub struct FrameOptions {\n    pub width: Option<Prop<f32>>,\n    pub height: Option<Prop<f32>>,\n    pub alignment: Alignment,\n    pub min_width: Option<Prop<f32>>,\n    pub ideal_width: Option<Prop<f32>>,\n    pub max_width: Option<Prop<f32>>,\n    pub min_height: Option<Prop<f32>>,\n    pub ideal_height: Option<Prop<f32>>,\n    pub max_height: Option<Prop<f32>>,\n}",
+      "summary": "How long a view is on each axis, and where it sits in its frame.",
+      "docs": "How long a view is on each axis, and where it sits in its frame. An axis without a length has that of the view, which\nis offered what the frame is. The least and the largest length are limits and nothing else: a view that is to\nhave all the room up to 600 points is `.frame(width: .fill, max_width: 600)`.\n\nLengths accept numbers, state and closures.",
+      "declaration": "pub struct FrameOptions {\n    pub width: Option<Prop<Length>>,\n    pub min_width: Option<Prop<f32>>,\n    pub ideal_width: Option<Prop<f32>>,\n    pub max_width: Option<Prop<f32>>,\n    pub height: Option<Prop<Length>>,\n    pub min_height: Option<Prop<f32>>,\n    pub ideal_height: Option<Prop<f32>>,\n    pub max_height: Option<Prop<f32>>,\n    pub alignment: Alignment,\n}",
       "dslOverloads": [],
       "fields": [
         {
           "name": "width",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "height",
-          "type": "Option<Prop<f32>>",
-          "docs": ""
-        },
-        {
-          "name": "alignment",
-          "type": "Alignment",
+          "type": "Option<Prop<Length>>",
           "docs": ""
         },
         {
@@ -26731,6 +26645,11 @@
           "docs": ""
         },
         {
+          "name": "height",
+          "type": "Option<Prop<Length>>",
+          "docs": ""
+        },
+        {
           "name": "min_height",
           "type": "Option<Prop<f32>>",
           "docs": ""
@@ -26744,48 +26663,27 @@
           "name": "max_height",
           "type": "Option<Prop<f32>>",
           "docs": ""
+        },
+        {
+          "name": "alignment",
+          "type": "Alignment",
+          "docs": ""
         }
       ],
       "variants": [],
       "methods": [
         {
           "name": "width",
-          "signature": "pub fn width(self, width: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn width(self, width: impl IntoProp<Length>) -> Self",
           "params": [
             {
               "name": "width",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<Length>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "height",
-          "signature": "pub fn height(self, height: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "height",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "alignment",
-          "signature": "pub fn alignment(self, alignment: impl Into<Alignment>) -> Self",
-          "params": [
-            {
-              "name": "alignment",
-              "type": "impl Into<Alignment>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
+          "docs": "This wide: a number, `.fill`, `.hug`, `.ideal` or `.fraction(0.5)`."
         },
         {
           "name": "min_width",
@@ -26811,7 +26709,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The width taken where nothing is offered."
+          "docs": "The width that the view would like, in the place of its own: what it has where nothing is offered."
         },
         {
           "name": "max_width",
@@ -26824,7 +26722,20 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "At most this wide; `.infinity` fills what is offered."
+          "docs": "At most this wide."
+        },
+        {
+          "name": "height",
+          "signature": "pub fn height(self, height: impl IntoProp<Length>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<Length>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "This high: a number, `.fill`, `.hug`, `.ideal` or `.fraction(0.5)`."
         },
         {
           "name": "min_height",
@@ -26837,7 +26748,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": ""
+          "docs": "At least this high."
         },
         {
           "name": "ideal_height",
@@ -26850,7 +26761,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": ""
+          "docs": "The height that the view would like, in the place of its own: what it has where nothing is offered."
         },
         {
           "name": "max_height",
@@ -26863,7 +26774,20 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": ""
+          "docs": "At most this high."
+        },
+        {
+          "name": "alignment",
+          "signature": "pub fn alignment(self, alignment: impl Into<Alignment>) -> Self",
+          "params": [
+            {
+              "name": "alignment",
+              "type": "impl Into<Alignment>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Where the view sits in a frame that is not its size."
         }
       ],
       "traits": [
@@ -29813,7 +29737,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Image",
       "summary": "An image: an icon of an icon set, which is a glyph of the font of the set, or a picture from a file or from encoded data.",
-      "docs": "An image: an icon of an icon set, which is a glyph of the font of the set, or a picture from a\nfile or from encoded data.\n\nAn icon is named as `phosphor.heart`, or `heart` in the default set, with a variant at the end:\n`heart.fill`. It takes the size and weight of the font around it, and the foreground colour,\nand sits on the baseline of the text next to it.\n\nA picture is PNG (including animated APNG), JPEG, GIF (including animated GIF), BMP, TIFF, ICO\nor WebP (including animated WebP), upright by its EXIF orientation. It is as large as its pixels\nsay, divided by `scale`, unless it is resizable or given a `content_mode`. It is read and its\nsize known at once and decoded in the background; until then nothing is drawn.",
+      "docs": "An image: an icon of an icon set, which is a glyph of the font of the set, or a picture from a\nfile or from encoded data.\n\nAn icon is named as `phosphor.heart`, or `heart` in the default set, with a variant at the end:\n`heart.fill`. It takes the size and weight of the font around it, and the foreground colour,\nand sits on the baseline of the text next to it. Its name may follow state.\n\nA picture is PNG (including animated APNG), JPEG, GIF (including animated GIF), BMP, TIFF, ICO\nor WebP (including animated WebP), upright by its EXIF orientation. It is as large as its pixels\nsay, divided by `scale`, unless it is resizable or given a `content_mode`. It is read and its\nsize known at once and decoded in the background; until then nothing is drawn.",
       "declaration": "pub struct Image { /* private fields */ }",
       "dslOverloads": [
         "Image(impl IntoImage)"
@@ -29823,16 +29747,16 @@
       "methods": [
         {
           "name": "system",
-          "signature": "pub fn system(name: &str) -> Self",
+          "signature": "pub fn system(name: impl IntoProp<String>) -> Self",
           "params": [
             {
               "name": "name",
-              "type": "&str"
+              "type": "impl IntoProp<String>"
             }
           ],
           "returns": "Self",
           "hasSelf": false,
-          "docs": "The icon of the name.\n\nPanics with a usage error when there is no such icon or set; the message has the names\nthat are nearest to it."
+          "docs": "The icon of the name, which may follow state:\n`Image::system(move || if open.get() { \"caret-down\" } else { \"caret-right\" })`.\n\nPanics with a usage error when there is no such icon or set; the message has the names\nthat are nearest to it."
         },
         {
           "name": "source",
@@ -30927,8 +30851,8 @@
       "category": "dsl",
       "crate": "eleganceui",
       "importPath": "eleganceui::prelude::IntoImage",
-      "summary": "Something that is a picture: an Image, the name of an icon, a file, an ImageSource or encoded data.",
-      "docs": "Something that is a picture: an `Image`, the name of an icon, a file, an `ImageSource` or\nencoded data.",
+      "summary": "Something that is a picture: an Image, the name of an icon, a closure or a state that has one, a file, an ImageSource or encoded data.",
+      "docs": "Something that is a picture: an `Image`, the name of an icon, a closure or a state that has one, a file, an\n`ImageSource` or encoded data.",
       "declaration": "pub trait IntoImage",
       "dslOverloads": [],
       "fields": [],
@@ -31563,6 +31487,14 @@
           "returns": "Self",
           "hasSelf": false,
           "docs": "The key with the modifier that shortcuts are made with: Command on macOS, Control elsewhere."
+        },
+        {
+          "name": "key_labels",
+          "signature": "pub fn key_labels(&self) -> Vec<String>",
+          "params": [],
+          "returns": "Vec<String>",
+          "hasSelf": true,
+          "docs": "What is on each of the keys, for a view that draws them one by one: `⇧`, `⌘` and `Z` with Apple's keys, and\n`Ctrl`, `Shift` and `Z` with the others. `shortcut_text` has them as one text."
         }
       ],
       "traits": [
@@ -33194,14 +33126,14 @@
         },
         {
           "name": "pane_size",
-          "signature": "pub fn pane_size(&mut self, id: ElementId) -> Option<Binding<Option<f32>>>",
+          "signature": "pub fn pane_size(&mut self, id: ElementId) -> Option<PaneSize>",
           "params": [
             {
               "name": "id",
               "type": "ElementId"
             }
           ],
-          "returns": "Option<Binding<Option<f32>>>",
+          "returns": "Option<PaneSize>",
           "hasSelf": true,
           "docs": "The size that the view in `id`'s place keeps as a pane of a split view; see\n`ElementKind::pane_size`."
         },
@@ -33702,37 +33634,20 @@
         },
         {
           "name": "frame",
-          "signature": "fn frame(self, width: impl IntoProp<f32>, height: impl IntoProp<f32>) -> Out",
+          "signature": "fn frame(self, width: impl IntoProp<Length>, height: impl IntoProp<Length>) -> Out",
           "params": [
             {
               "name": "width",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<Length>"
             },
             {
               "name": "height",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<Length>"
             }
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "A frame of fixed (or reactive) dimensions, with the content aligned in it."
-        },
-        {
-          "name": "frame_size",
-          "signature": "fn frame_size(self, size: impl IntoProp<Size>, alignment: impl Into<Alignment>) -> Out",
-          "params": [
-            {
-              "name": "size",
-              "type": "impl IntoProp<Size>"
-            },
-            {
-              "name": "alignment",
-              "type": "impl Into<Alignment>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A frame of one fixed size that follows state, like `frame` but laid out\nagain whenever the size changes: a panel or a window that is resized by dragging. The content\nis offered that size and sits in the frame at `alignment`. A size that is not finite or is\nnegative is taken as 0."
+          "docs": "A frame that is this wide and this high, with the view in the middle of it: `.frame(240, 80)`,\n`.frame(.fill, .hug)`. A length is a number or one of `Length`, and follows state."
         },
         {
           "name": "frame_with",
@@ -33745,50 +33660,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "A frame with `options`."
-        },
-        {
-          "name": "frame_flexible",
-          "signature": "fn frame_flexible(self, options: FlexibleFrameOptions) -> Out",
-          "params": [
-            {
-              "name": "options",
-              "type": "FlexibleFrameOptions"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A frame whose size is a range."
-        },
-        {
-          "name": "relative_frame",
-          "signature": "fn relative_frame(self, width: impl IntoProp<f32>, height: impl IntoProp<f32>) -> Out",
-          "params": [
-            {
-              "name": "width",
-              "type": "impl IntoProp<f32>"
-            },
-            {
-              "name": "height",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Sizes the view as fractions of its container's offered width and height, aligned at centre."
-        },
-        {
-          "name": "relative_frame_with",
-          "signature": "fn relative_frame_with(\n    self,\n    options: impl FnOnce(RelativeFrameOptions) -> RelativeFrameOptions,\n) -> Out",
-          "params": [
-            {
-              "name": "options",
-              "type": "impl FnOnce(RelativeFrameOptions) -> RelativeFrameOptions"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Sizes the view relative to its container as `options` say:\n`.relative_frame(width: 0.5, alignment: .leading)`."
+          "docs": "A frame with `options`: `.frame(width: .fill, max_width: 600, alignment: .leading)` in `elg!`."
         },
         {
           "name": "container_relative_frame",
@@ -33819,31 +33691,6 @@
           "returns": "Out",
           "hasSelf": true,
           "docs": "Sizes the view along `axes` relative to its container (or scroll viewport), divided into\ncolumns or rows by `options`:\n`.container_relative_frame(.horizontal, count: 3, spacing: 12)`."
-        },
-        {
-          "name": "fixed_size",
-          "signature": "fn fixed_size(self) -> Out",
-          "params": [],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Proposes nothing on either axis, so the view takes its ideal size."
-        },
-        {
-          "name": "fixed_size_axes",
-          "signature": "fn fixed_size_axes(self, horizontal: bool, vertical: bool) -> Out",
-          "params": [
-            {
-              "name": "horizontal",
-              "type": "bool"
-            },
-            {
-              "name": "vertical",
-              "type": "bool"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Offers nothing on the chosen axes, so the view takes its ideal size there."
         },
         {
           "name": "aspect_ratio",
@@ -34048,7 +33895,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::LayoutModifier",
       "summary": "Takes part in layout, wrapping one view (padding, frame, ...).",
-      "docs": "Takes part in layout, wrapping one view (padding, frame, ...).\n\nWhat a modifier answers is kept for each proposal until the layout of the view or of something\ninside it is invalidated, so it must depend on nothing but the proposal and what it asks of its\ncontent.",
+      "docs": "Takes part in layout, wrapping one view (padding, frame, ...).\n\nWhat a modifier answers is kept for each proposal until the layout of the view or of something\ninside it is invalidated, or until any state that the modifier read changes. So it must depend on\nnothing but the proposal, state, and what it asks of its content.",
       "declaration": "pub trait LayoutModifier: 'static",
       "dslOverloads": [],
       "fields": [],
@@ -34144,9 +33991,9 @@
         },
         {
           "name": "pane_size",
-          "signature": "fn pane_size(&self) -> Option<Binding<Option<f32>>>",
+          "signature": "fn pane_size(&self) -> Option<PaneSize>",
           "params": [],
-          "returns": "Option<Binding<Option<f32>>>",
+          "returns": "Option<PaneSize>",
           "hasSelf": true,
           "docs": "The size that the modified view keeps as a pane of a split view, which otherwise is its content's."
         },
@@ -34443,6 +34290,54 @@
       "traits": [
         "BasicView",
         "IntoView"
+      ]
+    },
+    {
+      "name": "Length",
+      "slug": "length",
+      "kind": "enum",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::Length",
+      "summary": "How long something is on one axis: a number of points, or what it goes by.",
+      "docs": "How long something is on one axis: a number of points, or what it goes by. Where one is taken, a number of any\ntype is one, and so is state that holds a number: `.frame(width: 240, height: .fill)`.",
+      "declaration": "pub enum Length {\n    Points(f32),\n    Fill,\n    Hug,\n    Ideal,\n    Fraction(f32),\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Points",
+          "signature": "Points(f32)",
+          "docs": "That many points."
+        },
+        {
+          "name": "Fill",
+          "signature": "Fill",
+          "docs": "All that is offered, and the length of the content where nothing is."
+        },
+        {
+          "name": "Hug",
+          "signature": "Hug",
+          "docs": "The length that the content would like, and no more than is offered."
+        },
+        {
+          "name": "Ideal",
+          "signature": "Ideal",
+          "docs": "The length that the content would like, also where that is more than is offered."
+        },
+        {
+          "name": "Fraction",
+          "signature": "Fraction(f32)",
+          "docs": "That part of what is offered, `0.5` being half of it. Along an axis that scrolls, where nothing is offered, it is\na part of what shows of the scroll view."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "IntoProp",
+        "PartialEq"
       ]
     },
     {
@@ -35760,6 +35655,44 @@
       "traits": []
     },
     {
+      "name": "Match",
+      "slug": "match",
+      "kind": "struct",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::Match",
+      "summary": "Shows what arms makes for the current value.",
+      "docs": "Shows what `arms` makes for the current `value`. When the value changes, that view and the state made in it go, and\nthe view for the new value is made.",
+      "declaration": "pub struct Match<T> { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new<V: IntoView>(\n    value: impl Fn() -> T + 'static,\n    arms: impl Fn(&T) -> V + 'static,\n) -> Self",
+          "params": [
+            {
+              "name": "value",
+              "type": "impl Fn() -> T + 'static"
+            },
+            {
+              "name": "arms",
+              "type": "impl Fn(&T) -> V + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        }
+      ],
+      "traits": [
+        "BasicView",
+        "IntoView",
+        "ViewNode"
+      ]
+    },
+    {
       "name": "match_shortcut",
       "slug": "match-shortcut",
       "kind": "fn",
@@ -36295,6 +36228,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": ""
+        },
+        {
+          "name": "max_height",
+          "signature": "pub fn max_height(self, height: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The items take no more height than this and scroll where they need more. What the style puts around them comes on\ntop."
         },
         {
           "name": "style",
@@ -36991,119 +36937,6 @@
       ]
     },
     {
-      "name": "MenuButton",
-      "slug": "menubutton",
-      "kind": "struct",
-      "category": "controls",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::MenuButton",
-      "summary": "A button that opens a menu below it, drawn by the button style of the environment.",
-      "docs": "A button that opens a menu below it, drawn by the button style of the environment.",
-      "declaration": "pub struct MenuButton { /* private fields */ }",
-      "dslOverloads": [
-        "MenuButton(impl IntoLabel, impl Fn() -> V + 'static)"
-      ],
-      "fields": [],
-      "variants": [],
-      "methods": [
-        {
-          "name": "new",
-          "signature": "pub fn new(label: impl IntoLabel, menu: impl Fn() -> View + 'static) -> Self",
-          "params": [
-            {
-              "name": "label",
-              "type": "impl IntoLabel"
-            },
-            {
-              "name": "menu",
-              "type": "impl Fn() -> View + 'static"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": ""
-        },
-        {
-          "name": "options",
-          "signature": "pub fn options(self, options: MenuButtonOptions) -> Self",
-          "params": [
-            {
-              "name": "options",
-              "type": "MenuButtonOptions"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "button_style",
-          "signature": "pub fn button_style(self, style: impl ButtonStyle) -> Self",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl ButtonStyle"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Overrides the button style of this menu button's trigger."
-        },
-        {
-          "name": "menu_style",
-          "signature": "pub fn menu_style(self, style: impl MenuStyle) -> Self",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl MenuStyle"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Overrides the menu style of the popup menu opened by this button."
-        }
-      ],
-      "traits": [
-        "BasicView",
-        "IntoView"
-      ]
-    },
-    {
-      "name": "MenuButtonOptions",
-      "slug": "menubuttonoptions",
-      "kind": "struct",
-      "category": "controls",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::MenuButtonOptions",
-      "summary": "How a menu button is made.",
-      "docs": "How a menu button is made.",
-      "declaration": "pub struct MenuButtonOptions {\n    pub placement: FloatingPlacement,\n    pub shows_indicator: Prop<bool>,\n    pub motion: Option<PopupMotion>,\n}",
-      "dslOverloads": [],
-      "fields": [
-        {
-          "name": "placement",
-          "type": "FloatingPlacement",
-          "docs": "Below the button, a little away from it, and above it when there is no room."
-        },
-        {
-          "name": "shows_indicator",
-          "type": "Prop<bool>",
-          "docs": "A chevron after the label."
-        },
-        {
-          "name": "motion",
-          "type": "Option<PopupMotion>",
-          "docs": "How the menu comes and goes; with none, what the menu style says."
-        }
-      ],
-      "variants": [],
-      "methods": [],
-      "traits": [
-        "Clone",
-        "Default"
-      ]
-    },
-    {
       "name": "MenuConfiguration",
       "slug": "menuconfiguration",
       "kind": "struct",
@@ -37444,6 +37277,146 @@
       "methods": [],
       "traits": [
         "EnvironmentKey"
+      ]
+    },
+    {
+      "name": "MenuOptions",
+      "slug": "menuoptions",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::MenuOptions",
+      "summary": "How a menu that opens near a view is shown.",
+      "docs": "How a menu that opens near a view is shown.",
+      "declaration": "pub struct MenuOptions {\n    pub placement: FloatingPlacement,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyMenuStyle>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "placement",
+          "type": "FloatingPlacement",
+          "docs": "Below the view, a little away from it, and above it when there is no room."
+        },
+        {
+          "name": "motion",
+          "type": "Option<PopupMotion>",
+          "docs": "How the menu comes and goes; with none, what the menu style says."
+        },
+        {
+          "name": "style",
+          "type": "Option<AnyMenuStyle>",
+          "docs": "Optional style override for this menu; unset inherits `MenuStyleKey`."
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "placement",
+          "signature": "pub fn placement(\n    self,\n    placement: impl FnOnce(FloatingPlacement) -> FloatingPlacement,\n) -> Self",
+          "params": [
+            {
+              "name": "placement",
+              "type": "impl FnOnce(FloatingPlacement) -> FloatingPlacement"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Where it goes, as `placement` changes the placement it has."
+        },
+        {
+          "name": "edge",
+          "signature": "pub fn edge(self, edge: impl Into<FloatingEdge>) -> Self",
+          "params": [
+            {
+              "name": "edge",
+              "type": "impl Into<FloatingEdge>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The side of the view it is on."
+        },
+        {
+          "name": "alignment",
+          "signature": "pub fn alignment(self, alignment: impl Into<FloatingAlignment>) -> Self",
+          "params": [
+            {
+              "name": "alignment",
+              "type": "impl Into<FloatingAlignment>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How it lines up with the view along that side."
+        },
+        {
+          "name": "overflow",
+          "signature": "pub fn overflow(self, overflow: impl Into<FloatingOverflow>) -> Self",
+          "params": [
+            {
+              "name": "overflow",
+              "type": "impl Into<FloatingOverflow>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it does when the room on that side runs out while it is open."
+        },
+        {
+          "name": "spacing",
+          "signature": "pub fn spacing(self, spacing: impl Number) -> Self",
+          "params": [
+            {
+              "name": "spacing",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The space between it and the view, in points."
+        },
+        {
+          "name": "offset",
+          "signature": "pub fn offset(self, offset: impl Into<Point>) -> Self",
+          "params": [
+            {
+              "name": "offset",
+              "type": "impl Into<Point>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How far it is moved after it was placed, in points."
+        },
+        {
+          "name": "motion",
+          "signature": "pub fn motion(self, motion: PopupMotion) -> Self",
+          "params": [
+            {
+              "name": "motion",
+              "type": "PopupMotion"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it does as it comes and goes."
+        },
+        {
+          "name": "style",
+          "signature": "pub fn style(self, style: impl MenuStyle) -> Self",
+          "params": [
+            {
+              "name": "style",
+              "type": "impl MenuStyle"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Overrides the style of this menu."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Default"
       ]
     },
     {
@@ -39962,6 +39935,44 @@
           "docs": "The same, with the options that `options` sets on the defaults: `.popover(shown, content,\nedge: .trailing)` in `elg!`."
         },
         {
+          "name": "menu",
+          "signature": "fn menu<V: IntoView>(\n    self,\n    is_presented: impl IntoBinding<bool>,\n    menu: impl Fn() -> V + 'static,\n) -> Out",
+          "params": [
+            {
+              "name": "is_presented",
+              "type": "impl IntoBinding<bool>"
+            },
+            {
+              "name": "menu",
+              "type": "impl Fn() -> V + 'static"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "Shows `menu` near this view while `is_presented` is true, below it or above it where there is no room:\n`Button(\"File\", move || open.toggle()).menu(open, || elg! { Menu { .. } })`. A press outside it, Escape, or\nchoosing an item sets `is_presented` to false. The menu is made each time it opens. To screen readers a button\nis one that opens a menu."
+        },
+        {
+          "name": "menu_with",
+          "signature": "fn menu_with<V: IntoView>(\n    self,\n    is_presented: impl IntoBinding<bool>,\n    menu: impl Fn() -> V + 'static,\n    options: impl FnOnce(MenuOptions) -> MenuOptions,\n) -> Out",
+          "params": [
+            {
+              "name": "is_presented",
+              "type": "impl IntoBinding<bool>"
+            },
+            {
+              "name": "menu",
+              "type": "impl Fn() -> V + 'static"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(MenuOptions) -> MenuOptions"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "The same, with the options that `options` sets on the defaults: `.menu(open, menu, alignment: .end)` in `elg!`."
+        },
+        {
           "name": "sheet",
           "signature": "fn sheet<V: IntoView>(\n    self,\n    is_presented: impl IntoBinding<bool>,\n    content: impl Fn() -> V + 'static,\n) -> Out",
           "params": [
@@ -40290,6 +40301,94 @@
       "traits": [
         "Clone",
         "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "PaneSize",
+      "slug": "panesize",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PaneSize",
+      "summary": "What a view says about its size as a pane of a split view: see Placement::pane_size_with.",
+      "docs": "What a view says about its size as a pane of a split view: see\n`Placement::pane_size_with`.",
+      "declaration": "pub struct PaneSize {\n    pub size: Binding<Option<f32>>,\n    pub limits: PaneSizeOptions,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "size",
+          "type": "Binding<Option<f32>>",
+          "docs": "The size it has, and none for its ideal one."
+        },
+        {
+          "name": "limits",
+          "type": "PaneSizeOptions",
+          "docs": ""
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone"
+      ]
+    },
+    {
+      "name": "PaneSizeOptions",
+      "slug": "panesizeoptions",
+      "kind": "struct",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PaneSizeOptions",
+      "summary": "How small and how large a divider can make a pane, in the place of what its content can be.",
+      "docs": "How small and how large a divider can make a pane, in the place of what its content can be. Both accept numbers, state\nand closures.",
+      "declaration": "pub struct PaneSizeOptions {\n    pub min: Option<Prop<f32>>,\n    pub max: Option<Prop<f32>>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "min",
+          "type": "Option<Prop<f32>>",
+          "docs": "The least the pane can be."
+        },
+        {
+          "name": "max",
+          "type": "Option<Prop<f32>>",
+          "docs": "The most it can be."
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "min",
+          "signature": "pub fn min(self, size: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "size",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "At least this large."
+        },
+        {
+          "name": "max",
+          "signature": "pub fn max(self, size: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "size",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "At most this large. A least size above it wins."
+        }
+      ],
+      "traits": [
+        "Clone",
         "Debug",
         "Default",
         "PartialEq"
@@ -41659,6 +41758,23 @@
           "docs": "The size of the view as a pane of an `HSplitView` (its width) or a `VSplitView` (its height), in points.\nNone is its ideal size. Dragging a divider writes the sizes of the panes on both sides of it, so an app can\nsave them and give them back, and setting it moves the dividers.\n\nIt is the size that the pane has when there is room for it: it is held to what the pane can be, and what the\nwindow gains or loses goes to a pane as `HSplitView` says, without being written. A pane that is hidden by\nan `If` and shown again has the size that it had."
         },
         {
+          "name": "pane_size_with",
+          "signature": "fn pane_size_with(\n    self,\n    size: impl IntoBinding<Option<f32>>,\n    options: impl FnOnce(PaneSizeOptions) -> PaneSizeOptions,\n) -> Out",
+          "params": [
+            {
+              "name": "size",
+              "type": "impl IntoBinding<Option<f32>>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(PaneSizeOptions) -> PaneSizeOptions"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "The same, with limits: `.pane_size(size, min: 180, max: 400)` in `elg!`. A divider stops at them, whatever the\ncontent can be. Without one, the content says it: a pane is no smaller than its content can be, and no larger than\nits content gets when it is offered more, so a pane without a largest size grows only if its content fills."
+        },
+        {
           "name": "pane_visible",
           "signature": "fn pane_visible(self, visible: impl IntoBinding<bool>) -> Out",
           "params": [
@@ -42485,7 +42601,7 @@
       "importPath": "eleganceui::prelude::PopoverOptions",
       "summary": "How a popover is shown.",
       "docs": "How a popover is shown.",
-      "declaration": "pub struct PopoverOptions {\n    pub placement: FloatingPlacement,\n    pub boundary: FloatingBoundary,\n    pub padded: Prop<bool>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyPopoverStyle>,\n}",
+      "declaration": "pub struct PopoverOptions {\n    pub placement: FloatingPlacement,\n    pub boundary: FloatingBoundary,\n    pub frame: FrameOptions,\n    pub padded: Prop<bool>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyPopoverStyle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -42497,6 +42613,11 @@
           "name": "boundary",
           "type": "FloatingBoundary",
           "docs": ""
+        },
+        {
+          "name": "frame",
+          "type": "FrameOptions",
+          "docs": "How large the content is, without the space around it."
         },
         {
           "name": "padded",
@@ -42658,6 +42779,84 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Overrides the style of this popover."
+        },
+        {
+          "name": "width",
+          "signature": "pub fn width(self, width: impl IntoProp<Length>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<Length>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How wide what it shows is, as in `frame`. What the style puts around that\ncomes on top, for this and the others."
+        },
+        {
+          "name": "min_width",
+          "signature": "pub fn min_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at least this wide."
+        },
+        {
+          "name": "max_width",
+          "signature": "pub fn max_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at most this wide."
+        },
+        {
+          "name": "height",
+          "signature": "pub fn height(self, height: impl IntoProp<Length>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<Length>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How high what it shows is, as in `frame`."
+        },
+        {
+          "name": "min_height",
+          "signature": "pub fn min_height(self, height: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at least this high."
+        },
+        {
+          "name": "max_height",
+          "signature": "pub fn max_height(self, height: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at most this high."
         }
       ],
       "traits": [
@@ -42722,6 +42921,42 @@
       ]
     },
     {
+      "name": "PopupExit",
+      "slug": "popupexit",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PopupExit",
+      "summary": "How the content of a popup goes, which the host waits for before it takes the window away.",
+      "docs": "How the content of a popup goes, which the host waits for before it takes the window away.",
+      "declaration": "pub struct PopupExit(/* private */);",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "start",
+          "signature": "pub fn start(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "The content starts to go. False where it has no motion, and the window is to go at once."
+        },
+        {
+          "name": "is_over",
+          "signature": "pub fn is_over(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the content, which `started` to go, has gone."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Default"
+      ]
+    },
+    {
       "name": "PopupFrame",
       "slug": "popupframe",
       "kind": "type",
@@ -42775,7 +43010,7 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Takes the popup away, with its motion if it has one."
+          "docs": "Takes the popup away, once its content has `gone`."
         },
         {
           "name": "move_to",
@@ -42900,7 +43135,7 @@
       "importPath": "eleganceui::prelude::PopupRequest",
       "summary": "Content that is to float in a window of its own.",
       "docs": "Content that is to float in a window of its own.",
-      "declaration": "pub struct PopupRequest {\n    pub tooltip: bool,\n    pub menu: bool,\n    pub level: i32,\n    pub placement: FloatingPlacement,\n    pub anchor: Rect,\n    pub content: Rc<dyn Fn(&EnvironmentValues) -> View>,\n    pub environment: EnvironmentValues,\n    pub dismiss: FloatingDismiss,\n    pub leaves_keys: bool,\n    pub motion: Option<PopupMotion>,\n    pub since: u64,\n    pub on_close: Rc<dyn Fn()>,\n}",
+      "declaration": "pub struct PopupRequest {\n    pub tooltip: bool,\n    pub menu: bool,\n    pub level: i32,\n    pub placement: FloatingPlacement,\n    pub anchor: Rect,\n    pub content: Rc<dyn Fn(&EnvironmentValues) -> View>,\n    pub environment: EnvironmentValues,\n    pub dismiss: FloatingDismiss,\n    pub leaves_keys: bool,\n    pub exit: PopupExit,\n    pub since: u64,\n    pub on_close: Rc<dyn Fn()>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -42949,9 +43184,9 @@
           "docs": "It belongs to a text that goes on being written: keys and text are for the window near it, also when a press\noutside closes it."
         },
         {
-          "name": "motion",
-          "type": "Option<PopupMotion>",
-          "docs": ""
+          "name": "exit",
+          "type": "PopupExit",
+          "docs": "How the content goes as the host takes the popup away. It comes in with its motion by itself."
         },
         {
           "name": "since",
@@ -43039,6 +43274,22 @@
           "docs": ""
         }
       ],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "primary_modifier",
+      "slug": "primary-modifier",
+      "kind": "fn",
+      "category": "events-a11y",
+      "crate": "elg-platform",
+      "importPath": "eleganceui::prelude::primary_modifier",
+      "summary": "The modifier that the shortcuts of the system are made with: Command with Apple's keys, Control elsewhere.",
+      "docs": "The modifier that the shortcuts of the system are made with: Command with Apple's keys, Control elsewhere.",
+      "declaration": "pub fn primary_modifier() -> Modifiers",
+      "dslOverloads": [],
+      "fields": [],
       "variants": [],
       "methods": [],
       "traits": []
@@ -44975,83 +45226,6 @@
       "traits": []
     },
     {
-      "name": "RelativeFrameOptions",
-      "slug": "relativeframeoptions",
-      "kind": "struct",
-      "category": "layout",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::RelativeFrameOptions",
-      "summary": "Options for fractional sizing relative to the offered container size: .relative_frame(width: 0.5, alignment: .leading).",
-      "docs": "Options for fractional sizing relative to the offered container size:\n`.relative_frame(width: 0.5, alignment: .leading)`.",
-      "declaration": "pub struct RelativeFrameOptions {\n    pub width: Option<Prop<f32>>,\n    pub height: Option<Prop<f32>>,\n    pub alignment: Alignment,\n}",
-      "dslOverloads": [],
-      "fields": [
-        {
-          "name": "width",
-          "type": "Option<Prop<f32>>",
-          "docs": "Fraction of the container's offered width (e.g. `0.5` for 50%)."
-        },
-        {
-          "name": "height",
-          "type": "Option<Prop<f32>>",
-          "docs": "Fraction of the container's offered height (e.g. `0.5` for 50%)."
-        },
-        {
-          "name": "alignment",
-          "type": "Alignment",
-          "docs": "Alignment of the content inside the computed frame."
-        }
-      ],
-      "variants": [],
-      "methods": [
-        {
-          "name": "width",
-          "signature": "pub fn width(self, fraction: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "fraction",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "height",
-          "signature": "pub fn height(self, fraction: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "fraction",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        },
-        {
-          "name": "alignment",
-          "signature": "pub fn alignment(self, alignment: impl Into<Alignment>) -> Self",
-          "params": [
-            {
-              "name": "alignment",
-              "type": "impl Into<Alignment>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        }
-      ],
-      "traits": [
-        "Clone",
-        "Debug",
-        "Default",
-        "PartialEq"
-      ]
-    },
-    {
       "name": "render_scene",
       "slug": "render-scene",
       "kind": "fn",
@@ -46727,6 +46901,45 @@
       ]
     },
     {
+      "name": "ScrollFit",
+      "slug": "scrollfit",
+      "kind": "enum",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::ScrollFit",
+      "summary": "How a ScrollView and its content share the room along the axes that scroll.",
+      "docs": "How a `ScrollView` and its content share the room along the axes that scroll. Content that is longer than\nthe room has its ideal size and scrolls in each of them.",
+      "declaration": "pub enum ScrollFit {\n    Ideal,\n    Fill,\n    Hug,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Ideal",
+          "signature": "Ideal",
+          "docs": "The view takes the room it is offered, and the content its ideal size."
+        },
+        {
+          "name": "Fill",
+          "signature": "Fill",
+          "docs": "The view takes the room it is offered, and offers it to content that is no longer than that, so that a\nspacer in it has something to fill."
+        },
+        {
+          "name": "Hug",
+          "signature": "Hug",
+          "docs": "As `Fill`, and the view is no longer than its content."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "ScrollMetrics",
       "slug": "scrollmetrics",
       "kind": "struct",
@@ -47258,7 +47471,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ScrollView",
       "summary": "Content that is shown through a window of its own, which is all the room that the scroll view is offered: the content has its ideal size along the axes that scroll, and what is offered across.",
-      "docs": "Content that is shown through a window of its own, which is all the room that the scroll view is\noffered: the content has its ideal size along the axes that scroll, and what is offered across.\nThe wheel, a touch pad, the keys that the view in focus does not take (the arrows, Page Up and Down,\nHome and End), dragging the scroll bars, and Tab to a view that is out of sight scroll it.",
+      "docs": "Content that is shown through a window of its own, which is all the room that the scroll view is\noffered: the content has its ideal size along the axes that scroll, and what is offered across.\n`fit` says otherwise.\nThe wheel, a touch pad, the keys that the view in focus does not take (the arrows, Page Up and Down,\nHome and End), dragging the scroll bars, and Tab to a view that is out of sight scroll it.",
       "declaration": "pub struct ScrollView { /* private fields */ }",
       "dslOverloads": [
         "ScrollView { children... }",
@@ -47306,6 +47519,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": ""
+        },
+        {
+          "name": "fit",
+          "signature": "pub fn fit(self, fit: impl Into<ScrollFit>) -> Self",
+          "params": [
+            {
+              "name": "fit",
+              "type": "impl Into<ScrollFit>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How the view and its content share the room along the axes that scroll; by default\n(`ScrollFit::Ideal`) the view takes all of it and the content its ideal size."
         },
         {
           "name": "shows_indicators",
@@ -49225,7 +49451,7 @@
       "importPath": "eleganceui::prelude::SheetOptions",
       "summary": "Options controlling how a modal sheet behaves and looks.",
       "docs": "Options controlling how a modal sheet behaves and looks.",
-      "declaration": "pub struct SheetOptions {\n    pub dismiss_on_scrim: bool,\n    pub dismiss_on_escape: bool,\n    pub padded: Prop<bool>,\n    pub scrim: Option<Color>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnySheetStyle>,\n}",
+      "declaration": "pub struct SheetOptions {\n    pub dismiss_on_scrim: bool,\n    pub dismiss_on_escape: bool,\n    pub frame: FrameOptions,\n    pub padded: Prop<bool>,\n    pub scrim: Option<Color>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnySheetStyle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -49237,6 +49463,11 @@
           "name": "dismiss_on_escape",
           "type": "bool",
           "docs": "Whether pressing Escape closes the sheet (default `true`)."
+        },
+        {
+          "name": "frame",
+          "type": "FrameOptions",
+          "docs": "How large the content is, without the space around it."
         },
         {
           "name": "padded",
@@ -49338,6 +49569,84 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Overrides the style of this sheet."
+        },
+        {
+          "name": "width",
+          "signature": "pub fn width(self, width: impl IntoProp<Length>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<Length>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How wide what it shows is, as in `frame`. What the style puts around that\ncomes on top, for this and the others."
+        },
+        {
+          "name": "min_width",
+          "signature": "pub fn min_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at least this wide."
+        },
+        {
+          "name": "max_width",
+          "signature": "pub fn max_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at most this wide."
+        },
+        {
+          "name": "height",
+          "signature": "pub fn height(self, height: impl IntoProp<Length>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<Length>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How high what it shows is, as in `frame`."
+        },
+        {
+          "name": "min_height",
+          "signature": "pub fn min_height(self, height: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at least this high."
+        },
+        {
+          "name": "max_height",
+          "signature": "pub fn max_height(self, height: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "height",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it shows is at most this high."
         }
       ],
       "traits": [
@@ -53394,7 +53703,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TabBar",
       "summary": "A bar of tabs over a selection.",
-      "docs": "A bar of tabs over a selection.\n\nIts block holds any views in any order: `TabItem`s, a `ForEach` of them, and buttons, spacers or\nfields among them. The bar is as long as what is in it until it is out of room, and scrolls then; a spacer in it\nmakes it as long as it is offered. The arrows, Home and End go from tab to tab. How the tabs look is the\n`TabStyle`'s.\n\n```rust\nTabBar(open, spacing: 4) {\n    ForEach(docs, id: |doc| doc.id) { doc in\n        TabItem(doc.id, on_close: { let id = doc.id; move || close(id) }) { Text(doc.title.clone()) }\n    }\n    Button(\"+\", new_doc)\n}\n```\n\nA bar without a selection is for tabs that are pages of a router, over the `Slot` that shows them.\nThe selected tab is the one whose route is the closest to the current page: the page itself, or one above it.\n\n```rust\nTabBar {\n    TabItem(to: AppRoute::Overview { id }) { Text(\"Overview\") }\n    TabItem(to: AppRoute::Tasks { id }) { Text(\"Tasks\") }\n}\n```",
+      "docs": "A bar of tabs over a selection.\n\nIts block holds any views in any order: `TabItem`s, a `ForEach` of them, and buttons, spacers or\nfields among them. The bar is as long as what is in it until it is out of room, and scrolls then; a spacer in it\nmakes it as long as it is offered, and `fit` says otherwise. The arrows, Home and End go from tab to\ntab. How the tabs look is the `TabStyle`'s.\n\n```rust\nTabBar(open, spacing: 4) {\n    ForEach(docs, id: |doc| doc.id) { doc in\n        TabItem(doc.id, on_close: { let id = doc.id; move || close(id) }) { Text(doc.title.clone()) }\n    }\n    Button(\"+\", new_doc)\n}\n```\n\nA bar without a selection is for tabs that are pages of a router, over the `Slot` that shows them.\nThe selected tab is the one whose route is the closest to the current page: the page itself, or one above it.\n\n```rust\nTabBar {\n    TabItem(to: AppRoute::Overview { id }) { Text(\"Overview\") }\n    TabItem(to: AppRoute::Tasks { id }) { Text(\"Tasks\") }\n}\n```",
       "declaration": "pub struct TabBar<T: 'static = ()> { /* private fields */ }",
       "dslOverloads": [
         "TabBar { children... }",
@@ -53450,6 +53759,45 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The gap between what is in the bar."
+        },
+        {
+          "name": "min_tab_width",
+          "signature": "pub fn min_tab_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "No tab is less wide than this; its label is in the middle of what is over."
+        },
+        {
+          "name": "max_tab_width",
+          "signature": "pub fn max_tab_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "No tab is wider than this; a label that does not fit is cut off with an ellipsis."
+        },
+        {
+          "name": "fit",
+          "signature": "pub fn fit(self, fit: impl Into<ScrollFit>) -> Self",
+          "params": [
+            {
+              "name": "fit",
+              "type": "impl Into<ScrollFit>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How the bar and what is in it share the room along it. By default (`ScrollFit::Hug`) it is only as long as\nwhat is in it; with `ScrollFit::Fill` it takes all that it is offered, also without a spacer."
         },
         {
           "name": "item",
@@ -53616,6 +53964,14 @@
           "returns": "TabPlacement",
           "hasSelf": true,
           "docs": "The side of the content that the bar is on."
+        },
+        {
+          "name": "is_limited",
+          "signature": "pub fn is_limited(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the bar says how wide its tabs can be. The body is offered the width that the tab comes to then, and\nhas to fill it; what it is drawn from has its own width otherwise."
         },
         {
           "name": "select",
@@ -53928,29 +54284,42 @@
         },
         {
           "name": "width",
-          "signature": "pub fn width(self, width: TableWidth) -> Self",
+          "signature": "pub fn width(self, width: impl IntoProp<Length>) -> Self",
           "params": [
             {
               "name": "width",
-              "type": "TableWidth"
+              "type": "impl IntoProp<Length>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Sets the initial width rule of this column."
+          "docs": "How wide the column is until it is dragged: a number, `.fraction(0.5)` of the table, or `.fill`, the default,\nfor an even share of what the other columns leave. `.hug` and `.ideal` come to its least width: a table does not\nmake the rows that are out of sight, so nothing says how wide they would like to be."
         },
         {
           "name": "min_width",
-          "signature": "pub fn min_width(self, width: impl Number) -> Self",
+          "signature": "pub fn min_width(self, width: impl IntoProp<f32>) -> Self",
           "params": [
             {
               "name": "width",
-              "type": "impl Number"
+              "type": "impl IntoProp<f32>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Sets the minimum width when resizing or shrinking (defaults to `48.0`)."
+          "docs": "No less wide than this, also when it is dragged: `48` unless set, and at least `24`."
+        },
+        {
+          "name": "max_width",
+          "signature": "pub fn max_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "No wider than this, also when it is dragged."
         },
         {
           "name": "alignment",
@@ -54111,44 +54480,6 @@
       "methods": [],
       "traits": [
         "EnvironmentKey"
-      ]
-    },
-    {
-      "name": "TableWidth",
-      "slug": "tablewidth",
-      "kind": "enum",
-      "category": "controls",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::TableWidth",
-      "summary": "How a TableColumn sizes horizontally within a Table.",
-      "docs": "How a `TableColumn` sizes horizontally within a `Table`.",
-      "declaration": "pub enum TableWidth {\n    Fixed(f32),\n    Flex(f32),\n    Min(f32),\n}",
-      "dslOverloads": [],
-      "fields": [],
-      "variants": [
-        {
-          "name": "Fixed",
-          "signature": "Fixed(f32)",
-          "docs": "Exact pixel/point width (resizable by the user when resizing is enabled)."
-        },
-        {
-          "name": "Flex",
-          "signature": "Flex(f32)",
-          "docs": "Proportional share of remaining space, with an optional minimum width."
-        },
-        {
-          "name": "Min",
-          "signature": "Min(f32)",
-          "docs": "Minimum width that also takes a `1.0` proportional share of remaining space."
-        }
-      ],
-      "methods": [],
-      "traits": [
-        "Clone",
-        "Copy",
-        "Debug",
-        "Default",
-        "PartialEq"
       ]
     },
     {
@@ -54328,6 +54659,45 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The gap between what is in the bar."
+        },
+        {
+          "name": "min_tab_width",
+          "signature": "pub fn min_tab_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "No tab is less wide than this (see `TabBar::min_tab_width`)."
+        },
+        {
+          "name": "max_tab_width",
+          "signature": "pub fn max_tab_width(self, width: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "No tab is wider than this (see `TabBar::max_tab_width`)."
+        },
+        {
+          "name": "fit",
+          "signature": "pub fn fit(self, fit: impl Into<ScrollFit>) -> Self",
+          "params": [
+            {
+              "name": "fit",
+              "type": "impl Into<ScrollFit>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How the bar and what is in it share the room along it. By default (`ScrollFit::Fill`) it is as long as the\nside of the content that it is on; with `ScrollFit::Hug` it is only as long as what is in it."
         },
         {
           "name": "tab",
@@ -56300,6 +56670,19 @@
           "docs": "Binds the caret and selection range (UTF-8 byte offsets) so code can read and control them."
         },
         {
+          "name": "min_lines",
+          "signature": "pub fn min_lines(self, lines: impl IntoProp<usize>) -> Self",
+          "params": [
+            {
+              "name": "lines",
+              "type": "impl IntoProp<usize>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "It is at least this many lines high, also where it is offered less or the text has fewer. With\n`.frame(height: .hug, max_height: 200)` it grows with its text from there on."
+        },
+        {
           "name": "max_length",
           "signature": "pub fn max_length(self, max_length: impl IntoProp<usize>) -> Self",
           "params": [
@@ -56896,6 +57279,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "More than 1: the field wraps and grows up to this many lines, and then scrolls."
+        },
+        {
+          "name": "min_lines",
+          "signature": "pub fn min_lines(self, lines: impl IntoProp<usize>) -> Self",
+          "params": [
+            {
+              "name": "lines",
+              "type": "impl IntoProp<usize>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "For a field with a `line_limit` over 1: it is at least this many lines high, also where the text has fewer."
         },
         {
           "name": "max_length",
@@ -59995,6 +60391,19 @@
           "returns": "R",
           "hasSelf": true,
           "docs": "Runs `f` and returns what it returns, and depends on what it reads, instead of on what it\nread the last time."
+        },
+        {
+          "name": "track_also",
+          "signature": "pub fn track_also<R>(&self, f: impl FnOnce() -> R) -> R",
+          "params": [
+            {
+              "name": "f",
+              "type": "impl FnOnce() -> R"
+            }
+          ],
+          "returns": "R",
+          "hasSelf": true,
+          "docs": "Runs `f` and returns what it returns, and depends on what it reads as well as on what it read before: for what\nis worked out in several steps that are all kept."
         }
       ],
       "traits": []
@@ -63350,7 +63759,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::View",
       "summary": "An immutable description of what to show.",
-      "docs": "An immutable description of what to show. Cheap to copy and to mount any number of times.\n\n# Finding View Modifiers\n\nThe modifiers are in families, each a trait (all re-exported in `eleganceui::prelude::*`). A `View` and the views\nof the framework have all of them; a `Component` has those that it derives, and\n`Placement`, which every view has. See `crate::ext`.\n\nControl-specific `.style(...)` methods live directly on each concrete control (for example\n`crate::Button::style`), while subtree-wide styling uses `crate::EnvironmentExt::control_style`.\n\n| What it is for | Modifiers | Trait |\n|---|---|---|\n| Padding, frames, safe areas, the size and geometry it has | `.padding`, `.frame`, `.frame_flexible`, `.relative_frame`, `.container_relative_frame`, `.fixed_size`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`, `.coordinate_space` | `crate::LayoutExt` |\n| Backgrounds, borders, clips, shadows, filters, transforms | `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.hairline_border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.rotation_effect`, `.scale_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted` | `crate::StyleExt` |\n| Fonts and typography | `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_spacing`, `.line_height`, `.line_limit`, `.tracking`, `.underline`, `.strikethrough`, `.text_shadow`, `.text_stroke` | `crate::TextExt` |\n| Pointer, keys, gestures, focus, drag and drop, selection | `.on_click`, `.on_double_click`, `.on_activate`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_scroll`, `.on_drag`, `.on_long_press`, `.on_magnify`, `.on_rotate`, `.disabled`, `.pointer_style`, `.window_drag_area`, `.focused`, `.focusable`, `.focus_scope`, `.focus_trap`, `.focus_visible`, `.focus_ring`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection` | `crate::EventExt` |\n| Overlays and menus | `.popover`, `.sheet`, `.alert`, `.tooltip`, `.context_menu`, `.floating`, `.floating_container` | `crate::OverlayExt` |\n| Animations and keyframes | `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry` | `crate::AnimationExt` |\n| Theme, tokens, control styles, links, environment | `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.reduced_motion`, `.layout_direction`, `.open_url_handler`, `.open_in_new_window_handler` | `crate::EnvironmentExt` |\n| What runs as it appears or changes, and tasks | `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id` | `crate::LifecycleExt` |\n| Accessibility and live regions | `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`, `.accessibility_hidden`, `.accessibility_action` | `crate::AccessibilityExt` |\n| Modifiers of your own | `.modifier`, `.modifiers`, `.apply`, `.layout_modifier`, `.decoration_modifier`, `.effect_modifier`, `.event_modifier` | `crate::ModifierExt` |\n| What it says to the view it is in, and its identity | `.grid_cell_columns`, `.grid_cell_alignment`, `.grid_column_alignment`, `.pane_size`, `.pane_visible`, `.scroll_target`, `.layout_value`, `.layout_priority`, `.z_index`, `.id`, `.transition` | `crate::Placement` |\n\nFor shapes (`crate::Shape` / `crate::IntoShape`), `.fill`, `.stroke`, `.stroke_border`, and\n`.trim` live on `crate::ShapeExt`.",
+      "docs": "An immutable description of what to show. Cheap to copy and to mount any number of times.\n\n# Finding View Modifiers\n\nThe modifiers are in families, each a trait (all re-exported in `eleganceui::prelude::*`). A `View` and the views\nof the framework have all of them; a `Component` has those that it derives, and\n`Placement`, which every view has. See `crate::ext`.\n\nControl-specific `.style(...)` methods live directly on each concrete control (for example\n`crate::Button::style`), while subtree-wide styling uses `crate::EnvironmentExt::control_style`.\n\n| What it is for | Modifiers | Trait |\n|---|---|---|\n| Padding, frames, safe areas, the size and geometry it has | `.padding`, `.frame`, `.container_relative_frame`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`, `.coordinate_space` | `crate::LayoutExt` |\n| Backgrounds, borders, clips, shadows, filters, transforms | `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.hairline_border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.rotation_effect`, `.scale_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted` | `crate::StyleExt` |\n| Fonts and typography | `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_spacing`, `.line_height`, `.line_limit`, `.tracking`, `.underline`, `.strikethrough`, `.text_shadow`, `.text_stroke` | `crate::TextExt` |\n| Pointer, keys, gestures, focus, drag and drop, selection | `.on_click`, `.on_double_click`, `.on_activate`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_scroll`, `.on_drag`, `.on_long_press`, `.on_magnify`, `.on_rotate`, `.disabled`, `.pointer_style`, `.window_drag_area`, `.focused`, `.focusable`, `.focus_scope`, `.focus_trap`, `.focus_visible`, `.focus_ring`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection` | `crate::EventExt` |\n| Overlays and menus | `.popover`, `.sheet`, `.alert`, `.tooltip`, `.context_menu`, `.floating`, `.floating_container` | `crate::OverlayExt` |\n| Animations and keyframes | `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry` | `crate::AnimationExt` |\n| Theme, tokens, control styles, links, environment | `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.reduced_motion`, `.layout_direction`, `.open_url_handler`, `.open_in_new_window_handler` | `crate::EnvironmentExt` |\n| What runs as it appears or changes, and tasks | `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id` | `crate::LifecycleExt` |\n| Accessibility and live regions | `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`, `.accessibility_hidden`, `.accessibility_action` | `crate::AccessibilityExt` |\n| Modifiers of your own | `.modifier`, `.modifiers`, `.apply`, `.layout_modifier`, `.decoration_modifier`, `.effect_modifier`, `.event_modifier` | `crate::ModifierExt` |\n| What it says to the view it is in, and its identity | `.grid_cell_columns`, `.grid_cell_alignment`, `.grid_column_alignment`, `.pane_size`, `.pane_visible`, `.scroll_target`, `.layout_value`, `.layout_priority`, `.z_index`, `.id`, `.transition` | `crate::Placement` |\n\nFor shapes (`crate::Shape` / `crate::IntoShape`), `.fill`, `.stroke`, `.stroke_border`, and\n`.trim` live on `crate::ShapeExt`.",
       "declaration": "pub struct View { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -66292,7 +66701,7 @@
       "importPath": "eleganceui::prelude::WindowDesc",
       "summary": "How a window is asked for.",
       "docs": "How a window is asked for. Sizes are in points.",
-      "declaration": "pub struct WindowDesc {\n    pub title: String,\n    pub width: i32,\n    pub height: i32,\n    pub resizable: bool,\n    pub min_size: Option<Size>,\n    pub position: Option<(i32, i32)>,\n    pub fullscreen: bool,\n    pub title_bar: TitleBar,\n    pub transparent: bool,\n    pub material: WindowMaterial,\n    pub background: Option<Color>,\n    pub opacity: f32,\n    pub system_controls_position: Option<Point>,\n}",
+      "declaration": "pub struct WindowDesc {\n    pub title: String,\n    pub width: i32,\n    pub height: i32,\n    pub resizable: bool,\n    pub min_size: Option<Size>,\n    pub max_size: Option<Size>,\n    pub position: Option<(i32, i32)>,\n    pub fullscreen: bool,\n    pub title_bar: TitleBar,\n    pub transparent: bool,\n    pub material: WindowMaterial,\n    pub background: Option<Color>,\n    pub opacity: f32,\n    pub system_controls_position: Option<Point>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -66317,6 +66726,11 @@
         },
         {
           "name": "min_size",
+          "type": "Option<Size>",
+          "docs": ""
+        },
+        {
+          "name": "max_size",
           "type": "Option<Size>",
           "docs": ""
         },
@@ -66503,7 +66917,24 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": ""
+          "docs": "The smallest the user can make the window."
+        },
+        {
+          "name": "max_size",
+          "signature": "pub fn max_size(self, width: f32, height: f32) -> Self",
+          "params": [
+            {
+              "name": "width",
+              "type": "f32"
+            },
+            {
+              "name": "height",
+              "type": "f32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The largest the user can make the window; `f32::INFINITY` is no limit on that axis. One below the\n`min_size` is that."
         },
         {
           "name": "position",

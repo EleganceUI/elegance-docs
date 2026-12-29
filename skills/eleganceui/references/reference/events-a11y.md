@@ -1,7 +1,7 @@
 # Elegance API Reference: Events, Focus & Accessibility
 
 > Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
-> 88 public symbols.
+> 90 public symbols.
 
 ## AccessibilityAction
 
@@ -216,6 +216,15 @@ pub enum AccessRole {
 - `MenuItem`
 - `PopupButton`: A button that opens a menu.
 - `Separator`
+
+## apple_keys
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::apple_keys;` | **Crate:** `elg-platform`
+- **Summary:** Whether the keyboard is used as on Apple's systems: Command makes shortcuts, Option moves by words, and shortcuts are written with Apple's symbols.
+
+```rust
+pub fn apple_keys() -> bool
+```
 
 ## ClickEvent
 
@@ -611,6 +620,9 @@ pub trait EventHandler
 - `fn secure_text_input(&self) -> bool` - Whether the text input of the platform is for a secret: no learning of what is typed, and no input method.
 - `fn text_input_area(&self) -> Option<(Rect, f32)>` - Where the text is put, as a rectangle in the window and where the caret is across it, for the input method to show what it has next to it.
 - `fn hover_delay(&self) -> Option<HoverDelay>` - The delay of this handler alone; `None` uses the environment's.
+- `fn hover_ends_on_press(&self) -> bool` - Whether a press on the view ends its hover, also while it waits to be told of it: it is not hovered again before the pointer left.
+- `fn yields_double_click(&self) -> bool` - Whether the view leaves a second click to a handler of double clicks that is on nothing but this view.
+- `fn takes_double_click(&self, _event: &PointerEvent) -> bool` - Whether the press of `event` is the last of the clicks that this handler of several waits for.
 - `fn covers_frame(&self) -> bool` - Whether the view is hit anywhere in its frame, and not only where its content is.
 - `fn drags_window(&self) -> bool` - Whether pressing on the view moves the window.
 - `fn drop_binding(&self) -> Option<DropBinding>` - What the view does with a drop, if it takes any.
@@ -1135,6 +1147,7 @@ pub struct KeyboardShortcut {
 
 **Methods:**
 - `pub fn primary(key: Key) -> Self` - The key with the modifier that shortcuts are made with: Command on macOS, Control elsewhere.
+- `pub fn key_labels(&self) -> Vec<String>` - What is on each of the keys, for a view that draws them one by one: `⇧`, `⌘` and `Z` with Apple's keys, and `Ctrl`, `Shift` and `Z` with the others. `shortcut_text` has them as one text.
 
 ## KeyContext
 
@@ -1601,6 +1614,15 @@ pub enum PointerStyle {
 - `ResizeNwse`: The corners from the top left to the bottom right.
 - `ResizeNesw`: The corners from the top right to the bottom left.
 - `NotAllowed`
+
+## primary_modifier
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::primary_modifier;` | **Crate:** `elg-platform`
+- **Summary:** The modifier that the shortcuts of the system are made with: Command with Apple's keys, Control elsewhere.
+
+```rust
+pub fn primary_modifier() -> Modifiers
+```
 
 ## RotateEvent
 

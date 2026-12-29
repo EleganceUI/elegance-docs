@@ -1,14 +1,14 @@
 # Menus & Context Menus
 
-> Compose dropdown menus, nested submenus, rich custom menu rows, MenuButton triggers, and right-click context menus with full keyboard navigation.
+> Compose dropdown menus, nested submenus, rich custom menu rows, menus near any view with .menu, and right-click context menus with full keyboard navigation.
 
-Menus keep secondary commands out of the primary layout while staying fast to reach with either pointer or keyboard. In Elegance, the same declarative `Menu` block powers both toolbar dropdowns (`MenuButton`) and right-click menus (`.context_menu` and `.context_menu_with`).
+Menus keep secondary commands out of the primary layout while staying fast to reach with either pointer or keyboard. In Elegance, the same declarative `Menu` block powers both dropdowns (`.menu` and `.menu_with`) and right-click menus (`.context_menu` and `.context_menu_with`).
 
 On desktop platforms with popup window support, menus open in lightweight non-activating native popup windows so they can extend beyond the parent window's edges without stealing focus. On the web and non-composited environments, they render cleanly in the window's floating layer.
 
-## Building a Dropdown Menu with `MenuButton` and `Menu`
+## Building a Dropdown Menu with `.menu` and `Menu`
 
-Pass a label and a builder closure to `MenuButton`. The closure runs lazily each time the menu opens, so menu items always reflect the latest reactive state (such as checkmarks, enabled status, or dynamic recent files):
+Put `.menu(is_open, menu)` on the view that the menu belongs to, usually a `Button` that toggles `is_open`. The closure runs each time the menu opens, so menu items always reflect the latest reactive state (such as checkmarks, enabled status, or dynamic recent files):
 
 ```rust
 use eleganceui::prelude::*;
@@ -18,46 +18,51 @@ fn DocumentToolbar(
     word_wrap: State<bool>,
     can_undo: State<bool>,
 ) -> impl IntoView {
+    let file_open = State::new(false);
+
     elg! {
         HStack(spacing: 8) {
-            MenuButton("File", move || elg! {
-                Menu {
-                    MenuItem("New Document", move || { /* create */ })
-                        .shortcut("Ctrl+N")
-                        .image(Image::system("file-plus"))
+            Button("File", move || file_open.toggle())
+                .style(BorderedButtonStyle)
+                .menu(file_open, move || elg! {
+                    Menu {
+                        MenuItem("New Document", move || { /* create */ })
+                            .shortcut("Ctrl+N")
+                            .image(Image::system("file-plus"))
 
-                    MenuItem("Open...", move || { /* open */ })
-                        .shortcut("Ctrl+O")
-                        .image(Image::system("folder-open"))
+                        MenuItem("Open...", move || { /* open */ })
+                            .shortcut("Ctrl+O")
+                            .image(Image::system("folder-open"))
 
-                    Submenu("Export As", move || elg! {
-                        Menu {
-                            MenuItem("PNG Image", move || { /* export png */ })
-                            MenuItem("SVG Vector", move || { /* export svg */ })
-                            MenuItem("PDF Document", move || { /* export pdf */ })
-                        }
-                    })
+                        Submenu("Export As", move || elg! {
+                            Menu {
+                                MenuItem("PNG Image", move || { /* export png */ })
+                                MenuItem("SVG Vector", move || { /* export svg */ })
+                                MenuItem("PDF Document", move || { /* export pdf */ })
+                            }
+                        })
 
-                    Separator()
+                        Separator()
 
-                    MenuItem("Word Wrap", move || word_wrap.toggle())
-                        .checked(word_wrap)
+                        MenuItem("Word Wrap", move || word_wrap.toggle())
+                            .checked(word_wrap)
 
-                    MenuItem("Undo", move || { /* undo */ })
-                        .shortcut("Ctrl+Z")
-                        .disabled(move || !can_undo.get())
+                        MenuItem("Undo", move || { /* undo */ })
+                            .shortcut("Ctrl+Z")
+                            .disabled(move || !can_undo.get())
 
-                    Separator()
+                        Separator()
 
-                    MenuItem("Delete Document", move || { /* delete */ })
-                        .destructive(true)
-                }
-            })
-            .button_style(BorderedButtonStyle)
+                        MenuItem("Delete Document", move || { /* delete */ })
+                            .destructive(true)
+                    }
+                })
         }
     }
 }
 ```
+
+A press outside, `Escape`, or choosing an item closes the menu and sets `is_open` to `false`. Because `is_open` is ordinary state, other code can open the menu too, such as `.on_command("file.menu", move || file_open.set(true))` for a shortcut. To screen readers, a `Button` with a menu is a popup button.
 
 ### Keyboard Navigation Built In
 
@@ -67,12 +72,51 @@ Every open `Menu` automatically routes keyboard input without taking window acti
 - `Left` or `Escape` closes the deepest open submenu one level at a time, and a final `Escape` closes the root menu.
 - Clicking or pressing `Enter`/`Space` on a `MenuItem` runs its action and closes the entire menu hierarchy.
 
-### Styling `MenuButton`
+### Placing and Styling the Menu
 
-Because `MenuButton` consists of two distinct surfaces (the trigger button and the dropdown panel), it is the one control that provides two concrete style setters:
-- **`.button_style(impl ButtonStyle)`:** Styles the trigger button (for example, `PlainButtonStyle` or `BorderedButtonStyle`).
-- **`.menu_style(impl MenuStyle)`:** Styles the opened `Menu` panel and its item rows.
-- **`.options(MenuButtonOptions)`:** Adjusts placement, popup motion, or whether the trailing chevron indicator is shown (`shows_indicator`).
+A menu opens below its view, and above it when there is no room. Named options, or `.menu_with(is_open, menu, |options| ...)` in plain Rust, change that:
+
+- **`edge:`, `alignment:`, `overflow:`, `spacing:`, `offset:`** say where the menu goes, as for a popover. `alignment: .end` lines it up with the trailing edge of its view.
+- **`style:`** takes a `MenuStyle` for this menu and its item rows. `Menu { ... }.style(...)` and `.control_style(...)` on an ancestor work as well.
+- **`motion:`** takes a `PopupMotion` for how the menu comes and goes.
+
+The button is an ordinary `Button` with its own `.style(...)`, and its label is all yours, so add a chevron if you want one:
+
+```rust
+#[component]
+fn SortMenu(newest_first: State<bool>) -> impl IntoView {
+    let open = State::new(false);
+
+    elg! {
+        Button(action: move || open.toggle()) {
+            HStack(spacing: 6) {
+                Text("Sort")
+                Image(move || if open.get() { "caret-up" } else { "caret-down" })
+            }
+        }
+        .style(PlainButtonStyle)
+        .menu(open, move || elg! {
+            Menu {
+                MenuItem("Newest First", move || newest_first.set(true)).checked(newest_first)
+                MenuItem("Oldest First", move || newest_first.set(false))
+                    .checked(move || !newest_first.get())
+            }
+        }, alignment: .end)
+    }
+}
+```
+
+### Long Menus
+
+Give a menu a `max_height:` when its items may need more room than you want it to take. The items scroll from there on, and the arrow keys bring theirs into sight. It works for a menu, a submenu, and a context menu:
+
+```rust
+Menu(max_height: 300) {
+    ForEach(branches, id: |branch| branch.clone()) { branch in
+        MenuItem(branch.clone(), move || { /* switch branch */ })
+    }
+}
+```
 
 ## Custom Views Inside `MenuItem` and `Submenu`
 
@@ -111,8 +155,10 @@ fn WorkspaceMenuRow(
 
 #[component]
 fn AccountMenu() -> impl IntoView {
+    let open = State::new(false);
+
     elg! {
-        MenuButton("Workspace", move || elg! {
+        Button("Workspace", move || open.toggle()).menu(open, || elg! {
             Menu {
                 MenuItem(action: move || { /* switch workspace */ }) {
                     WorkspaceMenuRow(name: "Acme Core", badge: "12")
@@ -178,13 +224,14 @@ Use `.context_menu_with(builder, |options| ...)` when you want to customize the 
 > If a context menu is attached to an `HStack` containing text and a `Spacer()`, add `.content_shape(Rectangle())` so right-clicking anywhere across the row width opens the menu, not just over the text glyphs.
 
 > **INFO: Context menus vs. the application menu bar**
-> `Menu`, `MenuButton`, and `.context_menu` build in-window and popup dropdown menus. For top-level application menus (`File`, `Edit`, `View`, `Window`) integrated into the macOS screen menu bar or Windows window bar, configure `App::menu_bar` with `MenuBar` and `MenuBarItem`.
+> `Menu`, `.menu`, and `.context_menu` build in-window and popup dropdown menus. For top-level application menus (`File`, `Edit`, `View`, `Window`) integrated into the macOS screen menu bar or Windows window bar, configure `App::menu_bar` with `MenuBar` and `MenuBarItem`.
 
 ### Menu & Context Menu Builders
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `MenuButton(label, builder)` | `impl IntoLabel, impl Fn() -> View + 'static` | Button that opens a Menu below it. Style independently with .button_style(...) and .menu_style(...). |
+| `.menu(is_open, builder)` | `impl IntoBinding<bool>, impl Fn() -> View + 'static` | OverlayExt modifier that shows a Menu near the view while is_open is true. |
+| `.menu_with(is_open, builder, configure)` | `impl FnOnce(MenuOptions) -> MenuOptions` | Configures edge, alignment, overflow, spacing, offset, motion, and style of the menu. In elg!, write them as named options of .menu(...). |
 | `MenuItem(label, action)` | `impl IntoLabel, impl FnMut() + 'static` | Action row supporting .shortcut(...), .image(...), .checked(...), .destructive(...), and custom view blocks. |
 | `Submenu(label, builder)` | `impl IntoLabel, impl Fn() -> View + 'static` | Cascading menu row opening a child Menu beside it on hover, click, or Right arrow. |
 | `.context_menu(builder)` | `impl Fn() -> View + 'static` | OverlayExt modifier opening a Menu anchored to the secondary-click position. |
@@ -193,10 +240,10 @@ Use `.context_menu_with(builder, |options| ...)` when you want to customize the 
 ### Menu APIs
 
 - [`Menu`](../../reference/controls.md) (struct): Vertical panel of menu items, submenus, and separators.
-- [`MenuButton`](../../reference/controls.md) (struct): Trigger button opening a dropdown Menu with separate button and menu style slots.
+- [`MenuOptions`](../../reference/controls.md) (struct): Placement, motion, and style of a menu shown with .menu.
 - [`MenuItem`](../../reference/controls.md) (struct): Standard or custom-view menu row with shortcuts, icons, checkmarks, and destructive styling.
 - [`MenuItemHighlightedKey`](../../reference/styles-tokens.md) (struct): Environment key reporting whether a custom menu row is currently highlighted.
 - [`MenuItemDestructiveKey`](../../reference/styles-tokens.md) (struct): Environment key reporting whether a custom menu row is marked destructive.
 - [`Submenu`](../../reference/controls.md) (struct): Nested menu trigger supporting keyboard and hover cascade.
-- [`OverlayExt`](../../reference/modifiers.md) (trait): The family with .context_menu and .context_menu_with.
+- [`OverlayExt`](../../reference/modifiers.md) (trait): The family with .menu, .menu_with, .context_menu, and .context_menu_with.
 - [`Separator`](../../reference/layout.md) (struct): Hairline divider separating logical groups inside menus and stacks.

@@ -13,6 +13,7 @@ In `elg!`, `Image(arg)` is a single entry point for icons, embedded assets, file
 | Value passed to `Image(...)` | Resolves to | Behavior |
 | --- | --- | --- |
 | `&str`, `String`, `&String` | `Image::system(name)` | Built-in icon lookup (for example `Image("star")`, `Image("heart.fill")`) |
+| A closure, `State<String>`, `Computed<String>` | `Image::system(name)` | Icon whose name follows state |
 | `asset!("path")` (`ImageSource`) | `Image::source(src)` | Compile-time embedded asset from `<crate>/assets/<path>` |
 | `&Path`, `PathBuf` | `Image::file(path)` | Raster image loaded from a file path on disk |
 | `Arc<[u8]>`, `Vec<u8>` | `Image::data(bytes)` | Encoded PNG, JPEG, GIF, or WebP bytes in memory |
@@ -54,6 +55,23 @@ elg! {
     }
 }
 ```
+
+### Icons That Follow State
+
+Give `Image(...)` a closure, and the icon changes with the state it reads. The view stays the same, so it keeps its place and its modifiers:
+
+```rust
+elg! {
+    Button(action: move || open.toggle()) {
+        HStack(spacing: 6) {
+            Image(move || if open.get() { "caret-down" } else { "caret-right" })
+            Text("Details")
+        }
+    }
+}
+```
+
+`Image::system(...)` takes the same values, for a `Label` or a menu item.
 
 ### Icon Weight Variants & `phosphor-extra`
 

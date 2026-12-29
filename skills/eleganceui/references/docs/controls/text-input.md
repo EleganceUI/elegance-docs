@@ -49,7 +49,18 @@ fn AccountForm() -> impl IntoView {
 }
 ```
 
-Use `.line_limit(n)` on `TextField` when a field should grow up to a fixed number of wrapped lines without turning into a scrollable `TextArea`.
+Use `.line_limit(n)` on `TextField` when a field should grow up to a fixed number of wrapped lines without turning into a scrollable `TextArea`. Add `.min_lines(n)` when it should start with more than one.
+
+### A Message Field That Grows
+
+A `TextArea` takes the height it is offered. Let it hug its text instead, and it starts with `min_lines`, grows as the user types, and scrolls once it reaches the largest height:
+
+```rust
+elg! {
+    TextArea("Message", draft, min_lines: 3)
+        .frame(height: .hug, max_height: 200)
+}
+```
 
 ## Step 2: Constrain or Normalize Edits with `.on_input_filter(...)`
 
@@ -209,7 +220,7 @@ fn CommandPalette(commands: Vec<String>) -> impl IntoView {
                     ForEach(filtered, id: |cmd| cmd.clone()) { cmd in
                         Text(cmd.clone())
                             .padding(horizontal: 10, vertical: 6)
-                            .frame(max_width: .infinity, alignment: .leading)
+                            .frame(width: .fill, alignment: .leading)
                     }
                 }
                 .selection_with(chosen, |options| {
@@ -305,6 +316,8 @@ When you need exact character coordinates or hit-testing inside event handlers (
 | `.secure(bool)` | `impl IntoProp<bool>` | `false` | TextField only. Masks characters for password entry and suppresses plain-text copy. |
 | `.read_only(bool)` | `impl IntoProp<bool>` | `false` | Allows focus, selection, and copying while preventing edits. |
 | `.max_length(limit)` | `impl IntoProp<usize>` | - | Caps input length cleanly during typing and paste operations. |
+| `.line_limit(n)` | `impl IntoProp<usize>` | `1` | TextField only. Above 1, the field wraps and grows up to this many lines, and then scrolls. |
+| `.min_lines(n)` | `impl IntoProp<usize>` | - | Keeps a TextArea, or a TextField with a line_limit above 1, at least this many lines high. |
 | `.on_submit(action)` | `impl FnMut() + 'static` | - | Invoked when the user submits the field. |
 | `.on_input_filter(filter)` | `impl FnMut(&TextEdit<'_>) -> Option<String>` | - | Intercepts edits before commit; return Some(text) to accept/transform or None to reject. |
 | `.format(fn)` | `impl Fn(&TextFormat) + 'static` | - | Styles byte ranges with Text modifiers and replaces ranges with atomic inline views whenever text or tracked state changes. |

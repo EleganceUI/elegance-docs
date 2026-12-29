@@ -343,7 +343,7 @@ export const DOC_NAV: NavSection[] = [
         articleKind: 'Guide',
         symbols: [
           { name: 'Menu', kind: 'struct' },
-          { name: 'MenuButton', kind: 'struct' },
+          { name: 'MenuOptions', kind: 'struct' },
           { name: 'MenuItem', kind: 'struct' },
           { name: 'Submenu', kind: 'struct' },
         ],
@@ -812,8 +812,7 @@ fn Counter() -> impl IntoView {
     wide: true,
     guideSlug: 'navigation/split-views',
     sourceSnippet: `Notes()
-    .frame(min_height: 80, max_height: 260)
-    .pane_size(notes_height)
+    .pane_size(notes_height, min: 80, max: 260)
     .pane_visible(notes_visible)`,
   },
   {

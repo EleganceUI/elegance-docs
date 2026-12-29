@@ -42,6 +42,23 @@ elg! {
 }
 ```
 
+### As High as Its Content, up to a Limit
+
+A `ScrollView` takes all the space it is offered. For a list in a popover or a card that should be only as high as its rows, let it hug them and give it a limit. It scrolls when the rows need more:
+
+```rust
+elg! {
+    ScrollView {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(results, id: |r| r.id) { result in
+                Text(result.title.clone())
+            }
+        }
+    }
+    .frame(height: .hug, max_height: 280)
+}
+```
+
 ### Auto-Following Logs and Chat Feeds (`sticks_to_end`)
 
 For terminals, build logs, or chat timelines, set `sticks_to_end: true`. The scroll view starts pinned to the end and stays pinned automatically as new items arrive. As soon as the user scrolls up to inspect earlier history, it stops auto-scrolling until they return to the bottom:

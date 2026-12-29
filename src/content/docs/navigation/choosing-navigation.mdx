@@ -115,7 +115,7 @@ fn WorkspaceShell() -> impl IntoView {
                 Link("Settings", to: AppRoute::Settings)
             }
             .padding(14)
-            .frame(min_width: 180, ideal_width: 220, max_width: 320, max_height: .infinity, alignment: .top_leading)
+            .frame(width: .fill, height: .fill, min_width: 180, ideal_width: 220, max_width: 320, alignment: .top_leading)
             .pane_visible(sidebar_open)
 
             VStack(alignment: .leading, spacing: 0) {
@@ -128,6 +128,8 @@ fn WorkspaceShell() -> impl IntoView {
                 // The page of the current route.
                 Slot()
             }
+            // The page takes all the room that the sidebar leaves.
+            .frame(width: .fill, height: .fill, alignment: .top_leading)
             .layout_priority(1)
         }
     }

@@ -14,9 +14,9 @@ A split view only arranges the screen. What a pane shows is up to you, and in an
 
 ## Resizable Panes with `HSplitView` and `VSplitView`
 
-Put the panes in the block, and say how small and how large each may be with `.frame(...)`. Two modifiers connect a pane to your state. Both are in `Placement`, so every view and every component has them:
+Put the panes in the block. Two modifiers connect a pane to your state. Both are in `Placement`, so every view and every component has them:
 
-- **`.pane_size(State<Option<f32>>)`:** The width (or height) of the pane, in points. `None` is its ideal size. Dragging a divider writes the new size, so you can save it and give it back on the next launch.
+- **`.pane_size(State<Option<f32>>, min: 150, max: 420)`:** The width (or height) of the pane, in points. `None` is its ideal size. Dragging a divider writes the new size, so you can save it and give it back on the next launch. `min:` and `max:` are how small and how large a divider can make the pane, and both can follow state.
 - **`.pane_visible(State<bool>)`:** Whether the pane is shown. It also lets the user close the pane by dragging its divider. A hidden pane stays mounted and keeps its state.
 
 ```rust
@@ -29,23 +29,21 @@ fn CodeWorkbench() -> impl IntoView {
     let terminal_height = State::new(Some(180.0_f32));
     let terminal_open = State::new(true);
 
-    // The panes derive LayoutExt for .frame. Every component has .pane_size and .pane_visible.
+    // Every component has .pane_size and .pane_visible. For .frame, a pane derives LayoutExt.
     elg! {
         HSplitView(dividers: |o| o.thickness(1).active_thickness(3)) {
             FileExplorer()
-                .frame(min_width: 150, ideal_width: 240, max_width: 420)
-                .pane_size(explorer_width)
+                .pane_size(explorer_width, min: 150, max: 420)
                 .pane_visible(explorer_open)
 
             VSplitView {
                 EditorArea()
-                    .frame(min_height: 200, max_height: .infinity)
+                    .frame(width: .fill, height: .fill, min_height: 200)
                     // Spare height goes here first, so the terminal keeps its own.
                     .layout_priority(1)
 
                 TerminalPanel()
-                    .frame(min_height: 100, ideal_height: 180, max_height: 400)
-                    .pane_size(terminal_height)
+                    .pane_size(terminal_height, min: 100, max: 400)
                     .pane_visible(terminal_open)
             }
         }
@@ -54,8 +52,19 @@ fn CodeWorkbench() -> impl IntoView {
 ```
 
 <Callout type="warning" title="Say which pane takes the spare room">
-  What the window gains or loses goes to the pane with the highest layout priority, and to the last of equals. Without `.layout_priority(1)` on the editor above, the terminal is the last pane and grows to its `max_height` at once, whatever `.pane_size(...)` says.
+  What the window gains or loses goes to the pane with the highest layout priority, and to the last of equals. Without `.layout_priority(1)` on the editor above, the terminal is the last pane and grows to its `max` at once, whatever size it was given.
 </Callout>
+
+### Limits from the Content
+
+A pane without `min:` or `max:` takes that limit from its content. It gets no smaller than the content can be, and it grows only if the content fills, as the editor above does with `.frame(width: .fill, height: .fill, min_height: 200)`. That is enough for a pane whose size you do not keep in state:
+
+```rust
+MessageList()
+    .frame(width: .fill, min_width: 240, ideal_width: 300, max_width: 460)
+```
+
+`ideal_width` is the size that the pane starts with and that a double click on its divider goes back to.
 
 ## A Sidebar of Links Beside a `Slot`
 
@@ -95,9 +104,9 @@ fn LibraryShell() -> impl IntoView {
                 }
                 .padding(12)
             }
-            .frame(min_width: 160, ideal_width: 200, max_width: 300, max_height: .infinity)
+            .frame(width: .fill, height: .fill, ideal_width: 200)
             .background(.surface)
-            .pane_size(sidebar_width)
+            .pane_size(sidebar_width, min: 160, max: 300)
             .pane_visible(sidebar_open)
 
             VStack(alignment: .leading, spacing: 0) {
@@ -111,6 +120,8 @@ fn LibraryShell() -> impl IntoView {
                 // The page of the current route.
                 Slot()
             }
+            // The page takes all the room that the sidebar leaves.
+            .frame(width: .fill, height: .fill, alignment: .top_leading)
             .layout_priority(1)
         }
     }
@@ -163,12 +174,12 @@ fn MailShell(folder: String) -> impl IntoView {
     elg! {
         HSplitView {
             FolderList()
-                .frame(min_width: 160, ideal_width: 200, max_width: 300)
+                .frame(width: .fill, min_width: 160, ideal_width: 200, max_width: 300)
                 .pane_visible(folders_open)
             MessageList(folder: folder)
-                .frame(min_width: 240, ideal_width: 300, max_width: 460)
+                .frame(width: .fill, min_width: 240, ideal_width: 300, max_width: 460)
             VStack { Slot() }
-                .frame(min_width: 320, max_width: .infinity, max_height: .infinity)
+                .frame(width: .fill, height: .fill, min_width: 320)
         }
     }
 }
@@ -180,24 +191,24 @@ Choosing a message goes to `/inbox/42`. The lists stay where they are, and Back 
 
 Every split view has these interactions without any setup:
 
-- **Only the neighbors change:** Dragging a divider resizes the two panes beside it, within the smallest and largest sizes of their frames.
-- **When there is no room for every least size:** A pane is never smaller than its content's least size (`.frame(min_width: ...)` or `min_height`). If the split view itself has less room than the sum of its panes' least sizes, panes give way in the same priority order they take spare room in, and each pane is clipped cleanly where its room ends.
+- **Only the neighbors change:** Dragging a divider resizes the two panes beside it, within the limits of both.
+- **When there is no room for every least size:** A pane is never smaller than its `min:`, or than its content can be where it has none. If the split view itself has less room than the sum of its panes' least sizes, panes give way in the same priority order they take spare room in, and each pane is clipped cleanly where its room ends.
 - **Drag to close, and to open again:** Dragging the divider well past the smallest size of a pane with `.pane_visible(...)` closes it and sets the binding to `false`. Dragging back in the same drag opens it again. A pane that is opened again has the size it had before it closed.
 - **Panes that cannot be closed:** With no `.pane_visible(...)`, or a read-only binding such as `Binding::read_only(|| true)`, dragging stops at the smallest size.
 - **Double-click to reset:** A double click on a divider puts the two panes beside it back at their ideal sizes. The other panes stay as they are.
 - **Hidden means out of reach:** A closed pane takes no pointer input and is not in the accessibility tree.
 
 <Callout type="tip" title="Give every pane a smallest and an ideal size">
-  A split view takes the initial size, the drag limits, and the target of a double click from each pane's frame: `min_width`, `ideal_width`, and `max_width` in an `HSplitView`, or the heights in a `VSplitView`. Give the main pane `max_width: .infinity` and, unless it is the last one, `.layout_priority(1)`.
+  The limits come from `min:` and `max:` of `.pane_size(...)`, or from the pane's frame. The initial size and the target of a double click are the ideal size: `ideal_width` in an `HSplitView`, or `ideal_height` in a `VSplitView`. Let the main pane fill with `.frame(width: .fill, height: .fill)` and, unless it is the last one, give it `.layout_priority(1)`.
 </Callout>
 
 <ParamList
   heading="Split View Options & Modifiers"
   items={[
     {
-      name: '.pane_size(size)',
-      type: 'impl IntoBinding<Option<f32>>',
-      description: 'Placement modifier that reads and writes the width or height of a pane in points. None is its ideal size.',
+      name: '.pane_size(size, min:, max:) / .pane_size_with(size, |o| ...)',
+      type: 'impl IntoBinding<Option<f32>>, impl IntoProp<f32>',
+      description: 'Placement modifier that reads and writes the width or height of a pane in points, within limits. None is its ideal size.',
     },
     {
       name: '.pane_visible(visible)',
@@ -223,6 +234,7 @@ Every split view has these interactions without any setup:
     { name: 'HSplitView', kind: 'struct', summary: 'Panes side by side, with dividers that can be dragged.' },
     { name: 'VSplitView', kind: 'struct', summary: 'Panes one above the other, with dividers that can be dragged.' },
     { name: 'Placement', kind: 'trait', summary: 'Has .pane_size, .pane_visible, and .layout_priority for the panes of a split view.' },
+    { name: 'PaneSizeOptions', kind: 'struct', summary: 'How small and how large a divider can make a pane.' },
     { name: 'SplitViewOptions', kind: 'struct', summary: 'Color and thickness of the dividers.' },
     { name: 'Slot', kind: 'struct', summary: 'Shows the page of the current route in a pane of a layout.' },
     { name: 'Link', kind: 'struct', summary: 'Goes to a route, and knows whether its page is shown.' },

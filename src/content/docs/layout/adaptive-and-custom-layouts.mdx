@@ -236,6 +236,42 @@ impl CachedLayout for EqualWidthRow {
 // elg! { (Cached(EqualWidthRow { gap: 10.0 })) { Button("Back", back) Button("Continue", next) } }
 ```
 
+## Layouts That Read State
+
+A layout of your own can read state while it measures and places. When any state that it read changes, Elegance lays the view out again, so a gap or an angle can follow a slider or an animation without rebuilding the children:
+
+```rust
+struct Indented {
+    depth: State<f32>,
+}
+
+impl LayoutModifier for Indented {
+    fn size_that_fits(
+        &self,
+        layout: &mut Layout<'_>,
+        proposal: ProposedSize,
+        content: LayoutChild,
+    ) -> Size {
+        let size = content.size_that_fits(layout, proposal);
+        Size::new(size.width + self.depth.get(), size.height)
+    }
+
+    fn place(
+        &self,
+        layout: &mut Layout<'_>,
+        bounds: Rect,
+        proposal: ProposedSize,
+        content: LayoutChild,
+    ) {
+        content.place(layout, Point::new(bounds.x + self.depth.get(), bounds.y), proposal);
+    }
+}
+
+// elg! { Text("Reply").layout_modifier(Indented { depth: depth }) }
+```
+
+This holds for `ContainerLayout`, for `CachedLayout`, whose cache is brought up to date first, and for `LayoutModifier`, which lays out a single view. Elegance keeps the answers of a layout between passes, so let them depend only on the proposal, the children, and state. A `Cell` or a clock changes without the layout being told.
+
 <ParamList
   heading="Custom Layout Building Blocks"
   items={[
@@ -279,6 +315,7 @@ impl CachedLayout for EqualWidthRow {
     { name: 'Placement', kind: 'trait', summary: 'Has .layout_value::<K>(value), which gives a custom layout data about a child.' },
     { name: 'ContainerLayout', kind: 'trait', summary: 'Protocol for bespoke two-pass layout containers.' },
     { name: 'CachedLayout', kind: 'trait', summary: 'Custom container protocol with a per-element measurement cache.' },
+    { name: 'LayoutModifier', kind: 'trait', summary: 'Measures and places a single view, applied with .layout_modifier(...).' },
     { name: 'LayoutKey', kind: 'trait', summary: 'Typed per-child metadata key read via LayoutChild::value::<K>.' },
   ]}
 />

@@ -317,7 +317,7 @@ When you need exact character coordinates or hit-testing inside event handlers (
 | `.read_only(bool)` | `impl IntoProp<bool>` | `false` | Allows focus, selection, and copying while preventing edits. |
 | `.max_length(limit)` | `impl IntoProp<usize>` | - | Caps input length cleanly during typing and paste operations. |
 | `.line_limit(n)` | `impl IntoProp<usize>` | `1` | TextField only. Above 1, the field wraps and grows up to this many lines, and then scrolls. |
-| `.min_lines(n)` | `impl IntoProp<usize>` | - | Keeps a TextArea, or a TextField with a line_limit above 1, at least this many lines high. |
+| `.min_lines(n)` | `impl IntoProp<usize>` | - | Keeps a TextArea, or a TextField with a line_limit above 1, at least this many lines high. The line limit of a TextField wins. |
 | `.on_submit(action)` | `impl FnMut() + 'static` | - | Invoked when the user submits the field. |
 | `.on_input_filter(filter)` | `impl FnMut(&TextEdit<'_>) -> Option<String>` | - | Intercepts edits before commit; return Some(text) to accept/transform or None to reject. |
 | `.format(fn)` | `impl Fn(&TextFormat) + 'static` | - | Styles byte ranges with Text modifiers and replaces ranges with atomic inline views whenever text or tracked state changes. |

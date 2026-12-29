@@ -323,7 +323,7 @@ When you need exact character coordinates or hit-testing inside event handlers (
     { name: '.read_only(bool)', type: 'impl IntoProp<bool>', defaultVal: 'false', description: 'Allows focus, selection, and copying while preventing edits.' },
     { name: '.max_length(limit)', type: 'impl IntoProp<usize>', description: 'Caps input length cleanly during typing and paste operations.' },
     { name: '.line_limit(n)', type: 'impl IntoProp<usize>', defaultVal: '1', description: 'TextField only. Above 1, the field wraps and grows up to this many lines, and then scrolls.' },
-    { name: '.min_lines(n)', type: 'impl IntoProp<usize>', description: 'Keeps a TextArea, or a TextField with a line_limit above 1, at least this many lines high.' },
+    { name: '.min_lines(n)', type: 'impl IntoProp<usize>', description: 'Keeps a TextArea, or a TextField with a line_limit above 1, at least this many lines high. The line limit of a TextField wins.' },
     { name: '.on_submit(action)', type: 'impl FnMut() + \'static', description: 'Invoked when the user submits the field.' },
     { name: '.on_input_filter(filter)', type: 'impl FnMut(&TextEdit<\'_>) -> Option<String>', description: 'Intercepts edits before commit; return Some(text) to accept/transform or None to reject.' },
     { name: '.format(fn)', type: 'impl Fn(&TextFormat) + \'static', description: 'Styles byte ranges with Text modifiers and replaces ranges with atomic inline views whenever text or tracked state changes.' },

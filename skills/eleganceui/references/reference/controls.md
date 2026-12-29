@@ -1363,7 +1363,7 @@ pub struct TextField { /* private fields */ }
 - `pub fn read_only(self, read_only: impl IntoProp<bool>) -> Self` - Prevents editing while keeping the field focusable, selectable, and copyable.
 - `pub fn selection(self, selection: impl IntoBinding<TextSelection>) -> Self` - Binds the caret and selection range (UTF-8 byte offsets) so code can read and control them.
 - `pub fn line_limit(self, lines: impl IntoProp<usize>) -> Self` - More than 1: the field wraps and grows up to this many lines, and then scrolls.
-- `pub fn min_lines(self, lines: impl IntoProp<usize>) -> Self` - For a field with a `line_limit` over 1: it is at least this many lines high, also where the text has fewer.
+- `pub fn min_lines(self, lines: impl IntoProp<usize>) -> Self` - For a field with a `line_limit` over 1: it is at least this many lines high, also where the text has fewer, and never more than the limit.
 - `pub fn max_length(self, max_length: impl IntoProp<usize>) -> Self` - Limits inserted text so the field holds at most `max_length` Unicode characters.
 - `pub fn on_input_filter( self, filter: impl FnMut(&TextEdit<'_>) -> Option<String> + 'static, ) -> Self` - Validates or transforms inserted text before committing it to the buffer (typing, paste, and IME commits). Return `Some(text)` to accept (optionally transformed) or `None` to reject.
 - `pub fn format(self, format: impl Fn(&TextFormat) + 'static) -> Self` - Has `format` say what is different about parts of the text: what is styled, and what a view is in the place of (`TextFormat`). It runs again when the text changes, or state that it reads, and the text stays what it is: what the binding holds, and what is copied. A secret is not formatted.

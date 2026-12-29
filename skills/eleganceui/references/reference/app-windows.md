@@ -317,7 +317,7 @@ pub struct WindowDesc {
 - `pub fn transparent(self, transparent: bool) -> Self` - Lets what is behind the window show through where the content is clear.
 - `pub fn material(self, material: impl Into<WindowMaterial>) -> Self` - What the system draws behind the content of a window that shows through.
 - `pub fn min_size(self, width: f32, height: f32) -> Self` - The smallest the user can make the window.
-- `pub fn max_size(self, width: f32, height: f32) -> Self` - The largest the user can make the window; `f32::INFINITY` is no limit on that axis. One below the `min_size` is that.
+- `pub fn max_size(self, width: f32, height: f32) -> Self` - The largest the user can make the window; `f32::INFINITY` is no limit on that axis, as is what is not a number. One below the `min_size` is that.
 - `pub fn position(self, x: i32, y: i32) -> Self` - Sets the initial outer-frame position of the window in platform coordinates, as `WindowHandle::position` says where one is (ignored on Wayland and Web).
 - `pub fn fullscreen(self, fullscreen: bool) -> Self` - Asks, once, as the window is made, for it to be fullscreen. Nothing else is done for it: `WindowHandle::is_fullscreen` is false until the platform says the window is.
 

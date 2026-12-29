@@ -230,7 +230,7 @@ Use `.context_menu_with(builder, |options| ...)` when you want to customize the 
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `.menu(is_open, builder)` | `impl IntoBinding<bool>, impl Fn() -> View + 'static` | OverlayExt modifier that shows a Menu near the view while is_open is true. |
+| `.menu(is_open, builder)` | `impl IntoBinding<bool>, impl Fn() -> V + 'static` | OverlayExt modifier that shows a Menu near the view while is_open is true. |
 | `.menu_with(is_open, builder, configure)` | `impl FnOnce(MenuOptions) -> MenuOptions` | Configures edge, alignment, overflow, spacing, offset, motion, and style of the menu. In elg!, write them as named options of .menu(...). |
 | `MenuItem(label, action)` | `impl IntoLabel, impl FnMut() + 'static` | Action row supporting .shortcut(...), .image(...), .checked(...), .destructive(...), and custom view blocks. |
 | `Submenu(label, builder)` | `impl IntoLabel, impl Fn() -> View + 'static` | Cascading menu row opening a child Menu beside it on hover, click, or Right arrow. |

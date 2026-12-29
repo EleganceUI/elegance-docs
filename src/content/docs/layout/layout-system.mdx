@@ -63,7 +63,7 @@ Modifiers wrap a view and intercept the `ProposedSize` before forwarding it to t
 
 A side that you leave out keeps the size that the view chooses for itself.
 
-`min_width`, `max_width`, `min_height`, and `max_height` are limits and nothing else, so combine them with a length. `ideal_width` and `ideal_height` replace the ideal size of the view, and `alignment` says where the view sits in a frame that is larger than it. All of them also take a `State` or a closure.
+`min_width`, `max_width`, `min_height`, and `max_height` are limits and nothing else, so combine them with a length. `ideal_width` and `ideal_height` replace the ideal size of the view, and `alignment` says where the view sits in a frame that is larger than it. The lengths and the limits also take a `State` or a closure; `alignment` is fixed.
 
 ```rust
 elg! {

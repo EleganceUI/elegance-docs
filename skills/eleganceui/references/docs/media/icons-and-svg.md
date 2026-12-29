@@ -13,7 +13,7 @@ In `elg!`, `Image(arg)` is a single entry point for icons, embedded assets, file
 | Value passed to `Image(...)` | Resolves to | Behavior |
 | --- | --- | --- |
 | `&str`, `String`, `&String` | `Image::system(name)` | Built-in icon lookup (for example `Image("star")`, `Image("heart.fill")`) |
-| A closure, `State<String>`, `Computed<String>` | `Image::system(name)` | Icon whose name follows state |
+| A closure, `State<String>`, `Computed<String>`, `Binding<String>`, `Signal<String>`, `Prop<String>` | `Image::system(name)` | Icon whose name follows state |
 | `asset!("path")` (`ImageSource`) | `Image::source(src)` | Compile-time embedded asset from `<crate>/assets/<path>` |
 | `&Path`, `PathBuf` | `Image::file(path)` | Raster image loaded from a file path on disk |
 | `Arc<[u8]>`, `Vec<u8>` | `Image::data(bytes)` | Encoded PNG, JPEG, GIF, or WebP bytes in memory |

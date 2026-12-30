@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:02:56.958Z",
+  "generatedAt": "2026-12-30T20:09:31.326Z",
   "symbolCount": 924,
   "categories": [
     {
@@ -8158,7 +8158,7 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Moves on to `value` instead, for a target that is known better on the way: a value that is moving\ngoes on from where it is and arrives when it would have, and one at rest is there at once."
+          "docs": "Moves on to `value` instead, for a target that is known better on the way: a value that is moving\ngoes on from where it is and arrives when it would have, and one at rest is there at once. A spring that\nis about to pass its target starts again from where it is, and passes `value` by no more than it would have."
         },
         {
           "name": "current",

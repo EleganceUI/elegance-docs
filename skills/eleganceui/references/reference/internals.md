@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 108 public symbols.
+> 100 public symbols.
 
 ## access_id
 
@@ -239,39 +239,6 @@ pub fn container(layout: impl ContainerLayout, children: Vec<View>) -> View
 ```rust
 pub type CookiesCallback = Box<dyn FnOnce(Result<Vec<WebViewCookie>, WebViewError>)>;
 ```
-
-## CornerRadiusOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::CornerRadiusOptions;` | **Crate:** `elg-ui`
-- **Summary:** The curve of rounded corners, and the corners that have another radius than the rest: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous).
-
-```rust
-pub struct CornerRadiusOptions {
-    pub style: CornerStyle,
-    pub top_left: Option<Prop<f32>>,
-    pub top_right: Option<Prop<f32>>,
-    pub bottom_right: Option<Prop<f32>>,
-    pub bottom_left: Option<Prop<f32>>,
-}
-```
-
-**Fields:**
-- `style: CornerStyle`
-- `top_left: Option<Prop<f32>>`
-- `top_right: Option<Prop<f32>>`
-- `bottom_right: Option<Prop<f32>>`
-- `bottom_left: Option<Prop<f32>>`
-
-**Methods:**
-- `pub fn style(self, style: impl Into<CornerStyle>) -> Self` - How the corners curve into the edges: as a circle, or continuous, as those of the shapes of macOS and iOS.
-- `pub fn top_left(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn top_right(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn bottom_right(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn bottom_left(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn top(self, radius: impl IntoProp<f32>) -> Self` - Top-left and top-right corners.
-- `pub fn bottom(self, radius: impl IntoProp<f32>) -> Self` - Bottom-left and bottom-right corners.
-- `pub fn leading(self, radius: impl IntoProp<f32>) -> Self` - Top-left and bottom-left corners.
-- `pub fn trailing(self, radius: impl IntoProp<f32>) -> Self` - Top-right and bottom-right corners.
 
 ## current_animation
 
@@ -731,42 +698,6 @@ pub struct InspectRow {
 - `target_frame: Option<Rect>`: Where its layout placed it to end up (differs from `frame` while an animated layout glides).
 - `proposal: Option<ProposedSize>`: What its layout was last asked for.
 
-## IntoNumberBinding
-
-- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoNumberBinding;` | **Crate:** `elg-ui`
-- **Summary:** What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.
-
-```rust
-pub trait IntoNumberBinding
-```
-
-**Methods:**
-- `fn into_number_binding(self) -> NumberBinding`
-
-## IntoNumberRangeBinding
-
-- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoNumberRangeBinding;` | **Crate:** `elg-ui`
-- **Summary:** What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.
-
-```rust
-pub trait IntoNumberRangeBinding
-```
-
-**Methods:**
-- `fn into_number_range_binding(self) -> NumberRangeBinding`
-
-## IntoQueryValues
-
-- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoQueryValues;` | **Crate:** `elg-ui`
-- **Summary:** What a query parameter is set to: one value ("date"), several (["ui", "gpu"] or a Vec), or one that there may not be (an Option), where None removes the parameter.
-
-```rust
-pub trait IntoQueryValues
-```
-
-**Methods:**
-- `fn into_query_values(self) -> Vec<String>`
-
 ## ItemRange
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ItemRange;` | **Crate:** `elg-ui`
@@ -892,37 +823,6 @@ pub struct Mount { /* private fields */ }
 
 ```rust
 pub fn next_timer_due() -> Option<f64>
-```
-
-## NumberBinding
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberBinding;` | **Crate:** `elg-ui`
-- **Summary:** A number of any type that a control edits, as one of f64.
-
-```rust
-pub struct NumberBinding { /* private fields */ }
-```
-
-## NumberRange
-
-- **Kind:** `trait` | **Import:** `use eleganceui::prelude::NumberRange;` | **Crate:** `elg-ui`
-- **Summary:** What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.
-
-```rust
-pub trait NumberRange: Clone + 'static
-```
-
-**Methods:**
-- `fn between(low: Self::Number, high: Self::Number) -> Self`
-- `fn ends(&self) -> (Self::Number, Self::Number)`
-
-## NumberRangeBinding
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberRangeBinding;` | **Crate:** `elg-ui`
-- **Summary:** The two ends of a range of numbers of any type that a control edits.
-
-```rust
-pub struct NumberRangeBinding { /* private fields */ }
 ```
 
 ## open_transaction
@@ -1215,19 +1115,6 @@ pub fn take_flush_animation() -> Option<Rc<Animation>>
 ```rust
 pub fn take_flush_transaction() -> Option<Transaction>
 ```
-
-## TextDecorationOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextDecorationOptions;` | **Crate:** `elg-ui`
-- **Summary:** How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.
-
-```rust
-pub struct TextDecorationOptions { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn color(self, color: impl IntoProp<Color>) -> Self` - The color of the line; by default that of the text.
-- `pub fn style(self, style: impl Into<StrokeStyle>) -> Self` - How thick the line is, and its dashes, dots or two lines: one solid line of a point by default.
 
 ## TextGeometry
 

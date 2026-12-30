@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:14:54.023Z",
+  "generatedAt": "2026-12-30T20:11:00.667Z",
   "symbolCount": 953,
   "categories": [
     {
@@ -287,6 +287,20 @@
         "methodCount": 1
       },
       {
+        "name": "IntoNumberBinding",
+        "slug": "intonumberbinding",
+        "kind": "trait",
+        "summary": "What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.",
+        "methodCount": 1
+      },
+      {
+        "name": "IntoNumberRangeBinding",
+        "slug": "intonumberrangebinding",
+        "kind": "trait",
+        "summary": "What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.",
+        "methodCount": 1
+      },
+      {
         "name": "Label",
         "slug": "label",
         "kind": "struct",
@@ -413,6 +427,13 @@
         "methodCount": 0
       },
       {
+        "name": "NumberBinding",
+        "slug": "numberbinding",
+        "kind": "struct",
+        "summary": "A number of any type that a control edits, as one of f64.",
+        "methodCount": 0
+      },
+      {
         "name": "NumberInput",
         "slug": "numberinput",
         "kind": "struct",
@@ -425,6 +446,20 @@
         "kind": "struct",
         "summary": "What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.",
         "methodCount": 10
+      },
+      {
+        "name": "NumberRange",
+        "slug": "numberrange",
+        "kind": "trait",
+        "summary": "What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.",
+        "methodCount": 2
+      },
+      {
+        "name": "NumberRangeBinding",
+        "slug": "numberrangebinding",
+        "kind": "struct",
+        "summary": "The two ends of a range of numbers of any type that a control edits.",
+        "methodCount": 0
       },
       {
         "name": "ParseDateError",
@@ -966,6 +1001,13 @@
         "kind": "struct",
         "summary": "One of two views, by a condition.",
         "methodCount": 2
+      },
+      {
+        "name": "IntoQueryValues",
+        "slug": "intoqueryvalues",
+        "kind": "trait",
+        "summary": "What a query parameter is set to: one value (\"date\"), several ([\"ui\", \"gpu\"] or a Vec), or one that there may not be (an Option), where None removes the parameter.",
+        "methodCount": 1
       },
       {
         "name": "Layout",
@@ -2231,6 +2273,13 @@
         "methodCount": 2
       },
       {
+        "name": "CornerRadiusOptions",
+        "slug": "cornerradiusoptions",
+        "kind": "struct",
+        "summary": "The curve of rounded corners, and the corners that have another radius than the rest: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous).",
+        "methodCount": 9
+      },
+      {
         "name": "CornerStyle",
         "slug": "cornerstyle",
         "kind": "enum",
@@ -3050,6 +3099,13 @@
         "kind": "struct",
         "summary": "Text in the font and the foreground colour of its environment, unless it is given others.",
         "methodCount": 30
+      },
+      {
+        "name": "TextDecorationOptions",
+        "slug": "textdecorationoptions",
+        "kind": "struct",
+        "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",
+        "methodCount": 2
       },
       {
         "name": "TextEdit",
@@ -6157,13 +6213,6 @@
         "methodCount": 0
       },
       {
-        "name": "CornerRadiusOptions",
-        "slug": "cornerradiusoptions",
-        "kind": "struct",
-        "summary": "The curve of rounded corners, and the corners that have another radius than the rest: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous).",
-        "methodCount": 9
-      },
-      {
         "name": "current_animation",
         "slug": "current-animation",
         "kind": "fn",
@@ -6395,27 +6444,6 @@
         "methodCount": 0
       },
       {
-        "name": "IntoNumberBinding",
-        "slug": "intonumberbinding",
-        "kind": "trait",
-        "summary": "What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.",
-        "methodCount": 1
-      },
-      {
-        "name": "IntoNumberRangeBinding",
-        "slug": "intonumberrangebinding",
-        "kind": "trait",
-        "summary": "What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.",
-        "methodCount": 1
-      },
-      {
-        "name": "IntoQueryValues",
-        "slug": "intoqueryvalues",
-        "kind": "trait",
-        "summary": "What a query parameter is set to: one value (\"date\"), several ([\"ui\", \"gpu\"] or a Vec), or one that there may not be (an Option), where None removes the parameter.",
-        "methodCount": 1
-      },
-      {
         "name": "ItemRange",
         "slug": "itemrange",
         "kind": "struct",
@@ -6483,27 +6511,6 @@
         "slug": "next-timer-due",
         "kind": "fn",
         "summary": "The earliest time a timer is due, if any timer has a finite one.",
-        "methodCount": 0
-      },
-      {
-        "name": "NumberBinding",
-        "slug": "numberbinding",
-        "kind": "struct",
-        "summary": "A number of any type that a control edits, as one of f64.",
-        "methodCount": 0
-      },
-      {
-        "name": "NumberRange",
-        "slug": "numberrange",
-        "kind": "trait",
-        "summary": "What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.",
-        "methodCount": 2
-      },
-      {
-        "name": "NumberRangeBinding",
-        "slug": "numberrangebinding",
-        "kind": "struct",
-        "summary": "The two ends of a range of numbers of any type that a control edits.",
         "methodCount": 0
       },
       {
@@ -6673,13 +6680,6 @@
         "kind": "fn",
         "summary": "The latest transaction an effect ran with since the last call, and forgets it.",
         "methodCount": 0
-      },
-      {
-        "name": "TextDecorationOptions",
-        "slug": "textdecorationoptions",
-        "kind": "struct",
-        "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",
-        "methodCount": 2
       },
       {
         "name": "TextGeometry",
@@ -8361,7 +8361,7 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Moves on to `value` instead, for a target that is known better on the way: a value that is moving\ngoes on from where it is and arrives when it would have, and one at rest is there at once."
+          "docs": "Moves on to `value` instead, for a target that is known better on the way: a value that is moving\ngoes on from where it is and arrives when it would have, and one at rest is there at once. A spring that\nis about to pass its target starts again from where it is, and passes `value` by no more than it would have."
         },
         {
           "name": "current",
@@ -16753,7 +16753,7 @@
       "name": "CornerRadiusOptions",
       "slug": "cornerradiusoptions",
       "kind": "struct",
-      "category": "internals",
+      "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::CornerRadiusOptions",
       "summary": "The curve of rounded corners, and the corners that have another radius than the rest: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous).",
@@ -32035,7 +32035,7 @@
       "name": "IntoNumberBinding",
       "slug": "intonumberbinding",
       "kind": "trait",
-      "category": "internals",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IntoNumberBinding",
       "summary": "What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.",
@@ -32060,7 +32060,7 @@
       "name": "IntoNumberRangeBinding",
       "slug": "intonumberrangebinding",
       "kind": "trait",
-      "category": "internals",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IntoNumberRangeBinding",
       "summary": "What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.",
@@ -32110,7 +32110,7 @@
       "name": "IntoQueryValues",
       "slug": "intoqueryvalues",
       "kind": "trait",
-      "category": "internals",
+      "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::IntoQueryValues",
       "summary": "What a query parameter is set to: one value (\"date\"), several ([\"ui\", \"gpu\"] or a Vec), or one that there may not be (an Option), where None removes the parameter.",
@@ -40254,7 +40254,7 @@
       "name": "NumberBinding",
       "slug": "numberbinding",
       "kind": "struct",
-      "category": "internals",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::NumberBinding",
       "summary": "A number of any type that a control edits, as one of f64.",
@@ -40615,7 +40615,7 @@
       "name": "NumberRange",
       "slug": "numberrange",
       "kind": "trait",
-      "category": "internals",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::NumberRange",
       "summary": "What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.",
@@ -40657,7 +40657,7 @@
       "name": "NumberRangeBinding",
       "slug": "numberrangebinding",
       "kind": "struct",
-      "category": "internals",
+      "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::NumberRangeBinding",
       "summary": "The two ends of a range of numbers of any type that a control edits.",
@@ -45938,7 +45938,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Minimum allowed gap between low and high values (defaults to `0.0`)."
+          "docs": "Minimum allowed gap between low and high values (defaults to `0.0`), which is rounded up for whole numbers."
         },
         {
           "name": "on_editing_changed",
@@ -52862,7 +52862,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Sets the increment/decrement amount (defaults to `1.0`)."
+          "docs": "Sets the increment/decrement amount (defaults to `1.0`), which is at least 1 for whole numbers."
         },
         {
           "name": "wrap",
@@ -52875,7 +52875,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "When true (and both `min` and `max` are set), stepping past one end wraps to the other."
+          "docs": "When true (and both `min` and `max` are set), stepping past one end wraps to the other. A number without negatives\nhas 0 as its `min` when no other is set."
         },
         {
           "name": "style",
@@ -58490,7 +58490,7 @@
       "name": "TextDecorationOptions",
       "slug": "textdecorationoptions",
       "kind": "struct",
-      "category": "internals",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextDecorationOptions",
       "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",

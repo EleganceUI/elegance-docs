@@ -1,7 +1,7 @@
 # Elegance API Reference: Layout, Navigation & Routing
 
 > Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
-> 89 public symbols.
+> 90 public symbols.
 
 ## AspectRatioOptions
 
@@ -676,6 +676,18 @@ pub struct If { /* private fields */ }
 **Methods:**
 - `pub fn new(condition: impl IntoProp<bool>, then: impl IntoView) -> Self` - `then` while `condition` is true, and nothing while it is not.
 - `pub fn otherwise(self, view: impl IntoView) -> Self` - What is shown while the condition is false.
+
+## IntoQueryValues
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoQueryValues;` | **Crate:** `elg-ui`
+- **Summary:** What a query parameter is set to: one value ("date"), several (["ui", "gpu"] or a Vec), or one that there may not be (an Option), where None removes the parameter.
+
+```rust
+pub trait IntoQueryValues
+```
+
+**Methods:**
+- `fn into_query_values(self) -> Vec<String>`
 
 ## Layout
 

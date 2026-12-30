@@ -1,7 +1,7 @@
 # Elegance API Reference: Text, Fonts & Media
 
 > Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
-> 70 public symbols.
+> 71 public symbols.
 
 ## async_image
 
@@ -985,6 +985,19 @@ pub struct Text { /* private fields */ }
 - `pub fn tracking(self, tracking: impl IntoProp<f32>) -> Self` - Extra horizontal space between character clusters, in points. Positive widens, negative tightens.
 - `pub fn truncation_mode(self, mode: impl IntoProp<TruncationMode>) -> Self` - Where an ellipsis is placed when this text exceeds its line limit or maximum height.
 - `pub fn selectable(self, selectable: impl IntoProp<bool>) -> Self` - Lets the person using the app select the text, while `selectable` is true.
+
+## TextDecorationOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextDecorationOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.
+
+```rust
+pub struct TextDecorationOptions { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn color(self, color: impl IntoProp<Color>) -> Self` - The color of the line; by default that of the text.
+- `pub fn style(self, style: impl Into<StrokeStyle>) -> Self` - How thick the line is, and its dashes, dots or two lines: one solid line of a point by default.
 
 ## TextEdit
 

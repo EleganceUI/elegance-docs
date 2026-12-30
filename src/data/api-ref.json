@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:10:35.305Z",
+  "generatedAt": "2026-12-30T20:10:41.593Z",
   "symbolCount": 934,
   "categories": [
     {
@@ -3001,6 +3001,13 @@
         "kind": "struct",
         "summary": "Text in the font and the foreground colour of its environment, unless it is given others.",
         "methodCount": 30
+      },
+      {
+        "name": "TextDecorationOptions",
+        "slug": "textdecorationoptions",
+        "kind": "struct",
+        "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",
+        "methodCount": 2
       },
       {
         "name": "TextEdit",
@@ -6540,13 +6547,6 @@
         "kind": "fn",
         "summary": "The latest transaction an effect ran with since the last call, and forgets it.",
         "methodCount": 0
-      },
-      {
-        "name": "TextDecorationOptions",
-        "slug": "textdecorationoptions",
-        "kind": "struct",
-        "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",
-        "methodCount": 2
       },
       {
         "name": "TextGeometry",
@@ -57439,7 +57439,7 @@
       "name": "TextDecorationOptions",
       "slug": "textdecorationoptions",
       "kind": "struct",
-      "category": "internals",
+      "category": "text-media",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::TextDecorationOptions",
       "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",

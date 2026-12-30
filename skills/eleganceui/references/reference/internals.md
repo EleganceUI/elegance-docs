@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 101 public symbols.
+> 100 public symbols.
 
 ## access_id
 
@@ -1115,19 +1115,6 @@ pub fn take_flush_animation() -> Option<Rc<Animation>>
 ```rust
 pub fn take_flush_transaction() -> Option<Transaction>
 ```
-
-## TextDecorationOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextDecorationOptions;` | **Crate:** `elg-ui`
-- **Summary:** How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.
-
-```rust
-pub struct TextDecorationOptions { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn color(self, color: impl IntoProp<Color>) -> Self` - The color of the line; by default that of the text.
-- `pub fn style(self, style: impl Into<StrokeStyle>) -> Self` - How thick the line is, and its dashes, dots or two lines: one solid line of a point by default.
 
 ## TextGeometry
 

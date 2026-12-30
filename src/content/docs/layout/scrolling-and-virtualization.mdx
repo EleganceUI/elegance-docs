@@ -91,7 +91,7 @@ A canvas or a map that scrolls both ways starts in its middle with `anchor: .cen
     },
     {
       name: 'indicators',
-      type: 'ScrollIndicators (.automatic | .always | .never)',
+      type: 'impl IntoProp<ScrollIndicators> (.automatic | .always | .never)',
       defaultVal: '.automatic',
       description: 'Whether overlay scroll bars appear while scrolling or hovering, always, or never.',
     },

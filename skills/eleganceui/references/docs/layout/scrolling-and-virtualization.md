@@ -80,7 +80,7 @@ A canvas or a map that scrolls both ways starts in its middle with `anchor: .cen
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `axes` | `ScrollAxes (.vertical \| .horizontal \| .both)` | `.vertical` | Which axes allow scrolling. |
-| `indicators` | `ScrollIndicators (.automatic \| .always \| .never)` | `.automatic` | Whether overlay scroll bars appear while scrolling or hovering, always, or never. |
+| `indicators` | `impl IntoProp<ScrollIndicators> (.automatic \| .always \| .never)` | `.automatic` | Whether overlay scroll bars appear while scrolling or hovering, always, or never. |
 | `anchor` | `impl IntoProp<UnitPoint>` | `.top_leading` | The point of the content that the view starts at, and holds on to as sizes change unless the user scrolls away. |
 | `position` | `ScrollPosition` | - | Imperative handle for jumping or animating to the top, end, offset, or item key. |
 | `snap_behavior` | `ScrollSnapBehavior` | `.none` | Controls how resting offsets snap after scrolling ends (.paging, .view_aligned, Step, or custom). |

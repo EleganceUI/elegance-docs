@@ -1,7 +1,7 @@
 # Elegance API Reference: Controls & Inputs
 
 > Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-> 75 public symbols.
+> 80 public symbols.
 
 ## AlertAction
 
@@ -285,6 +285,30 @@ pub struct DisclosureGroupConfiguration { /* private fields */ }
 - `pub fn is_expanded(&self) -> bool` - Whether the group is currently expanded. A tracked read.
 - `pub fn toggle(&self)` - Flips the expansion state inside the style's animation.
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## IntoNumberBinding
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoNumberBinding;` | **Crate:** `elg-ui`
+- **Summary:** What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.
+
+```rust
+pub trait IntoNumberBinding
+```
+
+**Methods:**
+- `fn into_number_binding(self) -> NumberBinding`
+
+## IntoNumberRangeBinding
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoNumberRangeBinding;` | **Crate:** `elg-ui`
+- **Summary:** What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.
+
+```rust
+pub trait IntoNumberRangeBinding
+```
+
+**Methods:**
+- `fn into_number_range_binding(self) -> NumberRangeBinding`
 
 ## Label
 
@@ -696,6 +720,15 @@ pub enum MenuRole {
 pub type MenuSource = Rc<Vec<MenuBarItem>>;
 ```
 
+## NumberBinding
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberBinding;` | **Crate:** `elg-ui`
+- **Summary:** A number of any type that a control edits, as one of f64.
+
+```rust
+pub struct NumberBinding { /* private fields */ }
+```
+
 ## NumberInput
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberInput;` | **Crate:** `elg-ui`
@@ -741,6 +774,28 @@ pub struct NumberInputConfiguration { /* private fields */ }
 - `pub fn is_focused(&self) -> bool`
 - `pub fn is_hovered(&self) -> bool`
 - `pub fn is_enabled(&self) -> bool`
+
+## NumberRange
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::NumberRange;` | **Crate:** `elg-ui`
+- **Summary:** What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.
+
+```rust
+pub trait NumberRange: Clone + 'static
+```
+
+**Methods:**
+- `fn between(low: Self::Number, high: Self::Number) -> Self`
+- `fn ends(&self) -> (Self::Number, Self::Number)`
+
+## NumberRangeBinding
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberRangeBinding;` | **Crate:** `elg-ui`
+- **Summary:** The two ends of a range of numbers of any type that a control edits.
+
+```rust
+pub struct NumberRangeBinding { /* private fields */ }
+```
 
 ## Picker
 
@@ -878,7 +933,7 @@ pub struct RangeSlider { /* private fields */ }
 - `pub fn min(self, min: impl IntoProp<f64>) -> Self` - The value at the leading end, or at the bottom (defaults to `0.0`).
 - `pub fn max(self, max: impl IntoProp<f64>) -> Self` - The value at the trailing end, or at the top (defaults to `1.0`).
 - `pub fn step(self, step: impl IntoProp<f64>) -> Self` - The distance between the values it can take; 0 for any, which is 1 for whole numbers.
-- `pub fn min_distance(self, distance: impl IntoProp<f64>) -> Self` - Minimum allowed gap between low and high values (defaults to `0.0`).
+- `pub fn min_distance(self, distance: impl IntoProp<f64>) -> Self` - Minimum allowed gap between low and high values (defaults to `0.0`), which is rounded up for whole numbers.
 - `pub fn on_editing_changed(self, action: impl FnMut(bool) + 'static) -> Self` - Called with `true` when dragging begins and `false` when it ends.
 - `pub fn style(self, style: impl RangeSliderStyle) -> Self` - Overrides the style of this range slider.
 
@@ -1093,8 +1148,8 @@ pub struct Stepper { /* private fields */ }
 - `pub fn min(self, min: impl Number) -> Self` - Sets the lower bound.
 - `pub fn max(self, max: impl Number) -> Self` - Sets the upper bound.
 - `pub fn range(self, range: RangeInclusive<impl Number>) -> Self` - Sets both minimum and maximum bounds from an inclusive range.
-- `pub fn step(self, step: impl Number) -> Self` - Sets the increment/decrement amount (defaults to `1.0`).
-- `pub fn wrap(self, wrap: bool) -> Self` - When true (and both `min` and `max` are set), stepping past one end wraps to the other.
+- `pub fn step(self, step: impl Number) -> Self` - Sets the increment/decrement amount (defaults to `1.0`), which is at least 1 for whole numbers.
+- `pub fn wrap(self, wrap: bool) -> Self` - When true (and both `min` and `max` are set), stepping past one end wraps to the other. A number without negatives has 0 as its `min` when no other is set.
 - `pub fn style(self, style: impl StepperStyle) -> Self` - Overrides the style of this stepper.
 
 ## StepperConfiguration

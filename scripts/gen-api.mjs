@@ -555,6 +555,7 @@ const CONTROL_NAMES = new Set([
   'MenuSource', 'MenuRequest', 'MenuItemShown', 'RangeThumb', 'SelectionController',
   'NumberInputConfiguration', 'RowConfiguration', 'menu_bar_view', 'find_menu_item',
   'resolve_menus',
+  'NumberBinding', 'NumberRange', 'NumberRangeBinding', 'IntoNumberBinding', 'IntoNumberRangeBinding',
 ]);
 
 const LAYOUT_NAMES = new Set([
@@ -564,7 +565,7 @@ const LAYOUT_NAMES = new Set([
   'VSplitView', 'Spacer', 'Separator', 'ForEach', 'If', 'Match', 'EmptyView', 'Cached',
   'ContainerLayout', 'CachedLayout', 'LayoutProposal', 'PinnedOptions',
   'Router', 'Slot', 'Navigator', 'Routable', 'UrlPath', 'HistoryBackend', 'HistoryMode',
-  'MemoryHistory', 'RouteError', 'NavigationDirection', 'NavigateAnswer', 'NavigateRequest',
+  'IntoQueryValues', 'MemoryHistory', 'RouteError', 'NavigationDirection', 'NavigateAnswer', 'NavigateRequest',
   'RouteParam', 'RouteRestParam', 'UntypedRoute', 'GuardHandle',
   'GeometryReader', 'GeometryProxy', 'ViewThatFits', 'Group', 'Section',
   'CoordinateSpace', 'FrameOptions', 'Length', 'PaneSizeOptions', 'PaddingOptions', 'AspectRatioOptions',
@@ -601,7 +602,7 @@ const TEXT_MEDIA_NAMES = new Set([
 const PAINT_SHAPE_NAMES = new Set([
   'Rectangle', 'RoundedRectangle', 'Circle', 'Capsule', 'PathShape', 'PathShapeOptions',
   'CustomShape', 'Canvas', 'canvas', 'Shape', 'ShapeExt', 'GraphicsContext', 'CornerRadii',
-  'CornerRadiiOptions', 'IntoRadii', 'IntoShape', 'IntoMask', 'ViewMask', 'FillLayer', 'FillMask',
+  'CornerRadiusOptions', 'IntoRadii', 'IntoShape', 'IntoMask', 'ViewMask', 'FillLayer', 'FillMask',
   'BackdropOptions', 'BlurOptions', 'BorderOptions', 'OutlineOptions', 'ShadowOptions',
   'StrokeOptions', 'StrokePaintOrder', 'TextShadowOptions', 'AnchorOptions', 'ColorFilter',
   'DecorationModifier', 'DecorationOptions', 'DecorationPlacement', 'EffectModifier', 'Effects',
@@ -652,7 +653,7 @@ const INTERNAL_NAMES = new Set([
 const DSL_NAMES = new Set([
   'elg', 'component', 'asset', 'DotValues', 'Route', 'View', 'IntoView', 'Prop',
   'IntoProp', 'ViewModifier', 'ViewModifiers', 'ModifierFn', 'BasicView', 'Children', 'ChildrenExt', 'Component', 'IntoLabel', 'IntoItemKey', 'IntoBinding',
-  'IntoImage', 'Number', 'NumberSource', 'StepperSource', 'RangeSliderSource',
+  'IntoImage', 'Number',
 ]);
 
 /** What `eleganceui::files` and `eleganceui::platform` have. The prelude has most of it too. */

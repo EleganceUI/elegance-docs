@@ -187,8 +187,10 @@ Each row mounts once when its key first appears, its `Signal<Download>` updates 
 
 Both `VStack` and `LazyVStack` work with `ForEach`, and each shines in different situations:
 
-- **Use `VStack { ForEach(...) }` for short to medium lists (dozens of items) or animated removals:** A regular `VStack` mounts every item and retains exiting rows while their `.transition(...)` animations play out.
+- **Use `VStack { ForEach(...) }` for short to medium lists (dozens of items):** A regular `VStack` mounts every item.
 - **Use `ScrollView { LazyVStack { ForEach(...) } }` for long lists (hundreds or thousands of items):** `LazyVStack` (and `LazyHStack`) virtualizes the list, mounting only the items near the visible viewport as you scroll.
+
+Rows come and go the same way in both: change the list inside `with_animation(...)`, and a row that leaves stays until its `.transition(...)` has played out.
 
 ```rust
 elg! {

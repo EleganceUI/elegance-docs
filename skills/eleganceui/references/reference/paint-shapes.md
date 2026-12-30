@@ -1,7 +1,7 @@
 # Elegance API Reference: Shapes, Paint & Geometry
 
 > Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
-> 76 public symbols.
+> 77 public symbols.
 
 ## Alignment
 
@@ -429,6 +429,39 @@ pub struct CornerRadii {
 **Methods:**
 - `pub const fn new( top_left: f32, top_right: f32, bottom_right: f32, bottom_left: f32, ) -> Self` - A radius for each corner, clockwise from top-left.
 - `pub const fn all(radius: f32) -> Self` - The same radius on every corner.
+
+## CornerRadiusOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::CornerRadiusOptions;` | **Crate:** `elg-ui`
+- **Summary:** The curve of rounded corners, and the corners that have another radius than the rest: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous).
+
+```rust
+pub struct CornerRadiusOptions {
+    pub style: CornerStyle,
+    pub top_left: Option<Prop<f32>>,
+    pub top_right: Option<Prop<f32>>,
+    pub bottom_right: Option<Prop<f32>>,
+    pub bottom_left: Option<Prop<f32>>,
+}
+```
+
+**Fields:**
+- `style: CornerStyle`
+- `top_left: Option<Prop<f32>>`
+- `top_right: Option<Prop<f32>>`
+- `bottom_right: Option<Prop<f32>>`
+- `bottom_left: Option<Prop<f32>>`
+
+**Methods:**
+- `pub fn style(self, style: impl Into<CornerStyle>) -> Self` - How the corners curve into the edges: as a circle, or continuous, as those of the shapes of macOS and iOS.
+- `pub fn top_left(self, radius: impl IntoProp<f32>) -> Self`
+- `pub fn top_right(self, radius: impl IntoProp<f32>) -> Self`
+- `pub fn bottom_right(self, radius: impl IntoProp<f32>) -> Self`
+- `pub fn bottom_left(self, radius: impl IntoProp<f32>) -> Self`
+- `pub fn top(self, radius: impl IntoProp<f32>) -> Self` - Top-left and top-right corners.
+- `pub fn bottom(self, radius: impl IntoProp<f32>) -> Self` - Bottom-left and bottom-right corners.
+- `pub fn leading(self, radius: impl IntoProp<f32>) -> Self` - Top-left and bottom-left corners.
+- `pub fn trailing(self, radius: impl IntoProp<f32>) -> Self` - Top-right and bottom-right corners.
 
 ## CornerStyle
 

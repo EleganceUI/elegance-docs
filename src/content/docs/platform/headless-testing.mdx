@@ -129,6 +129,14 @@ assert!(!end.animating);
 
 When writing unit tests for `Animated` values or reactive timers outside a `TestWindow`, construct `let clock = TestClock::start();` (or `TestClock::at(1.0)`), move time with `clock.advance(0.25)`, and let `TestClock`'s `Drop` implementation reset the thread-local clock back to `0.0` automatically.
 
+A clock also says which day it is, for views that show or limit [dates](../../controls/dates/). Until it is dropped, `Date::today()` is that day:
+
+```rust
+let clock = TestClock::start();
+
+clock.set_today("2026-12-30".parse().unwrap());
+```
+
 ## Faking Clipboard & Desktop Services (`FakeClipboard`, `FakeDesktop`)
 
 Every `TestWindow` attaches an in-memory `FakeClipboard` by default (accessed via `window.clipboard()`). To test views that open file pickers, emit notifications, or set badges without touching the real OS, attach a `FakeDesktop` through `TestWindowOptions::desktop`:

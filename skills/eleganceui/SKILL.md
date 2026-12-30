@@ -65,20 +65,20 @@ Load only the specific guide(s) relevant to the current task:
 
 ## Bundled API Reference (`references/reference/`)
 
-- **[All View Modifiers (249 modifiers)](references/reference/modifiers.md):** Signatures of every modifier in `eleganceui::prelude::*`, by family.
+- **[All View Modifiers (232 modifiers)](references/reference/modifiers.md):** Signatures of every modifier in `eleganceui::prelude::*`, by family.
 - **[Controls & Inputs (75)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
 - **[Layout, Navigation & Routing (86)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
 - **[State & Reactivity (32)](references/reference/state.md):** Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
 - **[Macros & View Core (21)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
 - **[Animation & Transitions (42)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
-- **[Shapes, Paint & Geometry (76)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
+- **[Shapes, Paint & Geometry (75)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
 - **[Text, Fonts & Media (70)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
 - **[Styles & Design Tokens (177)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
-- **[Events, Focus & Accessibility (90)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
+- **[Events, Focus & Accessibility (89)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
 - **[App & Windows (20)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
 - **[Files & Platform Services (21)](references/reference/desktop.md):** File and folder pickers and reading what was chosen, notifications, tray icons, taskbar/dock badges, and opening URLs.
 - **[Storage (31)](references/reference/storage.md):** Settings, session values, secrets, cookies, and databases that an app saves under its id.
 - **[Embedded WebView (27)](references/reference/webview.md):** Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.
 - **[Testing Utilities (34)](references/reference/testing.md):** Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, FakeWebViewHost, and AppHarness behind the test-utils feature.
 - **[Direct wgpu Integration (9)](references/reference/wgpu.md):** Zero-copy shared GPU textures between custom wgpu render threads and Elegance views.
-- **[Tree & Extension Internals (100)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
+- **[Tree & Extension Internals (107)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.

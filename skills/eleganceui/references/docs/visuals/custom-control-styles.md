@@ -154,7 +154,7 @@ impl ViewModifier for ElevatedCard {
             { content }
                 .padding(16)
                 .background_in(.surface, RoundedRectangle(radius))
-                .border_in(.outline, 1, RoundedRectangle(radius))
+                .border(.outline, 1, shape: RoundedRectangle(radius))
                 .shadow_with(|s| s.color(Color::BLACK.with_opacity(0.14)).radius(16).y(6))
         }
         .into_view()

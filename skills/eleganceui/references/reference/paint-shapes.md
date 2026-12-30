@@ -1,7 +1,7 @@
 # Elegance API Reference: Shapes, Paint & Geometry
 
 > Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
-> 76 public symbols.
+> 75 public symbols.
 
 ## Alignment
 
@@ -202,11 +202,12 @@ pub struct BlurOptions {
 ## BorderOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::BorderOptions;` | **Crate:** `elg-ui`
-- **Summary:** Options for a styled border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) in elg!.
+- **Summary:** Options for a border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) or .border(.outline, .hairline, edges: .bottom) in elg!.
 
 ```rust
 pub struct BorderOptions {
     pub shape: Shape,
+    pub edges: Edges,
     pub style: Option<StrokeStyle>,
     pub cap: Option<LineCap>,
     pub join: Option<LineJoin>,
@@ -220,7 +221,8 @@ pub struct BorderOptions {
 
 **Fields:**
 - `shape: Shape`
-- `style: Option<StrokeStyle>`
+- `edges: Edges`: The sides that it is along, with the rounded corners at their ends. A shape that is a path has none, and its line goes all around.
+- `style: Option<StrokeStyle>`: Its width is that of the border instead.
 - `cap: Option<LineCap>`
 - `join: Option<LineJoin>`
 - `miter_limit: Option<f32>`
@@ -231,6 +233,7 @@ pub struct BorderOptions {
 
 **Methods:**
 - `pub fn shape(self, shape: impl IntoShape) -> Self`
+- `pub fn edges(self, edges: impl Into<Edges>) -> Self`
 - `pub fn corner_radius(self, radius: impl Number) -> Self`
 - `pub fn style(self, style: StrokeStyle) -> Self`
 - `pub fn cap(self, cap: impl Into<LineCap>) -> Self`
@@ -427,37 +430,6 @@ pub struct CornerRadii {
 - `pub const fn new( top_left: f32, top_right: f32, bottom_right: f32, bottom_left: f32, ) -> Self` - A radius for each corner, clockwise from top-left.
 - `pub const fn all(radius: f32) -> Self` - The same radius on every corner.
 
-## CornerRadiiOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::CornerRadiiOptions;` | **Crate:** `elg-ui`
-- **Summary:** Per-corner radii built by naming the corners or edges to round: .corner_radii(top_left: 12, top_right: 12) or .corner_radii(top: 12).
-
-```rust
-pub struct CornerRadiiOptions {
-    pub top_left: Option<Prop<f32>>,
-    pub top_right: Option<Prop<f32>>,
-    pub bottom_right: Option<Prop<f32>>,
-    pub bottom_left: Option<Prop<f32>>,
-}
-```
-
-**Fields:**
-- `top_left: Option<Prop<f32>>`
-- `top_right: Option<Prop<f32>>`
-- `bottom_right: Option<Prop<f32>>`
-- `bottom_left: Option<Prop<f32>>`
-
-**Methods:**
-- `pub fn top_left(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn top_right(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn bottom_right(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn bottom_left(self, radius: impl IntoProp<f32>) -> Self`
-- `pub fn top(self, radius: impl IntoProp<f32>) -> Self` - Top-left and top-right corners.
-- `pub fn bottom(self, radius: impl IntoProp<f32>) -> Self` - Bottom-left and bottom-right corners.
-- `pub fn leading(self, radius: impl IntoProp<f32>) -> Self` - Top-left and bottom-left corners.
-- `pub fn trailing(self, radius: impl IntoProp<f32>) -> Self` - Top-right and bottom-right corners.
-- `pub fn all(self, radius: impl IntoProp<f32>) -> Self` - Every corner.
-
 ## CornerStyle
 
 - **Kind:** `enum` | **Import:** `use eleganceui::prelude::CornerStyle;` | **Crate:** `elg-geometry`
@@ -592,6 +564,7 @@ pub trait EffectModifier: 'static
 pub struct Effects {
     pub clip_shape: Option<Shape>,
     pub corner_radii: Option<Prop<CornerRadii>>,
+    pub corner_style: CornerStyle,
     pub content_shape: Option<Shape>,
     pub ignores_hits: bool,
     pub offset: Option<(Prop<f32>, Prop<f32>)>,
@@ -615,6 +588,7 @@ pub struct Effects {
 **Fields:**
 - `clip_shape: Option<Shape>`
 - `corner_radii: Option<Prop<CornerRadii>>`: Clips to a rounded rectangle whose corner radii can be uniform, per-corner, or reactive.
+- `corner_style: CornerStyle`: How those corners curve into the edges.
 - `content_shape: Option<Shape>`
 - `ignores_hits: bool`: False: the view and everything in it ignore the pointer.
 - `offset: Option<(Prop<f32>, Prop<f32>)>`: Moves what is drawn, and where it is hit, right and down, without affecting layout.
@@ -952,7 +926,7 @@ pub struct OutlineOptions {
 **Fields:**
 - `offset: Prop<f32>`: Gap between the view's edge and the outline, in points (CSS `outline-offset`).
 - `shape: Shape`: Shape the outline follows (default: rectangle).
-- `style: Option<StrokeStyle>`: Optional preset stroke style.
+- `style: Option<StrokeStyle>`: Its width is that of the outline instead.
 - `cap: Option<LineCap>`
 - `join: Option<LineJoin>`
 - `miter_limit: Option<f32>`

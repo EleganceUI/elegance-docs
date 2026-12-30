@@ -1017,12 +1017,8 @@ pub struct Navigator { /* private fields */ }
 - `pub fn is_url_active(&self, url: &UrlPath) -> bool` - `is_active` for a URL. Tracked reactive read.
 - `pub fn query(&self, key: &str) -> Option<String>` - Reads the first value of query parameter `key` on the current URL. Tracked reactive read.
 - `pub fn query_all(&self, key: &str) -> Vec<String>` - Reads all values of query parameter `key` on the current URL. Tracked reactive read.
-- `pub fn replace_query(&self, key: impl Into<String>, value: impl Into<String>)` - Replaces query parameter `key` with `value` in place without adding a Back history entry and without remounting the active view.
-- `pub fn push_query(&self, key: impl Into<String>, value: impl Into<String>)` - Updates query parameter `key` to `value` and pushes a new history entry, updating the active view in place without remounting.
-- `pub fn replace_query_all<I, S>(&self, key: impl Into<String>, values: I) where I: IntoIterator<Item = S>, S: Into<String>,` - Replaces all occurrences of query parameter `key` with `values` in place without adding a Back history entry.
-- `pub fn push_query_all<I, S>(&self, key: impl Into<String>, values: I) where I: IntoIterator<Item = S>, S: Into<String>,` - Replaces all occurrences of query parameter `key` with `values` and pushes a new history entry.
-- `pub fn remove_query(&self, key: &str)` - Removes all occurrences of query parameter `key` in place without adding a Back history entry.
-- `pub fn push_remove_query(&self, key: &str)` - Removes all occurrences of query parameter `key` and pushes a new history entry.
+- `pub fn replace_query(&self, key: impl Into<String>, values: impl IntoQueryValues)` - Sets the query parameter `key` to `values` in place, without adding a Back history entry and without remounting the active view: one value, several, or none, which removes the parameter.
+- `pub fn push_query(&self, key: impl Into<String>, values: impl IntoQueryValues)` - `replace_query` that adds a history entry, for Back to undo it.
 - `pub fn query_binding<T: RouteParam + Default + 'static>( &self, key: impl Into<String>, ) -> Binding<T>` - A binding of the query parameter `key`, for a control: what it is set to is written in the URL, and the control follows the URL.
 - `pub fn push_query_binding<T: RouteParam + Default + 'static>( &self, key: impl Into<String>, ) -> Binding<T>` - `query_binding` that adds a history entry each time it is set to another value.
 - `pub fn on_before_navigate( &self, guard: impl Fn(&NavigateRequest) -> NavigateAnswer + 'static, ) -> GuardHandle` - Registers a navigation guard invoked before navigations to another path commit. A change of only the query or the hash leaves the page where it is, and asks no guard.
@@ -1469,8 +1465,7 @@ pub struct UrlPath { /* private fields */ }
 - `pub fn matches(&self, target: &Self) -> bool` - Whether this URL is at `target`: it has the same path, and what `target` names of the query and the hash. What else this URL has does not count.
 - `pub fn is_below(&self, section: &Self) -> bool` - Whether the path of this URL is that of `section` with more after it.
 - `pub fn is_within(&self, section: &Self) -> bool` - Whether this URL is at `section` (`matches`) or `below` it.
-- `pub fn with_query(self, key: impl Into<String>, value: impl Into<String>) -> Self` - Returns a copy with `key` set to a single `value` (replacing any prior occurrences of `key`).
-- `pub fn with_query_values<I, S>(self, key: impl Into<String>, values: I) -> Self where I: IntoIterator<Item = S>, S: Into<String>,` - Returns a copy with all occurrences of `key` replaced by `values`.
+- `pub fn with_query(self, key: impl Into<String>, values: impl IntoQueryValues) -> Self` - Returns a copy with `key` set to `values`: one, several, or none, which removes it. They take the place of what `key` was set to before.
 - `pub fn append_query(self, key: impl Into<String>, value: impl Into<String>) -> Self` - Returns a copy with an additional `(key, value)` query parameter appended (preserving any existing entries with the same `key`).
 - `pub fn without_query(self, key: &str) -> Self` - Returns a copy with all occurrences of `key` removed from the query string.
 - `pub fn with_hash(self, hash: Option<String>) -> Self` - Returns a copy with the hash fragment set (or cleared when `None` or empty).

@@ -157,7 +157,7 @@ Elegance uses the exact same `Environment::<K>::new().get()` mechanism to expose
 | `WindowKey` | `WindowRef` | Handle to the current window for updating the window title, minimizing, maximizing, or closing. |
 | `AppKey` | `Option<AppHandle>` | Running application handle for opening secondary windows, querying multi-window support, or quitting. |
 | `FocusKey` | `Option<FocusManager>` | Focus manager for inspecting or moving keyboard focus inside the current window. |
-| `FocusScopeKey` | `Option<FocusHandle>` | Nearest enclosing focus scope created by .focus_scope(...) or .focus_trap(...). |
+| `FocusScopeKey` | `Option<FocusHandle>` | Nearest enclosing focus scope created by .focus_scope(...). |
 | `PopupHostKey` | `Option<Rc<dyn PopupHost>>` | Popup window host when the platform supports separate popup windows (None on fallback overlay hosts). |
 
 For example, copying a share link to the clipboard from any deeply nested button takes just a few lines:

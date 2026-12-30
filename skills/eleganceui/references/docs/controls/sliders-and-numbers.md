@@ -6,14 +6,14 @@ Numeric values show up everywhere in desktop and creative tools, from audio gain
 
 | Control | Value Type | Best Interaction |
 | --- | --- | --- |
-| **`Slider`** | `f32` | Scrubbing a single value along a visual min/max track |
-| **`RangeSlider`** | `RangeInclusive<f32>` or `(f32, f32)` | Selecting a lower and upper bound on the same track |
-| **`Stepper`** | `i32`, `f32`, or `f64` | Small discrete increments (`-` / `+`) with optional wrap-around |
-| **`NumberInput`** | `i32`, `f32`, or `f64` | Typing exact values, stepping with arrows, or dragging sideways to scrub |
+| **`Slider`** | any number | Scrubbing a single value along a visual min/max track |
+| **`RangeSlider`** | a `RangeInclusive` or a pair of any number | Selecting a lower and upper bound on the same track |
+| **`Stepper`** | any number | Small discrete increments (`-` / `+`) with optional wrap-around |
+| **`NumberInput`** | any number | Typing exact values, stepping with arrows, or dragging sideways to scrub |
 
 ## Continuous and Stepped Values with `Slider`
 
-`Slider` binds to a `State<f32>` or `Binding<f32>`. Users can drag the thumb, click anywhere along the track, or adjust the value with the keyboard (`Left`/`Right` arrows, `PageUp`/`PageDown`, `Home`, and `End`) while focused.
+`Slider` binds to a `State` or `Binding` of a number of any type, such as `f32` or `usize`; a whole number goes in whole steps. Users can drag the thumb, click anywhere along the track, or adjust the value with the keyboard (`Left`/`Right` arrows, `PageUp`/`PageDown`, `Home`, and `End`) while focused.
 
 ```rust
 use eleganceui::prelude::*;
@@ -59,7 +59,7 @@ Using `.on_editing_changed(...)` is especially useful when an undo stack or netw
 
 ## Interval Selection with `RangeSlider`
 
-When users filter between a minimum and maximum bound (price ranges, audio trim points, date windows), use `RangeSlider`. It binds directly to `State<RangeInclusive<f32>>` (like `20.0..=80.0_f32`) or to a tuple via `RangeSlider::tuple(State<(f32, f32)>)`.
+When users filter between a minimum and maximum bound (price ranges, audio trim points, date windows), use `RangeSlider`. It binds to a `RangeInclusive` (like `20.0..=80.0_f32`) or to a pair such as `(20, 80)`, of numbers of any type.
 
 Set `.min_distance(...)` to guarantee that the start and end thumbs stay separated by at least that span:
 
@@ -94,7 +94,7 @@ Both thumbs are individually focusable and support arrow-key nudging while keepi
 
 ## Discrete Adjustments with `Stepper`
 
-`Stepper` presents an optional label beside a compact `-` / `+` segmented pill. Inside `elg!`, it automatically accepts `State` or `Binding` of `i32`, `f32`, or `f64` (in Rust builder code outside `elg!`, use `Stepper::new(f64)`, `Stepper::float(f32)`, or `Stepper::integer(i32)`).
+`Stepper` presents an optional label beside a compact `-` / `+` segmented pill. It takes a `State` or `Binding` of a number of any type. One that cannot be negative, such as a `usize`, ends at 0.
 
 At `min` or `max`, the corresponding button automatically disables unless `.wrap(true)` is enabled, in which case stepping past `max` wraps around to `min` (and vice versa):
 
@@ -124,7 +124,7 @@ fn PrintOptions() -> impl IntoView {
 
 ## Precision Editing and Scrubbing with `NumberInput`
 
-When users need exact numeric entry (canvas coordinates, stroke widths, percentages, timeouts) alongside fast nudging, reach for `NumberInput`. Like `Stepper`, `NumberInput` accepts `i32`, `f32`, or `f64` bindings inside `elg!` (or `NumberInput::new(f64)`, `NumberInput::float(f32)`, and `NumberInput::integer(i32)`).
+When users need exact numeric entry (canvas coordinates, stroke widths, percentages, timeouts) alongside fast nudging, reach for `NumberInput`. Like `Stepper`, it takes a number of any type. A whole number is set to whole numbers only, and shows no decimals.
 
 `NumberInput` combines three input styles in one compact control:
 1. **Direct typing:** Click and type a value, validated and clamped to `.min(...)` / `.max(...)` on commit (or continuously while typing if `.live(true)` is enabled).
@@ -211,7 +211,7 @@ fn WidthField(widths: State<Vec<f64>>) -> impl IntoView {
 `Checkbox` has the same option.
 
 > **TIP: Pair Slider and NumberInput on the same State**
-> Because both controls accept a `State<f32>`, you can place a `Slider(val)` beside a `NumberInput(val)` bound to the exact same handle. Scrubbing either control updates the other immediately with zero glue code.
+> Both controls take the same types of numbers, so you can place a `Slider(val)` beside a `NumberInput(val)` bound to the exact same handle. Scrubbing either control updates the other immediately with zero glue code.
 
 > **WARNING: Keep .format and .parse inverse to each other**
 > If you set a custom `.formatter(...)` that appends a unit like `" ms"`, always provide a `.parser(...)` (or use `.format(fmt, parse)`) that strips that unit back out. Otherwise, committing text that still contains the formatted suffix will fail to parse and revert to the previous value.
@@ -220,9 +220,9 @@ fn WidthField(widths: State<Vec<f64>>) -> impl IntoView {
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `.min(v) / .max(v)` | `impl IntoProp<f32> \| impl IntoProp<f64> \| impl Number` | - | Clamps the editable range on Slider, RangeSlider, Stepper, and NumberInput. |
-| `.step(delta)` | `impl IntoProp<f32> \| impl IntoProp<f64> \| impl Number` | - | Snaps Slider/RangeSlider values when > 0.0; sets button/arrow increment on Stepper and NumberInput. |
-| `.min_distance(gap)` | `impl IntoProp<f32>` | `0.0` | RangeSlider only. Enforces a minimum separation between start and end thumbs. |
+| `.min(v) / .max(v)` | `impl IntoProp<f64> \| impl Number` | - | Clamps the editable range on Slider, RangeSlider, Stepper, and NumberInput. |
+| `.step(delta)` | `impl IntoProp<f64> \| impl Number` | - | Snaps Slider/RangeSlider values when > 0.0; sets button/arrow increment on Stepper and NumberInput. |
+| `.min_distance(gap)` | `impl IntoProp<f64>` | `0.0` | RangeSlider only. Enforces a minimum separation between start and end thumbs. |
 | `.wrap(bool)` | `bool` | `false` | Stepper only. Wraps from max back to min and vice versa instead of disabling at the bounds. |
 | `.decimals(n) / .format(fmt, parse)` | `impl IntoProp<i32>, Fn(f64) -> String, Fn(&str) -> Option<f64>` | - | NumberInput only. Controls decimal precision and custom unit formatting/parsing. |
 | `.live(bool) / .shows_buttons(bool) / .scrubs(bool)` | `impl IntoProp<bool>` | - | NumberInput only. Toggles live updates while typing, +/- step buttons, and horizontal drag scrubbing. |
@@ -230,7 +230,7 @@ fn WidthField(widths: State<Vec<f64>>) -> impl IntoView {
 
 ### Numeric Control APIs
 
-- [`Slider`](../../reference/controls.md) (struct): Single-thumb continuous or stepped f32 slider.
-- [`RangeSlider`](../../reference/controls.md) (struct): Dual-thumb interval slider for RangeInclusive<f32> or (f32, f32).
+- [`Slider`](../../reference/controls.md) (struct): Single-thumb continuous or stepped slider of any number.
+- [`RangeSlider`](../../reference/controls.md) (struct): Dual-thumb interval slider of a RangeInclusive or a pair of any number.
 - [`Stepper`](../../reference/controls.md) (struct): Discrete - / + increment control with optional wrap-around.
 - [`NumberInput`](../../reference/controls.md) (struct): Validated numeric entry with formatting, arrow stepping, and drag scrubbing.

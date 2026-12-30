@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T16:50:48.606Z",
-  "symbolCount": 934,
+  "generatedAt": "2026-12-30T17:14:54.023Z",
+  "symbolCount": 953,
   "categories": [
     {
       "id": "controls",
@@ -182,6 +182,69 @@
         "methodCount": 2
       },
       {
+        "name": "Date",
+        "slug": "date",
+        "kind": "struct",
+        "summary": "A day of the Gregorian calendar, from the year 1 to 9999.",
+        "methodCount": 12
+      },
+      {
+        "name": "DateBinding",
+        "slug": "datebinding",
+        "kind": "struct",
+        "summary": "The day that a control edits, whether there can be none or not.",
+        "methodCount": 0
+      },
+      {
+        "name": "DateBounds",
+        "slug": "datebounds",
+        "kind": "struct",
+        "summary": "The days that can be chosen, from the first to the last.",
+        "methodCount": 0
+      },
+      {
+        "name": "DatePicker",
+        "slug": "datepicker",
+        "kind": "struct",
+        "summary": "Chooses a day: DatePicker(\"Due\", due) for a State<Date>, or a State<Option<Date>>, which can be cleared.",
+        "methodCount": 7
+      },
+      {
+        "name": "DatePickerConfiguration",
+        "slug": "datepickerconfiguration",
+        "kind": "struct",
+        "summary": "What a DatePickerStyle draws a DatePicker or a DateRangePicker from.",
+        "methodCount": 15
+      },
+      {
+        "name": "DateRange",
+        "slug": "daterange",
+        "kind": "trait",
+        "summary": "What a DateRangePicker can edit: the first and the last day as a RangeInclusive or a pair, or an Option of them, which can be cleared.",
+        "methodCount": 2
+      },
+      {
+        "name": "DateRangeBinding",
+        "slug": "daterangebinding",
+        "kind": "struct",
+        "summary": "The first and the last day that a control edits, whether there can be none or not.",
+        "methodCount": 0
+      },
+      {
+        "name": "DateRangePicker",
+        "slug": "daterangepicker",
+        "kind": "struct",
+        "summary": "Chooses a range of days by its first and its last: DateRangePicker(\"Stay\", stay) for a State<RangeInclusive<Date>> or a State<(Date, Date)>, or for a state of an Option of them, which can be cleared.",
+        "methodCount": 7
+      },
+      {
+        "name": "DateValue",
+        "slug": "datevalue",
+        "kind": "trait",
+        "summary": "What a DatePicker can edit: a Date, or an Option of one, which can be cleared.",
+        "methodCount": 2
+      },
+      {
         "name": "DeepLinkChannel",
         "slug": "deeplinkchannel",
         "kind": "struct",
@@ -201,6 +264,27 @@
         "kind": "struct",
         "summary": "What a DisclosureGroupStyle draws a disclosure group from: its header label, lazily mounted content, expansion state, and toggle action.",
         "methodCount": 5
+      },
+      {
+        "name": "IntoDateBinding",
+        "slug": "intodatebinding",
+        "kind": "trait",
+        "summary": "What a DatePicker takes: a state or a binding of a Date or an Option<Date>, or a computed one or a closure, which it only shows.",
+        "methodCount": 1
+      },
+      {
+        "name": "IntoDateBounds",
+        "slug": "intodatebounds",
+        "kind": "trait",
+        "summary": "What can say which days a DatePicker or a DateRangePicker offers: a range of dates such as today.., or a closure that returns one and follows the state it reads.",
+        "methodCount": 1
+      },
+      {
+        "name": "IntoDateRangeBinding",
+        "slug": "intodaterangebinding",
+        "kind": "trait",
+        "summary": "What a DateRangePicker takes: a state or a binding of a DateRange, such as State<Option<RangeInclusive<Date>>>, or a computed one or a closure, which it only shows.",
+        "methodCount": 1
       },
       {
         "name": "Label",
@@ -341,6 +425,13 @@
         "kind": "struct",
         "summary": "What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.",
         "methodCount": 10
+      },
+      {
+        "name": "ParseDateError",
+        "slug": "parsedateerror",
+        "kind": "struct",
+        "summary": "A text that is not a day as Date writes it.",
+        "methodCount": 0
       },
       {
         "name": "Picker",
@@ -607,6 +698,13 @@
         "kind": "struct",
         "summary": "How a tooltip is shown.",
         "methodCount": 12
+      },
+      {
+        "name": "Weekday",
+        "slug": "weekday",
+        "kind": "enum",
+        "summary": "A day of the week.",
+        "methodCount": 2
       },
       {
         "name": "WindowControls",
@@ -3075,6 +3173,13 @@
         "methodCount": 1
       },
       {
+        "name": "AnyDatePickerStyle",
+        "slug": "anydatepickerstyle",
+        "kind": "struct",
+        "summary": "A style of date pickers as the environment holds it.",
+        "methodCount": 1
+      },
+      {
         "name": "AnyDisclosureGroupStyle",
         "slug": "anydisclosuregroupstyle",
         "kind": "struct",
@@ -3236,6 +3341,13 @@
         "methodCount": 0
       },
       {
+        "name": "CalendarDatePickerStyle",
+        "slug": "calendardatepickerstyle",
+        "kind": "struct",
+        "summary": "The calendar in place, under the label.",
+        "methodCount": 0
+      },
+      {
         "name": "CardTabStyle",
         "slug": "cardtabstyle",
         "kind": "struct",
@@ -3320,6 +3432,20 @@
         "methodCount": 1
       },
       {
+        "name": "DatePickerStyle",
+        "slug": "datepickerstyle",
+        "kind": "trait",
+        "summary": "How a DatePicker and a DateRangePicker look.",
+        "methodCount": 1
+      },
+      {
+        "name": "DatePickerStyleKey",
+        "slug": "datepickerstylekey",
+        "kind": "struct",
+        "summary": "The style of the date pickers below, which is read when a date picker is made.",
+        "methodCount": 0
+      },
+      {
         "name": "DeepLinkKey",
         "slug": "deeplinkkey",
         "kind": "struct",
@@ -3345,6 +3471,13 @@
         "slug": "defaultcomboboxstyle",
         "kind": "struct",
         "summary": "The default combo box look: a rounded surface container with the editable field and a trailing dropdown chevron button.",
+        "methodCount": 0
+      },
+      {
+        "name": "DefaultDatePickerStyle",
+        "slug": "defaultdatepickerstyle",
+        "kind": "struct",
+        "summary": "What is chosen on a bordered button that opens a calendar, with the label before it: the default.",
         "methodCount": 0
       },
       {
@@ -5814,7 +5947,7 @@
         "slug": "testclock",
         "kind": "struct",
         "summary": "Time that stands still until a test moves it.",
-        "methodCount": 5
+        "methodCount": 6
       },
       {
         "name": "TestWindow",
@@ -8868,6 +9001,39 @@
             {
               "name": "style",
               "type": "impl ComboBoxStyle"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        }
+      ],
+      "traits": [
+        "Clone",
+        "ControlStyle"
+      ]
+    },
+    {
+      "name": "AnyDatePickerStyle",
+      "slug": "anydatepickerstyle",
+      "kind": "struct",
+      "category": "styles-tokens",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::AnyDatePickerStyle",
+      "summary": "A style of date pickers as the environment holds it.",
+      "docs": "A style of date pickers as the environment holds it.",
+      "declaration": "pub struct AnyDatePickerStyle(/* private */);",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(style: impl DatePickerStyle) -> Self",
+          "params": [
+            {
+              "name": "style",
+              "type": "impl DatePickerStyle"
             }
           ],
           "returns": "Self",
@@ -12695,6 +12861,28 @@
         }
       ],
       "traits": []
+    },
+    {
+      "name": "CalendarDatePickerStyle",
+      "slug": "calendardatepickerstyle",
+      "kind": "struct",
+      "category": "styles-tokens",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::CalendarDatePickerStyle",
+      "summary": "The calendar in place, under the label.",
+      "docs": "The calendar in place, under the label.",
+      "declaration": "pub struct CalendarDatePickerStyle;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "DatePickerStyle",
+        "Debug",
+        "Default"
+      ]
     },
     {
       "name": "Camera",
@@ -17195,6 +17383,736 @@
       ]
     },
     {
+      "name": "Date",
+      "slug": "date",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-core",
+      "importPath": "eleganceui::prelude::Date",
+      "summary": "A day of the Gregorian calendar, from the year 1 to 9999.",
+      "docs": "A day of the Gregorian calendar, from the year 1 to 9999. It is written `2026-12-30`, and read from that.",
+      "declaration": "pub struct Date { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(year: i32, month: u32, day: u32) -> Option<Self>",
+          "params": [
+            {
+              "name": "year",
+              "type": "i32"
+            },
+            {
+              "name": "month",
+              "type": "u32"
+            },
+            {
+              "name": "day",
+              "type": "u32"
+            }
+          ],
+          "returns": "Option<Self>",
+          "hasSelf": false,
+          "docs": "The day, with the month and the day counted from 1; none where there is no such day."
+        },
+        {
+          "name": "today",
+          "signature": "pub fn today() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "The day it is where the user is, by the clock and the time zone of the system."
+        },
+        {
+          "name": "year",
+          "signature": "pub fn year(self) -> i32",
+          "params": [],
+          "returns": "i32",
+          "hasSelf": true,
+          "docs": ""
+        },
+        {
+          "name": "month",
+          "signature": "pub fn month(self) -> u32",
+          "params": [],
+          "returns": "u32",
+          "hasSelf": true,
+          "docs": "The month, where January is 1."
+        },
+        {
+          "name": "day",
+          "signature": "pub fn day(self) -> u32",
+          "params": [],
+          "returns": "u32",
+          "hasSelf": true,
+          "docs": "The day of the month, from 1."
+        },
+        {
+          "name": "month_name",
+          "signature": "pub fn month_name(self) -> &'static str",
+          "params": [],
+          "returns": "&'static str",
+          "hasSelf": true,
+          "docs": "The name of its month in English."
+        },
+        {
+          "name": "weekday",
+          "signature": "pub fn weekday(self) -> Weekday",
+          "params": [],
+          "returns": "Weekday",
+          "hasSelf": true,
+          "docs": ""
+        },
+        {
+          "name": "add_days",
+          "signature": "pub fn add_days(self, days: i32) -> Self",
+          "params": [
+            {
+              "name": "days",
+              "type": "i32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The day that is `days` after this one, or before it where that is negative. It ends at `Date::MIN` and\n`Date::MAX`."
+        },
+        {
+          "name": "add_months",
+          "signature": "pub fn add_months(self, months: i32) -> Self",
+          "params": [
+            {
+              "name": "months",
+              "type": "i32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The same day `months` later, or earlier where that is negative. In a month that is shorter, it is the last day:\na month after January 31 is February 28. It ends at `Date::MIN` and `Date::MAX`."
+        },
+        {
+          "name": "days_since",
+          "signature": "pub fn days_since(self, other: Self) -> i32",
+          "params": [
+            {
+              "name": "other",
+              "type": "Self"
+            }
+          ],
+          "returns": "i32",
+          "hasSelf": true,
+          "docs": "How many days it is after `other`, or before it where that is negative."
+        },
+        {
+          "name": "start_of_month",
+          "signature": "pub fn start_of_month(self) -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The first day of its month."
+        },
+        {
+          "name": "start_of_week",
+          "signature": "pub fn start_of_week(self, first: Weekday) -> Self",
+          "params": [
+            {
+              "name": "first",
+              "type": "Weekday"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The first day of its week, where weeks begin on `first`."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Display",
+        "Eq",
+        "FromStr",
+        "Hash",
+        "Ord",
+        "PartialEq",
+        "PartialOrd"
+      ]
+    },
+    {
+      "name": "DateBinding",
+      "slug": "datebinding",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DateBinding",
+      "summary": "The day that a control edits, whether there can be none or not.",
+      "docs": "The day that a control edits, whether there can be none or not.",
+      "declaration": "pub struct DateBinding(/* private */);",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone"
+      ]
+    },
+    {
+      "name": "DateBounds",
+      "slug": "datebounds",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DateBounds",
+      "summary": "The days that can be chosen, from the first to the last.",
+      "docs": "The days that can be chosen, from the first to the last.",
+      "declaration": "pub struct DateBounds(/* private */);",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone"
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "slug": "datepicker",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DatePicker",
+      "summary": "Chooses a day: DatePicker(\"Due\", due) for a State<Date>, or a State<Option<Date>>, which can be cleared.",
+      "docs": "Chooses a day: `DatePicker(\"Due\", due)` for a `State<Date>`, or a `State<Option<Date>>`, which can be cleared.",
+      "declaration": "pub struct DatePicker(/* private */);",
+      "dslOverloads": [
+        "DatePicker(impl IntoDateBinding)",
+        "DatePicker(impl IntoLabel, impl IntoDateBinding)"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(label: impl IntoLabel, selection: impl IntoDateBinding) -> Self",
+          "params": [
+            {
+              "name": "label",
+              "type": "impl IntoLabel"
+            },
+            {
+              "name": "selection",
+              "type": "impl IntoDateBinding"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        },
+        {
+          "name": "unlabeled",
+          "signature": "pub fn unlabeled(selection: impl IntoDateBinding) -> Self",
+          "params": [
+            {
+              "name": "selection",
+              "type": "impl IntoDateBinding"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        },
+        {
+          "name": "format",
+          "signature": "pub fn format(self, format: impl Fn(Date) -> String + 'static) -> Self",
+          "params": [
+            {
+              "name": "format",
+              "type": "impl Fn(Date) -> String + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How the day is written on the button: `30 Dec 2026` unless set."
+        },
+        {
+          "name": "range",
+          "signature": "pub fn range(self, range: impl IntoDateBounds) -> Self",
+          "params": [
+            {
+              "name": "range",
+              "type": "impl IntoDateBounds"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The days that there are to choose from: a range such as `Date::today()..`, or a closure that returns one.\nAll of them unless set."
+        },
+        {
+          "name": "first_weekday",
+          "signature": "pub fn first_weekday(self, weekday: impl Into<Weekday>) -> Self",
+          "params": [
+            {
+              "name": "weekday",
+              "type": "impl Into<Weekday>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The day that weeks begin on: Monday unless set."
+        },
+        {
+          "name": "placeholder",
+          "signature": "pub fn placeholder(self, placeholder: impl IntoProp<String>) -> Self",
+          "params": [
+            {
+              "name": "placeholder",
+              "type": "impl IntoProp<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What the button says where nothing is chosen."
+        },
+        {
+          "name": "style",
+          "signature": "pub fn style(self, style: impl DatePickerStyle) -> Self",
+          "params": [
+            {
+              "name": "style",
+              "type": "impl DatePickerStyle"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Overrides the style of this picker."
+        }
+      ],
+      "traits": [
+        "BasicView",
+        "IntoView"
+      ]
+    },
+    {
+      "name": "DatePickerConfiguration",
+      "slug": "datepickerconfiguration",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DatePickerConfiguration",
+      "summary": "What a DatePickerStyle draws a DatePicker or a DateRangePicker from.",
+      "docs": "What a `DatePickerStyle` draws a `DatePicker` or a `DateRangePicker` from.",
+      "declaration": "pub struct DatePickerConfiguration { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "label",
+          "signature": "pub fn label(&self) -> Option<View>",
+          "params": [],
+          "returns": "Option<View>",
+          "hasSelf": true,
+          "docs": "What the day is for, if it says so."
+        },
+        {
+          "name": "date",
+          "signature": "pub fn date(&self) -> Option<Date>",
+          "params": [],
+          "returns": "Option<Date>",
+          "hasSelf": true,
+          "docs": "The day that is chosen, which is the first where it is a range. A tracked read."
+        },
+        {
+          "name": "days",
+          "signature": "pub fn days(&self) -> Option<RangeInclusive<Date>>",
+          "params": [],
+          "returns": "Option<RangeInclusive<Date>>",
+          "hasSelf": true,
+          "docs": "The days that are chosen, from the first to the last: just the one where it is not a range. A tracked read."
+        },
+        {
+          "name": "text",
+          "signature": "pub fn text(&self) -> String",
+          "params": [],
+          "returns": "String",
+          "hasSelf": true,
+          "docs": "What is chosen as text, or the placeholder where there is nothing. A tracked read."
+        },
+        {
+          "name": "select",
+          "signature": "pub fn select(&self, date: Option<Date>)",
+          "params": [
+            {
+              "name": "date",
+              "type": "Option<Date>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Chooses a day, or none, and closes the calendar if it is in a popover. A day that is not offered is left out, as is\nnone where there has to be one. Where it is a range, the day is all of it."
+        },
+        {
+          "name": "select_days",
+          "signature": "pub fn select_days(&self, days: RangeInclusive<Date>)",
+          "params": [
+            {
+              "name": "days",
+              "type": "RangeInclusive<Date>"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Chooses the days from the first to the last, as `select` does one: `today.add_days(-6)..=today`.\nWhere it is not a range, that is the first of them."
+        },
+        {
+          "name": "offers",
+          "signature": "pub fn offers(&self, date: Date) -> bool",
+          "params": [
+            {
+              "name": "date",
+              "type": "Date"
+            }
+          ],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the day can be chosen. A tracked read."
+        },
+        {
+          "name": "is_optional",
+          "signature": "pub fn is_optional(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether there can be nothing chosen, so that it can be cleared. A tracked read."
+        },
+        {
+          "name": "is_range",
+          "signature": "pub fn is_range(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether it is a range of days that is chosen, as in a `DateRangePicker`. A tracked read."
+        },
+        {
+          "name": "first_weekday",
+          "signature": "pub fn first_weekday(&self) -> Weekday",
+          "params": [],
+          "returns": "Weekday",
+          "hasSelf": true,
+          "docs": "The day that weeks begin on. A tracked read."
+        },
+        {
+          "name": "is_open",
+          "signature": "pub fn is_open(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the popover with the calendar is open. A tracked read."
+        },
+        {
+          "name": "set_open",
+          "signature": "pub fn set_open(&self, open: bool)",
+          "params": [
+            {
+              "name": "open",
+              "type": "bool"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Opens or closes the popover with the calendar. It does not open while the picker is disabled."
+        },
+        {
+          "name": "open_binding",
+          "signature": "pub fn open_binding(&self) -> Binding<bool>",
+          "params": [],
+          "returns": "Binding<bool>",
+          "hasSelf": true,
+          "docs": "Whether it is open, for the popover of a style of your own."
+        },
+        {
+          "name": "is_enabled",
+          "signature": "pub fn is_enabled(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "False inside `.disabled(true)`. A tracked read."
+        },
+        {
+          "name": "calendar",
+          "signature": "pub fn calendar(&self) -> View",
+          "params": [],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": "The month with the day that is chosen, to choose one from. The arrow keys go from day to day, Page Up and Page Down\nfrom month to month, and with Shift from year to year.\n\nA range is chosen by its two ends, in either order, and Escape gives up one that has only the first."
+        }
+      ],
+      "traits": [
+        "Clone"
+      ]
+    },
+    {
+      "name": "DatePickerStyle",
+      "slug": "datepickerstyle",
+      "kind": "trait",
+      "category": "styles-tokens",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DatePickerStyle",
+      "summary": "How a DatePicker and a DateRangePicker look.",
+      "docs": "How a `DatePicker` and a `DateRangePicker` look.",
+      "declaration": "pub trait DatePickerStyle: 'static",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "make_body",
+          "signature": "fn make_body(&self, picker: DatePickerConfiguration) -> View",
+          "params": [
+            {
+              "name": "picker",
+              "type": "DatePickerConfiguration"
+            }
+          ],
+          "returns": "View",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "DatePickerStyleKey",
+      "slug": "datepickerstylekey",
+      "kind": "struct",
+      "category": "styles-tokens",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DatePickerStyleKey",
+      "summary": "The style of the date pickers below, which is read when a date picker is made.",
+      "docs": "The style of the date pickers below, which is read when a date picker is made.",
+      "declaration": "pub struct DatePickerStyleKey;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "EnvironmentKey"
+      ]
+    },
+    {
+      "name": "DateRange",
+      "slug": "daterange",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DateRange",
+      "summary": "What a DateRangePicker can edit: the first and the last day as a RangeInclusive or a pair, or an Option of them, which can be cleared.",
+      "docs": "What a `DateRangePicker` can edit: the first and the last day as a `RangeInclusive` or a pair, or an `Option` of them,\nwhich can be cleared.",
+      "declaration": "pub trait DateRange: Clone + 'static",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "ends",
+          "signature": "fn ends(&self) -> Option<(Date, Date)>",
+          "params": [],
+          "returns": "Option<(Date, Date)>",
+          "hasSelf": true,
+          "docs": "The first and the last day."
+        },
+        {
+          "name": "from_ends",
+          "signature": "fn from_ends(ends: Option<(Date, Date)>) -> Option<Self>",
+          "params": [
+            {
+              "name": "ends",
+              "type": "Option<(Date, Date)>"
+            }
+          ],
+          "returns": "Option<Self>",
+          "hasSelf": false,
+          "docs": "What holds these days, if it can."
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "DateRangeBinding",
+      "slug": "daterangebinding",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DateRangeBinding",
+      "summary": "The first and the last day that a control edits, whether there can be none or not.",
+      "docs": "The first and the last day that a control edits, whether there can be none or not.",
+      "declaration": "pub struct DateRangeBinding(/* private */);",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone"
+      ]
+    },
+    {
+      "name": "DateRangePicker",
+      "slug": "daterangepicker",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DateRangePicker",
+      "summary": "Chooses a range of days by its first and its last: DateRangePicker(\"Stay\", stay) for a State<RangeInclusive<Date>> or a State<(Date, Date)>, or for a state of an Option of them, which can be cleared.",
+      "docs": "Chooses a range of days by its first and its last: `DateRangePicker(\"Stay\", stay)` for a\n`State<RangeInclusive<Date>>` or a `State<(Date, Date)>`, or for a state of an `Option` of them, which can be cleared.\n\nIt looks as the `DatePickerStyle` says, as a `DatePicker` does.",
+      "declaration": "pub struct DateRangePicker(/* private */);",
+      "dslOverloads": [
+        "DateRangePicker(impl IntoDateRangeBinding)",
+        "DateRangePicker(impl IntoLabel, impl IntoDateRangeBinding)"
+      ],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "new",
+          "signature": "pub fn new(label: impl IntoLabel, selection: impl IntoDateRangeBinding) -> Self",
+          "params": [
+            {
+              "name": "label",
+              "type": "impl IntoLabel"
+            },
+            {
+              "name": "selection",
+              "type": "impl IntoDateRangeBinding"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        },
+        {
+          "name": "unlabeled",
+          "signature": "pub fn unlabeled(selection: impl IntoDateRangeBinding) -> Self",
+          "params": [
+            {
+              "name": "selection",
+              "type": "impl IntoDateRangeBinding"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        },
+        {
+          "name": "format",
+          "signature": "pub fn format(self, format: impl Fn(Date, Date) -> String + 'static) -> Self",
+          "params": [
+            {
+              "name": "format",
+              "type": "impl Fn(Date, Date) -> String + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How the first and the last day are written on the button: `24 – 30 Dec 2026` unless set."
+        },
+        {
+          "name": "range",
+          "signature": "pub fn range(self, range: impl IntoDateBounds) -> Self",
+          "params": [
+            {
+              "name": "range",
+              "type": "impl IntoDateBounds"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The days that there are to choose from: a range such as `Date::today()..`, or a closure that returns one.\nAll of them unless set."
+        },
+        {
+          "name": "first_weekday",
+          "signature": "pub fn first_weekday(self, weekday: impl Into<Weekday>) -> Self",
+          "params": [
+            {
+              "name": "weekday",
+              "type": "impl Into<Weekday>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The day that weeks begin on: Monday unless set."
+        },
+        {
+          "name": "placeholder",
+          "signature": "pub fn placeholder(self, placeholder: impl IntoProp<String>) -> Self",
+          "params": [
+            {
+              "name": "placeholder",
+              "type": "impl IntoProp<String>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What the button says where nothing is chosen."
+        },
+        {
+          "name": "style",
+          "signature": "pub fn style(self, style: impl DatePickerStyle) -> Self",
+          "params": [
+            {
+              "name": "style",
+              "type": "impl DatePickerStyle"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Overrides the style of this picker."
+        }
+      ],
+      "traits": [
+        "BasicView",
+        "IntoView"
+      ]
+    },
+    {
+      "name": "DateValue",
+      "slug": "datevalue",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DateValue",
+      "summary": "What a DatePicker can edit: a Date, or an Option of one, which can be cleared.",
+      "docs": "What a `DatePicker` can edit: a `Date`, or an `Option` of one, which can be cleared.",
+      "declaration": "pub trait DateValue: Clone + 'static",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "date",
+          "signature": "fn date(&self) -> Option<Date>",
+          "params": [],
+          "returns": "Option<Date>",
+          "hasSelf": true,
+          "docs": ""
+        },
+        {
+          "name": "from_date",
+          "signature": "fn from_date(date: Option<Date>) -> Option<Self>",
+          "params": [
+            {
+              "name": "date",
+              "type": "Option<Date>"
+            }
+          ],
+          "returns": "Option<Self>",
+          "hasSelf": false,
+          "docs": "What holds this day, if it can."
+        }
+      ],
+      "traits": []
+    },
+    {
       "name": "decode_image",
       "slug": "decode-image",
       "kind": "fn",
@@ -17706,6 +18624,28 @@
         "ComboBoxStyle",
         "ControlStyle",
         "Copy",
+        "Debug",
+        "Default"
+      ]
+    },
+    {
+      "name": "DefaultDatePickerStyle",
+      "slug": "defaultdatepickerstyle",
+      "kind": "struct",
+      "category": "styles-tokens",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::DefaultDatePickerStyle",
+      "summary": "What is chosen on a bordered button that opens a calendar, with the label before it: the default.",
+      "docs": "What is chosen on a bordered button that opens a calendar, with the label before it: the default.",
+      "declaration": "pub struct DefaultDatePickerStyle;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "DatePickerStyle",
         "Debug",
         "Default"
       ]
@@ -30917,6 +31857,81 @@
       "traits": []
     },
     {
+      "name": "IntoDateBinding",
+      "slug": "intodatebinding",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::IntoDateBinding",
+      "summary": "What a DatePicker takes: a state or a binding of a Date or an Option<Date>, or a computed one or a closure, which it only shows.",
+      "docs": "What a `DatePicker` takes: a state or a binding of a `Date` or an `Option<Date>`, or a computed one or a closure,\nwhich it only shows.",
+      "declaration": "pub trait IntoDateBinding",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "into_date_binding",
+          "signature": "fn into_date_binding(self) -> DateBinding",
+          "params": [],
+          "returns": "DateBinding",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "IntoDateBounds",
+      "slug": "intodatebounds",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::IntoDateBounds",
+      "summary": "What can say which days a DatePicker or a DateRangePicker offers: a range of dates such as today.., or a closure that returns one and follows the state it reads.",
+      "docs": "What can say which days a `DatePicker` or a `DateRangePicker` offers: a range of dates such as `today..`, or a closure that returns one and\nfollows the state it reads.",
+      "declaration": "pub trait IntoDateBounds",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "into_date_bounds",
+          "signature": "fn into_date_bounds(self) -> DateBounds",
+          "params": [],
+          "returns": "DateBounds",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "IntoDateRangeBinding",
+      "slug": "intodaterangebinding",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::IntoDateRangeBinding",
+      "summary": "What a DateRangePicker takes: a state or a binding of a DateRange, such as State<Option<RangeInclusive<Date>>>, or a computed one or a closure, which it only shows.",
+      "docs": "What a `DateRangePicker` takes: a state or a binding of a `DateRange`, such as `State<Option<RangeInclusive<Date>>>`,\nor a computed one or a closure, which it only shows.",
+      "declaration": "pub trait IntoDateRangeBinding",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "into_date_range_binding",
+          "signature": "fn into_date_range_binding(self) -> DateRangeBinding",
+          "params": [],
+          "returns": "DateRangeBinding",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
       "name": "IntoImage",
       "slug": "intoimage",
       "kind": "trait",
@@ -40745,6 +41760,29 @@
         "Clone",
         "Debug",
         "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "ParseDateError",
+      "slug": "parsedateerror",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-core",
+      "importPath": "eleganceui::prelude::ParseDateError",
+      "summary": "A text that is not a day as Date writes it.",
+      "docs": "A text that is not a day as `Date` writes it.",
+      "declaration": "pub struct ParseDateError;",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Display",
+        "Eq",
+        "Error",
         "PartialEq"
       ]
     },
@@ -55558,6 +56596,19 @@
           "docs": "Starts a paused clock at `seconds`. Non-finite values fall back to `0.0`."
         },
         {
+          "name": "set_today",
+          "signature": "pub fn set_today(&self, date: Date)",
+          "params": [
+            {
+              "name": "date",
+              "type": "Date"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Makes `Date::today` this day on the current thread, until the clock is dropped. The clock does not move it."
+        },
+        {
           "name": "now",
           "signature": "pub fn now(&self) -> f64",
           "params": [],
@@ -67226,6 +68277,87 @@
         "Debug",
         "Default",
         "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "Weekday",
+      "slug": "weekday",
+      "kind": "enum",
+      "category": "controls",
+      "crate": "elg-core",
+      "importPath": "eleganceui::prelude::Weekday",
+      "summary": "A day of the week.",
+      "docs": "A day of the week.",
+      "declaration": "pub enum Weekday {\n    Monday,\n    Tuesday,\n    Wednesday,\n    Thursday,\n    Friday,\n    Saturday,\n    Sunday,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Monday",
+          "signature": "Monday",
+          "docs": ""
+        },
+        {
+          "name": "Tuesday",
+          "signature": "Tuesday",
+          "docs": ""
+        },
+        {
+          "name": "Wednesday",
+          "signature": "Wednesday",
+          "docs": ""
+        },
+        {
+          "name": "Thursday",
+          "signature": "Thursday",
+          "docs": ""
+        },
+        {
+          "name": "Friday",
+          "signature": "Friday",
+          "docs": ""
+        },
+        {
+          "name": "Saturday",
+          "signature": "Saturday",
+          "docs": ""
+        },
+        {
+          "name": "Sunday",
+          "signature": "Sunday",
+          "docs": ""
+        }
+      ],
+      "methods": [
+        {
+          "name": "name",
+          "signature": "pub fn name(self) -> &'static str",
+          "params": [],
+          "returns": "&'static str",
+          "hasSelf": true,
+          "docs": "Its name in English."
+        },
+        {
+          "name": "add_days",
+          "signature": "pub fn add_days(self, days: i32) -> Self",
+          "params": [
+            {
+              "name": "days",
+              "type": "i32"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The day of the week that is `days` after this one, or before it where that is negative."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Hash",
         "PartialEq"
       ]
     },

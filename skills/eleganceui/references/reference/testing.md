@@ -542,6 +542,7 @@ pub struct TestClock { /* private fields */ }
 **Methods:**
 - `pub fn start() -> Self` - Starts a paused clock at 1000.0 seconds.
 - `pub fn at(seconds: f64) -> Self` - Starts a paused clock at `seconds`. Non-finite values fall back to `0.0`.
+- `pub fn set_today(&self, date: Date)` - Makes `Date::today` this day on the current thread, until the clock is dropped. The clock does not move it.
 - `pub fn now(&self) -> f64` - The current time on this thread, in seconds.
 - `pub fn set(&self, seconds: f64)` - Moves the clock to `seconds`. Non-finite values are ignored.
 - `pub fn advance(&self, seconds: f64)` - Advances the clock forward by `seconds`. Negative or non-finite values are ignored.

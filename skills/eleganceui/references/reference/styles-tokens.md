@@ -1,7 +1,7 @@
 # Elegance API Reference: Styles & Design Tokens
 
 > Semantic theme tokens, environment values, and customizable control style protocols.
-> 177 public symbols.
+> 182 public symbols.
 
 ## AlertStyle
 
@@ -84,6 +84,18 @@ pub struct AnyComboBoxStyle(/* private */);
 
 **Methods:**
 - `pub fn new(style: impl ComboBoxStyle) -> Self`
+
+## AnyDatePickerStyle
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::AnyDatePickerStyle;` | **Crate:** `elg-ui`
+- **Summary:** A style of date pickers as the environment holds it.
+
+```rust
+pub struct AnyDatePickerStyle(/* private */);
+```
+
+**Methods:**
+- `pub fn new(style: impl DatePickerStyle) -> Self`
 
 ## AnyDisclosureGroupStyle
 
@@ -391,6 +403,15 @@ pub trait ButtonStyle: 'static
 pub struct ButtonStyleKey;
 ```
 
+## CalendarDatePickerStyle
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::CalendarDatePickerStyle;` | **Crate:** `elg-ui`
+- **Summary:** The calendar in place, under the label.
+
+```rust
+pub struct CalendarDatePickerStyle;
+```
+
 ## CardTabStyle
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::CardTabStyle;` | **Crate:** `elg-ui`
@@ -521,6 +542,27 @@ pub trait ControlStyle: 'static
 **Methods:**
 - `fn apply(self, view: View) -> View` - Wraps `view` so descendants inherit this style from the environment.
 
+## DatePickerStyle
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::DatePickerStyle;` | **Crate:** `elg-ui`
+- **Summary:** How a DatePicker and a DateRangePicker look.
+
+```rust
+pub trait DatePickerStyle: 'static
+```
+
+**Methods:**
+- `fn make_body(&self, picker: DatePickerConfiguration) -> View`
+
+## DatePickerStyleKey
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DatePickerStyleKey;` | **Crate:** `elg-ui`
+- **Summary:** The style of the date pickers below, which is read when a date picker is made.
+
+```rust
+pub struct DatePickerStyleKey;
+```
+
 ## DeepLinkKey
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::DeepLinkKey;` | **Crate:** `elg-ui`
@@ -555,6 +597,15 @@ pub struct DefaultColorPickerStyle;
 
 ```rust
 pub struct DefaultComboBoxStyle;
+```
+
+## DefaultDatePickerStyle
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DefaultDatePickerStyle;` | **Crate:** `elg-ui`
+- **Summary:** What is chosen on a bordered button that opens a calendar, with the label before it: the default.
+
+```rust
+pub struct DefaultDatePickerStyle;
 ```
 
 ## DefaultDisclosureGroupStyle

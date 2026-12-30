@@ -1,7 +1,7 @@
 # Elegance API Reference: Controls & Inputs
 
 > Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-> 75 public symbols.
+> 80 public symbols.
 
 ## AlertAction
 
@@ -285,6 +285,30 @@ pub struct DisclosureGroupConfiguration { /* private fields */ }
 - `pub fn is_expanded(&self) -> bool` - Whether the group is currently expanded. A tracked read.
 - `pub fn toggle(&self)` - Flips the expansion state inside the style's animation.
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## IntoNumberBinding
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoNumberBinding;` | **Crate:** `elg-ui`
+- **Summary:** What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.
+
+```rust
+pub trait IntoNumberBinding
+```
+
+**Methods:**
+- `fn into_number_binding(self) -> NumberBinding`
+
+## IntoNumberRangeBinding
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoNumberRangeBinding;` | **Crate:** `elg-ui`
+- **Summary:** What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.
+
+```rust
+pub trait IntoNumberRangeBinding
+```
+
+**Methods:**
+- `fn into_number_range_binding(self) -> NumberRangeBinding`
 
 ## Label
 
@@ -693,6 +717,15 @@ pub enum MenuRole {
 pub type MenuSource = Rc<Vec<MenuBarItem>>;
 ```
 
+## NumberBinding
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberBinding;` | **Crate:** `elg-ui`
+- **Summary:** A number of any type that a control edits, as one of f64.
+
+```rust
+pub struct NumberBinding { /* private fields */ }
+```
+
 ## NumberInput
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberInput;` | **Crate:** `elg-ui`
@@ -738,6 +771,28 @@ pub struct NumberInputConfiguration { /* private fields */ }
 - `pub fn is_focused(&self) -> bool`
 - `pub fn is_hovered(&self) -> bool`
 - `pub fn is_enabled(&self) -> bool`
+
+## NumberRange
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::NumberRange;` | **Crate:** `elg-ui`
+- **Summary:** What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.
+
+```rust
+pub trait NumberRange: Clone + 'static
+```
+
+**Methods:**
+- `fn between(low: Self::Number, high: Self::Number) -> Self`
+- `fn ends(&self) -> (Self::Number, Self::Number)`
+
+## NumberRangeBinding
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::NumberRangeBinding;` | **Crate:** `elg-ui`
+- **Summary:** The two ends of a range of numbers of any type that a control edits.
+
+```rust
+pub struct NumberRangeBinding { /* private fields */ }
+```
 
 ## Picker
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:22:31.804Z",
+  "generatedAt": "2026-12-30T10:43:11.270Z",
   "symbolCount": 922,
   "categories": [
     {
@@ -47454,7 +47454,7 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a\n`ForEach` in any other view. Nothing happens if no list inside has the key."
+          "docs": "Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a\n`ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls\nboth ways goes across no further than it takes for an item of a `ForEach` to be in sight, and\nstays where it is for one of a lazy list."
         },
         {
           "name": "reveal",

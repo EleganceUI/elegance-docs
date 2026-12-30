@@ -1242,7 +1242,7 @@ pub struct ScrollPosition { /* private fields */ }
 **Methods:**
 - `pub fn new() -> Self`
 - `pub fn scroll_to_top(&self, animated: bool)` - Scrolls to the top, keeping the horizontal offset. It is done in the next layout of the scroll view; before it is built, in its first.
-- `pub fn scroll_to(&self, key: impl IntoItemKey)` - Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a `ForEach` in any other view. Nothing happens if no list inside has the key.
+- `pub fn scroll_to(&self, key: impl IntoItemKey)` - Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a `ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls both ways goes across no further than it takes for an item of a `ForEach` to be in sight, and stays where it is for one of a lazy list.
 - `pub fn reveal(&self, key: impl IntoItemKey)` - Scrolls no further than it takes for the item with this key to be in sight, without gliding, and not at all where it is: for the row that was chosen from elsewhere, or with the keys. The items are those of `scroll_to`.
 - `pub fn scroll_to_end(&self, animated: bool)` - Scrolls to the end, keeping the horizontal offset.
 - `pub fn scroll_to_offset(&self, offset: Point, animated: bool)` - Scrolls so that `offset` of the content, in points from its top left corner, is at the top left of the view, or as near to that as it scrolls. What a lazy list above it has not made yet is as long as the list estimates: to come back to a row of one, use `scroll_to`.

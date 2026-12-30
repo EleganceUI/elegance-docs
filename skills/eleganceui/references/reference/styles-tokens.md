@@ -1002,7 +1002,7 @@ pub struct KnobSliderStyle { /* private fields */ }
 - `pub fn new() -> Self`
 - `pub fn track(self, color: impl IntoProp<Color>) -> Self` - The colour of the track, instead of the outline of the theme.
 - `pub fn fill(self, color: impl IntoProp<Color>) -> Self` - The colour of the fill, instead of the tint.
-- `pub fn track_thickness(self, thickness: impl Number) -> Self` - The height of the track and the fill.
+- `pub fn track_thickness(self, thickness: impl Number) -> Self` - How thick the track and the fill are.
 - `pub fn knob_size(self, size: impl Number) -> Self` - The diameter of the knob.
 
 ## LayoutDirectionKey
@@ -1624,7 +1624,7 @@ pub struct StepperStyleKey;
 ## StrikethroughKey
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::StrikethroughKey;` | **Crate:** `elg-ui`
-- **Summary:** Whether text views below draw a strikethrough line.
+- **Summary:** The line that text views below draw through their text, if they do.
 
 ```rust
 pub struct StrikethroughKey;
@@ -2109,7 +2109,7 @@ pub struct TruncationModeKey;
 ## UnderlineKey
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::UnderlineKey;` | **Crate:** `elg-ui`
-- **Summary:** Whether text views below draw an underline.
+- **Summary:** The line that text views below draw under their text, if they do.
 
 ```rust
 pub struct UnderlineKey;

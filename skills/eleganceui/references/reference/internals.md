@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 107 public symbols.
+> 108 public symbols.
 
 ## access_id
 
@@ -458,6 +458,7 @@ pub trait ElementKind: Any
 - `fn is_hidden(&self) -> bool` - Whether this element hides its subtree from layout, accessibility, and focus (as `when(false, ...)` does).
 - `fn is_spacer(&mut self, layout: &mut Layout<'_>, element: ElementId) -> bool` - Whether this element is flexible space, which stacks give no default gap next to and fill last.
 - `fn flattened_by_layouts(&self) -> bool` - Whether a layout around this element leaves it out and sees what is inside it instead, as `Layout::layout_children` does: it takes no space and no gap.
+- `fn is_container(&self) -> bool` - Whether the element places any number of views by each other, as a stack does, however many it has now: what is pinned in it stays in it.
 - `fn flows_in_text(&self) -> bool` - Whether the text of the one child of this element flows and wraps with what is written around it where the element is in a `Text`, as that of a link does. Only for an element that draws nothing around its child, and gives it the size it is offered itself.
 - `fn event_binding(&self) -> Option<EventBinding>` - The handler of events the element has, if it has one.
 - `fn allows_hit_testing(&self) -> bool` - Whether hit testing visits this element and its subtree.
@@ -1214,6 +1215,19 @@ pub fn take_flush_animation() -> Option<Rc<Animation>>
 ```rust
 pub fn take_flush_transaction() -> Option<Transaction>
 ```
+
+## TextDecorationOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextDecorationOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.
+
+```rust
+pub struct TextDecorationOptions { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn color(self, color: impl IntoProp<Color>) -> Self` - The color of the line; by default that of the text.
+- `pub fn style(self, style: impl Into<StrokeStyle>) -> Self` - How thick the line is, and its dashes, dots or two lines: one solid line of a point by default.
 
 ## TextGeometry
 

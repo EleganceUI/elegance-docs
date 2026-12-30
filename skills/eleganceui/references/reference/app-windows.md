@@ -1,7 +1,7 @@
 # Elegance API Reference: App & Windows
 
 > Application lifecycle, window descriptors, error handling, and platform detection.
-> 20 public symbols.
+> 21 public symbols.
 
 ## App
 
@@ -174,6 +174,20 @@ pub enum ErrorKind {
 - `Gpu`: The GPU or its driver failed.
 - `Platform`: The operating system refused or failed an operation.
 - `Usage`: The API was used wrongly, for example an effect created with no owner.
+
+## Number
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::Number;` | **Crate:** `elg-core`
+- **Summary:** A number of any type: a length in points, where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12), or what a control such as a Slider edits.
+
+```rust
+pub trait Number: Copy
+```
+
+**Methods:**
+- `fn to_f32(self) -> f32`
+- `fn to_f64(self) -> f64`
+- `fn from_f64(number: f64) -> Self` - The number of this type that is the nearest to `number`.
 
 ## Os
 

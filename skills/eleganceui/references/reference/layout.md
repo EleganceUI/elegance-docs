@@ -1,7 +1,7 @@
 # Elegance API Reference: Layout, Navigation & Routing
 
 > Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
-> 86 public symbols.
+> 89 public symbols.
 
 ## AspectRatioOptions
 
@@ -195,6 +195,11 @@ pub struct FloatingDismiss {
 - `escape: bool`: Escape closes it, unless a focused view handles the key first.
 - `out_of_sight: bool`: It closes once nothing of the view that it is near is in sight, as when that is scrolled away. Opened for a view that is out of sight, it stays until that was seen.
 
+**Methods:**
+- `pub fn outside_click(self, closes: bool) -> Self` - Whether a press outside closes it.
+- `pub fn escape(self, closes: bool) -> Self` - Whether Escape closes it.
+- `pub fn out_of_sight(self, closes: bool) -> Self` - Whether it closes once nothing of the view that it is near is in sight.
+
 ## FloatingEdge
 
 - **Kind:** `enum` | **Import:** `use eleganceui::prelude::FloatingEdge;` | **Crate:** `elg-ui`
@@ -263,7 +268,7 @@ pub struct FloatingOptions {
 - `pub fn at(self, at: impl IntoProp<Rect>) -> Self` - The place in the view that it is near instead of all of it, from the top left corner of the view: a word, or a point of a chart. It goes with a place that moves while it is open, and is dismissed as for a view when that is scrolled out of sight.
 - `pub fn boundary(self, boundary: impl Into<FloatingBoundary>) -> Self` - Where it is drawn and kept within.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
-- `pub fn dismiss(self, dismiss: FloatingDismiss) -> Self` - What dismisses it.
+- `pub fn dismiss(self, dismiss: impl Into<FloatingDismiss>) -> Self` - What closes it.
 
 ## FloatingOverflow
 
@@ -640,6 +645,7 @@ pub struct HStack { /* private fields */ }
 - `pub fn children(self, children: impl IntoIterator<Item = impl IntoView>) -> Self` - Adds children, in order.
 - `pub fn alignment(self, alignment: impl Into<VerticalAlignment>) -> Self` - Where shorter children go across the stack.
 - `pub fn spacing(self, spacing: impl IntoProp<f32>) -> Self` - The gap between children, instead of the default. It can follow state, and glides as that changes in an animation.
+- `pub fn separators(self, separator: impl IntoView) -> Self` - A view in each space between two children, such as a `Separator`, in the middle of the space and aligned as the children are. It is only drawn and takes no room of its own: what is wider than a line needs a `spacing` that it fits in. A spacer between two children is part of the space between them.
 
 ## HStackLayout
 
@@ -839,7 +845,7 @@ pub struct LazyHStack(/* private */);
 **Methods:**
 - `pub fn new(list: ForEach) -> Self` - A stack of the views of the items of `list`.
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The space between the items; 8 points by default.
-- `pub fn separators(self, separators: StackSeparators) -> Self` - Lines between the items.
+- `pub fn separators(self, separator: impl IntoView) -> Self` - A view in each space between two items, such as a `Separator`, in the middle of the space and aligned as the items are. It is only drawn and takes no room of its own: what is larger than a line needs a `spacing` that it fits in.
 - `pub fn alignment(self, alignment: VerticalAlignment) -> Self` - Where an item is in the room across the stack, where it is not as wide.
 - `pub fn pinned_headers(self, is_header: impl Fn(&ItemKey) -> bool + 'static) -> Self` - Pins items whose keys match `is_header` to the leading edge of an enclosing `ScrollView` while their section is in sight, pushing each header out smoothly when the next matching header approaches.
 
@@ -856,7 +862,7 @@ pub struct LazyVStack(/* private */);
 **Methods:**
 - `pub fn new(list: ForEach) -> Self` - A stack of the views of the items of `list`.
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The space between the items; 8 points by default.
-- `pub fn separators(self, separators: StackSeparators) -> Self` - Lines between the items.
+- `pub fn separators(self, separator: impl IntoView) -> Self` - A view in each space between two items, such as a `Separator`, in the middle of the space and aligned as the items are. It is only drawn and takes no room of its own: what is larger than a line needs a `spacing` that it fits in.
 - `pub fn alignment(self, alignment: HorizontalAlignment) -> Self` - Where an item is in the room across the stack, where it is not as wide.
 - `pub fn pinned_headers(self, is_header: impl Fn(&ItemKey) -> bool + 'static) -> Self` - Pins items whose keys match `is_header` to the leading edge of an enclosing `ScrollView` while their section is in sight, pushing each header out smoothly when the next matching header approaches.
 
@@ -1068,6 +1074,23 @@ pub struct PaneSizeOptions {
 - `pub fn min(self, size: impl IntoProp<f32>) -> Self` - At least this large.
 - `pub fn max(self, size: impl IntoProp<f32>) -> Self` - At most this large. A least size above it wins.
 
+## PinnedOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PinnedOptions;` | **Crate:** `elg-ui`
+- **Summary:** How a view is pinned: .pinned(.top, inset: 8).
+
+```rust
+pub struct PinnedOptions {
+    pub inset: Prop<f32>,
+}
+```
+
+**Fields:**
+- `inset: Prop<f32>`: What is left clear between the edge of the scroll view and the view that is pinned there.
+
+**Methods:**
+- `pub fn inset(self, inset: impl IntoProp<f32>) -> Self` - What is left clear between the edge and the view, as for one that is pinned there already.
+
 ## Routable
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::Routable;` | **Crate:** `elg-ui`
@@ -1129,8 +1152,7 @@ pub struct Router<R: Routable = UntypedRoute> { /* private fields */ }
 - `pub fn deep_links(self, enabled: bool) -> Self` - Controls whether incoming OS deep-link URLs (`App::on_open_urls` via `DeepLinkKey`) are automatically routed when this window is active (default `true`).
 - `pub fn keep_pages(self, count: usize) -> Self` - Sets how many pages each slot of the router keeps alive for Back, with their state and scroll position (default 10). A page further back is made again when Back comes to it; with 0 every page is.
 - `pub fn swipe_back(self, enabled: bool) -> Self` - Enables or disables going back with a swipe of two fingers to the right on a touch pad, under which the page follows the fingers (default `true`). It needs the page before to be kept (`keep_pages`).
-- `pub fn page_slide(self) -> Self` - Slides pages in and out on the router's root `Slot` (depth 0): see `Slot::page_slide`.
-- `pub fn transition(self, transition: impl Into<Transition>) -> Self` - Sets the default `Transition` on the router's root `Slot` (depth 0).
+- `pub fn transition(self, transition: impl Into<Transition>) -> Self` - Sets the default `Transition` on the router's root `Slot` (depth 0), such as `.page_slide`: see `Slot::transition`.
 - `pub fn transition_for( self, builder: impl Fn(NavigationDirection) -> Transition + 'static, ) -> Self` - Sets a direction-aware transition builder on the router's root `Slot` (depth 0).
 - `pub fn animation(self, animation: impl Into<Animation>) -> Self` - Sets the default `Animation` on the router's root `Slot` (depth 0).
 - `pub fn on_open_in_new_window(self, handler: impl Fn(&str) + 'static) -> Self` - Sets a custom handler invoked when a user modifier-clicks (`Cmd+Click`/`Ctrl+Click`/middle click) a `Link::to` inside this router (for example to open a new window on Desktop).
@@ -1147,6 +1169,26 @@ pub trait RouteRestParam: Sized
 **Methods:**
 - `fn from_rest(segments: &[String]) -> Option<Self>`
 - `fn to_rest(&self) -> Vec<String>`
+
+## ScrollAlignment
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::ScrollAlignment;` | **Crate:** `elg-ui`
+- **Summary:** Where in a scroll view ScrollPosition::scroll_to_with puts an item, along the axis that the view scrolls.
+
+```rust
+pub enum ScrollAlignment {
+    Start,
+    Center,
+    End,
+    Nearest,
+}
+```
+
+**Variants:**
+- `Start`: At the start of the view: the top, or the leading edge of one that scrolls sideways.
+- `Center`: In the middle.
+- `End`: At the end of the view.
+- `Nearest`: No further than it takes for the item to be in sight, and nowhere if it is: for a row that was chosen from elsewhere, or with the keys. One that is longer than the view goes to the start.
 
 ## ScrollAxes
 
@@ -1183,6 +1225,24 @@ pub enum ScrollFit {
 - `Ideal`: The view takes the room it is offered, and the content its ideal size.
 - `Fill`: The view takes the room it is offered, and offers it to content that is no longer than that, so that a spacer in it has something to fill.
 - `Hug`: As `Fill`, and the view is no longer than its content.
+
+## ScrollIndicators
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::ScrollIndicators;` | **Crate:** `elg-ui`
+- **Summary:** When the scroll bars of a ScrollView show, along the axes where there is more than fits.
+
+```rust
+pub enum ScrollIndicators {
+    Automatic,
+    Always,
+    Never,
+}
+```
+
+**Variants:**
+- `Automatic`: While it scrolls, or the pointer is over it.
+- `Always`
+- `Never`
 
 ## ScrollMetrics
 
@@ -1237,10 +1297,10 @@ pub struct ScrollPosition { /* private fields */ }
 
 **Methods:**
 - `pub fn new() -> Self`
-- `pub fn scroll_to_top(&self)` - Scrolls to the top, keeping the horizontal offset. It is done in the next layout of the scroll view; before it is built, in its first.
+- `pub fn scroll_to_top(&self)` - Scrolls to the top, keeping the horizontal offset, or to the leading edge in a view that only scrolls sideways. It is done in the next layout of the scroll view; before it is built, in its first.
 - `pub fn scroll_to(&self, key: impl IntoItemKey)` - Scrolls the item of a list inside it, which has this key, to the top: of a lazy list, or of a `ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls both ways goes across no further than it takes for an item of a `ForEach` to be in sight, and stays where it is for one of a lazy list.
-- `pub fn reveal(&self, key: impl IntoItemKey)` - Scrolls no further than it takes for the item with this key to be in sight, and not at all where it is: for the row that was chosen from elsewhere, or with the keys. The items are those of `scroll_to`.
-- `pub fn scroll_to_end(&self)` - Scrolls to the end, keeping the horizontal offset.
+- `pub fn scroll_to_with( &self, key: impl IntoItemKey, options: impl FnOnce(ScrollToOptions) -> ScrollToOptions, )` - The same, to elsewhere in the view: the middle, the end, or no further than it takes for the item to be in sight.
+- `pub fn scroll_to_end(&self)` - Scrolls to the end, keeping the horizontal offset, or to the trailing edge in a view that only scrolls sideways.
 - `pub fn scroll_to_offset(&self, offset: Point)` - Scrolls so that `offset` of the content, in points from its top left corner, is at the top left of the view, or as near to that as it scrolls. What a lazy list above it has not made yet is as long as the list estimates: to come back to a row of one, use `scroll_to`.
 - `pub fn offset(&self) -> Point` - How far the scroll view is scrolled, in points; while it glides, where it will come to rest. Reading it depends on it. It is zero until the scroll view is laid out, and stays as it was once that is gone.
 - `pub fn visual_offset(&self) -> Point` - The live drawn scroll offset in points, including animated glide progress and rubber-band overscroll past content bounds. Reading it subscribes to updates.
@@ -1294,6 +1354,19 @@ pub struct ScrollSnapRequest {
 - `viewport_size: Size`: Size of the scroll viewport in points.
 - `content_size: Size`: Size of the laid-out scroll content in points.
 
+## ScrollToOptions
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ScrollToOptions;` | **Crate:** `elg-ui`
+- **Summary:** Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.
+
+```rust
+pub struct ScrollToOptions { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn align(self, align: impl Into<ScrollAlignment>) -> Self` - Where in the view the item goes; to the start of it by default.
+- `pub fn margin(self, margin: impl Number) -> Self` - How much room is left between the item and the edge of the view that it goes to, such as for a header that covers the edge. None by default, and 8 points with `ScrollAlignment::Nearest`.
+
 ## ScrollView
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ScrollView;` | **Crate:** `elg-ui`
@@ -1309,8 +1382,8 @@ pub struct ScrollView { /* private fields */ }
 - `pub fn content(self, content: impl IntoView) -> Self` - What it scrolls, instead of what it was made with.
 - `pub fn axes(self, axes: impl Into<ScrollAxes>) -> Self`
 - `pub fn fit(self, fit: impl Into<ScrollFit>) -> Self` - How the view and its content share the room along the axes that scroll; by default (`ScrollFit::Ideal`) the view takes all of it and the content its ideal size.
-- `pub fn shows_indicators(self, shows: impl IntoProp<bool>) -> Self` - Whether scroll bars show, while it scrolls or the pointer is over it; they do by default.
-- `pub fn sticks_to_end(self, sticks: impl IntoProp<bool>) -> Self` - For logs: it starts at the end, and while it is scrolled to the end it stays there as the content grows, without animating. Scrolled back, it stays where it is.
+- `pub fn indicators(self, indicators: impl IntoProp<ScrollIndicators>) -> Self` - When the scroll bars show: while it scrolls or the pointer is over it by default.
+- `pub fn anchor(self, anchor: impl IntoProp<UnitPoint>) -> Self` - Where it starts, and what it holds on to as the content or the view changes size: the bottom for a log or a chat, the center for a canvas. By default it is the top leading corner. It stays there without animating, or glides with the animation that the size changed in. Scrolled elsewhere, it stays where it is, until it is scrolled back.
 - `pub fn position(self, position: ScrollPosition) -> Self` - A position to scroll it from code with.
 - `pub fn snap_behavior(self, behavior: impl Into<ScrollSnapBehavior>) -> Self` - How the scroll view snaps its resting offset after wheel, trackpad, touch, or bar scrolling.
 - `pub fn on_scroll_phase_change( self, action: impl FnMut(ScrollPhase, ScrollPhase) + 'static, ) -> Self` - Runs `action` with `(previous_phase, new_phase)` whenever the scroll motion phase changes.
@@ -1336,7 +1409,6 @@ pub struct Section { /* private fields */ }
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The gap between the header, content views, and footer.
 - `pub fn alignment(self, alignment: impl Into<Alignment>) -> Self` - Cross-axis alignment of the section's views.
 - `pub fn axis(self, axis: impl Into<Axis>) -> Self` - The axis along which the section arranges its header, content, and footer.
-- `pub fn pinned_header(self, pinned: impl IntoProp<bool>) -> Self` - Pins the header to the leading edge of an enclosing `ScrollView` while the section is in sight.
 
 ## Separator
 
@@ -1349,6 +1421,7 @@ pub struct Separator { /* private fields */ }
 ```
 
 **Methods:**
+- `pub fn new() -> Self` - A horizontal one; among the `separators` of a horizontal stack, a vertical one.
 - `pub fn horizontal() -> Self`
 - `pub fn vertical() -> Self`
 - `pub fn color(self, color: impl IntoProp<Color>) -> Self` - The colour of the line, instead of the outline of the theme.
@@ -1369,7 +1442,6 @@ pub struct Slot { /* private fields */ }
 - `pub fn new() -> Self` - Creates a route outlet with no default transition (views swap immediately unless a view sets `.transition(...)` inside `with_animation(...)`).
 - `pub fn transition(self, transition: impl Into<Transition>) -> Self` - Sets the default `Transition` for routes swapping inside this slot.
 - `pub fn transition_for( self, builder: impl Fn(NavigationDirection) -> Transition + 'static, ) -> Self` - Sets a direction-aware transition builder called with `NavigationDirection` on each swap.
-- `pub fn page_slide(self) -> Self` - Slides a page in from the trailing edge over the one before, which moves a little and dims, and back out on `NavigationDirection::Back`. A page with a `.transition(...)` of its own comes in over the one before and goes out as that says. Under reduced motion pages change at once.
 - `pub fn animation(self, animation: impl Into<Animation>) -> Self` - Sets the default `Animation` used when routes swap inside this slot (overridden by an active `with_animation(...)` transaction).
 
 ## Spacer
@@ -1411,21 +1483,6 @@ pub struct SplitViewOptions {
 - `pub fn active_divider(self, color: impl IntoProp<Color>) -> Self` - The colour while the pointer is on it or it is dragged.
 - `pub fn thickness(self, thickness: impl Number) -> Self` - The width of the line, in points.
 - `pub fn active_thickness(self, thickness: impl Number) -> Self` - The width of the line drawn over it while the pointer is on it or it is dragged.
-
-## StackSeparators
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::StackSeparators;` | **Crate:** `elg-ui`
-- **Summary:** The lines between the items of a lazy stack.
-
-```rust
-pub struct StackSeparators { /* private fields */ }
-```
-
-**Methods:**
-- `pub fn new() -> Self`
-- `pub fn color(self, color: impl IntoProp<Color>) -> Self` - The colour of the lines, instead of the outline of the theme.
-- `pub fn inset(self, inset: impl Number) -> Self` - Left clear at the leading end of each line.
-- `pub fn thickness(self, thickness: impl Number) -> Self`
 
 ## UntypedRoute
 
@@ -1579,6 +1636,7 @@ pub struct VStack { /* private fields */ }
 - `pub fn children(self, children: impl IntoIterator<Item = impl IntoView>) -> Self` - Adds children, in order.
 - `pub fn alignment(self, alignment: impl Into<HorizontalAlignment>) -> Self` - Where narrower children go across the stack.
 - `pub fn spacing(self, spacing: impl IntoProp<f32>) -> Self` - The gap between children, instead of the default. It can follow state, and glides as that changes in an animation.
+- `pub fn separators(self, separator: impl IntoView) -> Self` - A view in each space between two children, such as a `Separator`, in the middle of the space and aligned as the children are. It is only drawn and takes no room of its own: what is higher than a line needs a `spacing` that it fits in. A spacer between two children is part of the space between them.
 
 ## VStackLayout
 

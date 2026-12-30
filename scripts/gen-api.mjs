@@ -562,7 +562,7 @@ const LAYOUT_NAMES = new Set([
   'GridItem', 'GridItemSize', 'ScrollView', 'ScrollAxes', 'LazyVStack', 'LazyHStack',
   'LazyVGrid', 'LazyHGrid', 'HSplitView',
   'VSplitView', 'Spacer', 'Separator', 'ForEach', 'If', 'Match', 'EmptyView', 'Cached',
-  'ContainerLayout', 'CachedLayout', 'LayoutProposal', 'StackSeparators',
+  'ContainerLayout', 'CachedLayout', 'LayoutProposal', 'PinnedOptions',
   'Router', 'Slot', 'Navigator', 'Routable', 'UrlPath', 'HistoryBackend', 'HistoryMode',
   'MemoryHistory', 'RouteError', 'NavigationDirection', 'NavigateAnswer', 'NavigateRequest',
   'RouteParam', 'RouteRestParam', 'UntypedRoute', 'GuardHandle',

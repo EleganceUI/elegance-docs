@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T16:19:30.750Z",
-  "symbolCount": 929,
+  "generatedAt": "2026-12-30T16:50:48.606Z",
+  "symbolCount": 934,
   "categories": [
     {
       "id": "controls",
@@ -305,7 +305,7 @@
         "slug": "menuoptions",
         "kind": "struct",
         "summary": "How a menu that opens near a view is shown.",
-        "methodCount": 9
+        "methodCount": 10
       },
       {
         "name": "MenuRequest",
@@ -368,7 +368,7 @@
         "slug": "popoveroptions",
         "kind": "struct",
         "summary": "How a popover is shown.",
-        "methodCount": 18
+        "methodCount": 19
       },
       {
         "name": "Progress",
@@ -389,14 +389,14 @@
         "slug": "rangeslider",
         "kind": "struct",
         "summary": "A slider of two numbers, with a thumb for each: a RangeInclusive or a pair of numbers of any type.",
-        "methodCount": 7
+        "methodCount": 8
       },
       {
         "name": "RangeSliderConfiguration",
         "slug": "rangesliderconfiguration",
         "kind": "struct",
         "summary": "What a RangeSliderStyle draws its track, active fill, and thumbs from.",
-        "methodCount": 8
+        "methodCount": 9
       },
       {
         "name": "RangeThumb",
@@ -445,14 +445,14 @@
         "slug": "slider",
         "kind": "struct",
         "summary": "A value in a range, picked by dragging a thumb along a track, or with the arrow keys, Page Up and Page Down, Home and End while it has focus.",
-        "methodCount": 6
+        "methodCount": 7
       },
       {
         "name": "SliderConfiguration",
         "slug": "sliderconfiguration",
         "kind": "struct",
         "summary": "What a SliderStyle draws its parts from: where the value is and the state of the slider.",
-        "methodCount": 5
+        "methodCount": 6
       },
       {
         "name": "SortOrder",
@@ -692,7 +692,7 @@
         "slug": "floatingdismiss",
         "kind": "struct",
         "summary": "What closes floating content.",
-        "methodCount": 0
+        "methodCount": 3
       },
       {
         "name": "FloatingEdge",
@@ -853,7 +853,7 @@
         "slug": "hstack",
         "kind": "struct",
         "summary": "Children left to right.",
-        "methodCount": 5
+        "methodCount": 6
       },
       {
         "name": "HStackLayout",
@@ -1017,6 +1017,13 @@
         "methodCount": 2
       },
       {
+        "name": "PinnedOptions",
+        "slug": "pinnedoptions",
+        "kind": "struct",
+        "summary": "How a view is pinned: .pinned(.top, inset: 8).",
+        "methodCount": 1
+      },
+      {
         "name": "Routable",
         "slug": "routable",
         "kind": "trait",
@@ -1035,7 +1042,7 @@
         "slug": "router",
         "kind": "struct",
         "summary": "Declarative URL-path router for a typed Routable route enum (or UntypedRoute).",
-        "methodCount": 23
+        "methodCount": 22
       },
       {
         "name": "RouteRestParam",
@@ -1043,6 +1050,13 @@
         "kind": "trait",
         "summary": "Catch-all rest segment codec (/..rest) used by #[derive(Route)].",
         "methodCount": 2
+      },
+      {
+        "name": "ScrollAlignment",
+        "slug": "scrollalignment",
+        "kind": "enum",
+        "summary": "Where in a scroll view ScrollPosition::scroll_to_with puts an item, along the axis that the view scrolls.",
+        "methodCount": 0
       },
       {
         "name": "ScrollAxes",
@@ -1056,6 +1070,13 @@
         "slug": "scrollfit",
         "kind": "enum",
         "summary": "How a ScrollView and its content share the room along the axes that scroll.",
+        "methodCount": 0
+      },
+      {
+        "name": "ScrollIndicators",
+        "slug": "scrollindicators",
+        "kind": "enum",
+        "summary": "When the scroll bars of a ScrollView show, along the axes where there is more than fits.",
         "methodCount": 0
       },
       {
@@ -1094,6 +1115,13 @@
         "methodCount": 0
       },
       {
+        "name": "ScrollToOptions",
+        "slug": "scrolltooptions",
+        "kind": "struct",
+        "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.",
+        "methodCount": 2
+      },
+      {
         "name": "ScrollView",
         "slug": "scrollview",
         "kind": "struct",
@@ -1105,21 +1133,21 @@
         "slug": "section",
         "kind": "struct",
         "summary": "A grouped section of views with an optional header and footer.",
-        "methodCount": 10
+        "methodCount": 9
       },
       {
         "name": "Separator",
         "slug": "separator",
         "kind": "struct",
         "summary": "A thin line between groups: a horizontal one is as wide as it is offered, as in a vertical stack or a menu, and a vertical one is as tall as it is offered, as in a horizontal stack.",
-        "methodCount": 5
+        "methodCount": 6
       },
       {
         "name": "Slot",
         "slug": "slot",
         "kind": "struct",
         "summary": "Placeholder rendered inside a route layout where the next layout layer or active leaf route mounts.",
-        "methodCount": 5
+        "methodCount": 4
       },
       {
         "name": "Spacer",
@@ -1133,13 +1161,6 @@
         "slug": "splitviewoptions",
         "kind": "struct",
         "summary": "How the dividers of a split view look.",
-        "methodCount": 4
-      },
-      {
-        "name": "StackSeparators",
-        "slug": "stackseparators",
-        "kind": "struct",
-        "summary": "The lines between the items of a lazy stack.",
         "methodCount": 4
       },
       {
@@ -1196,7 +1217,7 @@
         "slug": "vstack",
         "kind": "struct",
         "summary": "Children top to bottom.",
-        "methodCount": 5
+        "methodCount": 6
       },
       {
         "name": "VStackLayout",
@@ -1254,7 +1275,7 @@
         "slug": "layoutext",
         "kind": "trait",
         "summary": "Padding, frames and ratios, and what tells the size and the place that a view was given.",
-        "methodCount": 17
+        "methodCount": 19
       },
       {
         "name": "LifecycleExt",
@@ -1282,7 +1303,7 @@
         "slug": "placement",
         "kind": "trait",
         "summary": "What a view says to the one it is in: its cell in a grid, its size in a split view, how important it is to a layout, which view it is, and how it comes and goes.",
-        "methodCount": 13
+        "methodCount": 14
       },
       {
         "name": "ShapeExt",
@@ -1303,7 +1324,7 @@
         "slug": "textext",
         "kind": "trait",
         "summary": "The font, the color and the lines of the text of a view and of the views inside it.",
-        "methodCount": 23
+        "methodCount": 25
       },
       {
         "name": "ViewExt",
@@ -1646,13 +1667,6 @@
         "methodCount": 0
       },
       {
-        "name": "Number",
-        "slug": "number",
-        "kind": "trait",
-        "summary": "A number of any type: a length in points, where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12), or what a control such as a Slider edits.",
-        "methodCount": 3
-      },
-      {
         "name": "Prop",
         "slug": "prop",
         "kind": "enum",
@@ -1826,8 +1840,8 @@
         "name": "Pose",
         "slug": "pose",
         "kind": "struct",
-        "summary": "How a view looks at one moment of a transition.",
-        "methodCount": 0
+        "summary": "How a view looks while it is away, or at one moment on its way: what a Transition is made of.",
+        "methodCount": 14
       },
       {
         "name": "PropertyTrack",
@@ -1953,7 +1967,7 @@
         "slug": "transition",
         "kind": "struct",
         "summary": "The look of a view as it appears and as it disappears.",
-        "methodCount": 12
+        "methodCount": 14
       },
       {
         "name": "unrubber_band",
@@ -2462,6 +2476,13 @@
         "methodCount": 12
       },
       {
+        "name": "TextDecoration",
+        "slug": "textdecoration",
+        "kind": "struct",
+        "summary": "A line under text or through it.",
+        "methodCount": 0
+      },
+      {
         "name": "TextShadow",
         "slug": "textshadow",
         "kind": "struct",
@@ -2930,7 +2951,7 @@
         "slug": "text",
         "kind": "struct",
         "summary": "Text in the font and the foreground colour of its environment, unless it is given others.",
-        "methodCount": 28
+        "methodCount": 30
       },
       {
         "name": "TextEdit",
@@ -4009,7 +4030,7 @@
         "name": "StrikethroughKey",
         "slug": "strikethroughkey",
         "kind": "struct",
-        "summary": "Whether text views below draw a strikethrough line.",
+        "summary": "The line that text views below draw through their text, if they do.",
         "methodCount": 0
       },
       {
@@ -4219,7 +4240,7 @@
         "name": "UnderlineKey",
         "slug": "underlinekey",
         "kind": "struct",
-        "summary": "Whether text views below draw an underline.",
+        "summary": "The line that text views below draw under their text, if they do.",
         "methodCount": 0
       },
       {
@@ -4939,6 +4960,13 @@
         "kind": "enum",
         "summary": "The category of an Error.",
         "methodCount": 0
+      },
+      {
+        "name": "Number",
+        "slug": "number",
+        "kind": "trait",
+        "summary": "A number of any type: a length in points, where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12), or what a control such as a Slider edits.",
+        "methodCount": 3
       },
       {
         "name": "Os",
@@ -6112,7 +6140,7 @@
         "slug": "elementkind",
         "kind": "trait",
         "summary": "What an element is and does.",
-        "methodCount": 42
+        "methodCount": 43
       },
       {
         "name": "enclosing_animation",
@@ -6512,6 +6540,13 @@
         "kind": "fn",
         "summary": "The latest transaction an effect ran with since the last call, and forgets it.",
         "methodCount": 0
+      },
+      {
+        "name": "TextDecorationOptions",
+        "slug": "textdecorationoptions",
+        "kind": "struct",
+        "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",
+        "methodCount": 2
       },
       {
         "name": "TextGeometry",
@@ -7437,11 +7472,11 @@
       "methods": [
         {
           "name": "new",
-          "signature": "pub fn new(label: impl Into<String>, action: impl FnMut() + 'static) -> Self",
+          "signature": "pub fn new(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self",
           "params": [
             {
               "name": "label",
-              "type": "impl Into<String>"
+              "type": "impl IntoLabel"
             },
             {
               "name": "action",
@@ -7454,11 +7489,11 @@
         },
         {
           "name": "cancel",
-          "signature": "pub fn cancel(label: impl Into<String>) -> Self",
+          "signature": "pub fn cancel(label: impl IntoLabel) -> Self",
           "params": [
             {
               "name": "label",
-              "type": "impl Into<String>"
+              "type": "impl IntoLabel"
             }
           ],
           "returns": "Self",
@@ -7467,11 +7502,11 @@
         },
         {
           "name": "cancel_with",
-          "signature": "pub fn cancel_with(label: impl Into<String>, action: impl FnMut() + 'static) -> Self",
+          "signature": "pub fn cancel_with(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self",
           "params": [
             {
               "name": "label",
-              "type": "impl Into<String>"
+              "type": "impl IntoLabel"
             },
             {
               "name": "action",
@@ -7484,11 +7519,11 @@
         },
         {
           "name": "destructive",
-          "signature": "pub fn destructive(label: impl Into<String>, action: impl FnMut() + 'static) -> Self",
+          "signature": "pub fn destructive(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self",
           "params": [
             {
               "name": "label",
-              "type": "impl Into<String>"
+              "type": "impl IntoLabel"
             },
             {
               "name": "action",
@@ -7501,11 +7536,11 @@
         },
         {
           "name": "label",
-          "signature": "pub fn label(&self) -> &str",
+          "signature": "pub fn label(&self) -> View",
           "params": [],
-          "returns": "&str",
+          "returns": "View",
           "hasSelf": true,
-          "docs": "The button's label text."
+          "docs": "What the button shows: a text or any view."
         },
         {
           "name": "role",
@@ -19790,6 +19825,14 @@
           "docs": "Whether a layout around this element leaves it out and sees what is inside it instead, as\n`Layout::layout_children` does: it takes no space and no gap."
         },
         {
+          "name": "is_container",
+          "signature": "fn is_container(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the element places any number of views by each other, as a stack does, however many it has now: what is\npinned in it stays in it."
+        },
+        {
           "name": "flows_in_text",
           "signature": "fn flows_in_text(&self) -> bool",
           "params": [],
@@ -24442,7 +24485,47 @@
         }
       ],
       "variants": [],
-      "methods": [],
+      "methods": [
+        {
+          "name": "outside_click",
+          "signature": "pub fn outside_click(self, closes: bool) -> Self",
+          "params": [
+            {
+              "name": "closes",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Whether a press outside closes it."
+        },
+        {
+          "name": "escape",
+          "signature": "pub fn escape(self, closes: bool) -> Self",
+          "params": [
+            {
+              "name": "closes",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Whether Escape closes it."
+        },
+        {
+          "name": "out_of_sight",
+          "signature": "pub fn out_of_sight(self, closes: bool) -> Self",
+          "params": [
+            {
+              "name": "closes",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Whether it closes once nothing of the view that it is near is in sight."
+        }
+      ],
       "traits": [
         "Clone",
         "Copy",
@@ -24756,16 +24839,16 @@
         },
         {
           "name": "dismiss",
-          "signature": "pub fn dismiss(self, dismiss: FloatingDismiss) -> Self",
+          "signature": "pub fn dismiss(self, dismiss: impl Into<FloatingDismiss>) -> Self",
           "params": [
             {
               "name": "dismiss",
-              "type": "FloatingDismiss"
+              "type": "impl Into<FloatingDismiss>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "What dismisses it."
+          "docs": "What closes it."
         }
       ],
       "traits": [
@@ -29331,6 +29414,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The gap between children, instead of the default. It can follow state, and glides as that changes in an\nanimation."
+        },
+        {
+          "name": "separators",
+          "signature": "pub fn separators(self, separator: impl IntoView) -> Self",
+          "params": [
+            {
+              "name": "separator",
+              "type": "impl IntoView"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "A view in each space between two children, such as a `Separator`, in the middle of the\nspace and aligned as the children are. It is only drawn and takes no room of its own: what is wider than a\nline needs a `spacing` that it fits in. A spacer between two children is part of the space between them."
         }
       ],
       "traits": [
@@ -32704,7 +32800,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The height of the track and the fill."
+          "docs": "How thick the track and the fill are."
         },
         {
           "name": "knob_size",
@@ -33796,6 +33892,36 @@
           "docs": "A frame with `options`: `.frame(width: .fill, max_width: 600, alignment: .leading)` in `elg!`."
         },
         {
+          "name": "pinned",
+          "signature": "fn pinned(self, edges: impl IntoProp<Edges>) -> Out",
+          "params": [
+            {
+              "name": "edges",
+              "type": "impl IntoProp<Edges>"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "Keeps the view in sight at `edges` of the scroll view that it is in, for as long as the stack, section or other\ncontainer that it is in is in sight: `.pinned(.top)` for the header of a section, `.pinned(.bottom)` for a sum below\na list, `.pinned(.leading)` for the first cell of a wide row. The end of the container takes it along. It is laid\nout where it would be without this, and is drawn in front of the views beside it.\n\nA lazy stack makes only the rows near what shows: say which of them are headers with its `pinned_headers`."
+        },
+        {
+          "name": "pinned_with",
+          "signature": "fn pinned_with(\n    self,\n    edges: impl IntoProp<Edges>,\n    options: impl FnOnce(PinnedOptions) -> PinnedOptions,\n) -> Out",
+          "params": [
+            {
+              "name": "edges",
+              "type": "impl IntoProp<Edges>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(PinnedOptions) -> PinnedOptions"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "The same with `options`: `.pinned(.top, inset: 40)` below another one of 40 points."
+        },
+        {
           "name": "container_relative_frame",
           "signature": "fn container_relative_frame(self, axes: impl Into<LayoutAxes>) -> Out",
           "params": [
@@ -34295,16 +34421,16 @@
         },
         {
           "name": "separators",
-          "signature": "pub fn separators(self, separators: StackSeparators) -> Self",
+          "signature": "pub fn separators(self, separator: impl IntoView) -> Self",
           "params": [
             {
-              "name": "separators",
-              "type": "StackSeparators"
+              "name": "separator",
+              "type": "impl IntoView"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Lines between the items."
+          "docs": "A view in each space between two items, such as a `Separator`, in the middle of the\nspace and aligned as the items are. It is only drawn and takes no room of its own: what is larger than a\nline needs a `spacing` that it fits in."
         },
         {
           "name": "alignment",
@@ -34382,16 +34508,16 @@
         },
         {
           "name": "separators",
-          "signature": "pub fn separators(self, separators: StackSeparators) -> Self",
+          "signature": "pub fn separators(self, separator: impl IntoView) -> Self",
           "params": [
             {
-              "name": "separators",
-              "type": "StackSeparators"
+              "name": "separator",
+              "type": "impl IntoView"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Lines between the items."
+          "docs": "A view in each space between two items, such as a `Separator`, in the middle of the\nspace and aligned as the items are. It is only drawn and takes no room of its own: what is larger than a\nline needs a `spacing` that it fits in."
         },
         {
           "name": "alignment",
@@ -37421,7 +37547,7 @@
       "importPath": "eleganceui::prelude::MenuOptions",
       "summary": "How a menu that opens near a view is shown.",
       "docs": "How a menu that opens near a view is shown.",
-      "declaration": "pub struct MenuOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyMenuStyle>,\n}",
+      "declaration": "pub struct MenuOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub dismiss: FloatingDismiss,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyMenuStyle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -37433,6 +37559,11 @@
           "name": "at",
           "type": "Option<Prop<Rect>>",
           "docs": "The place in the view that it is near instead of all of it."
+        },
+        {
+          "name": "dismiss",
+          "type": "FloatingDismiss",
+          "docs": "What closes the menu, besides choosing an item."
         },
         {
           "name": "motion",
@@ -37537,6 +37668,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with\na place that moves while it is open."
+        },
+        {
+          "name": "dismiss",
+          "signature": "pub fn dismiss(self, dismiss: impl Into<FloatingDismiss>) -> Self",
+          "params": [
+            {
+              "name": "dismiss",
+              "type": "impl Into<FloatingDismiss>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What closes it, besides choosing an item. Where a press outside does not, the rest of the window stays usable\nwhile it is open."
         },
         {
           "name": "motion",
@@ -39049,8 +39193,8 @@
       "name": "Number",
       "slug": "number",
       "kind": "trait",
-      "category": "dsl",
-      "crate": "elg-ui",
+      "category": "app-windows",
+      "crate": "elg-core",
       "importPath": "eleganceui::prelude::Number",
       "summary": "A number of any type: a length in points, where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12), or what a control such as a Slider edits.",
       "docs": "A number of any type: a length in points, where a plain `12` or `12.0` reads naturally, as in\n`VStack(spacing: 12)`, or what a control such as a `Slider` edits.",
@@ -41565,14 +41709,14 @@
       "docs": "One of several options. The value is that of the chosen option, and choosing one writes it; while\nthe value matches no option none is chosen, and when it matches several the first is.",
       "declaration": "pub struct Picker<T: 'static> { /* private fields */ }",
       "dslOverloads": [
-        "Picker(impl IntoBinding<T>, impl IntoIterator<Item = (T, S)>)"
+        "Picker(impl IntoBinding<T>, impl IntoIterator<Item = (T, L)>)"
       ],
       "fields": [],
       "variants": [],
       "methods": [
         {
           "name": "new",
-          "signature": "pub fn new<S: Into<String>>(\n    selection: impl IntoBinding<T>,\n    options: impl IntoIterator<Item = (T, S)>,\n) -> Self",
+          "signature": "pub fn new<L: IntoLabel>(\n    selection: impl IntoBinding<T>,\n    options: impl IntoIterator<Item = (T, L)>,\n) -> Self",
           "params": [
             {
               "name": "selection",
@@ -41580,12 +41724,12 @@
             },
             {
               "name": "options",
-              "type": "impl IntoIterator<Item = (T, S)>"
+              "type": "impl IntoIterator<Item = (T, L)>"
             }
           ],
           "returns": "Self",
           "hasSelf": false,
-          "docs": ""
+          "docs": "A picker of `options`, each a value and its label: a title, or any view."
         },
         {
           "name": "style",
@@ -41622,11 +41766,11 @@
       "methods": [
         {
           "name": "labels",
-          "signature": "pub fn labels(&self) -> &[String]",
+          "signature": "pub fn labels(&self) -> &[View]",
           "params": [],
-          "returns": "&[String]",
+          "returns": "&[View]",
           "hasSelf": true,
-          "docs": "The labels of the options, in order."
+          "docs": "The labels of the options, in order: texts or any views."
         },
         {
           "name": "selected",
@@ -41731,6 +41875,45 @@
         "Debug",
         "Default",
         "TabStyle"
+      ]
+    },
+    {
+      "name": "PinnedOptions",
+      "slug": "pinnedoptions",
+      "kind": "struct",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PinnedOptions",
+      "summary": "How a view is pinned: .pinned(.top, inset: 8).",
+      "docs": "How a view is pinned: `.pinned(.top, inset: 8)`.",
+      "declaration": "pub struct PinnedOptions {\n    pub inset: Prop<f32>,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "inset",
+          "type": "Prop<f32>",
+          "docs": "What is left clear between the edge of the scroll view and the view that is pinned there."
+        }
+      ],
+      "variants": [],
+      "methods": [
+        {
+          "name": "inset",
+          "signature": "pub fn inset(self, inset: impl IntoProp<f32>) -> Self",
+          "params": [
+            {
+              "name": "inset",
+              "type": "impl IntoProp<f32>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What is left clear between the edge and the view, as for one that is pinned there already."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Default"
       ]
     },
     {
@@ -42069,6 +42252,19 @@
           "returns": "Out",
           "hasSelf": true,
           "docs": "How this view comes in and goes out of a view that changes, inside `with_animation`."
+        },
+        {
+          "name": "transition_with",
+          "signature": "fn transition_with(self, away: impl FnOnce(Pose) -> Pose) -> Out",
+          "params": [
+            {
+              "name": "away",
+              "type": "impl FnOnce(Pose) -> Pose"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "The same with a look of your own that the view comes from and goes back to:\n`.transition(opacity: 0, rotation: -8, blur: 6)`. See `Transition::new`."
         }
       ],
       "traits": []
@@ -42811,7 +43007,7 @@
       "importPath": "eleganceui::prelude::PopoverOptions",
       "summary": "How a popover is shown.",
       "docs": "How a popover is shown.",
-      "declaration": "pub struct PopoverOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub boundary: FloatingBoundary,\n    pub frame: FrameOptions,\n    pub padded: Prop<bool>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyPopoverStyle>,\n}",
+      "declaration": "pub struct PopoverOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub boundary: FloatingBoundary,\n    pub frame: FrameOptions,\n    pub padded: Prop<bool>,\n    pub dismiss: FloatingDismiss,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyPopoverStyle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -42838,6 +43034,11 @@
           "name": "padded",
           "type": "Prop<bool>",
           "docs": "Whether the content has space around it."
+        },
+        {
+          "name": "dismiss",
+          "type": "FloatingDismiss",
+          "docs": "What closes it, besides the app."
         },
         {
           "name": "motion",
@@ -42968,6 +43169,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Where it is drawn and kept within."
+        },
+        {
+          "name": "dismiss",
+          "signature": "pub fn dismiss(self, dismiss: impl Into<FloatingDismiss>) -> Self",
+          "params": [
+            {
+              "name": "dismiss",
+              "type": "impl Into<FloatingDismiss>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What closes it. Where a press outside does not, the rest of the window stays usable while it is open."
         },
         {
           "name": "motion",
@@ -43443,9 +43657,9 @@
       "category": "animation",
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::Pose",
-      "summary": "How a view looks at one moment of a transition.",
-      "docs": "How a view looks at one moment of a transition.",
-      "declaration": "pub struct Pose {\n    pub opacity: f32,\n    pub scale: f32,\n    pub x: f32,\n    pub y: f32,\n    pub anchor_x: f32,\n    pub anchor_y: f32,\n}",
+      "summary": "How a view looks while it is away, or at one moment on its way: what a Transition is made of.",
+      "docs": "How a view looks while it is away, or at one moment on its way: what a `Transition` is made of. It is in place where\nnothing is set.",
+      "declaration": "pub struct Pose {\n    pub opacity: f32,\n    pub scale_x: f32,\n    pub scale_y: f32,\n    pub rotation: f32,\n    pub blur: f32,\n    pub brightness: f32,\n    pub x: f32,\n    pub y: f32,\n    pub slide_x: f32,\n    pub slide_y: f32,\n    pub anchor_x: f32,\n    pub anchor_y: f32,\n    pub z_index: f32,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -43454,9 +43668,29 @@
           "docs": "Opacity, 0 to 1."
         },
         {
-          "name": "scale",
+          "name": "scale_x",
           "type": "f32",
-          "docs": "Scale factor around the anchor."
+          "docs": "Horizontal scale factor around the anchor."
+        },
+        {
+          "name": "scale_y",
+          "type": "f32",
+          "docs": "Vertical scale factor around the anchor."
+        },
+        {
+          "name": "rotation",
+          "type": "f32",
+          "docs": "Clockwise turn around the anchor, in degrees."
+        },
+        {
+          "name": "blur",
+          "type": "f32",
+          "docs": "Radius of a blur, in points."
+        },
+        {
+          "name": "brightness",
+          "type": "f32",
+          "docs": "Added to the brightness: -1 is black, 1 white."
         },
         {
           "name": "x",
@@ -43469,18 +43703,216 @@
           "docs": "Vertical offset in points."
         },
         {
+          "name": "slide_x",
+          "type": "f32",
+          "docs": "Horizontal offset in widths of the view, to the right."
+        },
+        {
+          "name": "slide_y",
+          "type": "f32",
+          "docs": "Vertical offset in heights of the view, down."
+        },
+        {
           "name": "anchor_x",
           "type": "f32",
-          "docs": "Where scaling is anchored, 0 (leading) to 1 (trailing)."
+          "docs": "What scaling and turning are around, 0 (leading) to 1 (trailing)."
         },
         {
           "name": "anchor_y",
           "type": "f32",
-          "docs": "Where scaling is anchored, 0 (top) to 1 (bottom)."
+          "docs": "What scaling and turning are around, 0 (top) to 1 (bottom)."
+        },
+        {
+          "name": "z_index",
+          "type": "f32",
+          "docs": "Where the view is in front of or behind those beside it for as long as it is on its way, as the modifier of this\nname says of one in place."
         }
       ],
       "variants": [],
-      "methods": [],
+      "methods": [
+        {
+          "name": "opacity",
+          "signature": "pub fn opacity(self, opacity: impl Number) -> Self",
+          "params": [
+            {
+              "name": "opacity",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Opacity, 0 to 1."
+        },
+        {
+          "name": "scale",
+          "signature": "pub fn scale(self, scale: impl Number) -> Self",
+          "params": [
+            {
+              "name": "scale",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The size, as a factor of the one in place."
+        },
+        {
+          "name": "scale_x",
+          "signature": "pub fn scale_x(self, scale: impl Number) -> Self",
+          "params": [
+            {
+              "name": "scale",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The width, as a factor of the one in place."
+        },
+        {
+          "name": "scale_y",
+          "signature": "pub fn scale_y(self, scale: impl Number) -> Self",
+          "params": [
+            {
+              "name": "scale",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The height, as a factor of the one in place."
+        },
+        {
+          "name": "rotation",
+          "signature": "pub fn rotation(self, degrees: impl Number) -> Self",
+          "params": [
+            {
+              "name": "degrees",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Turned clockwise by this many degrees."
+        },
+        {
+          "name": "blur",
+          "signature": "pub fn blur(self, radius: impl Number) -> Self",
+          "params": [
+            {
+              "name": "radius",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Blurred with a radius in points."
+        },
+        {
+          "name": "brightness",
+          "signature": "pub fn brightness(self, amount: impl Number) -> Self",
+          "params": [
+            {
+              "name": "amount",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Darker below 0 and brighter above: -1 is black, 1 white."
+        },
+        {
+          "name": "x",
+          "signature": "pub fn x(self, points: impl Number) -> Self",
+          "params": [
+            {
+              "name": "points",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Moved to the right, in points."
+        },
+        {
+          "name": "y",
+          "signature": "pub fn y(self, points: impl Number) -> Self",
+          "params": [
+            {
+              "name": "points",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Moved down, in points."
+        },
+        {
+          "name": "slide_to",
+          "signature": "pub fn slide_to(self, edges: impl Into<Edges>) -> Self",
+          "params": [
+            {
+              "name": "edges",
+              "type": "impl Into<Edges>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Moved by its whole width or height, to beyond where the given edges are. Opposite edges cancel."
+        },
+        {
+          "name": "slide_x",
+          "signature": "pub fn slide_x(self, widths: impl Number) -> Self",
+          "params": [
+            {
+              "name": "widths",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Moved to the right by a share of its width: 1 is all of it, and -0.3 is a third to the left."
+        },
+        {
+          "name": "slide_y",
+          "signature": "pub fn slide_y(self, heights: impl Number) -> Self",
+          "params": [
+            {
+              "name": "heights",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Moved down by a share of its height."
+        },
+        {
+          "name": "anchor",
+          "signature": "pub fn anchor(self, anchor: impl Into<Alignment>) -> Self",
+          "params": [
+            {
+              "name": "anchor",
+              "type": "impl Into<Alignment>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it is scaled and turned around: its center where nothing is said."
+        },
+        {
+          "name": "z_index",
+          "signature": "pub fn z_index(self, z_index: impl Number) -> Self",
+          "params": [
+            {
+              "name": "z_index",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "In front of the views beside it above 0, and behind them below, for as long as it is on its way."
+        }
+      ],
       "traits": [
         "Clone",
         "Copy",
@@ -44406,6 +44838,19 @@
           "docs": "A range slider of a `RangeInclusive` or a pair of numbers of any type, from 0 to 1."
         },
         {
+          "name": "axis",
+          "signature": "pub fn axis(self, axis: impl Into<Axis>) -> Self",
+          "params": [
+            {
+              "name": "axis",
+              "type": "impl Into<Axis>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The direction it goes in; a vertical one has its smallest value at the bottom."
+        },
+        {
           "name": "min",
           "signature": "pub fn min(self, min: impl IntoProp<f64>) -> Self",
           "params": [
@@ -44416,7 +44861,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The value at the leading end (defaults to `0.0`)."
+          "docs": "The value at the leading end, or at the bottom (defaults to `0.0`)."
         },
         {
           "name": "max",
@@ -44429,7 +44874,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The value at the trailing end (defaults to `1.0`)."
+          "docs": "The value at the trailing end, or at the top (defaults to `1.0`)."
         },
         {
           "name": "step",
@@ -44520,6 +44965,14 @@
           "docs": "Trailing thumb position in `0.0..=1.0`. A tracked read."
         },
         {
+          "name": "axis",
+          "signature": "pub fn axis(&self) -> Axis",
+          "params": [],
+          "returns": "Axis",
+          "hasSelf": true,
+          "docs": "The direction of the slider: from left to right, or from the bottom to the top."
+        },
+        {
           "name": "active_thumb",
           "signature": "pub fn active_thumb(&self) -> RangeThumb",
           "params": [],
@@ -44585,7 +45038,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RangeSliderStyle",
       "summary": "How a range slider looks.",
-      "docs": "How a range slider looks. The control handles pointer dragging, thumb clamping, keys, and focus;\nthe style draws the track, the active range fill, and the two thumbs.",
+      "docs": "How a range slider looks. The control handles pointer dragging, thumb clamping, keys, and focus;\nthe style draws the track, the active range fill, and the two thumbs, as thick as they are to be\nby `RangeSliderConfiguration::axis`.",
       "declaration": "pub trait RangeSliderStyle: 'static",
       "dslOverloads": [],
       "fields": [],
@@ -46252,14 +46705,6 @@
           "docs": "Enables or disables going back with a swipe of two fingers to the right on a touch pad, under which the page\nfollows the fingers (default `true`). It needs the page before to be kept (`keep_pages`)."
         },
         {
-          "name": "page_slide",
-          "signature": "pub fn page_slide(self) -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Slides pages in and out on the router's root `Slot` (depth 0): see `Slot::page_slide`."
-        },
-        {
           "name": "transition",
           "signature": "pub fn transition(self, transition: impl Into<Transition>) -> Self",
           "params": [
@@ -46270,7 +46715,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Sets the default `Transition` on the router's root `Slot` (depth 0)."
+          "docs": "Sets the default `Transition` on the router's root `Slot` (depth 0), such as `.page_slide`: see\n`Slot::transition`."
         },
         {
           "name": "transition_for",
@@ -46994,6 +47439,50 @@
       ]
     },
     {
+      "name": "ScrollAlignment",
+      "slug": "scrollalignment",
+      "kind": "enum",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::ScrollAlignment",
+      "summary": "Where in a scroll view ScrollPosition::scroll_to_with puts an item, along the axis that the view scrolls.",
+      "docs": "Where in a scroll view `ScrollPosition::scroll_to_with` puts an item, along the axis that the view scrolls.",
+      "declaration": "pub enum ScrollAlignment {\n    Start,\n    Center,\n    End,\n    Nearest,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Start",
+          "signature": "Start",
+          "docs": "At the start of the view: the top, or the leading edge of one that scrolls sideways."
+        },
+        {
+          "name": "Center",
+          "signature": "Center",
+          "docs": "In the middle."
+        },
+        {
+          "name": "End",
+          "signature": "End",
+          "docs": "At the end of the view."
+        },
+        {
+          "name": "Nearest",
+          "signature": "Nearest",
+          "docs": "No further than it takes for the item to be in sight, and nowhere if it is: for a row that was chosen from\nelsewhere, or with the keys. One that is longer than the view goes to the start."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "ScrollAxes",
       "slug": "scrollaxes",
       "kind": "enum",
@@ -47156,6 +47645,46 @@
         "Debug",
         "Default",
         "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "ScrollIndicators",
+      "slug": "scrollindicators",
+      "kind": "enum",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::ScrollIndicators",
+      "summary": "When the scroll bars of a ScrollView show, along the axes where there is more than fits.",
+      "docs": "When the scroll bars of a `ScrollView` show, along the axes where there is more than fits.",
+      "declaration": "pub enum ScrollIndicators {\n    Automatic,\n    Always,\n    Never,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Automatic",
+          "signature": "Automatic",
+          "docs": "While it scrolls, or the pointer is over it."
+        },
+        {
+          "name": "Always",
+          "signature": "Always",
+          "docs": ""
+        },
+        {
+          "name": "Never",
+          "signature": "Never",
+          "docs": ""
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "IntoProp",
         "PartialEq"
       ]
     },
@@ -47488,7 +48017,7 @@
           "params": [],
           "returns": null,
           "hasSelf": true,
-          "docs": "Scrolls to the top, keeping the horizontal offset. It is done in the next layout of the scroll\nview; before it is built, in its first."
+          "docs": "Scrolls to the top, keeping the horizontal offset, or to the leading edge in a view that only scrolls sideways.\nIt is done in the next layout of the scroll view; before it is built, in its first."
         },
         {
           "name": "scroll_to",
@@ -47504,17 +48033,21 @@
           "docs": "Scrolls the item of a list inside it, which has this key, to the top: of a lazy list, or of a\n`ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls\nboth ways goes across no further than it takes for an item of a `ForEach` to be in sight, and\nstays where it is for one of a lazy list."
         },
         {
-          "name": "reveal",
-          "signature": "pub fn reveal(&self, key: impl IntoItemKey)",
+          "name": "scroll_to_with",
+          "signature": "pub fn scroll_to_with(\n    &self,\n    key: impl IntoItemKey,\n    options: impl FnOnce(ScrollToOptions) -> ScrollToOptions,\n)",
           "params": [
             {
               "name": "key",
               "type": "impl IntoItemKey"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(ScrollToOptions) -> ScrollToOptions"
             }
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Scrolls no further than it takes for the item with this key to be in sight, and not at all where it is: for the\nrow that was chosen from elsewhere, or with the keys. The items are those of `scroll_to`."
+          "docs": "The same, to elsewhere in the view: the middle, the end, or no further than it takes for the item to be in sight.\n\n```rust\nscroll.scroll_to_with(row.id, |o| o.align(ScrollAlignment::Nearest));\n```"
         },
         {
           "name": "scroll_to_end",
@@ -47522,7 +48055,7 @@
           "params": [],
           "returns": null,
           "hasSelf": true,
-          "docs": "Scrolls to the end, keeping the horizontal offset."
+          "docs": "Scrolls to the end, keeping the horizontal offset, or to the trailing edge in a view that only scrolls sideways."
         },
         {
           "name": "scroll_to_offset",
@@ -47683,6 +48216,55 @@
       ]
     },
     {
+      "name": "ScrollToOptions",
+      "slug": "scrolltooptions",
+      "kind": "struct",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::ScrollToOptions",
+      "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.",
+      "docs": "Where in the view an item goes that `ScrollPosition::scroll_to_with` scrolls to.",
+      "declaration": "pub struct ScrollToOptions { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "align",
+          "signature": "pub fn align(self, align: impl Into<ScrollAlignment>) -> Self",
+          "params": [
+            {
+              "name": "align",
+              "type": "impl Into<ScrollAlignment>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Where in the view the item goes; to the start of it by default."
+        },
+        {
+          "name": "margin",
+          "signature": "pub fn margin(self, margin: impl Number) -> Self",
+          "params": [
+            {
+              "name": "margin",
+              "type": "impl Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How much room is left between the item and the edge of the view that it goes to, such as for a header that\ncovers the edge. None by default, and 8 points with `ScrollAlignment::Nearest`."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "ScrollView",
       "slug": "scrollview",
       "kind": "struct",
@@ -47753,30 +48335,30 @@
           "docs": "How the view and its content share the room along the axes that scroll; by default\n(`ScrollFit::Ideal`) the view takes all of it and the content its ideal size."
         },
         {
-          "name": "shows_indicators",
-          "signature": "pub fn shows_indicators(self, shows: impl IntoProp<bool>) -> Self",
+          "name": "indicators",
+          "signature": "pub fn indicators(self, indicators: impl IntoProp<ScrollIndicators>) -> Self",
           "params": [
             {
-              "name": "shows",
-              "type": "impl IntoProp<bool>"
+              "name": "indicators",
+              "type": "impl IntoProp<ScrollIndicators>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Whether scroll bars show, while it scrolls or the pointer is over it; they do by default."
+          "docs": "When the scroll bars show: while it scrolls or the pointer is over it by default."
         },
         {
-          "name": "sticks_to_end",
-          "signature": "pub fn sticks_to_end(self, sticks: impl IntoProp<bool>) -> Self",
+          "name": "anchor",
+          "signature": "pub fn anchor(self, anchor: impl IntoProp<UnitPoint>) -> Self",
           "params": [
             {
-              "name": "sticks",
-              "type": "impl IntoProp<bool>"
+              "name": "anchor",
+              "type": "impl IntoProp<UnitPoint>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "For logs: it starts at the end, and while it is scrolled to the end it stays there as the\ncontent grows, without animating. Scrolled back, it stays where it is."
+          "docs": "Where it starts, and what it holds on to as the content or the view changes size: the bottom for a log or a\nchat, the center for a canvas. By default it is the top leading corner. It stays there without animating, or\nglides with the animation that the size changed in. Scrolled elsewhere, it stays where it is, until it is\nscrolled back."
         },
         {
           "name": "position",
@@ -47961,7 +48543,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Section",
       "summary": "A grouped section of views with an optional header and footer.",
-      "docs": "A grouped section of views with an optional header and footer.\n\nInside a `ScrollView`, setting `pinned_header` to\n`true` pins the section's header to the leading edge of the viewport while the section is\nvisible and pushes it out cleanly when the section's trailing edge approaches.",
+      "docs": "A grouped section of views with an optional header and footer.\n\nInside a `ScrollView`, a header or a footer that is\n`pinned` stays at the edge of the view while the section is in sight:\n`Section(header: Text(\"A\").pinned(.top))`.",
       "declaration": "pub struct Section { /* private fields */ }",
       "dslOverloads": [
         "Section { children... }",
@@ -48085,19 +48667,6 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The axis along which the section arranges its header, content, and footer."
-        },
-        {
-          "name": "pinned_header",
-          "signature": "pub fn pinned_header(self, pinned: impl IntoProp<bool>) -> Self",
-          "params": [
-            {
-              "name": "pinned",
-              "type": "impl IntoProp<bool>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Pins the header to the leading edge of an enclosing `ScrollView`\nwhile the section is in sight."
         }
       ],
       "traits": [
@@ -48574,6 +49143,14 @@
       "variants": [],
       "methods": [
         {
+          "name": "new",
+          "signature": "pub fn new() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "A horizontal one; among the `separators` of a horizontal stack, a vertical one."
+        },
+        {
           "name": "horizontal",
           "signature": "pub fn horizontal() -> Self",
           "params": [],
@@ -48632,6 +49209,7 @@
       "traits": [
         "BasicView",
         "Clone",
+        "Default",
         "IntoView",
         "ViewNode"
       ]
@@ -50123,7 +50701,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Slider",
       "summary": "A value in a range, picked by dragging a thumb along a track, or with the arrow keys, Page Up and Page Down, Home and End while it has focus.",
-      "docs": "A value in a range, picked by dragging a thumb along a track, or with the arrow keys, Page Up and\nPage Down, Home and End while it has focus. It takes the width it is offered, and 160 points where\nthat is open. The slider writes the value inside the range, and on a step counted from the\nsmallest value.",
+      "docs": "A value in a range, picked by dragging a thumb along a track, or with the arrow keys, Page Up and\nPage Down, Home and End while it has focus. It takes the width it is offered, and 160 points where\nthat is open; a vertical one does so with the height. The slider writes the value inside the range, and on a step counted from the\nsmallest value.",
       "declaration": "pub struct Slider { /* private fields */ }",
       "dslOverloads": [
         "Slider(impl IntoNumberBinding)"
@@ -50145,6 +50723,19 @@
           "docs": "A slider of a number of any type, from 0 to 1."
         },
         {
+          "name": "axis",
+          "signature": "pub fn axis(self, axis: impl Into<Axis>) -> Self",
+          "params": [
+            {
+              "name": "axis",
+              "type": "impl Into<Axis>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The direction it goes in; a vertical one has its smallest value at the bottom."
+        },
+        {
           "name": "min",
           "signature": "pub fn min(self, min: impl IntoProp<f64>) -> Self",
           "params": [
@@ -50155,7 +50746,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The value at the leading end."
+          "docs": "The value at the leading end, or at the bottom."
         },
         {
           "name": "max",
@@ -50168,7 +50759,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The value at the trailing end; one that is not above the smallest is the smallest plus 1."
+          "docs": "The value at the trailing end, or at the top; one that is not above the smallest is the smallest plus 1."
         },
         {
           "name": "step",
@@ -50238,6 +50829,14 @@
           "docs": "Where the value is between the smallest and the largest, from 0 to 1."
         },
         {
+          "name": "axis",
+          "signature": "pub fn axis(&self) -> Axis",
+          "params": [],
+          "returns": "Axis",
+          "hasSelf": true,
+          "docs": "The direction of the slider: from left to right, or from the bottom to the top."
+        },
+        {
           "name": "is_pressed",
           "signature": "pub fn is_pressed(&self) -> bool",
           "params": [],
@@ -50282,7 +50881,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::SliderStyle",
       "summary": "How a slider looks, in three parts that the slider places itself, so that a style does not need to know its width: the track, which is offered the length of the slider less the width of the thumb and takes its own height; the fill, over the track from its start to the middle of the thumb; and the thumb, at its own size, in the middle of the value.",
-      "docs": "How a slider looks, in three parts that the slider places itself, so that a style does not need to\nknow its width: the track, which is offered the length of the slider less the width of the thumb\nand takes its own height; the fill, over the track from its start to the middle of the thumb; and\nthe thumb, at its own size, in the middle of the value. The slider is as tall as the taller of the\ntrack and the thumb. It handles the pointer and the keys; the parts only draw.",
+      "docs": "How a slider looks, in three parts that the slider places itself, so that a style does not need to\nknow its width: the track, which is offered the length of the slider less the width of the thumb\nand takes its own height; the fill, over the track from its start to the middle of the thumb; and\nthe thumb, at its own size, in the middle of the value. The slider is as tall as the taller of the\ntrack and the thumb. It handles the pointer and the keys; the parts only draw.\n\nFor a vertical slider it is the same turned: the track is offered the height and takes its own width. A style says how\nthick its parts are by `SliderConfiguration::axis`.",
       "declaration": "pub trait SliderStyle: 'static",
       "dslOverloads": [],
       "fields": [],
@@ -50383,7 +50982,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Sets the default `Transition` for routes swapping inside this slot.\n\nDirectional transitions automatically reverse on `NavigationDirection::Back` and stay in\nplace on `NavigationDirection::Replace`. Per-view `.transition(...)` overrides always\ntake precedence."
+          "docs": "Sets the default `Transition` for routes swapping inside this slot.\n\nWith `.page_slide` a page slides in from the trailing edge over the one before, which moves a little and dims, and\nback out on `NavigationDirection::Back`. A page with a `.transition(...)` of its own comes in over the one\nbefore and goes out as that says. Under reduced motion such pages change at once.\n\nDirectional transitions automatically reverse on `NavigationDirection::Back` and stay in\nplace on `NavigationDirection::Replace`. Per-view `.transition(...)` overrides always\ntake precedence."
         },
         {
           "name": "transition_for",
@@ -50397,14 +50996,6 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Sets a direction-aware transition builder called with `NavigationDirection` on each swap."
-        },
-        {
-          "name": "page_slide",
-          "signature": "pub fn page_slide(self) -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Slides a page in from the trailing edge over the one before, which moves a little and dims, and back out on\n`NavigationDirection::Back`. A page with a `.transition(...)` of its own comes in over the one before and goes\nout as that says. Under reduced motion pages change at once."
         },
         {
           "name": "animation",
@@ -50908,73 +51499,6 @@
         "Debug",
         "IntoView",
         "PartialEq"
-      ]
-    },
-    {
-      "name": "StackSeparators",
-      "slug": "stackseparators",
-      "kind": "struct",
-      "category": "layout",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::StackSeparators",
-      "summary": "The lines between the items of a lazy stack.",
-      "docs": "The lines between the items of a lazy stack.",
-      "declaration": "pub struct StackSeparators { /* private fields */ }",
-      "dslOverloads": [],
-      "fields": [],
-      "variants": [],
-      "methods": [
-        {
-          "name": "new",
-          "signature": "pub fn new() -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": ""
-        },
-        {
-          "name": "color",
-          "signature": "pub fn color(self, color: impl IntoProp<Color>) -> Self",
-          "params": [
-            {
-              "name": "color",
-              "type": "impl IntoProp<Color>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "The colour of the lines, instead of the outline of the theme."
-        },
-        {
-          "name": "inset",
-          "signature": "pub fn inset(self, inset: impl Number) -> Self",
-          "params": [
-            {
-              "name": "inset",
-              "type": "impl Number"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Left clear at the leading end of each line."
-        },
-        {
-          "name": "thickness",
-          "signature": "pub fn thickness(self, thickness: impl Number) -> Self",
-          "params": [
-            {
-              "name": "thickness",
-              "type": "impl Number"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": ""
-        }
-      ],
-      "traits": [
-        "Clone",
-        "Default"
       ]
     },
     {
@@ -51763,8 +52287,8 @@
       "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::StrikethroughKey",
-      "summary": "Whether text views below draw a strikethrough line.",
-      "docs": "Whether text views below draw a strikethrough line.",
+      "summary": "The line that text views below draw through their text, if they do.",
+      "docs": "The line that text views below draw through their text, if they do.",
       "declaration": "pub struct StrikethroughKey;",
       "dslOverloads": [],
       "fields": [],
@@ -54288,18 +54812,18 @@
       "docs": "One column specification of a `Table`.",
       "declaration": "pub struct TableColumn<T: 'static> { /* private fields */ }",
       "dslOverloads": [
-        "TableColumn(impl Into<String>, impl Fn(&T) -> V + 'static)"
+        "TableColumn(impl IntoLabel, impl Fn(&T) -> V + 'static)"
       ],
       "fields": [],
       "variants": [],
       "methods": [
         {
           "name": "new",
-          "signature": "pub fn new<V: IntoView>(\n    title: impl Into<String>,\n    cell: impl Fn(&T) -> V + 'static,\n) -> Self",
+          "signature": "pub fn new<V: IntoView>(title: impl IntoLabel, cell: impl Fn(&T) -> V + 'static) -> Self",
           "params": [
             {
               "name": "title",
-              "type": "impl Into<String>"
+              "type": "impl IntoLabel"
             },
             {
               "name": "cell",
@@ -54308,7 +54832,7 @@
           ],
           "returns": "Self",
           "hasSelf": false,
-          "docs": ""
+          "docs": "A column with a title, or any view in its header, and `cell` for each row."
         },
         {
           "name": "width",
@@ -56422,6 +56946,23 @@
           "docs": "Draws an underline beneath this text while `underline` is true."
         },
         {
+          "name": "underline_with",
+          "signature": "pub fn underline_with(\n    self,\n    underline: impl IntoProp<bool>,\n    options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions,\n) -> Self",
+          "params": [
+            {
+              "name": "underline",
+              "type": "impl IntoProp<bool>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(TextDecorationOptions) -> TextDecorationOptions"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The same, in a color and a style of its own."
+        },
+        {
           "name": "strikethrough",
           "signature": "pub fn strikethrough(self, strikethrough: impl IntoProp<bool>) -> Self",
           "params": [
@@ -56433,6 +56974,23 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Draws a strikethrough line across this text while `strikethrough` is true."
+        },
+        {
+          "name": "strikethrough_with",
+          "signature": "pub fn strikethrough_with(\n    self,\n    strikethrough: impl IntoProp<bool>,\n    options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions,\n) -> Self",
+          "params": [
+            {
+              "name": "strikethrough",
+              "type": "impl IntoProp<bool>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(TextDecorationOptions) -> TextDecorationOptions"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The same, in a color and a style of its own."
         },
         {
           "name": "text_shadow",
@@ -56846,6 +57404,84 @@
       ]
     },
     {
+      "name": "TextDecoration",
+      "slug": "textdecoration",
+      "kind": "struct",
+      "category": "paint-shapes",
+      "crate": "elg-paint",
+      "importPath": "eleganceui::prelude::TextDecoration",
+      "summary": "A line under text or through it.",
+      "docs": "A line under text or through it.",
+      "declaration": "pub struct TextDecoration {\n    pub color: Option<Color>,\n    pub style: StrokeStyle,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "color",
+          "type": "Option<Color>",
+          "docs": "The color of the line; none is that of the text."
+        },
+        {
+          "name": "style",
+          "type": "StrokeStyle",
+          "docs": "How thick it is, and its dashes: a solid line of one point by default."
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "TextDecorationOptions",
+      "slug": "textdecorationoptions",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::TextDecorationOptions",
+      "summary": "How a line under text or through it looks, as TextExt::underline_with and TextExt::strikethrough_with take it.",
+      "docs": "How a line under text or through it looks, as `TextExt::underline_with` and\n`TextExt::strikethrough_with` take it.",
+      "declaration": "pub struct TextDecorationOptions { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "color",
+          "signature": "pub fn color(self, color: impl IntoProp<Color>) -> Self",
+          "params": [
+            {
+              "name": "color",
+              "type": "impl IntoProp<Color>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The color of the line; by default that of the text."
+        },
+        {
+          "name": "style",
+          "signature": "pub fn style(self, style: impl Into<StrokeStyle>) -> Self",
+          "params": [
+            {
+              "name": "style",
+              "type": "impl Into<StrokeStyle>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How thick the line is, and its dashes, dots or two lines: one solid line of a point by default."
+        }
+      ],
+      "traits": [
+        "Clone",
+        "Default"
+      ]
+    },
+    {
       "name": "TextEdit",
       "slug": "textedit",
       "kind": "struct",
@@ -57109,6 +57745,23 @@
           "docs": "Draws an underline beneath text while `underline` is true."
         },
         {
+          "name": "underline_with",
+          "signature": "fn underline_with(\n    self,\n    underline: impl IntoProp<bool>,\n    options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions,\n) -> Out",
+          "params": [
+            {
+              "name": "underline",
+              "type": "impl IntoProp<bool>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(TextDecorationOptions) -> TextDecorationOptions"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "The same, in a color and a style of its own.\n\n```rust\nText(\"teh\").underline(true, color: .danger, style: StrokeStyle::dotted(1.5, 1.5))\n```"
+        },
+        {
           "name": "strikethrough",
           "signature": "fn strikethrough(self, strikethrough: impl IntoProp<bool>) -> Out",
           "params": [
@@ -57120,6 +57773,23 @@
           "returns": "Out",
           "hasSelf": true,
           "docs": "Draws a strikethrough line across text while `strikethrough` is true."
+        },
+        {
+          "name": "strikethrough_with",
+          "signature": "fn strikethrough_with(\n    self,\n    strikethrough: impl IntoProp<bool>,\n    options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions,\n) -> Out",
+          "params": [
+            {
+              "name": "strikethrough",
+              "type": "impl IntoProp<bool>"
+            },
+            {
+              "name": "options",
+              "type": "impl FnOnce(TextDecorationOptions) -> TextDecorationOptions"
+            }
+          ],
+          "returns": "Out",
+          "hasSelf": true,
+          "docs": "The same, in a color and a style of its own."
         },
         {
           "name": "dynamic_type_scale",
@@ -60908,6 +61578,19 @@
       "variants": [],
       "methods": [
         {
+          "name": "new",
+          "signature": "pub fn new(away: impl FnOnce(Pose) -> Pose) -> Self",
+          "params": [
+            {
+              "name": "away",
+              "type": "impl FnOnce(Pose) -> Pose"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "The view comes from the look that `away` gives it, and goes back to that:\n\n```rust\nlet turned = Transition::new(|away| away.opacity(0).rotation(-8).blur(6));\n```\n\nFor another look on the way out, put two of them together with `asymmetric`."
+        },
+        {
           "name": "identity",
           "signature": "pub fn identity() -> Self",
           "params": [],
@@ -60979,6 +61662,14 @@
           "docs": "Slides in from the leading edge and out through the trailing one."
         },
         {
+          "name": "page_slide",
+          "signature": "pub fn page_slide() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Slides in from the trailing edge over the view that goes, which moves a little the other way and dims: how one\npage follows another. `reversed` is the way back. Give it to both views.\n\nThe pages of a router's `Slot` slide across all that is free around it, and go back by themselves."
+        },
+        {
           "name": "asymmetric",
           "signature": "pub fn asymmetric(insertion: Transition, removal: Transition) -> Self",
           "params": [
@@ -61001,7 +61692,7 @@
           "params": [],
           "returns": "bool",
           "hasSelf": true,
-          "docs": "Whether a view disappears in place with it, so that there is nothing to see of it going."
+          "docs": "Whether a view disappears in place with it, so that there is nothing to see of it going. One that has a `z_index`\nto go with is there until the others have come, as under one that slides over it."
         },
         {
           "name": "combined",
@@ -61014,7 +61705,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Applies both transitions at once: opacities and scales multiply, offsets add."
+          "docs": "Applies both transitions at once: opacities and scales multiply, and the rest adds."
         },
         {
           "name": "reversed",
@@ -61022,7 +61713,7 @@
           "params": [],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Returns the reverse-direction counterpart of this transition (for example, when navigating\nback): asymmetric transitions swap insertion and removal, while symmetric spatial\ntransitions negate their offset and edge directions."
+          "docs": "Returns the reverse-direction counterpart of this transition (for example, when navigating\nback): asymmetric transitions swap insertion and removal, while symmetric spatial\ntransitions negate their offset, edge directions and turn."
         },
         {
           "name": "reduced",
@@ -61030,7 +61721,7 @@
           "params": [],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Returns a reduced-motion equivalent of this transition: spatial motion (scaling, offsets,\nor edge slides) falls back to a subtle opacity cross-fade, while `Transition::identity`\nand pure opacity transitions stay unchanged."
+          "docs": "Returns a reduced-motion equivalent of this transition: spatial motion (scaling, turning, offsets,\nor edge slides) falls back to a subtle opacity cross-fade, while `Transition::identity`\nand transitions without motion stay unchanged."
         },
         {
           "name": "pose",
@@ -61051,7 +61742,7 @@
           ],
           "returns": "Pose",
           "hasSelf": true,
-          "docs": "The look at `progress`, 0 being fully transitioned and 1 fully in place, for a view of\n`size` that is being removed or inserted."
+          "docs": "The look at `progress`, 0 being fully transitioned and 1 fully in place, for a view of\n`size` that is being removed or inserted. Its offset is all in points."
         }
       ],
       "traits": [
@@ -61929,8 +62620,8 @@
       "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::UnderlineKey",
-      "summary": "Whether text views below draw an underline.",
-      "docs": "Whether text views below draw an underline.",
+      "summary": "The line that text views below draw under their text, if they do.",
+      "docs": "The line that text views below draw under their text, if they do.",
       "declaration": "pub struct UnderlineKey;",
       "dslOverloads": [],
       "fields": [],
@@ -64430,6 +65121,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The gap between children, instead of the default. It can follow state, and glides as that changes in an\nanimation."
+        },
+        {
+          "name": "separators",
+          "signature": "pub fn separators(self, separator: impl IntoView) -> Self",
+          "params": [
+            {
+              "name": "separator",
+              "type": "impl IntoView"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "A view in each space between two children, such as a `Separator`, in the middle of the\nspace and aligned as the children are. It is only drawn and takes no room of its own: what is higher than a line\nneeds a `spacing` that it fits in. A spacer between two children is part of the space between them."
         }
       ],
       "traits": [

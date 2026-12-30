@@ -970,7 +970,9 @@ pub struct Text { /* private fields */ }
 - `pub fn foreground_style(self, style: impl IntoProp<ShapeStyle>) -> Self` - The fill style (colour, gradient, or backdrop) of this text, whatever the environment says.
 - `pub fn highlight(self, color: impl IntoProp<Color>) -> Self` - Draws a rounded highlight behind this text, as a marker does.
 - `pub fn underline(self, underline: impl IntoProp<bool>) -> Self` - Draws an underline beneath this text while `underline` is true.
+- `pub fn underline_with( self, underline: impl IntoProp<bool>, options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions, ) -> Self` - The same, in a color and a style of its own.
 - `pub fn strikethrough(self, strikethrough: impl IntoProp<bool>) -> Self` - Draws a strikethrough line across this text while `strikethrough` is true.
+- `pub fn strikethrough_with( self, strikethrough: impl IntoProp<bool>, options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions, ) -> Self` - The same, in a color and a style of its own.
 - `pub fn text_shadow(self, shadow: impl IntoProp<TextShadow>) -> Self` - Draws a shadow behind the glyphs of this text.
 - `pub fn text_shadow_with( self, options: impl FnOnce(TextShadowOptions) -> TextShadowOptions, ) -> Self` - Draws a shadow behind the glyphs of this text configured from `TextShadowOptions`.
 - `pub fn text_stroke(self, color: impl IntoProp<Color>, width: impl IntoProp<f32>) -> Self` - Draws an outline of `color` and `width` points around the glyphs of this text.

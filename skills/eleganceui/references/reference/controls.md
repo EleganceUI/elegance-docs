@@ -13,11 +13,11 @@ pub struct AlertAction { /* private fields */ }
 ```
 
 **Methods:**
-- `pub fn new(label: impl Into<String>, action: impl FnMut() + 'static) -> Self` - A standard primary action button.
-- `pub fn cancel(label: impl Into<String>) -> Self` - A cancel button that simply dismisses the alert.
-- `pub fn cancel_with(label: impl Into<String>, action: impl FnMut() + 'static) -> Self` - A cancel button that runs `action` when chosen.
-- `pub fn destructive(label: impl Into<String>, action: impl FnMut() + 'static) -> Self` - A destructive action button (styled with a danger/red accent by default).
-- `pub fn label(&self) -> &str` - The button's label text.
+- `pub fn new(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self` - A standard primary action button.
+- `pub fn cancel(label: impl IntoLabel) -> Self` - A cancel button that simply dismisses the alert.
+- `pub fn cancel_with(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self` - A cancel button that runs `action` when chosen.
+- `pub fn destructive(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self` - A destructive action button (styled with a danger/red accent by default).
+- `pub fn label(&self) -> View` - What the button shows: a text or any view.
 - `pub fn role(&self) -> AlertRole` - The button's semantic role.
 - `pub fn run(&self)` - Runs the button's callback.
 
@@ -582,6 +582,7 @@ pub struct MenuItemShown {
 pub struct MenuOptions {
     pub placement: FloatingPlacement,
     pub at: Option<Prop<Rect>>,
+    pub dismiss: FloatingDismiss,
     pub motion: Option<PopupMotion>,
     pub style: Option<AnyMenuStyle>,
 }
@@ -590,6 +591,7 @@ pub struct MenuOptions {
 **Fields:**
 - `placement: FloatingPlacement`: Below the view, a little away from it, and above it when there is no room.
 - `at: Option<Prop<Rect>>`: The place in the view that it is near instead of all of it.
+- `dismiss: FloatingDismiss`: What closes the menu, besides choosing an item.
 - `motion: Option<PopupMotion>`: How the menu comes and goes; with none, what the menu style says.
 - `style: Option<AnyMenuStyle>`: Optional style override for this menu; unset inherits `MenuStyleKey`.
 
@@ -601,6 +603,7 @@ pub struct MenuOptions {
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
 - `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
 - `pub fn at(self, at: impl IntoProp<Rect>) -> Self` - The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with a place that moves while it is open.
+- `pub fn dismiss(self, dismiss: impl Into<FloatingDismiss>) -> Self` - What closes it, besides choosing an item. Where a press outside does not, the rest of the window stays usable while it is open.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this menu.
 
@@ -743,14 +746,14 @@ pub struct NumberInputConfiguration { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Picker;` | **Crate:** `elg-ui`
 - **Summary:** One of several options.
-- **`elg!` DSL:** `Picker(impl IntoBinding<T>, impl IntoIterator<Item = (T, S)>)`
+- **`elg!` DSL:** `Picker(impl IntoBinding<T>, impl IntoIterator<Item = (T, L)>)`
 
 ```rust
 pub struct Picker<T: 'static> { /* private fields */ }
 ```
 
 **Methods:**
-- `pub fn new<S: Into<String>>( selection: impl IntoBinding<T>, options: impl IntoIterator<Item = (T, S)>, ) -> Self`
+- `pub fn new<L: IntoLabel>( selection: impl IntoBinding<T>, options: impl IntoIterator<Item = (T, L)>, ) -> Self` - A picker of `options`, each a value and its label: a title, or any view.
 - `pub fn style(self, style: impl PickerStyle) -> Self` - Overrides the style of this picker.
 
 ## PickerConfiguration
@@ -763,7 +766,7 @@ pub struct PickerConfiguration { /* private fields */ }
 ```
 
 **Methods:**
-- `pub fn labels(&self) -> &[String]` - The labels of the options, in order.
+- `pub fn labels(&self) -> &[View]` - The labels of the options, in order: texts or any views.
 - `pub fn selected(&self) -> Option<usize>` - The index of the chosen option, or none while the value matches no option. A tracked read.
 - `pub fn select(&self, index: usize)` - Chooses the option at `index`. An index past the last option chooses nothing.
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
@@ -793,6 +796,7 @@ pub struct PopoverOptions {
     pub boundary: FloatingBoundary,
     pub frame: FrameOptions,
     pub padded: Prop<bool>,
+    pub dismiss: FloatingDismiss,
     pub motion: Option<PopupMotion>,
     pub style: Option<AnyPopoverStyle>,
 }
@@ -804,6 +808,7 @@ pub struct PopoverOptions {
 - `boundary: FloatingBoundary`
 - `frame: FrameOptions`: How large the content is, without the space around it.
 - `padded: Prop<bool>`: Whether the content has space around it.
+- `dismiss: FloatingDismiss`: What closes it, besides the app.
 - `motion: Option<PopupMotion>`: What it does as it comes and goes; unset, what the style says, and `PopupMotion::none()` for none whatever the style says.
 - `style: Option<AnyPopoverStyle>`: Optional style override for this popover; unset inherits `PopoverStyleKey`.
 
@@ -817,6 +822,7 @@ pub struct PopoverOptions {
 - `pub fn position(self, position: impl Into<Point>) -> Self` - Where its top leading corner is, in the view's coordinates, instead of at a side.
 - `pub fn at(self, at: impl IntoProp<Rect>) -> Self` - The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with a place that moves while it is open.
 - `pub fn boundary(self, boundary: impl Into<FloatingBoundary>) -> Self` - Where it is drawn and kept within.
+- `pub fn dismiss(self, dismiss: impl Into<FloatingDismiss>) -> Self` - What closes it. Where a press outside does not, the rest of the window stays usable while it is open.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn padded(self, padded: impl IntoProp<bool>) -> Self` - Whether the content has space around it.
 - `pub fn style(self, style: impl PopoverStyle) -> Self` - Overrides the style of this popover.
@@ -868,8 +874,9 @@ pub struct RangeSlider { /* private fields */ }
 
 **Methods:**
 - `pub fn new(range: impl IntoNumberRangeBinding) -> Self` - A range slider of a `RangeInclusive` or a pair of numbers of any type, from 0 to 1.
-- `pub fn min(self, min: impl IntoProp<f64>) -> Self` - The value at the leading end (defaults to `0.0`).
-- `pub fn max(self, max: impl IntoProp<f64>) -> Self` - The value at the trailing end (defaults to `1.0`).
+- `pub fn axis(self, axis: impl Into<Axis>) -> Self` - The direction it goes in; a vertical one has its smallest value at the bottom.
+- `pub fn min(self, min: impl IntoProp<f64>) -> Self` - The value at the leading end, or at the bottom (defaults to `0.0`).
+- `pub fn max(self, max: impl IntoProp<f64>) -> Self` - The value at the trailing end, or at the top (defaults to `1.0`).
 - `pub fn step(self, step: impl IntoProp<f64>) -> Self` - The distance between the values it can take; 0 for any, which is 1 for whole numbers.
 - `pub fn min_distance(self, distance: impl IntoProp<f64>) -> Self` - Minimum allowed gap between low and high values (defaults to `0.0`).
 - `pub fn on_editing_changed(self, action: impl FnMut(bool) + 'static) -> Self` - Called with `true` when dragging begins and `false` when it ends.
@@ -887,6 +894,7 @@ pub struct RangeSliderConfiguration { /* private fields */ }
 **Methods:**
 - `pub fn low_fraction(&self) -> f32` - Leading thumb position in `0.0..=1.0`. A tracked read.
 - `pub fn high_fraction(&self) -> f32` - Trailing thumb position in `0.0..=1.0`. A tracked read.
+- `pub fn axis(&self) -> Axis` - The direction of the slider: from left to right, or from the bottom to the top.
 - `pub fn active_thumb(&self) -> RangeThumb` - Which thumb currently owns keyboard/drag focus. A tracked read.
 - `pub fn is_thumb_pressed(&self, thumb: RangeThumb) -> bool` - Whether `thumb` is currently being dragged. A tracked read.
 - `pub fn is_pressed(&self) -> bool`
@@ -1026,8 +1034,9 @@ pub struct Slider { /* private fields */ }
 
 **Methods:**
 - `pub fn new(value: impl IntoNumberBinding) -> Self` - A slider of a number of any type, from 0 to 1.
-- `pub fn min(self, min: impl IntoProp<f64>) -> Self` - The value at the leading end.
-- `pub fn max(self, max: impl IntoProp<f64>) -> Self` - The value at the trailing end; one that is not above the smallest is the smallest plus 1.
+- `pub fn axis(self, axis: impl Into<Axis>) -> Self` - The direction it goes in; a vertical one has its smallest value at the bottom.
+- `pub fn min(self, min: impl IntoProp<f64>) -> Self` - The value at the leading end, or at the bottom.
+- `pub fn max(self, max: impl IntoProp<f64>) -> Self` - The value at the trailing end, or at the top; one that is not above the smallest is the smallest plus 1.
 - `pub fn step(self, step: impl IntoProp<f64>) -> Self` - The distance between the values it can take; 0 for any, which is 1 for a whole number.
 - `pub fn on_editing_changed(self, action: impl FnMut(bool) + 'static) -> Self` - Called with true when a drag starts and with false when it ends, for example to do what is costly only once.
 - `pub fn style(self, style: impl SliderStyle) -> Self` - Overrides the style of this slider.
@@ -1043,6 +1052,7 @@ pub struct SliderConfiguration { /* private fields */ }
 
 **Methods:**
 - `pub fn fraction(&self) -> f32` - Where the value is between the smallest and the largest, from 0 to 1.
+- `pub fn axis(&self) -> Axis` - The direction of the slider: from left to right, or from the bottom to the top.
 - `pub fn is_pressed(&self) -> bool` - Being dragged.
 - `pub fn is_hovered(&self) -> bool`
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`.
@@ -1235,14 +1245,14 @@ pub struct Table<T: Clone + PartialEq + 'static> { /* private fields */ }
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::TableColumn;` | **Crate:** `elg-ui`
 - **Summary:** One column specification of a Table.
-- **`elg!` DSL:** `TableColumn(impl Into<String>, impl Fn(&T) -> V + 'static)`
+- **`elg!` DSL:** `TableColumn(impl IntoLabel, impl Fn(&T) -> V + 'static)`
 
 ```rust
 pub struct TableColumn<T: 'static> { /* private fields */ }
 ```
 
 **Methods:**
-- `pub fn new<V: IntoView>( title: impl Into<String>, cell: impl Fn(&T) -> V + 'static, ) -> Self`
+- `pub fn new<V: IntoView>(title: impl IntoLabel, cell: impl Fn(&T) -> V + 'static) -> Self` - A column with a title, or any view in its header, and `cell` for each row.
 - `pub fn width(self, width: impl IntoProp<Length>) -> Self` - How wide the column is until it is dragged: a number, `.fraction(0.5)` of the table, or `.fill`, the default, for an even share of what the other columns leave. `.hug` and `.ideal` come to its least width: a table does not make the rows that are out of sight, so nothing says how wide they would like to be.
 - `pub fn min_width(self, width: impl IntoProp<f32>) -> Self` - No less wide than this, also when it is dragged: `48` unless set, and at least `24`.
 - `pub fn max_width(self, width: impl IntoProp<f32>) -> Self` - No wider than this, also when it is dragged.

@@ -1,7 +1,7 @@
 # Elegance API Reference: Shapes, Paint & Geometry
 
 > Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
-> 75 public symbols.
+> 76 public symbols.
 
 ## Alignment
 
@@ -1490,6 +1490,22 @@ pub struct StrokeStyle {
 - `pub fn dash_phase(self, phase: f32) -> Self` - Sets how far into the dash pattern the stroke starts.
 - `pub fn alignment(self, alignment: impl Into<StrokeAlignment>) -> Self` - Sets where the stroke sits relative to a closed outline.
 - `pub fn is_double(self, double: bool) -> Self` - Enables or disables a CSS-style double stroke.
+
+## TextDecoration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::TextDecoration;` | **Crate:** `elg-paint`
+- **Summary:** A line under text or through it.
+
+```rust
+pub struct TextDecoration {
+    pub color: Option<Color>,
+    pub style: StrokeStyle,
+}
+```
+
+**Fields:**
+- `color: Option<Color>`: The color of the line; none is that of the text.
+- `style: StrokeStyle`: How thick it is, and its dashes: a solid line of one point by default.
 
 ## TextShadow
 

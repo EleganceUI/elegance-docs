@@ -57,6 +57,20 @@ fn AudioMixerStrip() -> impl IntoView {
 
 Using `.on_editing_changed(...)` is especially useful when an undo stack or network save should run once the user releases the thumb rather than on every intermediate drag frame.
 
+### Vertical Sliders
+
+`axis: .vertical` turns a `Slider` or a `RangeSlider`, with the smallest value at the bottom. It takes the height that it is offered, so give it one:
+
+```rust
+elg! {
+    HStack(spacing: 16) {
+        ForEach(channels, id: |channel| channel.id) { channel in
+            Slider(channel.level, axis: .vertical).frame(height: 140)
+        }
+    }
+}
+```
+
 ## Interval Selection with `RangeSlider`
 
 When users filter between a minimum and maximum bound (price ranges, audio trim points, date windows), use `RangeSlider`. It binds to a `RangeInclusive` (like `20.0..=80.0_f32`) or to a pair such as `(20, 80)`, of numbers of any type.
@@ -222,6 +236,7 @@ fn WidthField(widths: State<Vec<f64>>) -> impl IntoView {
 | --- | --- | --- | --- |
 | `.min(v) / .max(v)` | `impl IntoProp<f64> \| impl Number` | - | Clamps the editable range on Slider, RangeSlider, Stepper, and NumberInput. |
 | `.step(delta)` | `impl IntoProp<f64> \| impl Number` | - | Snaps Slider/RangeSlider values when > 0.0; sets button/arrow increment on Stepper and NumberInput. |
+| `.axis(axis)` | `impl Into<Axis>` | `.horizontal` | Slider and RangeSlider. A vertical one has its smallest value at the bottom. |
 | `.min_distance(gap)` | `impl IntoProp<f64>` | `0.0` | RangeSlider only. Enforces a minimum separation between start and end thumbs. |
 | `.wrap(bool)` | `bool` | `false` | Stepper only. Wraps from max back to min and vice versa instead of disabling at the bounds. |
 | `.decimals(n) / .format(fmt, parse)` | `impl IntoProp<i32>, Fn(f64) -> String, Fn(&str) -> Option<f64>` | - | NumberInput only. Controls decimal precision and custom unit formatting/parsing. |

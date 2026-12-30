@@ -117,7 +117,7 @@ elg! {
 > **WARNING: Spacer inside an unconstrained ScrollView**
 > A `ScrollView` proposes `None` (unconstrained) along its scrolling axis. Because there is no finite leftover space along an unconstrained axis, a `Spacer()` placed inside a vertically scrolling `VStack` collapses to its `min_length` instead of pushing content to the bottom of the viewport.
 
-## Dividers with `Separator` and `StackSeparators`
+## Dividers with `Separator`
 
 Insert `Separator()` inside a `VStack` for a horizontal hairline divider, or `Separator(.vertical)` inside an `HStack` for a vertical divider. Customize its appearance with `.color(...)`, `.thickness(...)`, and `.inset(...)`:
 
@@ -134,23 +134,29 @@ elg! {
 }
 ```
 
-For virtualized `LazyVStack` and `LazyHStack` lists, pass `StackSeparators` directly to the container's `separators` argument instead of placing `Separator()` inside every row:
+To put the same divider between all the children, pass it to the stack as `separators`. `VStack`, `HStack`, `LazyVStack`, and `LazyHStack` take one, and it can be any view:
 
 ```rust
 elg! {
     ScrollView {
-        LazyVStack(
-            alignment: .leading,
-            spacing: 0,
-            separators: StackSeparators::new().inset(16).thickness(1),
-        ) {
+        LazyVStack(alignment: .leading, spacing: 0, separators: Separator().inset(16)) {
             ForEach(items, id: |item| item.id) { item in
                 ItemRow(item: item.clone())
             }
         }
     }
 }
+
+elg! {
+    HStack(spacing: 12, separators: Text("·")) {
+        Text("4 min read")
+        Text("March 2")
+        Text("Draft")
+    }
+}
 ```
+
+Such a separator is drawn in the middle of the `spacing` between two children and takes no room of its own, so give the stack enough. It is there between the children that show, also as they come and go. In an `HStack`, a plain `Separator()` stands upright by itself.
 
 ## Wrapping Flow Layouts: `HFlow` and `VFlow`
 
@@ -211,7 +217,6 @@ Notice the two alignment parameters on `HFlow` and `VFlow`:
 - [`HStack`](../../reference/layout.md) (struct): Arranges children horizontally with spacing and vertical or baseline alignment.
 - [`ZStack`](../../reference/layout.md) (struct): Layers children back-to-front inside a shared 2D bounding box.
 - [`Spacer`](../../reference/layout.md) (struct): Flexible space that expands along the main axis of its parent stack.
-- [`Separator`](../../reference/layout.md) (struct): Horizontal or vertical hairline divider between sibling views.
-- [`StackSeparators`](../../reference/layout.md) (struct): Automatic dividers rendered between items in LazyVStack and LazyHStack.
+- [`Separator`](../../reference/layout.md) (struct): Horizontal or vertical hairline divider, by itself or as the separators of a stack.
 - [`HFlow`](../../reference/layout.md) (struct): Horizontal wrapping layout that flows children across multiple rows.
 - [`VFlow`](../../reference/layout.md) (struct): Vertical wrapping layout that flows children across multiple columns.

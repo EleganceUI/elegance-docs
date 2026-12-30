@@ -26,7 +26,7 @@ Use the `axes` parameter (`ScrollAxes::Vertical`, `ScrollAxes::Horizontal`, `Scr
 ```rust
 // Horizontal card strip without visible scroll bars:
 elg! {
-    ScrollView(axes: .horizontal, shows_indicators: false) {
+    ScrollView(axes: .horizontal, indicators: .never) {
         HStack(spacing: 12) {
             ForEach(photos, id: |p| p.id) { photo in
                 PhotoThumbnail(photo: photo.clone())
@@ -54,13 +54,15 @@ elg! {
 }
 ```
 
-### Auto-Following Logs and Chat Feeds (`sticks_to_end`)
+### Where It Starts and What It Holds On to (`anchor`)
 
-For terminals, build logs, or chat timelines, set `sticks_to_end: true`. The scroll view starts pinned to the end and stays pinned automatically as new items arrive. As soon as the user scrolls up to inspect earlier history, it stops auto-scrolling until they return to the bottom:
+A `ScrollView` starts at the top. `anchor` names another point of the content to start at, and the view stays there as the content or the view changes size. As soon as the user scrolls elsewhere it lets go, until they come back to that point.
+
+For terminals, build logs, or chat timelines that is `.bottom`, so that new items stay in view:
 
 ```rust
 elg! {
-    ScrollView(sticks_to_end: true) {
+    ScrollView(anchor: .bottom) {
         LazyVStack(alignment: .leading, spacing: 4) {
             ForEach(log_lines, id: |line| line.seq) { line in
                 Text(line.text.clone()).font(Font::mono(13.0, .regular))
@@ -71,13 +73,15 @@ elg! {
 }
 ```
 
+A canvas or a map that scrolls both ways starts in its middle with `anchor: .center`.
+
 ### ScrollView Arguments & Callbacks
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `axes` | `ScrollAxes (.vertical \| .horizontal \| .both)` | `.vertical` | Which axes allow scrolling. |
-| `shows_indicators` | `impl IntoProp<bool>` | `true` | Whether overlay scroll bars appear while scrolling or hovering. |
-| `sticks_to_end` | `impl IntoProp<bool>` | `false` | Starts scrolled to the end and stays pinned as content grows unless the user scrolls away. |
+| `indicators` | `ScrollIndicators (.automatic \| .always \| .never)` | `.automatic` | Whether overlay scroll bars appear while scrolling or hovering, always, or never. |
+| `anchor` | `impl IntoProp<UnitPoint>` | `.top_leading` | The point of the content that the view starts at, and holds on to as sizes change unless the user scrolls away. |
 | `position` | `ScrollPosition` | - | Imperative handle for jumping or animating to the top, end, offset, or item key. |
 | `snap_behavior` | `ScrollSnapBehavior` | `.none` | Controls how resting offsets snap after scrolling ends (.paging, .view_aligned, Step, or custom). |
 | `on_scroll_change` | `impl FnMut(&ScrollMetrics)` | - | Fires with live offset, velocity, viewport_size, content_size, and phase. |
@@ -95,7 +99,7 @@ elg! {
         LazyVStack(
             alignment: .leading,
             spacing: 0,
-            separators: StackSeparators::new().inset(16),
+            separators: Separator().inset(16),
         ) {
             ForEach(records, id: |r| r.id) { record in
                 RecordRow(record: record.clone())
@@ -106,12 +110,38 @@ elg! {
 }
 ```
 
-### Sticky Section Headers
+### Sticky Headers, Footers, and Columns (`.pinned`)
 
-Elegance supports pinned headers in two ways:
+`.pinned(edges)` (`LayoutExt`) keeps a view in sight at an edge of the scroll view for as long as the container it is in is in sight. Give it to the header of a `Section`, and the next section pushes it out:
 
-1. **In a regular `ScrollView` + `VStack`:** wrap groups in `Section(header: Text("Group A"), pinned_header: true) { ... }`.
-2. **In a virtualized `LazyVStack` or `LazyHStack`:** pass `.pinned_headers(|key| ...)` with a predicate identifying which `ItemKey` entries represent section headers so the active header stays pinned at the leading edge while its items scroll underneath.
+```rust
+elg! {
+    ScrollView {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(groups, id: |group| group.id) { group in
+                Section(header: elg! {
+                    Text(group.title.clone())
+                        .font(.headline)
+                        .frame(width: .fill, alignment: .leading)
+                        .padding(8)
+                        .background(.surface)
+                        .pinned(.top)
+                }) {
+                    ForEach(group.items.clone(), id: |item| item.id) { item in
+                        ItemRow(item: item.clone())
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+It works at any edge: `.pinned(.bottom)` for a total below a long list, and `.pinned(.leading)` for the first cell of a row that scrolls sideways. `.pinned(.top, inset: 40)` leaves room for something that covers the edge. Two edges together, `Edges::TOP | Edges::LEADING`, suit the corner of a table. The view is drawn in front of the views beside it, so give it a background.
+
+A pinned view stays inside its nearest `VStack`, `HStack`, `Section`, or other container. When it does not move, look at what it is in: a header alone in a stack of its own has nowhere to go.
+
+In a virtualized `LazyVStack` or `LazyHStack`, pass `.pinned_headers(|key| ...)` instead, with a predicate that says which `ItemKey` entries are section headers. The stack has to know them before it makes the rows.
 
 > **TIP: Animated insertions and removals**
 > Change the list inside `with_animation(...)` and its rows fade in and out, or use their own `.transition(...)`, while the rows after them glide into place. Rows that only scroll into view are there at once.
@@ -163,19 +193,24 @@ Each of these jumps when you call it on its own, and glides inside `with_animati
 
 `ScrollPosition` also lets you go to an exact coordinate with `scroll.scroll_to_offset(Point::new(0.0, 400.0))` and query live scroll state with `scroll.offset()`, `scroll.visual_offset()`, `scroll.phase()`, and `scroll.velocity()`.
 
-To keep a row in sight rather than move it to the top, use `scroll.reveal(key)`. It scrolls only as far as it has to, and not at all when the row is already visible. That suits a row chosen somewhere else, such as an object selected on a canvas that also has a row in a list of layers:
+`scroll_to` puts the row at the top. To put it elsewhere, use `scroll_to_with` and an `align`:
+
+- **`ScrollAlignment::Start`, `Center`, `End`:** at the start, in the middle, or at the end of the view.
+- **`ScrollAlignment::Nearest`:** no further than it takes to see the row, and nowhere when it is already visible. That suits a row chosen somewhere else, such as an object selected on a canvas that also has a row in a list of layers.
+
+`margin` leaves room between the row and the edge, such as for a header that covers it:
 
 ```rust
 effect(move || {
     if let Some(id) = selected.get() {
-        scroll.reveal(id);
+        scroll.scroll_to_with(id, |to| to.align(ScrollAlignment::Nearest).margin(12));
     }
 });
 ```
 
 Keep a `ScrollPosition` outside a view that is made again, such as the page of a tab, and pass it to the new `ScrollView`: it goes on at the row where the old one was.
 
-Both `scroll_to` and `reveal` find rows of a `ForEach` in any stack, lazy or not. Note how they work with lazy lists: because off-screen item heights are estimated until visited, Elegance re-aims as newly mounted rows report their true measured sizes, so the target lands accurately.
+`scroll_to` finds rows of a `ForEach` in any stack, lazy or not. Note how it works with lazy lists: because off-screen item heights are estimated until visited, Elegance re-aims as newly mounted rows report their true measured sizes, so the target lands accurately.
 
 ## Scroll Snapping (`ScrollSnapBehavior` and `.scroll_target()`)
 
@@ -235,7 +270,9 @@ elg! {
 - [`LazyVStack`](../../reference/layout.md) (struct): Virtualized vertical stack mounting only visible ForEach items.
 - [`LazyHStack`](../../reference/layout.md) (struct): Virtualized horizontal stack mounting only visible ForEach items.
 - [`ScrollPosition`](../../reference/layout.md) (struct): Programmatic scroll controller and live offset/phase reader.
+- [`ScrollAlignment`](../../reference/layout.md) (enum): Where scroll_to_with puts a row: Start, Center, End, or Nearest.
+- [`ScrollIndicators`](../../reference/layout.md) (enum): When scroll bars show: Automatic, Always, or Never.
 - [`ScrollSnapBehavior`](../../reference/layout.md) (enum): Resting-offset snap modes: None, Paging, Step, ViewAligned, and Custom.
 - [`ScrollMetrics`](../../reference/layout.md) (struct): Live snapshot of scroll offset, velocity, viewport size, content size, and phase.
 - [`ScrollPhase`](../../reference/layout.md) (enum): Scroll motion phase: Idle, Dragging, Coasting, or Bouncing.
-- [`Section`](../../reference/layout.md) (struct): Groups content with an optional sticky pinned_header inside scroll views.
+- [`Section`](../../reference/layout.md) (struct): Groups content with a header and a footer, which .pinned keeps in sight.

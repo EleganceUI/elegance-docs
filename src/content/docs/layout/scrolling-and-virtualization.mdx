@@ -151,8 +151,8 @@ Elegance supports pinned headers in two ways:
 1. **In a regular `ScrollView` + `VStack`:** wrap groups in `Section(header: Text("Group A"), pinned_header: true) { ... }`.
 2. **In a virtualized `LazyVStack` or `LazyHStack`:** pass `.pinned_headers(|key| ...)` with a predicate identifying which `ItemKey` entries represent section headers so the active header stays pinned at the leading edge while its items scroll underneath.
 
-<Callout type="tip" title="LazyVStack vs. VStack for animated removals">
-  `LazyVStack` focuses on mounting and recycling visible rows quickly, whereas a regular `VStack` retains exiting `ForEach` items while their `.transition(...)` animations run. For short interactive lists (under ~100 items) with animated insertions and deletions, a regular `VStack` inside `ScrollView` gives the smoothest transitions.
+<Callout type="tip" title="Animated insertions and removals">
+  Change the list inside `with_animation(...)` and its rows fade in and out, or use their own `.transition(...)`, while the rows after them glide into place. Rows that only scroll into view are there at once.
 </Callout>
 
 ## Programmatic Scrolling with `ScrollPosition`
@@ -166,15 +166,15 @@ fn JumpableList(records: State<Vec<Record>>) -> impl IntoView {
 
     let to_top = {
         let s = scroll.clone();
-        move || s.scroll_to_top(true)
+        move || with_animation(Animation::smooth(0.45), || s.scroll_to_top())
     };
     let to_item_50 = {
         let s = scroll.clone();
-        move || s.scroll_to(50_u64)
+        move || with_animation(Animation::smooth(0.45), || s.scroll_to(50_u64))
     };
     let to_end = {
         let s = scroll.clone();
-        move || s.scroll_to_end(true)
+        move || with_animation(Animation::smooth(0.45), || s.scroll_to_end())
     };
 
     elg! {
@@ -198,7 +198,9 @@ fn JumpableList(records: State<Vec<Record>>) -> impl IntoView {
 }
 ```
 
-`ScrollPosition` also lets you jump to an exact coordinate with `scroll.scroll_to_offset(Point::new(0.0, 400.0), true)` and query live scroll state with `scroll.offset()`, `scroll.visual_offset()`, `scroll.phase()`, and `scroll.velocity()`.
+Each of these jumps when you call it on its own, and glides inside `with_animation(...)`, with the curve that you give it.
+
+`ScrollPosition` also lets you go to an exact coordinate with `scroll.scroll_to_offset(Point::new(0.0, 400.0))` and query live scroll state with `scroll.offset()`, `scroll.visual_offset()`, `scroll.phase()`, and `scroll.velocity()`.
 
 To keep a row in sight rather than move it to the top, use `scroll.reveal(key)`. It scrolls only as far as it has to, and not at all when the row is already visible. That suits a row chosen somewhere else, such as an object selected on a canvas that also has a row in a list of layers:
 
@@ -209,6 +211,8 @@ effect(move || {
     }
 });
 ```
+
+Keep a `ScrollPosition` outside a view that is made again, such as the page of a tab, and pass it to the new `ScrollView`: it goes on at the row where the old one was.
 
 Both `scroll_to` and `reveal` find rows of a `ForEach` in any stack, lazy or not. Note how they work with lazy lists: because off-screen item heights are estimated until visited, Elegance re-aims as newly mounted rows report their true measured sizes, so the target lands accurately.
 

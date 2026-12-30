@@ -110,7 +110,7 @@ You can pass a single uniform value (`.padding(16)`), axis pairs (`.padding(hori
 
 - **`.frame(width: .fraction(0.5))`**: sizes a view to a fraction (`0.0..=1.0`) of the offered width or height.
 - **`.container_relative_frame(.horizontal, count: 3, span: 1, spacing: 12)` / `.container_relative_frame_with(axes, |o| ...)`**: divides the enclosing container (or scroll viewport) into equal columns or rows, ideal for paging carousels and responsive cards.
-- **`.aspect_ratio(16.0 / 9.0, .fit)` / `.aspect_ratio_with(|o| ...)`**: preserves a width-to-height ratio using `ContentMode::Fit` or `ContentMode::Fill`.
+- **`.aspect_ratio(16.0 / 9.0, .fit)` / `.aspect_ratio_with(|o| ...)`**: preserves a width-to-height ratio using `ContentMode::Fit` or `ContentMode::Fill`. The ratio can follow state.
 - **`.layout_priority(1.0)`** (in `Placement`): tells stacks and split views to allocate space to this child before siblings with lower priority (default is `0.0`).
 
 ### Core Layout Modifiers

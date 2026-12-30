@@ -57,6 +57,7 @@ pub struct Control {
     pub initial_reduced_motion: Cell<bool>,
     pub initial_text_scale: Cell<f32>,
     pub initial_safe_area_insets: Cell<SafeAreaInsets>,
+    pub initial_system_controls: Cell<Rect>,
     pub initial_refresh_millihertz: Cell<Option<u32>>,
     pub initial_frame_clock: Cell<bool>,
     pub initial_hands_first_frame_over: Cell<bool>,
@@ -91,6 +92,7 @@ pub struct Control {
 - `initial_reduced_motion: Cell<bool>`: What a window made from now on reports of reduced motion.
 - `initial_text_scale: Cell<f32>`: What a window made from now on reports of dynamic text scale (0.0 defaults to 1.0).
 - `initial_safe_area_insets: Cell<SafeAreaInsets>`: What a window made from now on reports of safe-area insets.
+- `initial_system_controls: Cell<Rect>`: Where a window made from now on reports the controls that the system draws over its content.
 - `initial_refresh_millihertz: Cell<Option<u32>>`: How often the screen of a window made from now on refreshes, thousandths of a hertz; none for the fake screen's own, which is very fast.
 - `initial_frame_clock: Cell<bool>`: Whether a window made from now on has a clock of the window system's own: it is told of its ticks only when a test sends `Event::FrameDue`.
 - `initial_hands_first_frame_over: Cell<bool>`: Whether a window made from now on has its first frame held for the thread of the window to present as it is shown.

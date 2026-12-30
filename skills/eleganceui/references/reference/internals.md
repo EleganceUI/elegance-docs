@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 98 public symbols.
+> 100 public symbols.
 
 ## access_id
 
@@ -454,6 +454,15 @@ pub trait ElementKind: Any
 - `fn layout_invalidated(&mut self)` - The sizes kept for the element were dropped: it, or something inside it, changed. Runs inside a borrow of the tree, so it must only set what the element remembers.
 - `fn arrange( &mut self, _layout: &mut Layout<'_>, _element: ElementId, _bounds: Rect, _proposal: ProposedSize, )` - Places the children of the element. `bounds` is where the element was placed.
 
+## enclosing_animation
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::enclosing_animation;` | **Crate:** `elg-animation`
+- **Summary:** The animation around what is asked for now, for what is done later and not by an effect: that of the with_animation it is asked in, or of the effect that asks for it.
+
+```rust
+pub fn enclosing_animation() -> Option<Rc<Animation>>
+```
+
 ## end_transaction
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::end_transaction;` | **Crate:** `elg-reactive`
@@ -813,6 +822,15 @@ pub struct Mount { /* private fields */ }
 
 ```rust
 pub fn next_timer_due() -> Option<f64>
+```
+
+## open_transaction
+
+- **Kind:** `fn` | **Import:** `use eleganceui::prelude::open_transaction;` | **Crate:** `elg-reactive`
+- **Summary:** The transaction that a write made now is in: that of the open begin_transaction, if any.
+
+```rust
+pub fn open_transaction() -> Option<Transaction>
 ```
 
 ## OpenedFrom

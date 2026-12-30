@@ -128,29 +128,36 @@ pub fn SettingRow(
 }
 ```
 
-### 4. Callback Props
-Because `#[component]` props must be `Clone + 'static` (and `#[component]` functions cannot have generic type parameters), wrap callbacks in a small `Clone` newtype with a `From<F>` implementation:
+### 4. Closure Props
+Write a callback as `impl Fn(..)`, with the values it is called with, and callers pass any closure:
 
 ```rust
-use std::rc::Rc;
-
-#[derive(Clone)]
-pub struct Action(Rc<dyn Fn()>);
-
-impl Action {
-    pub fn run(&self) {
-        (self.0)()
-    }
-}
-
-impl<F: Fn() + 'static> From<F> for Action {
-    fn from(action: F) -> Self {
-        Self(Rc::new(action))
+#[component]
+fn MemberRow(
+    name: String,
+    on_rename: impl Fn(String),
+    #[prop(default)] on_remove: impl Fn(),
+) -> impl IntoView {
+    elg! {
+        HStack(spacing: 8) {
+            Text(name.clone())
+            Button("Capitalize", move || on_rename(name.to_uppercase()))
+            Button("Remove", on_remove)
+        }
     }
 }
 ```
 
-Because `#[component]` setters take `impl Into<Action>`, callers pass closures directly: `MemberRow(member: m.clone(), on_remove: move || remove(id))`.
+```rust
+elg! {
+    MemberRow(name: name.get(), on_rename: move |new| name.set(new))
+}
+```
+
+The component keeps the closure, so the body gets one that it can clone, call as often as it likes, and hand on to other components. It is always `Fn`, not `FnMut`: keep what changes in a `State`.
+
+- **Not always needed:** With `#[prop(default)]`, a closure that is not given does nothing. An `Option<impl Fn()>` is `None` then, which tells the body whether to show a button at all, and callers still pass the closure itself.
+- **With an answer:** `accepts: impl Fn(&str) -> bool` works too. Give it a default of its own, as in `#[prop(default = |_: &str| true)]`.
 
 ## Optional Props and Defaults
 
@@ -164,6 +171,7 @@ Because `#[component]` setters take `impl Into<Action>`, callers pass closures d
 | `#[prop(default = expr)] param: T` | `` | `expr` | Optional prop initialized from an expression converted with Into / IntoProp. Supports leading-dot values like #[prop(default = .neutral)]. |
 | `param: Prop<T>` | `reactive` | - | Reactive prop whose setter accepts impl IntoProp<T> (values, State, Computed, closures, or interpolated strings). |
 | `param: Binding<T>` | `two-way` | - | Two-way binding prop; parents can pass State<T> or Binding<T> directly. |
+| `param: impl Fn(..)` | `closure` | - | Closure prop; callers pass any closure. With #[prop(default)], one that is not given does nothing. Option<impl Fn(..)> is None then. |
 
 ## Taking a Block of Children
 
@@ -253,7 +261,7 @@ elg! {
 | `StyleExt` | `family` | Backgrounds, overlays, borders, clipping, shadows, filters, transforms, tint, and redaction. |
 | `TextExt` | `family` | Fonts, foreground style, line limits, spacing, and text decorations. |
 | `EventExt` | `family` | Clicks, hover, keys, gestures, focus, drag and drop, row selection, and .disabled(...). |
-| `OverlayExt` | `family` | Popovers, sheets, alerts, tooltips, context menus, and floating content. |
+| `OverlayExt` | `family` | Popovers, menus, sheets, alerts, tooltips, context menus, and floating content. |
 | `AnimationExt` | `family` | Implicit and layout animations, keyframes, and matched geometry. |
 | `EnvironmentExt` | `family` | Environment values, themes, tokens, and .control_style(...). |
 | `LifecycleExt` | `family` | .on_appear, .on_disappear, .on_change, .task, and .task_id. |
@@ -386,7 +394,7 @@ When a `ForEach` item updates under the same key, or an enclosing view rebuilds 
 
 > **WARNING: Keep State::new calls stable and prefer PartialEq props in hot lists**
 > - **Call `State::new` unconditionally at the top of your component body.** Because kept states are matched by source location, creating `State::new` inside loops or dynamic branches can mismatch slots on re-run.
-> - **Watch out for non-`PartialEq` props in `ForEach` rows.** A closure wrapper like `Action(Rc<dyn Fn()>)` does not implement `PartialEq`, so `same_as` always returns `false` and re-runs the row's body when the list changes. When you want unchanged rows to skip updates completely, pass `PartialEq` props such as `(id, todos: State<Vec<Todo>>)` instead, since `State<T>` implements `PartialEq` by handle identity.
+> - **Watch out for non-`PartialEq` props in `ForEach` rows.** Closures cannot be compared, so with a prop like `on_remove: impl Fn()`, `same_as` always returns `false` and the row's body runs again when the list changes. When you want unchanged rows to skip updates completely, pass `PartialEq` props such as `(id, todos: State<Vec<Todo>>)` instead, since `State<T>` implements `PartialEq` by handle identity.
 
 ## When to Write a Struct Implementing `Component`
 

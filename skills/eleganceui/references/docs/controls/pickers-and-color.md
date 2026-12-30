@@ -78,7 +78,7 @@ When a dropdown has dozens of choices (fonts, time zones, country names, graphic
 
 - **Keyboard navigation:** `Down` and `Up` highlight filtered suggestions, `Enter` commits the highlighted suggestion, and `Escape` closes the popup without losing focus.
 - **Free-form vs. strict selection:** By default, `.allow_custom(true)` lets users type any string in addition to the suggested list. Set `.allow_custom(false)` when the bound `State<String>` must always match one of the provided options.
-- **Filtering and viewport tuning:** Configure `.case_sensitive(bool)` and `.max_visible(count)` to control matching and popup height.
+- **Filtering and height:** `.case_sensitive(bool)` controls matching. The list is at most `240` points high and scrolls where it has more; `.max_height(points)` changes that.
 
 ```rust
 #[component]
@@ -99,7 +99,7 @@ fn TypographyAndBackend() -> impl IntoView {
                     "Cascadia Code",
                 ])
                 .allow_custom(true)
-                .max_visible(5)
+                .max_height(160)
                 .frame(width: 280)
             }
 
@@ -174,7 +174,7 @@ fn ThemeTintEditor() -> impl IntoView {
 | --- | --- | --- | --- |
 | `Picker(selection, options)` | `impl IntoBinding<T>, impl IntoIterator<Item = (T, S)>` | - | Single-choice selector defaulting to SegmentedPickerStyle; pass .style(MenuPickerStyle) or .style(RadioPickerStyle::new()). |
 | `RadioPickerStyle::horizontal() / .spacing(n)` | `RadioPickerStyle` | - | Arranges radio buttons horizontally or vertically with custom spacing. |
-| `ComboBox(placeholder, value, options)` | `impl IntoProp<String>, impl IntoBinding<String>, IntoIterator<Item = S>` | - | Filterable text field with dropdown popup supporting .allow_custom, .case_sensitive, and .max_visible. |
+| `ComboBox(placeholder, value, options)` | `impl IntoProp<String>, impl IntoBinding<String>, IntoIterator<Item = S>` | - | Filterable text field with dropdown popup supporting .allow_custom, .case_sensitive, and .max_height. |
 | `ColorPicker(label, color) / ColorPicker::unlabeled(color)` | `impl IntoLabel, impl IntoBinding<Color>` | - | Swatch trigger and HSV/alpha/hex popover bound directly to Color. |
 | `.supports_opacity(bool)` | `bool` | `true` | ColorPicker only. Hides the alpha slider and locks alpha to opaque when set to false. |
 

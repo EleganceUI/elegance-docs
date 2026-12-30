@@ -591,7 +591,7 @@ pub struct Image { /* private fields */ }
 ```
 
 **Methods:**
-- `pub fn system(name: &str) -> Self` - The icon of the name.
+- `pub fn system(name: impl IntoProp<String>) -> Self` - The icon of the name, which may follow state: `Image::system(move || if open.get() { "caret-down" } else { "caret-right" })`.
 - `pub fn source(source: impl Into<ImageSource>) -> Self` - The picture of a source: a file, or encoded data.
 - `pub fn file(path: impl Into<PathBuf>) -> Self` - The picture in a file.
 - `pub fn data(data: impl Into<Arc<[u8]>>) -> Self` - The picture in encoded data.

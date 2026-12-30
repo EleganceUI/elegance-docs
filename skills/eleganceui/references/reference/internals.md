@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 95 public symbols.
+> 97 public symbols.
 
 ## access_id
 
@@ -416,7 +416,7 @@ pub trait ElementKind: Any
 - `fn wrapped_child(&self, _layout: &Layout<'_>, _element: ElementId) -> Option<ElementId>` - If this element transparently wraps a single child without altering its layout proposal or position, returns that child so propagated layout queries (`z_index`, `layout_priority`, `pane_size`, `pane_visible`, `grid_cell`, `is_spacer`, `text_baseline`) forward automatically.
 - `fn text_baseline( &mut self, layout: &mut Layout<'_>, element: ElementId, proposal: ProposedSize, last: bool, ) -> Option<f32>` - Distance from this element's top edge to its first (`last == false`) or last (`last == true`) text baseline when laid out with `proposal`, or `None` when it has none.
 - `fn layout_priority(&mut self, layout: &mut Layout<'_>, element: ElementId) -> f32` - How much a stack gives this element room before others: higher first.
-- `fn pane_size( &mut self, layout: &mut Layout<'_>, element: ElementId, ) -> Option<Binding<Option<f32>>>` - The size that the view in this place keeps as a pane of a split view, where it was given one. An element that wraps a view says what the view does.
+- `fn pane_size(&mut self, layout: &mut Layout<'_>, element: ElementId) -> Option<PaneSize>` - The size that the view in this place keeps as a pane of a split view, where it was given one. An element that wraps a view says what the view does.
 - `fn pane_visible( &mut self, layout: &mut Layout<'_>, element: ElementId, ) -> Option<Binding<bool>>` - Whether the view in this place shows as a pane of a split view, where it was made closable. An element that wraps a view says what the view does.
 - `fn grid_cell(&mut self, layout: &mut Layout<'_>, element: ElementId) -> GridCell` - What a grid reads of the view in this place: how many columns it spans, how it is aligned in its cell, and which row it is of. An element that wraps a view says what the view does.
 - `fn paint( &mut self, _layout: &mut Layout<'_>, _element: ElementId, _list: &mut DisplayList, )` - Adds what the element draws, and what is inside it, to `list`.
@@ -821,6 +821,22 @@ pub type OpenInNewWindowHandler = Rc<dyn Fn(&str)>;
 pub type OpenUrlHandler = Rc<dyn Fn(&str)>;
 ```
 
+## PaneSize
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PaneSize;` | **Crate:** `elg-ui`
+- **Summary:** What a view says about its size as a pane of a split view: see Placement::pane_size_with.
+
+```rust
+pub struct PaneSize {
+    pub size: Binding<Option<f32>>,
+    pub limits: PaneSizeOptions,
+}
+```
+
+**Fields:**
+- `size: Binding<Option<f32>>`: The size it has, and none for its ideal one.
+- `limits: PaneSizeOptions`
+
 ## perform_access_request
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::perform_access_request;` | **Crate:** `elg-ui`
@@ -851,6 +867,19 @@ pub fn place_floating(
 ) -> Point
 ```
 
+## PopupExit
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PopupExit;` | **Crate:** `elg-ui`
+- **Summary:** How the content of a popup goes, which the host waits for before it takes the window away.
+
+```rust
+pub struct PopupExit(/* private */);
+```
+
+**Methods:**
+- `pub fn start(&self) -> bool` - The content starts to go. False where it has no motion, and the window is to go at once.
+- `pub fn is_over(&self) -> bool` - Whether the content, which `started` to go, has gone.
+
 ## PopupHost
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::PopupHost;` | **Crate:** `elg-ui`
@@ -862,7 +891,7 @@ pub trait PopupHost
 
 **Methods:**
 - `fn open(&self, request: PopupRequest) -> u64` - Shows `request` in a window, when the app next turns, and names it.
-- `fn close(&self, popup: u64)` - Takes the popup away, with its motion if it has one.
+- `fn close(&self, popup: u64)` - Takes the popup away, once its content has `gone`.
 - `fn move_to(&self, popup: u64, anchor: Rect)` - Where what the popup is near is now, as it is drawn.
 - `fn close_menus(&self, from_level: i32)` - Closes the menus at `from_level` and deeper, deepest first, as the user does: what asked for each is told.
 
@@ -904,7 +933,7 @@ pub struct PopupRequest {
     pub environment: EnvironmentValues,
     pub dismiss: FloatingDismiss,
     pub leaves_keys: bool,
-    pub motion: Option<PopupMotion>,
+    pub exit: PopupExit,
     pub since: u64,
     pub on_close: Rc<dyn Fn()>,
 }
@@ -920,7 +949,7 @@ pub struct PopupRequest {
 - `environment: EnvironmentValues`: The environment of the view that asks, which the content is made in.
 - `dismiss: FloatingDismiss`
 - `leaves_keys: bool`: It belongs to a text that goes on being written: keys and text are for the window near it, also when a press outside closes it.
-- `motion: Option<PopupMotion>`
+- `exit: PopupExit`: How the content goes as the host takes the popup away. It comes in with its motion by itself.
 - `since: u64`: What `FloatingLayer::next` said in the window as it was asked for: a sheet that opens there later is in front of it.
 - `on_close: Rc<dyn Fn()>`: Called when the user closes it, by a press outside it or by Escape. It is not called when the view closes it with `PopupHost::close`.
 

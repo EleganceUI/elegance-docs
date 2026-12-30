@@ -48,6 +48,11 @@ Elegance renders the window's first frame offscreen before showing it to the use
       description: 'Prevents the user from resizing the window smaller than these logical dimensions.',
     },
     {
+      name: '.max_size(width, height)',
+      type: 'f32, f32',
+      description: 'Prevents the user from resizing the window larger than these logical dimensions. f32::INFINITY is no limit on that axis.',
+    },
+    {
       name: '.position(x, y)',
       type: 'i32, i32',
       description: 'Requests an initial screen position in logical coordinates.',
@@ -108,7 +113,7 @@ fn IntegratedHeader(title: String) -> impl IntoView {
             }
         }
         .padding_insets(EdgeInsets::symmetric(12.0, 8.0))
-        .frame(min_height: 40, max_width: .infinity)
+        .frame(width: .fill, min_height: 40)
         .window_drag_area(true)
     }
 }
@@ -221,7 +226,7 @@ When the user clicks "Discard & Close" in your confirmation alert, call `if let 
   items={[
     { name: 'App', kind: 'struct', summary: 'Application builder managing windows, close guards, menu bars, keymaps, and the run loop.' },
     { name: 'AppHandle', kind: 'struct', summary: 'Runtime handle from AppKey for opening secondary windows, querying monitors, and quitting.' },
-    { name: 'WindowDesc', kind: 'struct', summary: 'Describes window title, size, min size, title bar style, transparency, and backdrop material.' },
+    { name: 'WindowDesc', kind: 'struct', summary: 'Describes window title, size, smallest and largest size, title bar style, transparency, and backdrop material.' },
     { name: 'TitleBar', kind: 'enum', summary: 'Chooses System, Integrated, or Hidden window title bar chrome.' },
     { name: 'WindowMaterial', kind: 'enum', summary: 'Selects native OS backdrop translucency (None, Sidebar, UnderWindow, Mica, Acrylic).' },
     { name: 'WindowControls', kind: 'struct', summary: 'Renders caption or traffic-light window controls inside integrated title bars.' },

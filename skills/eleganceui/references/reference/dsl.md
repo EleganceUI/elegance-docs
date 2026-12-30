@@ -106,7 +106,7 @@ pub trait IntoBinding<T: 'static>
 ## IntoImage
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoImage;` | **Crate:** `eleganceui`
-- **Summary:** Something that is a picture: an Image, the name of an icon, a file, an ImageSource or encoded data.
+- **Summary:** Something that is a picture: an Image, the name of an icon, a closure or a state that has one, a file, an ImageSource or encoded data.
 
 ```rust
 pub trait IntoImage

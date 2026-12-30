@@ -26,7 +26,7 @@ Window (800 x 600)
 A `ProposedSize` has two optional coordinates (`width: Option<f32>` and `height: Option<f32>`). Different values carry specific meanings across the framework:
 
 - **`Some(length)` (finite):** "Here is the exact space I have available along this axis."
-- **`None` (`ProposedSize::unspecified()`):** "Tell me your natural, ideal size along this axis." Scroll views propose `None` along their scrolling axis, and `.fixed_size()` replaces a finite proposal with `None`.
+- **`None` (`ProposedSize::unspecified()`):** "Tell me your natural, ideal size along this axis." Scroll views propose `None` along their scrolling axis, and `.frame(width: .ideal)` asks a view for its width this way.
 - **`Some(0.0)` (`ProposedSize::zero()`):** "Tell me your minimum possible size."
 - **`Some(f32::INFINITY)` (`ProposedSize::infinite()`):** "Tell me your maximum possible size."
 
@@ -35,18 +35,30 @@ A `ProposedSize` has two optional coordinates (`width: Option<f32>` and `height:
 Every built-in view falls into one of two sizing instincts when offered finite space:
 
 - **Content-hugging views** (`Text`, `Button`, `Image`, `Toggle`, `Checkbox`, `VStack`, `HStack`) take only as much space as their content needs, wrapping or clamping when the proposal is smaller than their ideal size.
-- **Space-filling views** (`Rectangle`, `RoundedRectangle`, `Circle`, `ScrollView`, `GeometryReader`, and views with `.frame(max_width: .infinity)`) accept all finite space offered by their parent.
+- **Space-filling views** (`Rectangle`, `RoundedRectangle`, `Circle`, `ScrollView`, `GeometryReader`, and views with `.frame(width: .fill)`) accept all finite space offered by their parent.
 - **`Spacer`** expands along the main axis of its enclosing `HStack` or `VStack` and has zero cross-axis thickness.
 
-This is why a `VStack` inside a window stays centered at its content's natural size until you explicitly tell it to expand with `.frame(max_width: .infinity, max_height: .infinity, alignment: .top_leading)`.
+This is why a `VStack` inside a window stays centered at its content's natural size until you explicitly tell it to expand with `.frame(width: .fill, height: .fill, alignment: .top_leading)`.
 
 ## Sizing & Frame Modifiers (`LayoutExt`)
 
 Modifiers wrap a view and intercept the `ProposedSize` before forwarding it to their child, then report a modified `Size` back to the parent.
 
-### Fixed and Flexible Frames (`.frame`)
+### How Large a View Is (`.frame`)
 
-Use `.frame` to clamp, pin, or expand a view:
+`.frame` gives a view a `width`, a `height`, or both. Each is a number of points or one of these lengths:
+
+| Length | How long the view is |
+| --- | --- |
+| `120` | Exactly that many points. |
+| `.fill` | All the space it is offered. |
+| `.hug` | Its ideal size, and no more than it is offered. |
+| `.ideal` | Its ideal size, even where it is offered less. Text does not wrap or truncate. |
+| `.fraction(0.5)` | That part of the space it is offered. Along the axis of a scroll view, that part of what shows of it. |
+
+A side that you leave out keeps the size that the view chooses for itself.
+
+`min_width`, `max_width`, `min_height`, and `max_height` are limits and nothing else, so combine them with a length. `ideal_width` and `ideal_height` replace the ideal size of the view, and `alignment` says where the view sits in a frame that is larger than it. The lengths and the limits also take a `State` or a closure; `alignment` is fixed.
 
 ```rust
 elg! {
@@ -59,15 +71,26 @@ elg! {
         // Expand horizontally to fill parent, align content to leading edge:
         Text("Section Header")
             .font(.headline)
-            .frame(max_width: .infinity, alignment: .leading)
+            .frame(width: .fill, alignment: .leading)
 
-        // Clamp within a responsive min/max range:
+        // Take all the width between 320 and 680 points:
         // (ArticleBody derives LayoutExt)
         ArticleBody()
-            .frame(min_width: 320, max_width: 680)
+            .frame(width: .fill, min_width: 320, max_width: 680)
+
+        // As high as its rows, and from 280 points on it scrolls:
+        ScrollView {
+            SearchResults()
+        }
+        .frame(height: .hug, max_height: 280)
     }
 }
 ```
+
+> **WARNING: A largest size does not fill**
+> `.frame(max_width: 600)` keeps a view from getting wider than 600 points and does not make a short text any wider. For all the width up to 600 points, write `.frame(width: .fill, max_width: 600)`.
+
+In plain Rust, the lengths are the variants of `Length`: `.frame(Length::Fill, 40)` for a width and a height, or `.frame_with(|f| f.width(Length::Fill).max_width(600))` for the named options.
 
 ### Padding (`.padding`)
 
@@ -85,11 +108,9 @@ You can pass a single uniform value (`.padding(16)`), axis pairs (`.padding(hori
 
 ### Fractional & Proportional Sizing
 
-- **`.frame_size(size, alignment)` / `.frame_flexible(FlexibleFrameOptions)`**: explicit Rust-side helpers when you already have a `Size` or `FlexibleFrameOptions` struct instead of named `elg!` `.frame(...)` arguments.
-- **`.relative_frame(width: 0.5)` / `.relative_frame_with(|o| ...)`**: sizes a view to a fraction (`0.0..=1.0`) of the parent's offered width or height.
+- **`.frame(width: .fraction(0.5))`**: sizes a view to a fraction (`0.0..=1.0`) of the offered width or height.
 - **`.container_relative_frame(.horizontal, count: 3, span: 1, spacing: 12)` / `.container_relative_frame_with(axes, |o| ...)`**: divides the enclosing container (or scroll viewport) into equal columns or rows, ideal for paging carousels and responsive cards.
 - **`.aspect_ratio(16.0 / 9.0, .fit)` / `.aspect_ratio_with(|o| ...)`**: preserves a width-to-height ratio using `ContentMode::Fit` or `ContentMode::Fill`.
-- **`.fixed_size()`** (or `.fixed_size_axes(true, false)`): ignores finite proposals along the chosen axes so text or controls render at their ideal size without wrapping or truncating.
 - **`.layout_priority(1.0)`** (in `Placement`): tells stacks and split views to allocate space to this child before siblings with lower priority (default is `0.0`).
 
 ### Core Layout Modifiers
@@ -97,11 +118,9 @@ You can pass a single uniform value (`.padding(16)`), axis pairs (`.padding(hori
 | Option | Type | Description |
 | --- | --- | --- |
 | `.padding(...)` | `f32 \| PaddingOptions \| EdgeInsets` | Insets a view on all sides, by horizontal/vertical axis, or on individual logical edges. |
-| `.frame(...)` | `width, height, min_*, ideal_*, max_*, alignment` | Pins fixed dimensions or clamps flexible min/max bounds and aligns content inside the frame. |
-| `.relative_frame(...)` | `width / height fraction (0.0..=1.0)` | Proposes a fractional share of the offered container size. |
+| `.frame(...)` | `width, height: Length; min_*, ideal_*, max_*: f32; alignment` | Sets how long the view is on each side (points, .fill, .hug, .ideal, or .fraction(n)), the limits of that, and where the view sits in the frame. |
 | `.container_relative_frame(...)` | `LayoutAxes, count, span, spacing, alignment` | Divides the enclosing container or scroll viewport into equal tracks. |
 | `.aspect_ratio(ratio, mode)` | `f32, .fit \| .fill` | Constrains a view to a target width-to-height proportion. |
-| `.fixed_size() / .fixed_size_axes(h, v)` | `bool, bool` | Lets a view take its ideal size instead of compressing or wrapping to fit the parent. |
 | `.layout_priority(p)` | `f32` | Raises or lowers a child priority when a stack distributes constrained space. |
 
 ## Modifier Order Matters
@@ -149,7 +168,9 @@ Similarly, views leaving the screen with `.transition(...)` stay attached as exi
 ### Layout Foundation APIs
 
 - [`ProposedSize`](../../reference/paint-shapes.md) (struct): Optional width and height offered by a parent to a child during measurement.
-- [`LayoutExt`](../../reference/modifiers.md) (trait): Core layout modifiers: .padding, .frame, .relative_frame, .aspect_ratio, and .fixed_size.
+- [`LayoutExt`](../../reference/modifiers.md) (trait): Core layout modifiers: .padding, .frame, .container_relative_frame, and .aspect_ratio.
+- [`Length`](../../reference/layout.md) (enum): How long a side of a frame is: Points, Fill, Hug, Ideal, or Fraction.
+- [`FrameOptions`](../../reference/layout.md) (struct): The lengths, limits, and alignment that .frame_with configures.
 - [`Placement`](../../reference/modifiers.md) (trait): What a view says to its parent, such as .layout_priority and .grid_cell_columns.
 - [`StyleExt`](../../reference/modifiers.md) (trait): Non-sizing decoration modifiers: .background, .background_in, .overlay, and .border.
 - [`Alignment`](../../reference/paint-shapes.md) (struct): 2D horizontal and vertical alignment inside an offered space.

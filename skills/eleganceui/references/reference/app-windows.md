@@ -278,6 +278,7 @@ pub struct WindowDesc {
     pub height: i32,
     pub resizable: bool,
     pub min_size: Option<Size>,
+    pub max_size: Option<Size>,
     pub position: Option<(i32, i32)>,
     pub fullscreen: bool,
     pub title_bar: TitleBar,
@@ -295,6 +296,7 @@ pub struct WindowDesc {
 - `height: i32`
 - `resizable: bool`
 - `min_size: Option<Size>`
+- `max_size: Option<Size>`
 - `position: Option<(i32, i32)>`: Initial outer-frame position of the window in platform coordinates, when supported by the windowing system (ignored on Wayland and Web). None lets the system place the window.
 - `fullscreen: bool`: Whether to ask once, as the window is made, for it to be fullscreen.
 - `title_bar: TitleBar`
@@ -314,7 +316,8 @@ pub struct WindowDesc {
 - `pub fn title_bar(self, title_bar: impl Into<TitleBar>) -> Self` - What the frame of the window is: with `Hidden` the app draws it, and makes its own controls.
 - `pub fn transparent(self, transparent: bool) -> Self` - Lets what is behind the window show through where the content is clear.
 - `pub fn material(self, material: impl Into<WindowMaterial>) -> Self` - What the system draws behind the content of a window that shows through.
-- `pub fn min_size(self, width: f32, height: f32) -> Self`
+- `pub fn min_size(self, width: f32, height: f32) -> Self` - The smallest the user can make the window.
+- `pub fn max_size(self, width: f32, height: f32) -> Self` - The largest the user can make the window; `f32::INFINITY` is no limit on that axis, as is what is not a number. One below the `min_size` is that.
 - `pub fn position(self, x: i32, y: i32) -> Self` - Sets the initial outer-frame position of the window in platform coordinates, as `WindowHandle::position` says where one is (ignored on Wayland and Web).
 - `pub fn fullscreen(self, fullscreen: bool) -> Self` - Asks, once, as the window is made, for it to be fullscreen. Nothing else is done for it: `WindowHandle::is_fullscreen` is false until the platform says the window is.
 

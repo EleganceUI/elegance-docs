@@ -40,8 +40,7 @@ fn RenameTrigger(name: State<String>, shared: State<bool>) -> impl IntoView {
                         Button("Done", move || editing.set(false))
                     }
                 }
-                .frame(width: 240)
-            }, edge: .trailing)
+            }, edge: .trailing, width: 240)
     }
 }
 ```
@@ -64,6 +63,19 @@ elg! {
                     .padded(true)
             },
         )
+}
+```
+
+### How Large a Popover or Sheet Is
+
+A popover and a sheet are as large as what they show. `width`, `min_width`, `max_width`, `height`, `min_height`, and `max_height` size that content as [`.frame`](../layout/layout-system.md#how-large-a-view-is-frame) does, and the padding of the panel comes on top. A `ScrollView` takes all the height it is offered, so let it `.hug` its content up to a limit:
+
+```rust
+elg! {
+    Button("Shortcuts", move || shown.set(true))
+        .sheet(shown, move || elg! {
+            ScrollView { ShortcutList() }
+        }, width: 420, height: .hug, max_height: 500)
 }
 ```
 
@@ -106,10 +118,10 @@ fn SettingsLauncher() -> impl IntoView {
                             })
                         }
                     }
-                    .frame(width: 340)
                 },
                 |options| {
                     options
+                        .width(340)
                         .dismiss_on_scrim(false)
                         .dismiss_on_escape(true)
                 },
@@ -216,17 +228,17 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `.popover(is_open, content) / .popover_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, padded, motion, and style. |
-| `.sheet(is_open, content) / .sheet_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style. |
+| `.popover(is_open, content) / .popover_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, width, height and their limits, padded, motion, and style. |
+| `.sheet(is_open, content) / .sheet_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls width, height and their limits, dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style. |
 | `.alert(is_open, title, msg, actions) / .alert_with(..., opts)` | `impl IntoBinding<bool>, title, message, [AlertAction]` | Structured confirmation dialog with typed AlertAction buttons that auto-dismiss on click. |
 | `.tooltip(text) / .tooltip_with(text, opts) / .tooltip_view(fn, opts)` | `impl IntoProp<String> \| impl Fn() -> impl IntoView` | Non-blocking delayed hover panel with configurable edge, delay, overflow, boundary, and style. |
 | `.floating(open, fn, opts) / .floating_with(open, fn, opts) / .floating_container()` | `impl IntoBinding<bool>, FloatingOptions` | Low-level custom anchored floating panel primitive and container boundary marker. |
 
 ### Overlay & Modal APIs
 
-- [`OverlayExt`](../../reference/modifiers.md) (trait): The family with .popover, .sheet, .alert, .tooltip, .tooltip_view, .floating, their *_with variants, and .floating_container.
-- [`PopoverOptions`](../../reference/controls.md) (struct): Placement, boundary, overflow, padding, motion, and style options for popovers.
-- [`SheetOptions`](../../reference/controls.md) (struct): Scrim, Escape dismissal, padding, motion, and style options for sheets.
+- [`OverlayExt`](../../reference/modifiers.md) (trait): The family with .popover, .menu, .sheet, .alert, .tooltip, .tooltip_view, .floating, their *_with variants, and .floating_container.
+- [`PopoverOptions`](../../reference/controls.md) (struct): Placement, boundary, overflow, size, padding, motion, and style options for popovers.
+- [`SheetOptions`](../../reference/controls.md) (struct): Size, scrim, Escape dismissal, padding, motion, and style options for sheets.
 - [`AlertAction`](../../reference/controls.md) (struct): Typed alert buttons: new, cancel, cancel_with, and destructive.
 - [`FloatingEdge`](../../reference/layout.md) (enum): Anchor side: Bottom, Top, Leading, or Trailing.
 - [`FloatingBoundary`](../../reference/layout.md) (enum): Containment area: Screen, Window, or Container.

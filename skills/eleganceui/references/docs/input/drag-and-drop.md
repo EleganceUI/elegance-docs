@@ -166,7 +166,7 @@ fn ImportDropZone(imported: State<Vec<(String, Vec<u8>)>>) -> impl IntoView {
                 .foreground_style(.secondary)
         }
         .padding(32)
-        .frame(max_width: .infinity)
+        .frame(width: .fill)
         .background_in(
             move || if targeted.get() { ThemeColor::SurfaceRaised } else { ThemeColor::Surface },
             RoundedRectangle(14),

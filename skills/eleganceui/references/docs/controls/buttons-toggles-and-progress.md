@@ -183,7 +183,7 @@ elg! {
 ```
 
 > **WARNING: Use .style(...), not .button_style(...)**
-> `Button`, `Link`, `Toggle`, `Checkbox`, and `Progress` all use `.style(...)` for per-control styling and `.control_style(...)` on an ancestor for subtree defaults. `Button` does not have a `.button_style(...)` method. The one control with two style slots is `MenuButton`, which exposes `.button_style(...)` for its trigger and `.menu_style(...)` for its dropdown (see [Menus & Context Menus](menus.md)).
+> `Button`, `Link`, `Toggle`, `Checkbox`, and `Progress` all use `.style(...)` for per-control styling and `.control_style(...)` on an ancestor for subtree defaults. `Button` does not have a `.button_style(...)` method. A button that opens a menu is styled like any other, and its menu with `.menu(open, menu, style: ...)` (see [Menus & Context Menus](menus.md)).
 
 ### Core Control Constructors & Styles
 

@@ -1,6 +1,6 @@
 # Elegance UI: All View Modifiers
 
-> Complete index of all 252 chained view modifiers in `eleganceui::prelude::*`, by family.
+> Complete index of all 249 chained view modifiers in `eleganceui::prelude::*`, by family.
 > Built-in views have every family. A component has the families it derives (`#[derive(ViewExt)]` for all of them), and always `Placement`.
 
 ## Layout, Padding & Frames
@@ -17,17 +17,9 @@ Spacing, fixed and flexible frames, aspect ratio, safe areas, and size or positi
   `fn container_relative_frame_with( self, axes: impl Into<LayoutAxes>, options: impl FnOnce(ContainerRelativeFrameOptions) -> ContainerRelativeFrameOptions, ) -> Out`
 - **`.coordinate_space()`** (`LayoutExt`): Names the coordinate space of this view so descendants can query or observe frames relative to its top-left corner via CoordinateSpace::named or .on_geometry_change("name", ...).
   `fn coordinate_space(self, name: impl Into<Cow<'static, str>>) -> Out`
-- **`.fixed_size()`** (`LayoutExt`): Proposes nothing on either axis, so the view takes its ideal size.
-  `fn fixed_size(self) -> Out`
-- **`.fixed_size_axes()`** (`LayoutExt`): Offers nothing on the chosen axes, so the view takes its ideal size there.
-  `fn fixed_size_axes(self, horizontal: bool, vertical: bool) -> Out`
-- **`.frame()`** (`LayoutExt`): A frame of fixed (or reactive) dimensions, with the content aligned in it.
-  `fn frame(self, width: impl IntoProp<f32>, height: impl IntoProp<f32>) -> Out`
-- **`.frame_flexible()`** (`LayoutExt`): A frame whose size is a range.
-  `fn frame_flexible(self, options: FlexibleFrameOptions) -> Out`
-- **`.frame_size()`** (`LayoutExt`): A frame of one fixed size that follows state, like frame but laid out again whenever the size changes: a panel or a window that is resized by dragging.
-  `fn frame_size(self, size: impl IntoProp<Size>, alignment: impl Into<Alignment>) -> Out`
-- **`.frame_with()`** (`LayoutExt`): A frame with options.
+- **`.frame()`** (`LayoutExt`): A frame that is this wide and this high, with the view in the middle of it: .frame(240, 80), .frame(.fill, .hug).
+  `fn frame(self, width: impl IntoProp<Length>, height: impl IntoProp<Length>) -> Out`
+- **`.frame_with()`** (`LayoutExt`): A frame with options: .frame(width: .fill, max_width: 600, alignment: .leading) in elg!.
   `fn frame_with(self, options: impl FnOnce(FrameOptions) -> FrameOptions) -> Out`
 - **`.ignores_safe_area()`** (`LayoutExt`): Zeroes out edges from SafeAreaInsetsKey for this view and its descendants so content can extend into those safe-area regions.
   `fn ignores_safe_area(self, edges: impl Into<Edges>) -> Out`
@@ -45,10 +37,6 @@ Spacing, fixed and flexible frames, aspect ratio, safe areas, and size or positi
   `fn padding_insets(self, insets: impl IntoProp<EdgeInsets>) -> Out`
 - **`.padding_with()`** (`LayoutExt`): Space on the sides that options sets.
   `fn padding_with(self, options: impl FnOnce(PaddingOptions) -> PaddingOptions) -> Out`
-- **`.relative_frame()`** (`LayoutExt`): Sizes the view as fractions of its container's offered width and height, aligned at centre.
-  `fn relative_frame(self, width: impl IntoProp<f32>, height: impl IntoProp<f32>) -> Out`
-- **`.relative_frame_with()`** (`LayoutExt`): Sizes the view relative to its container as options say: .relative_frame(width: 0.5, alignment: .leading).
-  `fn relative_frame_with( self, options: impl FnOnce(RelativeFrameOptions) -> RelativeFrameOptions, ) -> Out`
 - **`.safe_area_padding()`** (`LayoutExt`): Adds padding matching the window's SafeAreaInsetsKey on edges and consumes those safe-area edges for descendants so nested safe-area padding does not double-pad.
   `fn safe_area_padding(self, edges: impl Into<Edges>) -> Out`
 
@@ -389,6 +377,10 @@ Anchored popovers, window-modal sheets, confirmation alerts, tooltips, context m
   `fn floating_container(self) -> Out`
 - **`.floating_with()`** (`OverlayExt`): The same, with the options that options sets on the defaults.
   `fn floating_with( self, is_presented: impl IntoBinding<bool>, content: impl Fn() -> View + 'static, options: impl FnOnce(FloatingOptions) -> FloatingOptions, ) -> Out`
+- **`.menu()`** (`OverlayExt`): Shows menu near this view while is_presented is true, below it or above it where there is no room: Button("File", move || open.toggle()).menu(open, || elg! { Menu { .. } }).
+  `fn menu<V: IntoView>( self, is_presented: impl IntoBinding<bool>, menu: impl Fn() -> V + 'static, ) -> Out`
+- **`.menu_with()`** (`OverlayExt`): The same, with the options that options sets on the defaults: .menu(open, menu, alignment: .end) in elg!.
+  `fn menu_with<V: IntoView>( self, is_presented: impl IntoBinding<bool>, menu: impl Fn() -> V + 'static, options: impl FnOnce(MenuOptions) -> MenuOptions, ) -> Out`
 - **`.popover()`** (`OverlayExt`): Shows what content makes in a panel near this view while is_presented is true.
   `fn popover<V: IntoView>( self, is_presented: impl IntoBinding<bool>, content: impl Fn() -> V + 'static, ) -> Out`
 - **`.popover_with()`** (`OverlayExt`): The same, with the options that options sets on the defaults: .popover(shown, content, edge: .trailing) in elg!.
@@ -531,6 +523,8 @@ What a view says to the one it is in: grid cells, split panes, scroll snap targe
   `fn layout_value<K: LayoutKey>(self, value: K::Value) -> Out`
 - **`.pane_size()`** (`Placement`): The size of the view as a pane of an HSplitView (its width) or a VSplitView (its height), in points.
   `fn pane_size(self, size: impl IntoBinding<Option<f32>>) -> Out`
+- **`.pane_size_with()`** (`Placement`): The same, with limits: .pane_size(size, min: 180, max: 400) in elg!.
+  `fn pane_size_with( self, size: impl IntoBinding<Option<f32>>, options: impl FnOnce(PaneSizeOptions) -> PaneSizeOptions, ) -> Out`
 - **`.pane_visible()`** (`Placement`): Whether the view shows as a pane of an HSplitView or a VSplitView, making it closable by dragging a divider beside it well below its least size.
   `fn pane_visible(self, visible: impl IntoBinding<bool>) -> Out`
 - **`.scroll_target()`** (`Placement`): Marks this view as an explicit snap alignment boundary for enclosing ScrollViews configured with ScrollSnapBehavior::ViewAligned.

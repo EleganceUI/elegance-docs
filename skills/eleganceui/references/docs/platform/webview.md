@@ -58,7 +58,7 @@ fn DocsPanel(url: State<String>) -> impl IntoView {
     elg! {
         WebView(url)
             .profile(.ephemeral)
-            .frame(max_width: .infinity, max_height: .infinity)
+            .frame(width: .fill, height: .fill)
     }
 }
 ```
@@ -114,7 +114,7 @@ fn MiniBrowser() -> impl IntoView {
 
                 TextField("https://...", address)
                     .on_submit(move || web.load_url(address.get()))
-                    .frame(max_width: .infinity)
+                    .frame(width: .fill)
 
                 if web.is_loading().get() {
                     Progress(web.progress())
@@ -133,7 +133,7 @@ fn MiniBrowser() -> impl IntoView {
                         address.set(url.clone());
                     }
                 })
-                .frame(max_width: .infinity, max_height: .infinity)
+                .frame(width: .fill, height: .fill)
 
             Separator()
 
@@ -213,13 +213,13 @@ fn IpcBridge() -> impl IntoView {
                 Text(last_reply).foreground_style(.secondary)
             }
 
-            WebView::html(BRIDGE_HTML)
+            { WebView::html(BRIDGE_HTML) }
                 .controller(web)
                 .on_message(move |payload| {
                     last_reply.set(format!("From JS: {payload}"));
                     web.post_message("pong");
                 })
-                .frame(max_width: .infinity, max_height: .infinity)
+                .frame(width: .fill, height: .fill)
         }
         .padding(12)
     }
@@ -343,7 +343,7 @@ fn BundledWebApp() -> impl IntoView {
                     .header("Cache-Control", "no-store"),
                 _ => WebViewResponse::not_found(),
             })
-            .frame(max_width: .infinity, max_height: .infinity)
+            .frame(width: .fill, height: .fill)
     }
 }
 ```
@@ -396,7 +396,7 @@ fn RestrictedPortal() -> impl IntoView {
                 // Mirror document title to your window or tab label.
                 let _ = title;
             })
-            .frame(max_width: .infinity, max_height: .infinity)
+            .frame(width: .fill, height: .fill)
     }
 }
 ```

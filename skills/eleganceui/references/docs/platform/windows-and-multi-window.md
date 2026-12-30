@@ -35,6 +35,7 @@ Elegance renders the window's first frame offscreen before showing it to the use
 | --- | --- | --- |
 | `.size(width, height)` | `i32, i32` | Sets the initial logical inner window size in points. |
 | `.min_size(width, height)` | `f32, f32` | Prevents the user from resizing the window smaller than these logical dimensions. |
+| `.max_size(width, height)` | `f32, f32` | Prevents the user from resizing the window larger than these logical dimensions. f32::INFINITY is no limit on that axis. |
 | `.position(x, y)` | `i32, i32` | Requests an initial screen position in logical coordinates. |
 | `.resizable(bool) / .fullscreen(bool)` | `bool` | Controls whether the window can be resized or opens directly in fullscreen. |
 | `.title_bar(style)` | `TitleBar` | Selects System (default OS chrome), Integrated (content extends into title bar), or Hidden (borderless). |
@@ -70,7 +71,7 @@ fn IntegratedHeader(title: String) -> impl IntoView {
             }
         }
         .padding_insets(EdgeInsets::symmetric(12.0, 8.0))
-        .frame(min_height: 40, max_width: .infinity)
+        .frame(width: .fill, min_height: 40)
         .window_drag_area(true)
     }
 }
@@ -180,7 +181,7 @@ When the user clicks "Discard & Close" in your confirmation alert, call `if let 
 
 - [`App`](../../reference/app-windows.md) (struct): Application builder managing windows, close guards, menu bars, keymaps, and the run loop.
 - [`AppHandle`](../../reference/app-windows.md) (struct): Runtime handle from AppKey for opening secondary windows, querying monitors, and quitting.
-- [`WindowDesc`](../../reference/app-windows.md) (struct): Describes window title, size, min size, title bar style, transparency, and backdrop material.
+- [`WindowDesc`](../../reference/app-windows.md) (struct): Describes window title, size, smallest and largest size, title bar style, transparency, and backdrop material.
 - [`TitleBar`](../../reference/app-windows.md) (enum): Chooses System, Integrated, or Hidden window title bar chrome.
 - [`WindowMaterial`](../../reference/app-windows.md) (enum): Selects native OS backdrop translucency (None, Sidebar, UnderWindow, Mica, Acrylic).
 - [`WindowControls`](../../reference/controls.md) (struct): Renders caption or traffic-light window controls inside integrated title bars.

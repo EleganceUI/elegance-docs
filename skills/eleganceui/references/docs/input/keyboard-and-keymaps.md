@@ -142,6 +142,26 @@ keymap.set_own(vec![
 
 Because `Keymap` is reactive, calling `keymap.keys_of("file.save")` inside a view or menu tracks changes automatically. Each `KeySequence::text()` formats itself cleanly for the active OS (`Cmd+S` / `⌘S` on macOS, `Ctrl+S` elsewhere). For standalone shortcuts outside a `Keymap`, Elegance also provides `shortcut_text(&shortcut)` (OS-formatted display label), `standard_shortcut(MenuRole::...)` (standard platform shortcut for Cut/Copy/Paste/Undo/etc.), and `match_shortcut(&menus, &shortcut)` (looking up which menu item matches a pressed shortcut). When you wire a menu item with `MenuBarItem::new("Save").command("file.save")`, the [Menu Bar](../platform/menus-and-desktop-services.md) automatically displays the active keymap binding and dispatches that command when clicked.
 
+To draw each key by itself, `shortcut.key_labels()` gives them one by one, `["⇧", "⌘", "F"]` with Apple's keys and `["Ctrl", "Shift", "F"]` elsewhere:
+
+```rust
+#[component]
+fn KeyCaps(shortcut: KeyboardShortcut) -> impl IntoView {
+    elg! {
+        HStack(spacing: 4) {
+            ForEach(shortcut.key_labels(), id: |label| label.clone()) { label in
+                Text(label.clone())
+                    .font(.caption)
+                    .padding(horizontal: 6, vertical: 2)
+                    .background_in(.surface_raised, RoundedRectangle(4))
+            }
+        }
+    }
+}
+```
+
+`apple_keys()` says whether the keyboard is used as on Apple's systems, also in a browser on a Mac, and `primary_modifier()` is the modifier that shortcuts are made with there or elsewhere.
+
 > **TIP: Plain single-key shortcuts inside text editors**
 > Single unmodified keys like `j`, `k`, or `y y` are suppressed while a text field is accepting typed characters so users can type normally. If you are building a modal editor (for example Vim normal mode) where unmodified letters should trigger commands even on a text-capable surface, toggle `.plain_shortcuts(true)` while normal mode is active.
 
@@ -162,7 +182,9 @@ Because `Keymap` is reactive, calling `keymap.keys_of("file.save")` inside a vie
 
 ### Keyboard & Keymap APIs
 
-- [`KeyboardShortcut`](../../reference/events-a11y.md) (struct): A Key paired with Modifiers, including KeyboardShortcut::primary().
+- [`KeyboardShortcut`](../../reference/events-a11y.md) (struct): A Key paired with Modifiers, with KeyboardShortcut::primary() and .key_labels().
+- [`apple_keys`](../../reference/events-a11y.md) (fn): Whether Command makes shortcuts, as on macOS and in a browser on a Mac.
+- [`primary_modifier`](../../reference/events-a11y.md) (fn): Command with Apple's keys, Control elsewhere.
 - [`Keymap`](../../reference/events-a11y.md) (struct): Reactive table of default and user-overridden key bindings attached to App.
 - [`KeyBinding`](../../reference/events-a11y.md) (struct): Maps a KeySequence to a command name with optional context, repeat, and precedence.
 - [`KeySequence`](../../reference/events-a11y.md) (struct): One or more sequential shortcuts parsed from text or built from KeyboardShortcut.

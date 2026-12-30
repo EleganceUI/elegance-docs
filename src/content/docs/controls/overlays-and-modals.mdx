@@ -52,8 +52,7 @@ fn RenameTrigger(name: State<String>, shared: State<bool>) -> impl IntoView {
                         Button("Done", move || editing.set(false))
                     }
                 }
-                .frame(width: 240)
-            }, edge: .trailing)
+            }, edge: .trailing, width: 240)
     }
 }
 ```
@@ -76,6 +75,19 @@ elg! {
                     .padded(true)
             },
         )
+}
+```
+
+### How Large a Popover or Sheet Is
+
+A popover and a sheet are as large as what they show. `width`, `min_width`, `max_width`, `height`, `min_height`, and `max_height` size that content as [`.frame`](../../layout/layout-system/#how-large-a-view-is-frame) does, and the padding of the panel comes on top. A `ScrollView` takes all the height it is offered, so let it `.hug` its content up to a limit:
+
+```rust
+elg! {
+    Button("Shortcuts", move || shown.set(true))
+        .sheet(shown, move || elg! {
+            ScrollView { ShortcutList() }
+        }, width: 420, height: .hug, max_height: 500)
 }
 ```
 
@@ -119,10 +131,10 @@ fn SettingsLauncher() -> impl IntoView {
                             })
                         }
                     }
-                    .frame(width: 340)
                 },
                 |options| {
                     options
+                        .width(340)
                         .dismiss_on_scrim(false)
                         .dismiss_on_escape(true)
                 },
@@ -232,12 +244,12 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
     {
       name: '.popover(is_open, content) / .popover_with(..., opts)',
       type: 'impl IntoBinding<bool>, impl Fn() -> impl IntoView',
-      description: 'Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, padded, motion, and style.',
+      description: 'Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, width, height and their limits, padded, motion, and style.',
     },
     {
       name: '.sheet(is_open, content) / .sheet_with(..., opts)',
       type: 'impl IntoBinding<bool>, impl Fn() -> impl IntoView',
-      description: 'Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style.',
+      description: 'Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls width, height and their limits, dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style.',
     },
     {
       name: '.alert(is_open, title, msg, actions) / .alert_with(..., opts)',
@@ -260,9 +272,9 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 <TopicList
   heading="Overlay & Modal APIs"
   items={[
-    { name: 'OverlayExt', kind: 'trait', summary: 'The family with .popover, .sheet, .alert, .tooltip, .tooltip_view, .floating, their *_with variants, and .floating_container.' },
-    { name: 'PopoverOptions', kind: 'struct', summary: 'Placement, boundary, overflow, padding, motion, and style options for popovers.' },
-    { name: 'SheetOptions', kind: 'struct', summary: 'Scrim, Escape dismissal, padding, motion, and style options for sheets.' },
+    { name: 'OverlayExt', kind: 'trait', summary: 'The family with .popover, .menu, .sheet, .alert, .tooltip, .tooltip_view, .floating, their *_with variants, and .floating_container.' },
+    { name: 'PopoverOptions', kind: 'struct', summary: 'Placement, boundary, overflow, size, padding, motion, and style options for popovers.' },
+    { name: 'SheetOptions', kind: 'struct', summary: 'Size, scrim, Escape dismissal, padding, motion, and style options for sheets.' },
     { name: 'AlertAction', kind: 'struct', summary: 'Typed alert buttons: new, cancel, cancel_with, and destructive.' },
     { name: 'FloatingEdge', kind: 'enum', summary: 'Anchor side: Bottom, Top, Leading, or Trailing.' },
     { name: 'FloatingBoundary', kind: 'enum', summary: 'Containment area: Screen, Window, or Container.' },

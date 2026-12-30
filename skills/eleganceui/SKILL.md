@@ -21,10 +21,13 @@ Elegance is a declarative, fine-grained reactive, GPU-rendered UI framework for 
 - `App::run()` must run on the main thread; calling it off the main thread returns `Error::Usage`.
 - Reactive handles (`State<T>`, `Binding<T>`, `Computed<T>`, `Signal<T>`) are scoped `Copy` handles—never `.clone()` them or wrap them in `Rc<RefCell<_>>`.
 - `State` is not `Send`; run background work with `.task` / `.task_id` (`ctx.spawn`), never `std::thread::spawn` capturing `State`.
-- Per-control styling uses inherent `.style(...)` (`Button("Save", f).style(BorderedButtonStyle)`); subtree defaults use `.control_style(...)` (`EnvironmentExt`). Only `MenuButton` exposes `.button_style(...)` + `.menu_style(...)`.
+- Per-control styling uses inherent `.style(...)` (`Button("Save", f).style(BorderedButtonStyle)`); subtree defaults use `.control_style(...)` (`EnvironmentExt`).
+- `.frame(width: .., height: ..)` takes points, `.fill`, `.hug`, `.ideal`, or `.fraction(0.5)`. `min_width`, `max_width`, `min_height`, and `max_height` only limit and fill nothing: write `.frame(width: .fill, max_width: 600)`, and `.frame(height: .hug, max_height: 280)` for a `ScrollView` as high as its content. There is no `.infinity`, `fixed_size`, or `relative_frame`.
+- A menu opens near any view: `Button("File", move || open.toggle()).menu(open, || elg! { Menu { MenuItem("New", || {}) } })`. There is no `MenuButton`.
+- A callback prop of a `#[component]` is `on_remove: impl Fn()`; callers pass any closure. Do not wrap it in a type of your own.
 - Read environment values with `Environment::<K>::new().get()` (e.g. `RouterKey`, `AppKey`, `ClipboardKey`); there is no `use_environment` function.
 - The URL-path `Router` is the only navigation system. Go to pages with `Link("Tasks", to: route)` or `Navigator` (`nav.push(route)`, `nav.back()`), arrange the screen with `HSplitView` / `VSplitView`, and switch sections with `TabView` or `TabBar`. Keep a tab, filter, or search in the URL with `nav.query_binding::<T>("key")`; an enum gets there with `#[derive(RouteParam)]`. Use `Router::local("/")` for steps inside a sheet.
-- Inside `elg!`, `Image(arg)` dispatches on Rust type via `IntoImage`: `&str`/`String` = icon (`Image::system`), `asset!("...")` = embedded asset, `&Path`/`PathBuf` = file (`Image::file`), `Arc<[u8]>`/`Vec<u8>` = encoded bytes. Use `async_image` / `async_image_with` for HTTP URLs.
+- Inside `elg!`, `Image(arg)` dispatches on Rust type via `IntoImage`: `&str`/`String` = icon (`Image::system`), a closure or a `State<String>` = icon whose name follows state (`Image(move || if open.get() { "caret-down" } else { "caret-right" })`), `asset!("...")` = embedded asset, `&Path`/`PathBuf` = file (`Image::file`), `Arc<[u8]>`/`Vec<u8>` = encoded bytes. Use `async_image` / `async_image_with` for HTTP URLs.
 - Constructors like `Link::to(..)` and `Progress::indeterminate()` are Rust expressions inside `elg!`—wrap them in `{ ... }` rather than element syntax. The progress indicator type is `Progress`, not `ProgressView`.
 - App-defined design tokens must start with `app.` (non-`app.` custom tokens panic).
 - Read files that were dropped or chosen with `eleganceui::files::read_file(&path)`, and list a chosen folder with `read_folder(&path)`, so desktop and WebAssembly behave identically. `choose_files` and `choose_folders` work in the browser too when called from a click, tap, or key press; `choose_save_file` does not.
@@ -62,20 +65,20 @@ Load only the specific guide(s) relevant to the current task:
 
 ## Bundled API Reference (`references/reference/`)
 
-- **[All View Modifiers (252 modifiers)](references/reference/modifiers.md):** Signatures of every modifier in `eleganceui::prelude::*`, by family.
-- **[Controls & Inputs (77)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-- **[Layout, Navigation & Routing (84)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
+- **[All View Modifiers (249 modifiers)](references/reference/modifiers.md):** Signatures of every modifier in `eleganceui::prelude::*`, by family.
+- **[Controls & Inputs (75)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
+- **[Layout, Navigation & Routing (86)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
 - **[State & Reactivity (32)](references/reference/state.md):** Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
 - **[Macros & View Core (21)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
 - **[Animation & Transitions (42)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
 - **[Shapes, Paint & Geometry (76)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
 - **[Text, Fonts & Media (70)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
 - **[Styles & Design Tokens (177)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
-- **[Events, Focus & Accessibility (88)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
+- **[Events, Focus & Accessibility (90)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
 - **[App & Windows (20)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
 - **[Files & Platform Services (21)](references/reference/desktop.md):** File and folder pickers and reading what was chosen, notifications, tray icons, taskbar/dock badges, and opening URLs.
 - **[Storage (31)](references/reference/storage.md):** Settings, session values, secrets, cookies, and databases that an app saves under its id.
 - **[Embedded WebView (27)](references/reference/webview.md):** Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.
 - **[Testing Utilities (34)](references/reference/testing.md):** Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, FakeWebViewHost, and AppHarness behind the test-utils feature.
 - **[Direct wgpu Integration (9)](references/reference/wgpu.md):** Zero-copy shared GPU textures between custom wgpu render threads and Elegance views.
-- **[Tree & Extension Internals (95)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
+- **[Tree & Extension Internals (97)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.

@@ -33,7 +33,7 @@ const showViewModifiers = isViewLikeSymbol(sym);
 const commonModifierHighlights = [
   {
     title: 'Layout & Sizing',
-    names: ['padding', 'frame', 'frame_flexible', 'aspect_ratio', 'layout_priority'],
+    names: ['padding', 'frame', 'container_relative_frame', 'aspect_ratio', 'layout_priority'],
   },
   {
     title: 'Decoration & Effects',
@@ -45,7 +45,7 @@ const commonModifierHighlights = [
   },
   {
     title: 'Overlays, Styling & A11y',
-    names: ['popover', 'sheet', 'alert', 'tooltip', 'context_menu', 'control_style', 'accessibility_label', 'accessibility_live_region', 'animation', 'transition'],
+    names: ['popover', 'menu', 'sheet', 'alert', 'tooltip', 'context_menu', 'control_style', 'accessibility_label', 'accessibility_live_region', 'animation', 'transition'],
   },
 ].map((group) => ({
   title: group.title,

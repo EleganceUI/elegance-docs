@@ -71,8 +71,8 @@ elg! {
     Text("Status")
         // Expands to .padding_with(|o| o.horizontal(16).vertical(8))
         .padding(horizontal: 16, vertical: 8)
-        // Expands to .frame_with(|o| o.max_width(.infinity).alignment(.leading))
-        .frame(max_width: .infinity, alignment: .leading)
+        // Expands to .frame_with(|o| o.width(.fill).alignment(.leading))
+        .frame(width: .fill, alignment: .leading)
         // Expands to .shadow_with(|o| o.color(...).radius(10).y(4))
         .shadow(color: Color::BLACK.with_opacity(0.16), radius: 10, y: 4)
         // Expands to .overlay_with(badge, |o| o.alignment(.top_trailing))
@@ -125,10 +125,10 @@ Wrap cached layouts with `Cached(...)`: `(Cached(MyCachedLayout::new())) { ... }
 
 ## Leading-Dot Shorthands
 
-Inside `elg!`, a leading dot such as `.leading`, `.large_title`, `.accent`, `.infinity`, or `.smooth` resolves to the value expected by that parameter's type:
+Inside `elg!`, a leading dot such as `.leading`, `.large_title`, `.accent`, `.fill`, or `.smooth` resolves to the value expected by that parameter's type:
 
 - `.leading` becomes `HorizontalAlignment::Leading` in `VStack(alignment: .leading)`, `Alignment::LEADING` in `.frame(alignment: .leading)`, `Edges::LEADING` in `.padding_edges(.leading, 12)`, or `TextAlignment::Leading` in `.multiline_text_alignment(.leading)`.
-- `.infinity` becomes `f32::INFINITY` in `.frame(max_width: .infinity)`.
+- `.fill`, `.hug`, `.ideal`, and `.fraction(0.5)` become `Length` values in `.frame(width: .fill)`.
 - `.accent`, `.surface`, `.secondary`, and `.danger` resolve to `ThemeColor` values in `.foreground_style(...)`, `.background(...)`, and `.fill(...)`.
 - `.bold`, `.semibold`, `.regular` resolve to `Weight` in `.font_weight(...)`.
 - `.smooth`, `.spring`, `.ease_out` resolve to `Animation` or `Spring` depending on the parameter.

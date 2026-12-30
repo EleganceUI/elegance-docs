@@ -339,6 +339,7 @@ pub struct Tracker { /* private fields */ }
 
 **Methods:**
 - `pub fn track<R>(&self, f: impl FnOnce() -> R) -> R` - Runs `f` and returns what it returns, and depends on what it reads, instead of on what it read the last time.
+- `pub fn track_also<R>(&self, f: impl FnOnce() -> R) -> R` - Runs `f` and returns what it returns, and depends on what it reads as well as on what it read before: for what is worked out in several steps that are all kept.
 
 ## Transaction
 

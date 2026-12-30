@@ -81,4 +81,4 @@ Load only the specific guide(s) relevant to the current task:
 - **[Embedded WebView (27)](references/reference/webview.md):** Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.
 - **[Testing Utilities (34)](references/reference/testing.md):** Headless TestWindow, TestClock, FakeClipboard, FakeDesktop, FakeStorage, FakeWebViewHost, and AppHarness behind the test-utils feature.
 - **[Direct wgpu Integration (9)](references/reference/wgpu.md):** Zero-copy shared GPU textures between custom wgpu render threads and Elegance views.
-- **[Tree & Extension Internals (97)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
+- **[Tree & Extension Internals (98)](references/reference/internals.md):** Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.

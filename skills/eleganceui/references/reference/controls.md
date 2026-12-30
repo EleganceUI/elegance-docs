@@ -407,9 +407,9 @@ pub struct MenuBarConfiguration { /* private fields */ }
 pub struct MenuBarItem {
     pub title: String,
     pub action: Option<Rc<dyn Fn()>>,
-    pub checked: Option<bool>,
+    pub checked: Option<Prop<bool>>,
     pub toggled: Option<Rc<dyn Fn(bool)>>,
-    pub enabled: bool,
+    pub enabled: Prop<bool>,
     pub shortcut: Option<KeyboardShortcut>,
     pub command: Option<Rc<str>>,
     pub role: MenuRole,
@@ -420,9 +420,9 @@ pub struct MenuBarItem {
 **Fields:**
 - `title: String`: Empty, with no role and no items: a separator. With a role, the title of the role.
 - `action: Option<Rc<dyn Fn()>>`
-- `checked: Option<bool>`: An item with a check mark, which choosing turns on or off.
+- `checked: Option<Prop<bool>>`: An item with a check mark. Choosing turns a mark that is given as a plain value on or off; one that follows a state is as that says.
 - `toggled: Option<Rc<dyn Fn(bool)>>`: Told the mark that choosing gave the item.
-- `enabled: bool`
+- `enabled: Prop<bool>`
 - `shortcut: Option<KeyboardShortcut>`
 - `command: Option<Rc<str>>`: The command of the keymap that choosing the item asks for.
 - `role: MenuRole`
@@ -433,9 +433,9 @@ pub struct MenuBarItem {
 - `pub fn separator() -> Self`
 - `pub fn of_role(role: MenuRole) -> Self` - An item for a role, with its title and shortcut.
 - `pub fn action(self, action: impl FnMut() + 'static) -> Self`
-- `pub fn checked(self, checked: bool) -> Self`
+- `pub fn checked(self, checked: impl IntoProp<bool>) -> Self` - Gives the item a check mark, which is there while `checked` is true. Choosing the item turns a mark that is given as a plain value on or off. One that is given as a state or a closure follows that, and `toggled` or the action of the item changes it.
 - `pub fn toggled(self, toggled: impl FnMut(bool) + 'static) -> Self`
-- `pub fn enabled(self, enabled: bool) -> Self`
+- `pub fn enabled(self, enabled: impl IntoProp<bool>) -> Self` - Whether the item can be chosen: `.enabled(can_save)`. The menus follow a state or a closure while they are shown, and one that is open stays open.
 - `pub fn shortcut(self, shortcut: KeyboardShortcut) -> Self`
 - `pub fn command(self, command: impl Into<Rc<str>>) -> Self` - Asks for `command` as the keys do that the app's `Keymap` has for it: the views around the one with focus have it first, and then the app. The item shows the first of those keys, and no shortcut of its own.
 - `pub fn role(self, role: MenuRole) -> Self`
@@ -581,6 +581,7 @@ pub struct MenuItemShown {
 ```rust
 pub struct MenuOptions {
     pub placement: FloatingPlacement,
+    pub at: Option<Prop<Rect>>,
     pub motion: Option<PopupMotion>,
     pub style: Option<AnyMenuStyle>,
 }
@@ -588,6 +589,7 @@ pub struct MenuOptions {
 
 **Fields:**
 - `placement: FloatingPlacement`: Below the view, a little away from it, and above it when there is no room.
+- `at: Option<Prop<Rect>>`: The place in the view that it is near instead of all of it.
 - `motion: Option<PopupMotion>`: How the menu comes and goes; with none, what the menu style says.
 - `style: Option<AnyMenuStyle>`: Optional style override for this menu; unset inherits `MenuStyleKey`.
 
@@ -598,6 +600,7 @@ pub struct MenuOptions {
 - `pub fn overflow(self, overflow: impl Into<FloatingOverflow>) -> Self` - What it does when the room on that side runs out while it is open.
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
 - `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
+- `pub fn at(self, at: impl IntoProp<Rect>) -> Self` - The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with a place that moves while it is open.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this menu.
 
@@ -712,6 +715,7 @@ pub struct NumberInput { /* private fields */ }
 - `pub fn formatter(self, format: impl Fn(f64) -> String + 'static) -> Self` - The text of a number, and the default way of reading a text back as a number: for a field that shows a number its own way and takes plain numbers.
 - `pub fn parser(self, parse: impl Fn(&str) -> Option<f64> + 'static) -> Self` - The number of a text (none for what is not one), and the default way of writing a number: for a field that takes more than plain numbers and shows them as it does by default.
 - `pub fn live(self, live: impl IntoProp<bool>) -> Self` - Applies each valid number in range as it is typed, and not when the field is left.
+- `pub fn mixed(self, mixed: impl IntoProp<bool>) -> Self` - The number stands for several that differ, as the widths of all that is selected: it shows a dash, and a number that is typed is set, one that the value has already too. Until then there is no number to step or scrub from.
 - `pub fn shows_buttons(self, shows: impl IntoProp<bool>) -> Self` - Whether the style shows the buttons of the steps; they are by default.
 - `pub fn scrubs(self, scrubs: impl IntoProp<bool>) -> Self` - Whether dragging sideways on the field, while it is not being edited, changes the number; it does by default. A press that does not drag edits it.
 - `pub fn style(self, style: impl NumberInputStyle) -> Self` - Overrides the style of this number input.
@@ -732,6 +736,7 @@ pub struct NumberInputConfiguration { /* private fields */ }
 - `pub fn can_increment(&self) -> bool` - Whether it is below the largest number. A tracked read.
 - `pub fn can_decrement(&self) -> bool`
 - `pub fn shows_buttons(&self) -> bool` - Whether the app wants the buttons of the steps shown.
+- `pub fn is_mixed(&self) -> bool` - Whether it stands for several numbers that differ.
 - `pub fn is_focused(&self) -> bool`
 - `pub fn is_hovered(&self) -> bool`
 - `pub fn is_enabled(&self) -> bool`
@@ -786,6 +791,7 @@ pub struct PopoverConfiguration { /* private fields */ }
 ```rust
 pub struct PopoverOptions {
     pub placement: FloatingPlacement,
+    pub at: Option<Prop<Rect>>,
     pub boundary: FloatingBoundary,
     pub frame: FrameOptions,
     pub padded: Prop<bool>,
@@ -796,6 +802,7 @@ pub struct PopoverOptions {
 
 **Fields:**
 - `placement: FloatingPlacement`: Below the view, centred on it, and the opposite side when there is no room.
+- `at: Option<Prop<Rect>>`: The place in the view that it is near instead of all of it.
 - `boundary: FloatingBoundary`
 - `frame: FrameOptions`: How large the content is, without the space around it.
 - `padded: Prop<bool>`: Whether the content has space around it.
@@ -810,6 +817,7 @@ pub struct PopoverOptions {
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
 - `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
 - `pub fn position(self, position: impl Into<Point>) -> Self` - Where its top leading corner is, in the view's coordinates, instead of at a side.
+- `pub fn at(self, at: impl IntoProp<Rect>) -> Self` - The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with a place that moves while it is open.
 - `pub fn boundary(self, boundary: impl Into<FloatingBoundary>) -> Self` - Where it is drawn and kept within.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn padded(self, padded: impl IntoProp<bool>) -> Self` - Whether the content has space around it.
@@ -1443,6 +1451,7 @@ pub struct TooltipConfiguration { /* private fields */ }
 ```rust
 pub struct TooltipOptions {
     pub placement: FloatingPlacement,
+    pub at: Option<Prop<Rect>>,
     pub boundary: FloatingBoundary,
     pub delay: f64,
     pub motion: Option<PopupMotion>,
@@ -1452,6 +1461,7 @@ pub struct TooltipOptions {
 
 **Fields:**
 - `placement: FloatingPlacement`: Below the view, a little away from it, and above it when there is no room.
+- `at: Option<Prop<Rect>>`: The place in the view that it is near instead of all of it.
 - `boundary: FloatingBoundary`
 - `delay: f64`: How long the pointer rests on the view before the tooltip shows, in seconds.
 - `motion: Option<PopupMotion>`: What it does as it comes and goes; unset, what the style says, and `PopupMotion::none()` for none whatever the style says.
@@ -1465,6 +1475,7 @@ pub struct TooltipOptions {
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
 - `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
 - `pub fn position(self, position: impl Into<Point>) -> Self` - Where its top leading corner is, in the view's coordinates, instead of at a side.
+- `pub fn at(self, at: impl IntoProp<Rect>) -> Self` - The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with a place that moves while it is open.
 - `pub fn boundary(self, boundary: impl Into<FloatingBoundary>) -> Self` - Where it is drawn and kept within.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn delay(self, seconds: f64) -> Self` - How long the pointer rests on the view before the tooltip shows, in seconds.

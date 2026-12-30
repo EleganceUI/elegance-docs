@@ -1429,6 +1429,9 @@ pub struct Modifiers {
 - `alt: bool`
 - `super_key: bool`: Command on macOS, the Windows key elsewhere.
 
+**Methods:**
+- `pub fn held() -> Self` - Those that the user holds now, as the windows of the app last heard: for an action that gets no event, as that of a button, a link or an item of a menu that opens something elsewhere with Shift. An event has its own, which are those of when it happened.
+
 ## MonitorInfo
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::MonitorInfo;` | **Crate:** `elg-platform`
@@ -1718,6 +1721,8 @@ pub struct SelectionOptions<K> { /* private fields */ }
 
 **Methods:**
 - `pub fn on_activate(self, on_activate: impl FnMut(&K) + 'static) -> Self` - Called with the key of the row that Enter or a double click activates.
+- `pub fn activates_on_click(self, activates: impl IntoProp<bool>) -> Self` - Whether one click activates a row, as in a palette or in a list of what a word is completed to; the row is selected as the mouse goes down, and activated as it comes up. A click with a key that adds the row to a selection of several only does that.
+- `pub fn wraps(self, wraps: impl IntoProp<bool>) -> Self` - Whether the arrow that goes past one end of the list goes on at the other. A range that Shift makes ends at the ends, as do Page Up and Page Down.
 - `pub fn row_style(self, style: impl RowStyle) -> Self` - Overrides the style of rows in this selection.
 - `pub fn controller(self, controller: SelectionController) -> Self` - Connects this selectable stack to `controller` so a `TextField` or `TextArea` can drive its selection and activation while keeping focus.
 
@@ -1739,7 +1744,7 @@ pub struct SelectionSlot { /* private fields */ }
 ## shortcut_text
 
 - **Kind:** `fn` | **Import:** `use eleganceui::prelude::shortcut_text;` | **Crate:** `elg-ui`
-- **Summary:** A shortcut as it is written next to an item: Ctrl+Shift+Z, and ⇧⌘Z with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).
+- **Summary:** A shortcut as it is written next to an item: Ctrl+Shift+Z and Backspace, and ⇧⌘Z and ⌫ with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).
 
 ```rust
 pub fn shortcut_text(shortcut: &KeyboardShortcut) -> String

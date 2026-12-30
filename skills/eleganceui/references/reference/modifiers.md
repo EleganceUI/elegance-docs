@@ -352,7 +352,7 @@ Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and r
   `fn recognize_with( self, gesture: impl Gesture, options: impl FnOnce(GestureOptions) -> GestureOptions, ) -> Out`
 - **`.selection()`** (`EventExt`): Puts the selection in selection, by the keys of the ForEach: with an Option<K> one row can be selected, with a BTreeSet<K> any number, by Ctrl or Cmd with a click, by Shift with a click, and by Ctrl or Cmd with A.
   `fn selection<S: Selection>(self, selection: S) -> Out`
-- **`.selection_with()`** (`EventExt`): The same, with the options that options makes: on_activate is called with the key of the row that Enter or a double click activates, row_style overrides the row style, and controller connects the list to a text field that drives it while keeping focus.
+- **`.selection_with()`** (`EventExt`): The same, with the options that options makes: on_activate is called with the key of the row that Enter or a double click activates, one click where it activates_on_click, wraps has the arrows go on at the other end, row_style overrides the row style, and controller connects the list to a text field that drives it while keeping focus.
   `fn selection_with<S: Selection>( self, selection: S, options: impl FnOnce(SelectionOptions<S::Key>) -> SelectionOptions<S::Key>, ) -> Out`
 - **`.window_drag_area()`** (`EventExt`): With true, pressing on the view moves the window.
   `fn window_drag_area(self, enabled: bool) -> Out`
@@ -383,7 +383,7 @@ Anchored popovers, window-modal sheets, confirmation alerts, tooltips, context m
   `fn menu_with<V: IntoView>( self, is_presented: impl IntoBinding<bool>, menu: impl Fn() -> V + 'static, options: impl FnOnce(MenuOptions) -> MenuOptions, ) -> Out`
 - **`.popover()`** (`OverlayExt`): Shows what content makes in a panel near this view while is_presented is true.
   `fn popover<V: IntoView>( self, is_presented: impl IntoBinding<bool>, content: impl Fn() -> V + 'static, ) -> Out`
-- **`.popover_with()`** (`OverlayExt`): The same, with the options that options sets on the defaults: .popover(shown, content, edge: .trailing) in elg!.
+- **`.popover_with()`** (`OverlayExt`): The same, with the options that options sets on the defaults: .popover(shown, content, edge: .trailing) in elg!, or at: word for a place in the view.
   `fn popover_with<V: IntoView>( self, is_presented: impl IntoBinding<bool>, content: impl Fn() -> V + 'static, options: impl FnOnce(PopoverOptions) -> PopoverOptions, ) -> Out`
 - **`.sheet()`** (`OverlayExt`): Presents content as a window-modal sheet while is_presented is true.
   `fn sheet<V: IntoView>( self, is_presented: impl IntoBinding<bool>, content: impl Fn() -> V + 'static, ) -> Out`

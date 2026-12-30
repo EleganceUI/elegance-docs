@@ -55,6 +55,24 @@ fn InspectorDrawer(open: Binding<bool>, unsaved: State<bool>) -> impl IntoView {
 
 `KeyboardShortcut::primary(Key::Letter('S'))` automatically uses `Cmd` (`super_key`) on macOS (and in browsers running on Apple hardware) and `Ctrl` (`control`) on Windows, Linux, and non-Apple web sessions.
 
+### Which Modifiers Are Held
+
+A `KeyEvent` or `ClickEvent` carries its `modifiers`. The action of a `Button`, a `MenuItem`, or a link gets no event, so ask `Modifiers::held()` there:
+
+```rust
+elg! {
+    Button("Open", move || {
+        if Modifiers::held().shift {
+            open_beside(file.get());
+        } else {
+            open(file.get());
+        }
+    })
+}
+```
+
+It says what is held at that moment, so call it inside the action. It isn't a tracked read, and a view that reads it does not update when a modifier is pressed.
+
 > **WARNING: Use .on_text_input for typed text, not .on_key**
 > `KeyEvent` is meant for shortcuts and navigation, not character entry. International layouts, dead keys, emoji pickers, and CJK input methods deliver final and in-progress text through `.on_text_input(|event: &TextInputEvent| ...)`, which yields `TextInputEvent::Commit(String)` and `TextInputEvent::Composition { text, cursor }`. For standard text entry, prefer [`TextField` and `TextArea`](../controls/text-input.md).
 
@@ -142,7 +160,7 @@ keymap.set_own(vec![
 
 Because `Keymap` is reactive, calling `keymap.keys_of("file.save")` inside a view or menu tracks changes automatically. Each `KeySequence::text()` formats itself cleanly for the active OS (`Cmd+S` / `⌘S` on macOS, `Ctrl+S` elsewhere). For standalone shortcuts outside a `Keymap`, Elegance also provides `shortcut_text(&shortcut)` (OS-formatted display label), `standard_shortcut(MenuRole::...)` (standard platform shortcut for Cut/Copy/Paste/Undo/etc.), and `match_shortcut(&menus, &shortcut)` (looking up which menu item matches a pressed shortcut). When you wire a menu item with `MenuBarItem::new("Save").command("file.save")`, the [Menu Bar](../platform/menus-and-desktop-services.md) automatically displays the active keymap binding and dispatches that command when clicked.
 
-To draw each key by itself, `shortcut.key_labels()` gives them one by one, `["⇧", "⌘", "F"]` with Apple's keys and `["Ctrl", "Shift", "F"]` elsewhere:
+To draw each key by itself, `shortcut.key_labels()` gives them one by one, `["⇧", "⌘", "F"]` with Apple's keys and `["Ctrl", "Shift", "F"]` elsewhere. Keys like `Enter` and `Backspace` are signs with Apple's keys too, `"↩"` and `"⌫"`:
 
 ```rust
 #[component]
@@ -183,6 +201,7 @@ fn KeyCaps(shortcut: KeyboardShortcut) -> impl IntoView {
 ### Keyboard & Keymap APIs
 
 - [`KeyboardShortcut`](../../reference/events-a11y.md) (struct): A Key paired with Modifiers, with KeyboardShortcut::primary() and .key_labels().
+- [`Modifiers`](../../reference/events-a11y.md) (struct): The modifier keys of an event, or those held now with Modifiers::held().
 - [`apple_keys`](../../reference/events-a11y.md) (fn): Whether Command makes shortcuts, as on macOS and in a browser on a Mac.
 - [`primary_modifier`](../../reference/events-a11y.md) (fn): Command with Apple's keys, Control elsewhere.
 - [`Keymap`](../../reference/events-a11y.md) (struct): Reactive table of default and user-overridden key bindings attached to App.

@@ -238,6 +238,7 @@ pub struct FloatingLayer(/* private */);
 ```rust
 pub struct FloatingOptions {
     pub placement: FloatingPlacement,
+    pub at: Option<Prop<Rect>>,
     pub boundary: FloatingBoundary,
     pub dismiss: FloatingDismiss,
     pub motion: Option<PopupMotion>,
@@ -246,6 +247,7 @@ pub struct FloatingOptions {
 
 **Fields:**
 - `placement: FloatingPlacement`
+- `at: Option<Prop<Rect>>`: The place in the view that it is near instead of all of it.
 - `boundary: FloatingBoundary`
 - `dismiss: FloatingDismiss`
 - `motion: Option<PopupMotion>`: What it does as it comes and goes; none: it is there at once and goes at once.
@@ -258,6 +260,7 @@ pub struct FloatingOptions {
 - `pub fn spacing(self, spacing: impl Number) -> Self` - The space between it and the view, in points.
 - `pub fn offset(self, offset: impl Into<Point>) -> Self` - How far it is moved after it was placed, in points.
 - `pub fn position(self, position: impl Into<Point>) -> Self` - Where its top leading corner is, in the view's coordinates, instead of at a side.
+- `pub fn at(self, at: impl IntoProp<Rect>) -> Self` - The place in the view that it is near instead of all of it, from the top left corner of the view: a word, or a point of a chart. It goes with a place that moves while it is open, and is dismissed as for a view when that is scrolled out of sight.
 - `pub fn boundary(self, boundary: impl Into<FloatingBoundary>) -> Self` - Where it is drawn and kept within.
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn dismiss(self, dismiss: FloatingDismiss) -> Self` - What dismisses it.
@@ -680,7 +683,8 @@ pub struct Layout<'a> { /* private fields */ }
 **Methods:**
 - `pub fn layout_direction(&self) -> LayoutDirection` - Horizontal layout direction of the element currently being laid out.
 - `pub fn request_sync(&mut self, id: ElementId)` - Asks for `id` to be synced when the layout is over: it has children to make or end.
-- `pub fn item_offset(&mut self, id: ElementId, key: &ItemKey) -> Option<(Axis, f32)>` - Where the item `key` of a list inside the element is along the list, if one has it.
+- `pub fn item_range(&mut self, id: ElementId, key: &ItemKey) -> Option<ItemRange>` - Where the item `key` of the lazy list `id` is along the list, if it is one that has it.
+- `pub fn item_element(&mut self, id: ElementId, key: &ItemKey) -> Option<ElementId>` - The element of the item `key` of the list `id`, if that makes all of its items and has it.
 - `pub fn children(&self, id: ElementId) -> Vec<ElementId>` - The children of an element, in order.
 - `pub fn layout_children(&self, id: ElementId) -> Vec<ElementId>` - The children of an element as a layout around them sees them: those it shows now, with what is flattened (an empty view, which takes no place) replaced by what is inside it.
 - `pub fn frame_of(&self, id: ElementId) -> Rect` - Where the element is drawn now; empty for one that was never placed. While a layout that moved it is animated, that is on the way to `target_of`.
@@ -1238,7 +1242,8 @@ pub struct ScrollPosition { /* private fields */ }
 **Methods:**
 - `pub fn new() -> Self`
 - `pub fn scroll_to_top(&self, animated: bool)` - Scrolls to the top, keeping the horizontal offset. It is done in the next layout of the scroll view; before it is built, in its first.
-- `pub fn scroll_to(&self, key: impl IntoItemKey)` - Scrolls the item of a lazy list inside it, which has this key, to the top, without gliding. Nothing happens if no list inside has the key.
+- `pub fn scroll_to(&self, key: impl IntoItemKey)` - Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a `ForEach` in any other view. Nothing happens if no list inside has the key.
+- `pub fn reveal(&self, key: impl IntoItemKey)` - Scrolls no further than it takes for the item with this key to be in sight, without gliding, and not at all where it is: for the row that was chosen from elsewhere, or with the keys. The items are those of `scroll_to`.
 - `pub fn scroll_to_end(&self, animated: bool)` - Scrolls to the end, keeping the horizontal offset.
 - `pub fn scroll_to_offset(&self, offset: Point, animated: bool)` - Scrolls so that `offset` of the content, in points from its top left corner, is at the top left of the view, or as near to that as it scrolls. What a lazy list above it has not made yet is as long as the list estimates: to come back to a row of one, use `scroll_to`.
 - `pub fn offset(&self) -> Point` - How far the scroll view is scrolled, in points; while it glides, where it will come to rest. Reading it depends on it. It is zero until the scroll view is laid out, and stays as it was once that is gone.

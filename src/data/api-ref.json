@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:19:30.750Z",
+  "generatedAt": "2026-12-30T20:10:22.673Z",
   "symbolCount": 929,
   "categories": [
     {
@@ -8193,7 +8193,7 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Moves on to `value` instead, for a target that is known better on the way: a value that is moving\ngoes on from where it is and arrives when it would have, and one at rest is there at once."
+          "docs": "Moves on to `value` instead, for a target that is known better on the way: a value that is moving\ngoes on from where it is and arrives when it would have, and one at rest is there at once. A spring that\nis about to pass its target starts again from where it is, and passes `value` by no more than it would have."
         },
         {
           "name": "current",
@@ -44455,7 +44455,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Minimum allowed gap between low and high values (defaults to `0.0`)."
+          "docs": "Minimum allowed gap between low and high values (defaults to `0.0`), which is rounded up for whole numbers."
         },
         {
           "name": "on_editing_changed",
@@ -51300,7 +51300,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Sets the increment/decrement amount (defaults to `1.0`)."
+          "docs": "Sets the increment/decrement amount (defaults to `1.0`), which is at least 1 for whole numbers."
         },
         {
           "name": "wrap",
@@ -51313,7 +51313,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "When true (and both `min` and `max` are set), stepping past one end wraps to the other."
+          "docs": "When true (and both `min` and `max` are set), stepping past one end wraps to the other. A number without negatives\nhas 0 as its `min` when no other is set."
         },
         {
           "name": "style",

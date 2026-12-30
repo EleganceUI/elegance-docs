@@ -871,7 +871,7 @@ pub struct RangeSlider { /* private fields */ }
 - `pub fn min(self, min: impl IntoProp<f64>) -> Self` - The value at the leading end (defaults to `0.0`).
 - `pub fn max(self, max: impl IntoProp<f64>) -> Self` - The value at the trailing end (defaults to `1.0`).
 - `pub fn step(self, step: impl IntoProp<f64>) -> Self` - The distance between the values it can take; 0 for any, which is 1 for whole numbers.
-- `pub fn min_distance(self, distance: impl IntoProp<f64>) -> Self` - Minimum allowed gap between low and high values (defaults to `0.0`).
+- `pub fn min_distance(self, distance: impl IntoProp<f64>) -> Self` - Minimum allowed gap between low and high values (defaults to `0.0`), which is rounded up for whole numbers.
 - `pub fn on_editing_changed(self, action: impl FnMut(bool) + 'static) -> Self` - Called with `true` when dragging begins and `false` when it ends.
 - `pub fn style(self, style: impl RangeSliderStyle) -> Self` - Overrides the style of this range slider.
 
@@ -1083,8 +1083,8 @@ pub struct Stepper { /* private fields */ }
 - `pub fn min(self, min: impl Number) -> Self` - Sets the lower bound.
 - `pub fn max(self, max: impl Number) -> Self` - Sets the upper bound.
 - `pub fn range(self, range: RangeInclusive<impl Number>) -> Self` - Sets both minimum and maximum bounds from an inclusive range.
-- `pub fn step(self, step: impl Number) -> Self` - Sets the increment/decrement amount (defaults to `1.0`).
-- `pub fn wrap(self, wrap: bool) -> Self` - When true (and both `min` and `max` are set), stepping past one end wraps to the other.
+- `pub fn step(self, step: impl Number) -> Self` - Sets the increment/decrement amount (defaults to `1.0`), which is at least 1 for whole numbers.
+- `pub fn wrap(self, wrap: bool) -> Self` - When true (and both `min` and `max` are set), stepping past one end wraps to the other. A number without negatives has 0 as its `min` when no other is set.
 - `pub fn style(self, style: impl StepperStyle) -> Self` - Overrides the style of this stepper.
 
 ## StepperConfiguration

@@ -22,14 +22,20 @@ You can also override placement per platform with `app.menu_bar_placement(MenuBa
 ```rust
 use eleganceui::prelude::*;
 
-fn configure_menus(app: &App, word_wrap: State<bool>, on_new: impl FnMut() + 'static) {
+fn configure_menus(
+    app: &App,
+    word_wrap: State<bool>,
+    can_save: State<bool>,
+    on_new: impl FnMut() + 'static,
+) {
     app.menu_bar(vec![
         MenuBarItem::new("File").submenu([
             MenuBarItem::new("New Document")
                 .shortcut(KeyboardShortcut::primary(Key::Letter('N')))
                 .action(on_new),
             MenuBarItem::new("Save")
-                .command("file.save"),
+                .command("file.save")
+                .enabled(can_save),
             MenuBarItem::separator(),
             MenuBarItem::of_role(MenuRole::CloseWindow),
             MenuBarItem::of_role(MenuRole::Quit),
@@ -45,7 +51,7 @@ fn configure_menus(app: &App, word_wrap: State<bool>, on_new: impl FnMut() + 'st
         ]),
         MenuBarItem::new("View").submenu([
             MenuBarItem::new("Word Wrap")
-                .checked(word_wrap.get())
+                .checked(word_wrap)
                 .toggled(move |enabled| word_wrap.set(enabled)),
             MenuBarItem::separator(),
             MenuBarItem::of_role(MenuRole::ToggleFullscreen),
@@ -53,6 +59,12 @@ fn configure_menus(app: &App, word_wrap: State<bool>, on_new: impl FnMut() + 'st
     ]);
 }
 ```
+
+### Items That Follow State
+
+`.enabled(...)` and `.checked(...)` take a plain value, a `State`, or a closure. With a state or a closure, the item changes whenever that does, in the native menu bars too, and a menu that is open stays open. You only need to call `menu_bar` again when the items themselves change, such as a list of recent files.
+
+A mark that follows a state shows exactly what the state says: choosing the item calls `.toggled(...)` with the opposite value, and your closure sets the state. A mark given as a plain value, such as `.checked(false)`, is turned on and off by the menu bar itself.
 
 ### Connecting Menus to Your `Keymap`
 

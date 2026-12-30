@@ -45,10 +45,11 @@ Elegance renders the window's first frame offscreen before showing it to the use
 
 ## Integrated Title Bars & Custom Header Chrome
 
-When you choose `TitleBar::Integrated`, your view content extends to the very top of the window so toolbars, tabs, or search bars can live inside the title bar area. Two helpers keep the window feeling native across macOS, Windows, and Linux:
+When you choose `TitleBar::Integrated`, your view content extends to the very top of the window so toolbars, tabs, or search bars can live inside the title bar area. Three helpers keep the window feeling native across macOS, Windows, and Linux:
 
 1. **`.window_drag_area(true)`** marks empty header regions so dragging them moves the window and double-clicking maximizes/restores it (interactive controls like buttons and text fields inside the strip keep receiving clicks normally).
 2. **`WindowControls`** renders minimize, maximize, and close caption buttons on platforms where integrated title bars do not paint native buttons automatically, while respecting `WindowControlsStyle::Automatic`, `Caption`, or `TrafficLights`.
+3. **`WindowRef::system_controls_frame()`** says where the system draws its own buttons over your content, so you can leave room for them. That is the traffic lights on macOS. The `Rect` is empty where the system draws none, and in fullscreen, where macOS hides them. It is a tracked read, so a header that uses it moves by itself.
 
 ```rust
 use eleganceui::Os;
@@ -56,13 +57,22 @@ use eleganceui::prelude::*;
 
 #[component]
 fn IntegratedHeader(title: String) -> impl IntoView {
+    let window = Environment::<WindowKey>::new().get();
+
+    // The macOS traffic lights are at the start of the header, where there are any.
+    let insets = move || {
+        let controls = window.system_controls_frame();
+
+        EdgeInsets {
+            leading: controls.x + controls.width + 12.0,
+            trailing: 12.0,
+            top: 8.0,
+            bottom: 8.0,
+        }
+    };
+
     elg! {
         HStack(spacing: 12) {
-            if Os::current() == Os::MacOs {
-                // Leave room for the macOS traffic-light buttons
-                Spacer().frame(width: 72, height: 1)
-            }
-
             Text(title).font(.headline)
             Spacer()
 
@@ -70,7 +80,7 @@ fn IntegratedHeader(title: String) -> impl IntoView {
                 WindowControls()
             }
         }
-        .padding_insets(EdgeInsets::symmetric(12.0, 8.0))
+        .padding_insets(insets)
         .frame(width: .fill, min_height: 40)
         .window_drag_area(true)
     }
@@ -130,7 +140,7 @@ All three must be called on the UI thread and return `Result<WindowHandle, Error
 
 ### Controlling Active Windows & Inspecting Monitors
 
-Inside any view, you can control the window that currently hosts that view by reading `WindowRef` from `Environment::<WindowKey>::new().get()`. It offers `set_title(...)`, `minimize()`, `toggle_maximized()`, `focus()`, `close()`, `is_active()`, `is_fullscreen()`, and `is_maximized()`.
+Inside any view, you can control the window that currently hosts that view by reading `WindowRef` from `Environment::<WindowKey>::new().get()`. It offers `set_title(...)`, `minimize()`, `toggle_maximized()`, `focus()`, `close()`, `is_active()`, `is_fullscreen()`, `is_maximized()`, and `system_controls_frame()`.
 
 To position windows thoughtfully across multi-monitor setups, query `app.monitors()` (returning `Vec<MonitorInfo>` with each display's `bounds`, `work_area`, `scale_factor`, `refresh_rate_millihertz`, and `is_primary` flag) or `window_handle.current_monitor()`. To bounce the Dock icon or flash the taskbar button when background work finishes, call `request_attention(critical)`.
 

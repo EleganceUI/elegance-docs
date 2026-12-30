@@ -189,6 +189,27 @@ fn TransformInspector() -> impl IntoView {
 }
 ```
 
+### One Field for Several Values with `.mixed(...)`
+
+An inspector often edits everything that is selected at once, and the selected items may differ. While `mixed` is true, a `NumberInput` shows a dash instead of a number. A number that is typed is set, and until then there is nothing to step or scrub from:
+
+```rust
+#[component]
+fn WidthField(widths: State<Vec<f64>>) -> impl IntoView {
+    let differ = move || widths.read().windows(2).any(|pair| pair[0] != pair[1]);
+    let shared = Binding::new(
+        move || widths.read().first().copied().unwrap_or(0.0),
+        move |width| widths.write().fill(width),
+    );
+
+    elg! {
+        NumberInput(shared, mixed: differ, min: 0.0)
+    }
+}
+```
+
+`Checkbox` has the same option.
+
 > **TIP: Pair Slider and NumberInput on the same State**
 > Because both controls accept a `State<f32>`, you can place a `Slider(val)` beside a `NumberInput(val)` bound to the exact same handle. Scrubbing either control updates the other immediately with zero glue code.
 
@@ -205,6 +226,7 @@ fn TransformInspector() -> impl IntoView {
 | `.wrap(bool)` | `bool` | `false` | Stepper only. Wraps from max back to min and vice versa instead of disabling at the bounds. |
 | `.decimals(n) / .format(fmt, parse)` | `impl IntoProp<i32>, Fn(f64) -> String, Fn(&str) -> Option<f64>` | - | NumberInput only. Controls decimal precision and custom unit formatting/parsing. |
 | `.live(bool) / .shows_buttons(bool) / .scrubs(bool)` | `impl IntoProp<bool>` | - | NumberInput only. Toggles live updates while typing, +/- step buttons, and horizontal drag scrubbing. |
+| `.mixed(bool)` | `impl IntoProp<bool>` | `false` | NumberInput only. Shows a dash while the field stands for several numbers that differ. |
 
 ### Numeric Control APIs
 

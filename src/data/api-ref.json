@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T21:00:51.021Z",
-  "symbolCount": 921,
+  "generatedAt": "2026-12-30T10:43:11.270Z",
+  "symbolCount": 922,
   "categories": [
     {
       "id": "controls",
@@ -305,7 +305,7 @@
         "slug": "menuoptions",
         "kind": "struct",
         "summary": "How a menu that opens near a view is shown.",
-        "methodCount": 8
+        "methodCount": 9
       },
       {
         "name": "MenuRequest",
@@ -333,14 +333,14 @@
         "slug": "numberinput",
         "kind": "struct",
         "summary": "A number that is typed, stepped with the arrows or Up and Down (Shift for ten steps), or scrubbed by dragging sideways on it while it is not being edited.",
-        "methodCount": 14
+        "methodCount": 15
       },
       {
         "name": "NumberInputConfiguration",
         "slug": "numberinputconfiguration",
         "kind": "struct",
         "summary": "What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.",
-        "methodCount": 9
+        "methodCount": 10
       },
       {
         "name": "Picker",
@@ -368,7 +368,7 @@
         "slug": "popoveroptions",
         "kind": "struct",
         "summary": "How a popover is shown.",
-        "methodCount": 17
+        "methodCount": 18
       },
       {
         "name": "Progress",
@@ -606,7 +606,7 @@
         "slug": "tooltipoptions",
         "kind": "struct",
         "summary": "How a tooltip is shown.",
-        "methodCount": 11
+        "methodCount": 12
       },
       {
         "name": "WindowControls",
@@ -713,7 +713,7 @@
         "slug": "floatingoptions",
         "kind": "struct",
         "summary": "How floating content is shown.",
-        "methodCount": 10
+        "methodCount": 11
       },
       {
         "name": "FloatingOverflow",
@@ -874,7 +874,7 @@
         "slug": "layout",
         "kind": "struct",
         "summary": "One layout pass over a tree.",
-        "methodCount": 26
+        "methodCount": 27
       },
       {
         "name": "LayoutAxes",
@@ -1077,7 +1077,7 @@
         "slug": "scrollposition",
         "kind": "struct",
         "summary": "Scrolls a scroll view from code, and says where it is: make one, give it to the scroll view, and call it from event handlers.",
-        "methodCount": 9
+        "methodCount": 10
       },
       {
         "name": "ScrollSnapBehavior",
@@ -1953,7 +1953,7 @@
         "slug": "transition",
         "kind": "struct",
         "summary": "The look of a view as it appears and as it disappears.",
-        "methodCount": 11
+        "methodCount": 12
       },
       {
         "name": "unrubber_band",
@@ -4719,7 +4719,7 @@
         "slug": "modifiers",
         "kind": "struct",
         "summary": "Which of the keys that change what other keys mean are held.",
-        "methodCount": 0
+        "methodCount": 1
       },
       {
         "name": "MonitorInfo",
@@ -4824,7 +4824,7 @@
         "slug": "selectionoptions",
         "kind": "struct",
         "summary": "What a selection does besides selecting.",
-        "methodCount": 3
+        "methodCount": 5
       },
       {
         "name": "SelectionSlot",
@@ -4837,7 +4837,7 @@
         "name": "shortcut_text",
         "slug": "shortcut-text",
         "kind": "fn",
-        "summary": "A shortcut as it is written next to an item: Ctrl+Shift+Z, and ⇧⌘Z with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).",
+        "summary": "A shortcut as it is written next to an item: Ctrl+Shift+Z and Backspace, and ⇧⌘Z and ⌫ with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).",
         "methodCount": 0
       },
       {
@@ -5001,7 +5001,7 @@
         "slug": "viewcontent",
         "kind": "struct",
         "summary": "Shows a view in a window: it is mounted when the first frame is built, and a frame is made of it each time the window needs one, and when anything it shows changes.",
-        "methodCount": 5
+        "methodCount": 6
       },
       {
         "name": "WindowDesc",
@@ -6119,7 +6119,7 @@
         "slug": "elementkind",
         "kind": "trait",
         "summary": "What an element is and does.",
-        "methodCount": 41
+        "methodCount": 42
       },
       {
         "name": "end_transaction",
@@ -6231,6 +6231,13 @@
         "slug": "inspectrow",
         "kind": "struct",
         "summary": "One element of an inspected tree, in the order a tree is read: an element, then what is in it.",
+        "methodCount": 0
+      },
+      {
+        "name": "ItemRange",
+        "slug": "itemrange",
+        "kind": "struct",
+        "summary": "Where an item of a lazy list is along it, in points.",
         "methodCount": 0
       },
       {
@@ -6560,14 +6567,14 @@
         "slug": "windowhost",
         "kind": "trait",
         "summary": "What a window does for the views in it.",
-        "methodCount": 11
+        "methodCount": 12
       },
       {
         "name": "WindowRef",
         "slug": "windowref",
         "kind": "struct",
         "summary": "The window that a view is in: a handle that does nothing for a view outside any window, and for a window that has closed.",
-        "methodCount": 13
+        "methodCount": 14
       }
     ]
   },
@@ -19896,17 +19903,30 @@
           "docs": "What the `accessibility_*` modifiers set, for an element that holds them."
         },
         {
-          "name": "item_offset",
-          "signature": "fn item_offset(&self, _key: &ItemKey) -> Option<(Axis, f32)>",
+          "name": "item_range",
+          "signature": "fn item_range(&self, _key: &ItemKey) -> Option<ItemRange>",
           "params": [
             {
               "name": "_key",
               "type": "&ItemKey"
             }
           ],
-          "returns": "Option<(Axis, f32)>",
+          "returns": "Option<ItemRange>",
           "hasSelf": true,
           "docs": "Where the item `key` of a lazy list is along the list, if the element is one that has it."
+        },
+        {
+          "name": "item_element",
+          "signature": "fn item_element(&self, _key: &ItemKey) -> Option<ElementId>",
+          "params": [
+            {
+              "name": "_key",
+              "type": "&ItemKey"
+            }
+          ],
+          "returns": "Option<ElementId>",
+          "hasSelf": true,
+          "docs": "The element of the item `key`, if this is a list that makes all of its items and has it."
         },
         {
           "name": "is_scroll_target",
@@ -22179,7 +22199,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "The same, with the options that `options` makes: `on_activate` is called with the key of the\nrow that Enter or a double click activates, `row_style` overrides the row style, and\n`controller` connects the list to a text field that drives it while keeping focus."
+          "docs": "The same, with the options that `options` makes: `on_activate` is called with the key of the\nrow that Enter or a double click activates, one click where it `activates_on_click`, `wraps` has the\narrows go on at the other end, `row_style` overrides the row style, and `controller` connects the\nlist to a text field that drives it while keeping focus."
         }
       ],
       "traits": []
@@ -24552,13 +24572,18 @@
       "importPath": "eleganceui::prelude::FloatingOptions",
       "summary": "How floating content is shown.",
       "docs": "How floating content is shown.",
-      "declaration": "pub struct FloatingOptions {\n    pub placement: FloatingPlacement,\n    pub boundary: FloatingBoundary,\n    pub dismiss: FloatingDismiss,\n    pub motion: Option<PopupMotion>,\n}",
+      "declaration": "pub struct FloatingOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub boundary: FloatingBoundary,\n    pub dismiss: FloatingDismiss,\n    pub motion: Option<PopupMotion>,\n}",
       "dslOverloads": [],
       "fields": [
         {
           "name": "placement",
           "type": "FloatingPlacement",
           "docs": ""
+        },
+        {
+          "name": "at",
+          "type": "Option<Prop<Rect>>",
+          "docs": "The place in the view that it is near instead of all of it."
         },
         {
           "name": "boundary",
@@ -24668,6 +24693,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Where its top leading corner is, in the view's coordinates, instead of at a side."
+        },
+        {
+          "name": "at",
+          "signature": "pub fn at(self, at: impl IntoProp<Rect>) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoProp<Rect>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The place in the view that it is near instead of all of it, from the top left corner of the view: a word, or a\npoint of a chart. It goes with a place that moves while it is open, and is dismissed as for a view when that is\nscrolled out of sight."
         },
         {
           "name": "boundary",
@@ -31142,6 +31180,48 @@
       ]
     },
     {
+      "name": "ItemRange",
+      "slug": "itemrange",
+      "kind": "struct",
+      "category": "internals",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::ItemRange",
+      "summary": "Where an item of a lazy list is along it, in points.",
+      "docs": "Where an item of a lazy list is along it, in points.",
+      "declaration": "pub struct ItemRange {\n    pub axis: Axis,\n    pub start: f32,\n    pub length: f32,\n    pub is_measured: bool,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "axis",
+          "type": "Axis",
+          "docs": "The direction in which the list goes."
+        },
+        {
+          "name": "start",
+          "type": "f32",
+          "docs": "From the start of the list to that of the item."
+        },
+        {
+          "name": "length",
+          "type": "f32",
+          "docs": "How much room the item takes along the list."
+        },
+        {
+          "name": "is_measured",
+          "type": "bool",
+          "docs": "Whether the item was measured; its length is an estimate where it was not."
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "KeptStates",
       "slug": "keptstates",
       "kind": "struct",
@@ -32884,8 +32964,8 @@
           "docs": "Asks for `id` to be synced when the layout is over: it has children to make or end."
         },
         {
-          "name": "item_offset",
-          "signature": "pub fn item_offset(&mut self, id: ElementId, key: &ItemKey) -> Option<(Axis, f32)>",
+          "name": "item_range",
+          "signature": "pub fn item_range(&mut self, id: ElementId, key: &ItemKey) -> Option<ItemRange>",
           "params": [
             {
               "name": "id",
@@ -32896,9 +32976,26 @@
               "type": "&ItemKey"
             }
           ],
-          "returns": "Option<(Axis, f32)>",
+          "returns": "Option<ItemRange>",
           "hasSelf": true,
-          "docs": "Where the item `key` of a list inside the element is along the list, if one has it."
+          "docs": "Where the item `key` of the lazy list `id` is along the list, if it is one that has it."
+        },
+        {
+          "name": "item_element",
+          "signature": "pub fn item_element(&mut self, id: ElementId, key: &ItemKey) -> Option<ElementId>",
+          "params": [
+            {
+              "name": "id",
+              "type": "ElementId"
+            },
+            {
+              "name": "key",
+              "type": "&ItemKey"
+            }
+          ],
+          "returns": "Option<ElementId>",
+          "hasSelf": true,
+          "docs": "The element of the item `key` of the list `id`, if that makes all of its items and has it."
         },
         {
           "name": "children",
@@ -36535,7 +36632,7 @@
       "importPath": "eleganceui::prelude::MenuBarItem",
       "summary": "An item of the menu bar: a menu, with items in it, or one of those, or a separator.",
       "docs": "An item of the menu bar: a menu, with items in it, or one of those, or a separator.",
-      "declaration": "pub struct MenuBarItem {\n    pub title: String,\n    pub action: Option<Rc<dyn Fn()>>,\n    pub checked: Option<bool>,\n    pub toggled: Option<Rc<dyn Fn(bool)>>,\n    pub enabled: bool,\n    pub shortcut: Option<KeyboardShortcut>,\n    pub command: Option<Rc<str>>,\n    pub role: MenuRole,\n    pub submenu: Vec<MenuBarItem>,\n}",
+      "declaration": "pub struct MenuBarItem {\n    pub title: String,\n    pub action: Option<Rc<dyn Fn()>>,\n    pub checked: Option<Prop<bool>>,\n    pub toggled: Option<Rc<dyn Fn(bool)>>,\n    pub enabled: Prop<bool>,\n    pub shortcut: Option<KeyboardShortcut>,\n    pub command: Option<Rc<str>>,\n    pub role: MenuRole,\n    pub submenu: Vec<MenuBarItem>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -36550,8 +36647,8 @@
         },
         {
           "name": "checked",
-          "type": "Option<bool>",
-          "docs": "An item with a check mark, which choosing turns on or off."
+          "type": "Option<Prop<bool>>",
+          "docs": "An item with a check mark. Choosing turns a mark that is given as a plain value on or off; one that follows a state\nis as that says."
         },
         {
           "name": "toggled",
@@ -36560,7 +36657,7 @@
         },
         {
           "name": "enabled",
-          "type": "bool",
+          "type": "Prop<bool>",
           "docs": ""
         },
         {
@@ -36635,16 +36732,16 @@
         },
         {
           "name": "checked",
-          "signature": "pub fn checked(self, checked: bool) -> Self",
+          "signature": "pub fn checked(self, checked: impl IntoProp<bool>) -> Self",
           "params": [
             {
               "name": "checked",
-              "type": "bool"
+              "type": "impl IntoProp<bool>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": ""
+          "docs": "Gives the item a check mark, which is there while `checked` is true. Choosing the item turns a mark that is given\nas a plain value on or off. One that is given as a state or a closure follows that, and `toggled` or the action of\nthe item changes it."
         },
         {
           "name": "toggled",
@@ -36661,16 +36758,16 @@
         },
         {
           "name": "enabled",
-          "signature": "pub fn enabled(self, enabled: bool) -> Self",
+          "signature": "pub fn enabled(self, enabled: impl IntoProp<bool>) -> Self",
           "params": [
             {
               "name": "enabled",
-              "type": "bool"
+              "type": "impl IntoProp<bool>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": ""
+          "docs": "Whether the item can be chosen: `.enabled(can_save)`. The menus follow a state or a closure while they are shown, and\none that is open stays open."
         },
         {
           "name": "shortcut",
@@ -37288,13 +37385,18 @@
       "importPath": "eleganceui::prelude::MenuOptions",
       "summary": "How a menu that opens near a view is shown.",
       "docs": "How a menu that opens near a view is shown.",
-      "declaration": "pub struct MenuOptions {\n    pub placement: FloatingPlacement,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyMenuStyle>,\n}",
+      "declaration": "pub struct MenuOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyMenuStyle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
           "name": "placement",
           "type": "FloatingPlacement",
           "docs": "Below the view, a little away from it, and above it when there is no room."
+        },
+        {
+          "name": "at",
+          "type": "Option<Prop<Rect>>",
+          "docs": "The place in the view that it is near instead of all of it."
         },
         {
           "name": "motion",
@@ -37386,6 +37488,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "How far it is moved after it was placed, in points."
+        },
+        {
+          "name": "at",
+          "signature": "pub fn at(self, at: impl IntoProp<Rect>) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoProp<Rect>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with\na place that moves while it is open."
         },
         {
           "name": "motion",
@@ -37900,7 +38015,16 @@
         }
       ],
       "variants": [],
-      "methods": [],
+      "methods": [
+        {
+          "name": "held",
+          "signature": "pub fn held() -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "Those that the user holds now, as the windows of the app last heard: for an action that gets no event, as that of\na button, a link or an item of a menu that opens something elsewhere with Shift. An event has its own, which are\nthose of when it happened.\n\nIt is no tracked read: what reads it does not run again as a key goes down."
+        }
+      ],
       "traits": [
         "Clone",
         "Copy",
@@ -39134,6 +39258,19 @@
           "docs": "Applies each valid number in range as it is typed, and not when the field is left."
         },
         {
+          "name": "mixed",
+          "signature": "pub fn mixed(self, mixed: impl IntoProp<bool>) -> Self",
+          "params": [
+            {
+              "name": "mixed",
+              "type": "impl IntoProp<bool>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The number stands for several that differ, as the widths of all that is selected: it shows a dash, and a number that\nis typed is set, one that the value has already too. Until then there is no number to step or scrub from."
+        },
+        {
           "name": "shows_buttons",
           "signature": "pub fn shows_buttons(self, shows: impl IntoProp<bool>) -> Self",
           "params": [
@@ -39240,6 +39377,14 @@
           "returns": "bool",
           "hasSelf": true,
           "docs": "Whether the app wants the buttons of the steps shown."
+        },
+        {
+          "name": "is_mixed",
+          "signature": "pub fn is_mixed(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether it stands for several numbers that differ."
         },
         {
           "name": "is_focused",
@@ -39932,7 +40077,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "The same, with the options that `options` sets on the defaults: `.popover(shown, content,\nedge: .trailing)` in `elg!`."
+          "docs": "The same, with the options that `options` sets on the defaults: `.popover(shown, content,\nedge: .trailing)` in `elg!`, or `at: word` for a place in the view."
         },
         {
           "name": "menu",
@@ -42601,13 +42746,18 @@
       "importPath": "eleganceui::prelude::PopoverOptions",
       "summary": "How a popover is shown.",
       "docs": "How a popover is shown.",
-      "declaration": "pub struct PopoverOptions {\n    pub placement: FloatingPlacement,\n    pub boundary: FloatingBoundary,\n    pub frame: FrameOptions,\n    pub padded: Prop<bool>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyPopoverStyle>,\n}",
+      "declaration": "pub struct PopoverOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub boundary: FloatingBoundary,\n    pub frame: FrameOptions,\n    pub padded: Prop<bool>,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyPopoverStyle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
           "name": "placement",
           "type": "FloatingPlacement",
           "docs": "Below the view, centred on it, and the opposite side when there is no room."
+        },
+        {
+          "name": "at",
+          "type": "Option<Prop<Rect>>",
+          "docs": "The place in the view that it is near instead of all of it."
         },
         {
           "name": "boundary",
@@ -42727,6 +42877,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Where its top leading corner is, in the view's coordinates, instead of at a side."
+        },
+        {
+          "name": "at",
+          "signature": "pub fn at(self, at: impl IntoProp<Rect>) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoProp<Rect>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with\na place that moves while it is open."
         },
         {
           "name": "boundary",
@@ -43135,7 +43298,7 @@
       "importPath": "eleganceui::prelude::PopupRequest",
       "summary": "Content that is to float in a window of its own.",
       "docs": "Content that is to float in a window of its own.",
-      "declaration": "pub struct PopupRequest {\n    pub tooltip: bool,\n    pub menu: bool,\n    pub level: i32,\n    pub placement: FloatingPlacement,\n    pub anchor: Rect,\n    pub content: Rc<dyn Fn(&EnvironmentValues) -> View>,\n    pub environment: EnvironmentValues,\n    pub dismiss: FloatingDismiss,\n    pub leaves_keys: bool,\n    pub exit: PopupExit,\n    pub since: u64,\n    pub on_close: Rc<dyn Fn()>,\n}",
+      "declaration": "pub struct PopupRequest {\n    pub tooltip: bool,\n    pub menu: bool,\n    pub level: i32,\n    pub placement: FloatingPlacement,\n    pub anchor: Rect,\n    pub content: Rc<dyn Fn(&EnvironmentValues) -> View>,\n    pub environment: EnvironmentValues,\n    pub dismiss: FloatingDismiss,\n    pub leaves_keys: bool,\n    pub starts_at_first: bool,\n    pub exit: PopupExit,\n    pub since: u64,\n    pub on_close: Rc<dyn Fn()>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -43182,6 +43345,11 @@
           "name": "leaves_keys",
           "type": "bool",
           "docs": "It belongs to a text that goes on being written: keys and text are for the window near it, also when a press\noutside closes it."
+        },
+        {
+          "name": "starts_at_first",
+          "type": "bool",
+          "docs": "A menu that was opened with the keys: the first item that can be chosen has focus from the start."
         },
         {
           "name": "exit",
@@ -47286,7 +47454,20 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Scrolls the item of a lazy list inside it, which has this key, to the top, without gliding.\nNothing happens if no list inside has the key."
+          "docs": "Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a\n`ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls\nboth ways goes across no further than it takes for an item of a `ForEach` to be in sight, and\nstays where it is for one of a lazy list."
+        },
+        {
+          "name": "reveal",
+          "signature": "pub fn reveal(&self, key: impl IntoItemKey)",
+          "params": [
+            {
+              "name": "key",
+              "type": "impl IntoItemKey"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Scrolls no further than it takes for the item with this key to be in sight, without gliding, and not at all where\nit is: for the row that was chosen from elsewhere, or with the keys. The items are those of\n`scroll_to`."
         },
         {
           "name": "scroll_to_end",
@@ -48228,6 +48409,32 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Called with the key of the row that Enter or a double click activates."
+        },
+        {
+          "name": "activates_on_click",
+          "signature": "pub fn activates_on_click(self, activates: impl IntoProp<bool>) -> Self",
+          "params": [
+            {
+              "name": "activates",
+              "type": "impl IntoProp<bool>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Whether one click activates a row, as in a palette or in a list of what a word is completed to; the row is\nselected as the mouse goes down, and activated as it comes up. A click with a key that adds the row to a selection\nof several only does that."
+        },
+        {
+          "name": "wraps",
+          "signature": "pub fn wraps(self, wraps: impl IntoProp<bool>) -> Self",
+          "params": [
+            {
+              "name": "wraps",
+              "type": "impl IntoProp<bool>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Whether the arrow that goes past one end of the list goes on at the other. A range that Shift makes ends at the\nends, as do Page Up and Page Down."
         },
         {
           "name": "row_style",
@@ -49717,8 +49924,8 @@
       "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::shortcut_text",
-      "summary": "A shortcut as it is written next to an item: Ctrl+Shift+Z, and ⇧⌘Z with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).",
-      "docs": "A shortcut as it is written next to an item: `Ctrl+Shift+Z`, and `⇧⌘Z` with Apple's keys (a page in a browser\non a Mac: macOS shows its menus itself).",
+      "summary": "A shortcut as it is written next to an item: Ctrl+Shift+Z and Backspace, and ⇧⌘Z and ⌫ with Apple's keys (a page in a browser on a Mac: macOS shows its menus itself).",
+      "docs": "A shortcut as it is written next to an item: `Ctrl+Shift+Z` and `Backspace`, and `⇧⌘Z` and `⌫` with Apple's keys\n(a page in a browser on a Mac: macOS shows its menus itself).",
       "declaration": "pub fn shortcut_text(shortcut: &KeyboardShortcut) -> String",
       "dslOverloads": [],
       "fields": [
@@ -60107,13 +60314,18 @@
       "importPath": "eleganceui::prelude::TooltipOptions",
       "summary": "How a tooltip is shown.",
       "docs": "How a tooltip is shown.",
-      "declaration": "pub struct TooltipOptions {\n    pub placement: FloatingPlacement,\n    pub boundary: FloatingBoundary,\n    pub delay: f64,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyTooltipStyle>,\n}",
+      "declaration": "pub struct TooltipOptions {\n    pub placement: FloatingPlacement,\n    pub at: Option<Prop<Rect>>,\n    pub boundary: FloatingBoundary,\n    pub delay: f64,\n    pub motion: Option<PopupMotion>,\n    pub style: Option<AnyTooltipStyle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
           "name": "placement",
           "type": "FloatingPlacement",
           "docs": "Below the view, a little away from it, and above it when there is no room."
+        },
+        {
+          "name": "at",
+          "type": "Option<Prop<Rect>>",
+          "docs": "The place in the view that it is near instead of all of it."
         },
         {
           "name": "boundary",
@@ -60228,6 +60440,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Where its top leading corner is, in the view's coordinates, instead of at a side."
+        },
+        {
+          "name": "at",
+          "signature": "pub fn at(self, at: impl IntoProp<Rect>) -> Self",
+          "params": [
+            {
+              "name": "at",
+              "type": "impl IntoProp<Rect>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The place in the view that it is near instead of all of it, from the top left corner of the view. It goes with\na place that moves while it is open."
         },
         {
           "name": "boundary",
@@ -60948,6 +61173,14 @@
           "returns": "Self",
           "hasSelf": false,
           "docs": "Uses the insertion of `insertion` and the removal of `removal`."
+        },
+        {
+          "name": "removes_in_place",
+          "signature": "pub fn removes_in_place(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether a view disappears in place with it, so that there is nothing to see of it going."
         },
         {
           "name": "combined",
@@ -63920,6 +64153,14 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "The same content, in which the arrow keys, Home and End move focus among the views that take\nit, as in a menu."
+        },
+        {
+          "name": "starts_at_first",
+          "signature": "pub fn starts_at_first(self) -> Self",
+          "params": [],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "The same content, in which the first view that takes focus has it from the start, as in a menu that was opened\nwith the keys."
         },
         {
           "name": "with_environment",
@@ -67428,6 +67669,14 @@
           "returns": "TitleBar",
           "hasSelf": true,
           "docs": "What the frame of the window is."
+        },
+        {
+          "name": "system_controls_frame",
+          "signature": "fn system_controls_frame(&self) -> Rect",
+          "params": [],
+          "returns": "Rect",
+          "hasSelf": true,
+          "docs": "Where the controls that the window system draws over the content are, in points from its top left corner. Empty\nwhere it draws none there."
         }
       ],
       "traits": []
@@ -67785,6 +68034,14 @@
           "returns": "TitleBar",
           "hasSelf": true,
           "docs": "The system's frame outside any window."
+        },
+        {
+          "name": "system_controls_frame",
+          "signature": "pub fn system_controls_frame(&self) -> Rect",
+          "params": [],
+          "returns": "Rect",
+          "hasSelf": true,
+          "docs": "Where the controls that the window system draws over the content of the window are, in points from its top left\ncorner, for a title bar of the app's own to leave room for them: the traffic lights of macOS with\n`TitleBar::Integrated`. Empty where the system draws none over the content, while the window is fullscreen, and\noutside any window. A tracked read."
         }
       ],
       "traits": [

@@ -161,7 +161,17 @@ fn JumpableList(records: State<Vec<Record>>) -> impl IntoView {
 
 `ScrollPosition` also lets you jump to an exact coordinate with `scroll.scroll_to_offset(Point::new(0.0, 400.0), true)` and query live scroll state with `scroll.offset()`, `scroll.visual_offset()`, `scroll.phase()`, and `scroll.velocity()`.
 
-Note how `scroll.scroll_to(key)` works with lazy lists: because off-screen item heights are estimated until visited, Elegance re-aims as newly mounted rows above `key` report their true measured sizes so the target lands accurately at the leading edge.
+To keep a row in sight rather than move it to the top, use `scroll.reveal(key)`. It scrolls only as far as it has to, and not at all when the row is already visible. That suits a row chosen somewhere else, such as an object selected on a canvas that also has a row in a list of layers:
+
+```rust
+effect(move || {
+    if let Some(id) = selected.get() {
+        scroll.reveal(id);
+    }
+});
+```
+
+Both `scroll_to` and `reveal` find rows of a `ForEach` in any stack, lazy or not. Note how they work with lazy lists: because off-screen item heights are estimated until visited, Elegance re-aims as newly mounted rows report their true measured sizes, so the target lands accurately.
 
 ## Scroll Snapping (`ScrollSnapBehavior` and `.scroll_target()`)
 

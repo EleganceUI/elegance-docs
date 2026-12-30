@@ -696,6 +696,7 @@ pub struct Transition { /* private fields */ }
 - `pub fn slide_to(edges: Edges) -> Self` - Slides in from and out to the given edges. Opposite edges cancel.
 - `pub fn slide() -> Self` - Slides in from the leading edge and out through the trailing one.
 - `pub fn asymmetric(insertion: Transition, removal: Transition) -> Self` - Uses the insertion of `insertion` and the removal of `removal`.
+- `pub fn removes_in_place(&self) -> bool` - Whether a view disappears in place with it, so that there is nothing to see of it going.
 - `pub fn combined(self, other: Transition) -> Self` - Applies both transitions at once: opacities and scales multiply, offsets add.
 - `pub fn reversed(&self) -> Self` - Returns the reverse-direction counterpart of this transition (for example, when navigating back): asymmetric transitions swap insertion and removal, while symmetric spatial transitions negate their offset and edge directions.
 - `pub fn reduced(&self) -> Self` - Returns a reduced-motion equivalent of this transition: spatial motion (scaling, offsets, or edge slides) falls back to a subtle opacity cross-fade, while `Transition::identity` and pure opacity transitions stay unchanged.

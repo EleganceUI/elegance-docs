@@ -66,6 +66,22 @@ elg! {
 }
 ```
 
+### Opening at a Place Inside the View
+
+A popover sits beside its whole view. When it belongs to one part of a larger view, such as a word in an editor, a bar in a chart, or a cell in a canvas, pass that part as `at:`. It is a `Rect` in points from the top left corner of the view, and the popover follows it when it changes:
+
+```rust
+elg! {
+    Canvas(draw_chart)
+        .frame(width: 480, height: 240)
+        .popover(shows_details, move || elg! {
+            Text(move || format!("{} visits", visits.get()))
+        }, at: move || bar_frame.get())
+}
+```
+
+`.menu`, `.tooltip`, and `.floating` take `at:` as well. A tooltip still appears when the pointer rests anywhere on its view.
+
 ### How Large a Popover or Sheet Is
 
 A popover and a sheet are as large as what they show. `width`, `min_width`, `max_width`, `height`, `min_height`, and `max_height` size that content as [`.frame`](../layout/layout-system.md#how-large-a-view-is-frame) does, and the padding of the panel comes on top. A `ScrollView` takes all the height it is offered, so let it `.hug` its content up to a limit:
@@ -228,10 +244,10 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `.popover(is_open, content) / .popover_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, width, height and their limits, padded, motion, and style. |
+| `.popover(is_open, content) / .popover_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, at (a place inside the view), width, height and their limits, padded, motion, and style. |
 | `.sheet(is_open, content) / .sheet_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls width, height and their limits, dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style. |
 | `.alert(is_open, title, msg, actions) / .alert_with(..., opts)` | `impl IntoBinding<bool>, title, message, [AlertAction]` | Structured confirmation dialog with typed AlertAction buttons that auto-dismiss on click. |
-| `.tooltip(text) / .tooltip_with(text, opts) / .tooltip_view(fn, opts)` | `impl IntoProp<String> \| impl Fn() -> impl IntoView` | Non-blocking delayed hover panel with configurable edge, delay, overflow, boundary, and style. |
+| `.tooltip(text) / .tooltip_with(text, opts) / .tooltip_view(fn, opts)` | `impl IntoProp<String> \| impl Fn() -> impl IntoView` | Non-blocking delayed hover panel with configurable edge, delay, overflow, boundary, at, and style. |
 | `.floating(open, fn, opts) / .floating_with(open, fn, opts) / .floating_container()` | `impl IntoBinding<bool>, FloatingOptions` | Low-level custom anchored floating panel primitive and container boundary marker. |
 
 ### Overlay & Modal APIs

@@ -223,14 +223,16 @@ fn CommandPalette(commands: Vec<String>) -> impl IntoView {
                             .frame(width: .fill, alignment: .leading)
                     }
                 }
-                .selection_with(chosen, |options| {
-                    options
-                        .controller(list_controller)
-                        .on_activate(|cmd: &String| {
-                            // Run the chosen command here.
-                            let _ = cmd;
-                        })
-                })
+                .selection(
+                    chosen,
+                    controller: list_controller,
+                    on_activate: |cmd: &String| {
+                        // Run the chosen command here.
+                        let _ = cmd;
+                    },
+                    activates_on_click: true,
+                    wraps: true,
+                )
             }
             .frame(height: 200)
         }
@@ -239,7 +241,9 @@ fn CommandPalette(commands: Vec<String>) -> impl IntoView {
 }
 ```
 
-When the list is mounted and enabled, `Up`, `Down`, `Home`, `End`, and `Enter` pressed inside the `TextField` forward to the list via `controller`, scrolling the active row into view automatically. When the list is unmounted or disabled, those keys return to normal text editing.
+When the list is mounted and enabled, `Up`, `Down`, `PageUp`, `PageDown`, and `Enter` pressed inside the `TextField` forward to the list via `controller`, scrolling the active row into view automatically. When the list is unmounted or disabled, those keys return to normal text editing.
+
+Two options make a list behave like a palette. `activates_on_click: true` runs `on_activate` on a single click, where a list usually needs a double click. `wraps: true` takes `Down` from the last row to the first and `Up` from the first to the last.
 
 ## Step 6: Inline Autocomplete Popovers with `.popover_at(...)`
 

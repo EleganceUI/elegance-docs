@@ -1,7 +1,7 @@
 # Elegance API Reference: Tree & Extension Internals
 
 > Low-level element tree, display list, popup host, and inspection APIs for custom elements and backends.
-> 97 public symbols.
+> 98 public symbols.
 
 ## access_id
 
@@ -441,7 +441,8 @@ pub trait ElementKind: Any
 - `fn active_children(&self, children: &[ElementId]) -> Vec<ElementId>` - The children of this element that are currently active for focus and accessibility. Defaults to all children except those in `exiting_children`.
 - `fn exit_finished(&self) -> Option<bool>` - For a transition: whether it was removed and has finished leaving. None for any other element.
 - `fn accessibility_spec(&self) -> Option<&AccessibilitySpec>` - What the `accessibility_*` modifiers set, for an element that holds them.
-- `fn item_offset(&self, _key: &ItemKey) -> Option<(Axis, f32)>` - Where the item `key` of a lazy list is along the list, if the element is one that has it.
+- `fn item_range(&self, _key: &ItemKey) -> Option<ItemRange>` - Where the item `key` of a lazy list is along the list, if the element is one that has it.
+- `fn item_element(&self, _key: &ItemKey) -> Option<ElementId>` - The element of the item `key`, if this is a list that makes all of its items and has it.
 - `fn is_scroll_target(&self) -> bool` - Whether this element was explicitly marked as a scroll snap target (`.scroll_target()`).
 - `fn snap_nearest( &self, _axis: Axis, _local_projected: f32, _local_current: f32, _step_dir: i8, ) -> Option<f32>` - For a virtualized container along `axis`, returns the nearest item leading offset to `local_projected` (or the next/previous offset relative to `local_current` when `step_dir` is `+1` or `-1`), in the container's own content coordinates.
 - `fn lists(&self) -> Vec<ElementId>` - The lists inside that make their rows by what shows, which are laid out again when it changes.
@@ -686,6 +687,26 @@ pub struct InspectRow {
 - `frame: Option<Rect>`: Where it is drawn, in the coordinates of the window, scrolls and all; none if it was never placed.
 - `target_frame: Option<Rect>`: Where its layout placed it to end up (differs from `frame` while an animated layout glides).
 - `proposal: Option<ProposedSize>`: What its layout was last asked for.
+
+## ItemRange
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ItemRange;` | **Crate:** `elg-ui`
+- **Summary:** Where an item of a lazy list is along it, in points.
+
+```rust
+pub struct ItemRange {
+    pub axis: Axis,
+    pub start: f32,
+    pub length: f32,
+    pub is_measured: bool,
+}
+```
+
+**Fields:**
+- `axis: Axis`: The direction in which the list goes.
+- `start: f32`: From the start of the list to that of the item.
+- `length: f32`: How much room the item takes along the list.
+- `is_measured: bool`: Whether the item was measured; its length is an estimate where it was not.
 
 ## keyframe_tracks_from_views
 
@@ -933,6 +954,7 @@ pub struct PopupRequest {
     pub environment: EnvironmentValues,
     pub dismiss: FloatingDismiss,
     pub leaves_keys: bool,
+    pub starts_at_first: bool,
     pub exit: PopupExit,
     pub since: u64,
     pub on_close: Rc<dyn Fn()>,
@@ -949,6 +971,7 @@ pub struct PopupRequest {
 - `environment: EnvironmentValues`: The environment of the view that asks, which the content is made in.
 - `dismiss: FloatingDismiss`
 - `leaves_keys: bool`: It belongs to a text that goes on being written: keys and text are for the window near it, also when a press outside closes it.
+- `starts_at_first: bool`: A menu that was opened with the keys: the first item that can be chosen has focus from the start.
 - `exit: PopupExit`: How the content goes as the host takes the popup away. It comes in with its motion by itself.
 - `since: u64`: What `FloatingLayer::next` said in the window as it was asked for: a sheet that opens there later is in front of it.
 - `on_close: Rc<dyn Fn()>`: Called when the user closes it, by a press outside it or by Escape. It is not called when the view closes it with `PopupHost::close`.
@@ -1375,6 +1398,7 @@ pub trait WindowHost
 - `fn is_active(&self) -> bool` - Whether the window has the keyboard focus.
 - `fn is_dragging_files(&self) -> bool` - Whether external files are currently being dragged over the window.
 - `fn title_bar(&self) -> TitleBar` - What the frame of the window is.
+- `fn system_controls_frame(&self) -> Rect` - Where the controls that the window system draws over the content are, in points from its top left corner. Empty where it draws none there.
 
 ## WindowRef
 
@@ -1399,3 +1423,4 @@ pub struct WindowRef(/* private */);
 - `pub fn is_active(&self) -> bool` - True outside any window, so that what dims with the window is not dimmed for no reason.
 - `pub fn is_dragging_files(&self) -> bool` - Whether files from outside the app are currently being dragged over the window. A tracked read: views and effects that read it update when a file drag enters, leaves, is cancelled, or is dropped. False outside any window.
 - `pub fn title_bar(&self) -> TitleBar` - The system's frame outside any window.
+- `pub fn system_controls_frame(&self) -> Rect` - Where the controls that the window system draws over the content of the window are, in points from its top left corner, for a title bar of the app's own to leave room for them: the traffic lights of macOS with `TitleBar::Integrated`. Empty where the system draws none over the content, while the window is fullscreen, and outside any window. A tracked read.

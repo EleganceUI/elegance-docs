@@ -264,6 +264,7 @@ pub struct ViewContent { /* private fields */ }
 - `pub fn from_fn<V: IntoView>(root: impl Fn() -> V + Copy + 'static) -> Self` - Content that shows what `root` makes, a function of the app that is called each time the view is made, and that is patched while the app runs when it is built with the `hotreload` feature and run by `dx serve --hot-patch`: the view is then made again by the new code, in the same window, and a badge says how the build went. `root` is called through the patches of `subsecond`, which only a function that is named (not a closure that holds something) is. What the app keeps outside the views stays, and what the views kept is made again.
 - `pub fn transparent(self) -> Self` - The same content, with no background drawn: where the view does not draw, the window is see-through, as a popup's is around its panel.
 - `pub fn menu_navigation(self) -> Self` - The same content, in which the arrow keys, Home and End move focus among the views that take it, as in a menu.
+- `pub fn starts_at_first(self) -> Self` - The same content, in which the first view that takes focus has it from the start, as in a menu that was opened with the keys.
 - `pub fn with_environment(self, environment: EnvironmentValues) -> Self` - The same content in `environment` instead of the default one.
 
 ## WindowDesc

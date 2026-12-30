@@ -74,6 +74,20 @@ fn ExportPreferences() -> impl IntoView {
 }
 ```
 
+### Icons and Other Views as Options
+
+The label of an option is text or any view, such as an `Image`. Give an icon an `accessibility_label`, as a screen reader has nothing else to read:
+
+```rust
+elg! {
+    Picker(alignment, [
+        (0, Image("text-align-left").accessibility_label("Left")),
+        (1, Image("text-align-center").accessibility_label("Center")),
+        (2, Image("text-align-right").accessibility_label("Right")),
+    ])
+}
+```
+
 <Callout type="warning" title="Style Picker with .style(...), not .picker_style(...)">
   Like other single-surface controls, `Picker` uses `.style(RadioPickerStyle::new())` or `.style(MenuPickerStyle)` on the instance, or `.control_style(...)` on an ancestor container. There is no `.picker_style(...)` method.
 </Callout>
@@ -180,8 +194,8 @@ fn ThemeTintEditor() -> impl IntoView {
   items={[
     {
       name: 'Picker(selection, options)',
-      type: 'impl IntoBinding<T>, impl IntoIterator<Item = (T, S)>',
-      description: 'Single-choice selector defaulting to SegmentedPickerStyle; pass .style(MenuPickerStyle) or .style(RadioPickerStyle::new()).',
+      type: 'impl IntoBinding<T>, impl IntoIterator<Item = (T, impl IntoLabel)>',
+      description: 'Single-choice selector whose options are text or any view, defaulting to SegmentedPickerStyle; pass .style(MenuPickerStyle) or .style(RadioPickerStyle::new()).',
     },
     {
       name: 'RadioPickerStyle::horizontal() / .spacing(n)',

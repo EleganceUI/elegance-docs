@@ -169,8 +169,8 @@ Because `Router` diffs the layout stack between the previous and next routes, na
 
 Pages change at once unless you say otherwise. Set the motion on a `Slot()`, or on the `Router` for its outermost pages:
 
-- **`.page_slide()`:** A new page slides in over the one before, and out again on Back.
-- **`.transition(...)`:** Any `Transition`. It is reversed on Back, and not used when a page replaces another.
+- **`.transition(.page_slide)`:** A new page slides in over the one before, and out again on Back.
+- **`.transition(...)`:** Any other `Transition`, also [one of your own](../../visuals/animations-and-transitions/#transitions-of-your-own). It is reversed on Back, and not used when a page replaces another.
 - **`.transition_for(...)`:** Your own choice for each `NavigationDirection`. `.animation(...)` sets the timing.
 
 ```rust
@@ -326,7 +326,7 @@ fn AppRoot() -> impl IntoView {
     elg! {
         Router::<AppRoute>()
             .keep_pages(5)
-            .page_slide()
+            .transition(.page_slide)
     }
 }
 ```
@@ -400,7 +400,9 @@ fn ExportButton() -> impl IntoView {
 
     elg! {
         Button("Export", move || exporting.set(true))
-            .sheet(exporting, move || Router::<ExportStep>::local("/").page_slide())
+            .sheet(exporting, move || {
+                Router::<ExportStep>::local("/").transition(Transition::page_slide())
+            })
     }
 }
 ```
@@ -486,9 +488,9 @@ cargo elegance web --serve
       description: 'Goes back with a swipe of two fingers to the right on a touch pad.',
     },
     {
-      name: '.page_slide()',
-      type: 'Router, Slot',
-      description: 'Slides a page in over the one before, and out again on Back.',
+      name: '.transition(transition)',
+      type: 'impl Into<Transition>',
+      description: 'How pages change, reversed on Back: .page_slide slides a page in over the one before.',
     },
     {
       name: '.transition_for(fn) / .animation(anim)',

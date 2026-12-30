@@ -72,9 +72,9 @@ Every `Shape` exposes fine-grained stroke builders via `ShapeExt`:
 
 For arbitrary views (not just `Shape`), `StyleExt` offers matching border, outline, background, overlay, and mask helpers:
 
-- **Per-edge & styled borders:** `.border_edges(edges, style, width)`, `.hairline_border_edges(edges, style)`, `.border_with(style, width, |o| ...)`, `.border_styled(style, stroke)`, `.border_styled_in(style, stroke, shape)`, `.border_styled_with(style, stroke, |o| ...)`, plus outer outlines with `.outline_styled(style, stroke)` and `.outline_styled_with(style, stroke, |o| ...)`.
+- **Borders and outlines:** `.border(paint, width)` and `.outline(paint, width)`, with the options of a stroke: `.border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0])`. `edges:` draws a border along some sides only, as in `.border(.outline, .hairline, edges: .bottom)`, and with rounded corners the line goes around those at its ends. A width of `.hairline` is one physical pixel.
 - **Aligned layers & masks:** `.background_aligned(view, alignment)`, `.background_view_with(view, |o| ...)`, `.overlay_aligned(view, alignment)`, `.mask_aligned(view, alignment)`, and `.mask_with(mask, |o| ...)`.
-- **Corner rounding:** `.corner_radii(radii)`, `.corner_radii_with(|o| ...)`, and `.continuous_corner_radius(r)` for smooth continuous (squircle) corners without constructing a `RoundedRectangle`.
+- **Corner rounding:** `.corner_radius(12)`, with another radius for some corners (`.corner_radius(12, bottom: 0)`, `.corner_radius(0, top_left: 12)`), and `style: .continuous` for smooth continuous (squircle) corners without constructing a `RoundedRectangle`.
 
 ## Multi-Stop Gradients
 
@@ -130,7 +130,7 @@ elg! {
     .backdrop_blur_in(ThemeBlur::Xl, RoundedRectangle(16), |o| {
         o.saturation(1.8).noise(0.02)
     })
-    .border_in(Color::WHITE.with_opacity(0.18), 1, RoundedRectangle(16))
+    .border(Color::WHITE.with_opacity(0.18), 1, shape: RoundedRectangle(16))
 }
 ```
 

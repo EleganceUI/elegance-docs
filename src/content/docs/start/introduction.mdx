@@ -35,7 +35,7 @@ fn GreetingCard() -> impl IntoView {
         }
         .padding(20)
         .background_in(.surface, RoundedRectangle(12))
-        .border_in(.outline, 1.0, RoundedRectangle(12))
+        .border(.outline, 1.0, shape: RoundedRectangle(12))
     }
 }
 ```

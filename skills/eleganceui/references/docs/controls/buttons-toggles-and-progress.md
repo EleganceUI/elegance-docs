@@ -52,7 +52,7 @@ Choose the button style that matches visual hierarchy:
 
 ### How a Button Was Pressed
 
-Give a button `on_press` instead of an action when it matters how it was pressed. The callback receives a `PressEvent`:
+Use `.on_press` when it matters how a button was pressed. It works on [any view](../input/pointer-and-gestures.md), and a button that has an action too runs that first. The callback receives a `PressEvent`:
 
 - **`source`**: `PressSource::Pointer`, `Key`, or `Accessibility`.
 - **`modifiers`**: the modifier keys that were held.

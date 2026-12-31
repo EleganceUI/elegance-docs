@@ -1603,7 +1603,7 @@ pub enum PointerStyle {
 ## PressEvent
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::PressEvent;` | **Crate:** `elg-ui`
-- **Summary:** A press of a control, or of a view with on_activate, whatever it was made with.
+- **Summary:** A press of a view with on_press, whatever it was made with.
 
 ```rust
 pub struct PressEvent {

@@ -55,7 +55,7 @@ fn ToolbarActions(is_pinned: State<bool>) -> impl IntoView {
 
 ### Grouping Custom Widgets & Hiding Decorative Art
 
-If you compose a custom interactive card out of multiple `Text` and `Image` elements, screen readers will otherwise step through every inner piece separately. Combine `.accessibility_element()`, `.accessibility_role(...)`, `.accessibility_label(...)`, and `.accessibility_action(...)` (or `.on_activate(...)`) to present one clean interactive node, and mark purely decorative icons or dividers with `.accessibility_hidden(true)`:
+If you compose a custom interactive card out of multiple `Text` and `Image` elements, screen readers will otherwise step through every inner piece separately. Combine `.accessibility_element()`, `.accessibility_role(...)`, `.accessibility_label(...)`, and `.accessibility_action(...)` to present one clean interactive node, and mark purely decorative icons or dividers with `.accessibility_hidden(true)`:
 
 ```rust
 #[component]

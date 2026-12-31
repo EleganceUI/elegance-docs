@@ -101,7 +101,6 @@ pub struct Button { /* private fields */ }
 **Methods:**
 - `pub fn new(label: impl IntoLabel, action: impl FnMut() + 'static) -> Self`
 - `pub fn action(self, action: impl FnMut() + 'static) -> Self` - What it does when it is clicked.
-- `pub fn on_press(self, action: impl FnMut(&PressEvent) + 'static) -> Self` - What it does when it is clicked, told how it was: with the pointer or a key, with which modifiers, and how many presses came one right after the other. In place of `action`.
 - `pub fn label(self, label: impl IntoLabel) -> Self` - What it shows: a title or a view.
 - `pub fn title(self, title: impl IntoProp<String>) -> Self` - A title, static or reactive.
 - `pub fn style(self, style: impl ButtonStyle) -> Self` - Overrides the style of this button.

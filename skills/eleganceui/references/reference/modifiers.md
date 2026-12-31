@@ -310,7 +310,7 @@ Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and r
   `fn on_pointer_enter(self, action: impl FnMut() + 'static) -> Out`
 - **`.on_pointer_leave()`** (`EventExt`): Runs action as the pointer leaves the view, without the hover delay.
   `fn on_pointer_leave(self, action: impl FnMut() + 'static) -> Out`
-- **`.on_press()`** (`EventExt`): Runs action when the view is pressed: with a click, or with Space or Enter while it has focus.
+- **`.on_press()`** (`EventExt`): Runs action when the view is pressed: with a click, with Space or Enter while it has focus, or by a screen reader, for which the view is a button named by the text inside.
   `fn on_press(self, action: impl FnMut(&PressEvent) + 'static) -> Out`
 - **`.on_rotate()`** (`EventExt`): Runs action as a twist over the view goes on.
   `fn on_rotate(self, action: impl FnMut(&RotateEvent) + 'static) -> Out`

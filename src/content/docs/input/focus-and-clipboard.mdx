@@ -14,7 +14,7 @@ Reliable keyboard navigation and clean clipboard integration are what make a des
 Built-in controls (`Button`, `TextField`, `Checkbox`, `Slider`, `Table`) are focusable out of the box. For custom interactive views, combine `.focusable(true)` with `.focused(...)` and `.focus_visible(...)`:
 
 - **`.focusable(true)`** opts a custom view into `Tab` / `Shift+Tab` traversal and click-to-focus.
-- **`.focused(binding)`** connects a two-way `Binding<bool>` to the view's focus state. Reading it tells you whether the view has focus; calling `binding.set(true)` focuses the view programmatically, and `binding.set(false)` clears focus from it.
+- **`.focused(binding)`** connects a two-way `Binding<bool>` to the view's focus state. Reading it tells you whether the view has focus; calling `binding.set(true)` focuses the view programmatically, and `binding.set(false)` clears focus from it. A `ScrollView` around it scrolls to a view that is focused this way, as it does with `Tab`, and to the caret of a text field. [Its `reveal` option](../../layout/scrolling-and-virtualization/#what-a-scroll-view-scrolls-to-by-itself) says where that goes.
 - **`.focus_visible(binding)`** tracks whether the focus ring should be visible. Elegance sets this `true` when focus arrives via keyboard navigation (`Tab`, arrows, shortcuts) and `false` on mouse clicks so pointer users do not see distracting outlines.
 
 ```rust

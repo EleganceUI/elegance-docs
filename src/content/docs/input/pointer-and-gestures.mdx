@@ -17,7 +17,7 @@ Rather than wiring a single monolithic event loop, you attach the exact level of
 
 ## Clicks, Activation & Hover State
 
-For most custom interactive surfaces, prefer `.on_activate` over `.on_click`. When a view is focusable, `.on_activate` fires from primary mouse clicks, keyboard `Enter`/`Space`, and assistive technology press actions from one callback. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, modifier keys, right-click handling, or multi-click counts.
+For most custom interactive surfaces, prefer `.on_activate` over `.on_click`. When a view is focusable, `.on_activate` fires from primary mouse clicks, keyboard `Enter`/`Space`, and assistive technology press actions from one callback. The callback receives a `PressEvent` with the `source` of the press, its `modifiers`, and its `count`. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, right-click handling, or a callback for a certain number of clicks.
 
 ```rust
 use eleganceui::prelude::*;
@@ -54,7 +54,7 @@ fn InteractiveCard(title: String, opened: State<bool>) -> impl IntoView {
             }
         })
         .on_double_click(move |_event| clicks.set(0))
-        .on_activate(move || opened.set(true))
+        .on_activate(move |_press| opened.set(true))
     }
 }
 ```
@@ -85,8 +85,8 @@ When hovering opens a rich preview or updates a chart crosshair, two specialized
   items={[
     {
       name: '.on_activate(cb)',
-      type: 'impl FnMut()',
-      description: 'Unified activation callback triggered by primary click, Space/Enter when focused, or assistive technology press.',
+      type: 'impl FnMut(&PressEvent)',
+      description: 'Unified activation callback triggered by primary click, Space/Enter when focused, or assistive technology press. PressEvent says which of these it was, with modifiers and count.',
     },
     {
       name: '.on_click(cb) / .on_double_click(cb)',

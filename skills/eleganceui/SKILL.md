@@ -24,6 +24,8 @@ Elegance is a declarative, fine-grained reactive, GPU-rendered UI framework for 
 - Per-control styling uses inherent `.style(...)` (`Button("Save", f).style(BorderedButtonStyle)`); subtree defaults use `.control_style(...)` (`EnvironmentExt`).
 - `.frame(width: .., height: ..)` takes points, `.fill`, `.hug`, `.ideal`, or `.fraction(0.5)`. `min_width`, `max_width`, `min_height`, and `max_height` only limit and fill nothing: write `.frame(width: .fill, max_width: 600)`, and `.frame(height: .hug, max_height: 280)` for a `ScrollView` as high as its content. There is no `.infinity`, `fixed_size`, or `relative_frame`.
 - A menu opens near any view: `Button("File", move || open.toggle()).menu(open, || elg! { Menu { MenuItem("New", || {}) } })`. There is no `MenuButton`.
+- A sticky header is `.pinned(.top)` on the header of a `Section`, or `pinned_headers(|key| ..)` of a lazy stack. `ScrollView(anchor: .bottom)` follows a log, and `VStack(separators: Separator()) { .. }` puts lines between the rows.
+- A transition of your own says how the view looks while it is away: `.transition(opacity: 0, scale: 0.9, blur: 4)`.
 - A callback prop of a `#[component]` is `on_remove: impl Fn()`; callers pass any closure. Do not wrap it in a type of your own.
 - Read environment values with `Environment::<K>::new().get()` (e.g. `RouterKey`, `AppKey`, `ClipboardKey`); there is no `use_environment` function.
 - The URL-path `Router` is the only navigation system. Go to pages with `Link("Tasks", to: route)` or `Navigator` (`nav.push(route)`, `nav.back()`), arrange the screen with `HSplitView` / `VSplitView`, and switch sections with `TabView` or `TabBar`. Keep a tab, filter, or search in the URL with `nav.query_binding::<T>("key")`; an enum gets there with `#[derive(RouteParam)]`. Use `Router::local("/")` for steps inside a sheet.
@@ -65,17 +67,17 @@ Load only the specific guide(s) relevant to the current task:
 
 ## Bundled API Reference (`references/reference/`)
 
-- **[All View Modifiers (232 modifiers)](references/reference/modifiers.md):** Signatures of every modifier in `eleganceui::prelude::*`, by family.
+- **[All View Modifiers (237 modifiers)](references/reference/modifiers.md):** Signatures of every modifier in `eleganceui::prelude::*`, by family.
 - **[Controls & Inputs (80)](references/reference/controls.md):** Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-- **[Layout, Navigation & Routing (87)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
+- **[Layout, Navigation & Routing (90)](references/reference/layout.md):** Stacks, wrapping flows, grids, scroll views, lazy containers, split views, and URL-path routing.
 - **[State & Reactivity (32)](references/reference/state.md):** Fine-grained Copy state handles, two-way bindings, derived computed values, effects, and reactive scopes.
-- **[Macros & View Core (21)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
+- **[Macros & View Core (20)](references/reference/dsl.md):** The elg! macro, #[component], asset!, View, IntoView, Prop, and custom ViewModifier protocols.
 - **[Animation & Transitions (42)](references/reference/animation.md):** Frame clock curves, spring physics, explicit animation transactions, and mount/unmount transitions.
-- **[Shapes, Paint & Geometry (76)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
-- **[Text, Fonts & Media (70)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
+- **[Shapes, Paint & Geometry (77)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
+- **[Text, Fonts & Media (71)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
 - **[Styles & Design Tokens (177)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
 - **[Events, Focus & Accessibility (89)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
-- **[App & Windows (20)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
+- **[App & Windows (21)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
 - **[Files & Platform Services (21)](references/reference/desktop.md):** File and folder pickers and reading what was chosen, notifications, tray icons, taskbar/dock badges, and opening URLs.
 - **[Storage (31)](references/reference/storage.md):** Settings, session values, secrets, cookies, and databases that an app saves under its id.
 - **[Embedded WebView (27)](references/reference/webview.md):** Declarative WebView, reactive WebViewHandle controller, JS/Rust IPC, custom protocols, cookies, and web storage behind the webview feature.

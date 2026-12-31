@@ -62,6 +62,10 @@ elg! {
             .strikethrough(true)
             .foreground_style(.secondary)
 
+        // A line can have a color and a style of its own
+        Text("Teh misspelled word")
+            .underline(true, color: .danger, style: StrokeStyle::dotted(1.5, 1.5))
+
         Text("Live Broadcast")
             .font(Font::inter(22.0, .bold))
             .foreground_style(Color::WHITE)
@@ -83,7 +87,7 @@ elg! {
 | `.line_limit(n) / .truncation_mode(mode)` | `usize / TruncationMode` | Caps the maximum number of wrapped lines and places the ellipsis at .tail, .head, or .middle. |
 | `.line_spacing(pts) / .line_height(pts) / .line_height_multiple(m)` | `f32` | Adjusts vertical rhythm between wrapped lines by extra points, an exact line box height, or a multiplier. |
 | `.tracking(pts) / .multiline_text_alignment(align)` | `f32 / TextAlignment` | Adds extra inter-character spacing and aligns wrapped lines (.leading, .center, .trailing). |
-| `.underline(bool) / .strikethrough(bool) / .selectable(bool)` | `bool` | Draws text decorations or allows the user to highlight and copy text directly from a Text view. |
+| `.underline(bool) / .strikethrough(bool) / .selectable(bool)` | `bool` | Draws text decorations, which also take a color and a style (a StrokeStyle: its width, and dashes or dots), or allows the user to highlight and copy text directly from a Text view. |
 
 ## Rich Paragraphs, Inline Views & Formatting
 

@@ -69,6 +69,20 @@ fn ExportPreferences() -> impl IntoView {
 }
 ```
 
+### Icons and Other Views as Options
+
+The label of an option is text or any view, such as an `Image`. Give an icon an `accessibility_label`, as a screen reader has nothing else to read:
+
+```rust
+elg! {
+    Picker(alignment, [
+        (0, Image("text-align-left").accessibility_label("Left")),
+        (1, Image("text-align-center").accessibility_label("Center")),
+        (2, Image("text-align-right").accessibility_label("Right")),
+    ])
+}
+```
+
 > **WARNING: Style Picker with .style(...), not .picker_style(...)**
 > Like other single-surface controls, `Picker` uses `.style(RadioPickerStyle::new())` or `.style(MenuPickerStyle)` on the instance, or `.control_style(...)` on an ancestor container. There is no `.picker_style(...)` method.
 
@@ -172,7 +186,7 @@ fn ThemeTintEditor() -> impl IntoView {
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Picker(selection, options)` | `impl IntoBinding<T>, impl IntoIterator<Item = (T, S)>` | - | Single-choice selector defaulting to SegmentedPickerStyle; pass .style(MenuPickerStyle) or .style(RadioPickerStyle::new()). |
+| `Picker(selection, options)` | `impl IntoBinding<T>, impl IntoIterator<Item = (T, impl IntoLabel)>` | - | Single-choice selector whose options are text or any view, defaulting to SegmentedPickerStyle; pass .style(MenuPickerStyle) or .style(RadioPickerStyle::new()). |
 | `RadioPickerStyle::horizontal() / .spacing(n)` | `RadioPickerStyle` | - | Arranges radio buttons horizontally or vertically with custom spacing. |
 | `ComboBox(placeholder, value, options)` | `impl IntoProp<String>, impl IntoBinding<String>, IntoIterator<Item = S>` | - | Filterable text field with dropdown popup supporting .allow_custom, .case_sensitive, and .max_height. |
 | `ColorPicker(label, color) / ColorPicker::unlabeled(color)` | `impl IntoLabel, impl IntoBinding<Color>` | - | Swatch trigger and HSV/alpha/hex popover bound directly to Color. |

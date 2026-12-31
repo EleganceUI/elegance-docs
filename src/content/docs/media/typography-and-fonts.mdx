@@ -68,6 +68,10 @@ elg! {
             .strikethrough(true)
             .foreground_style(.secondary)
 
+        // A line can have a color and a style of its own
+        Text("Teh misspelled word")
+            .underline(true, color: .danger, style: StrokeStyle::dotted(1.5, 1.5))
+
         Text("Live Broadcast")
             .font(Font::inter(22.0, .bold))
             .foreground_style(Color::WHITE)
@@ -123,7 +127,7 @@ elg! {
     {
       name: '.underline(bool) / .strikethrough(bool) / .selectable(bool)',
       type: 'bool',
-      description: 'Draws text decorations or allows the user to highlight and copy text directly from a Text view.',
+      description: 'Draws text decorations, which also take a color and a style (a StrokeStyle: its width, and dashes or dots), or allows the user to highlight and copy text directly from a Text view.',
     },
   ]}
 />

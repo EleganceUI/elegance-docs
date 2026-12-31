@@ -196,6 +196,11 @@ Pass any `Selection` binding (such as `State<Option<K>>` for single selection or
       description: 'Shows or hides subtle horizontal dividers between data rows.',
     },
     {
+      name: 'TableColumn(title, cell)',
+      type: 'impl IntoLabel, impl Fn(&T) -> impl IntoView',
+      description: 'A column with a title, or any view such as an icon in its header, and what it shows for each row.',
+    },
+    {
       name: 'TableColumn::width / .min_width / .max_width',
       type: 'impl IntoProp<Length>, impl IntoProp<f32>',
       defaultVal: '.fill, 48.0, none',

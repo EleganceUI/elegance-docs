@@ -95,6 +95,23 @@ elg! {
 }
 ```
 
+### What Closes a Popover
+
+A click outside, `Escape`, and scrolling the anchor out of sight all close a popover. `dismiss:` turns single ones off, for example to keep a panel open while the user clicks around in the document behind it:
+
+```rust
+elg! {
+    Button("Inspect", move || shown.toggle())
+        .popover(
+            shown,
+            move || elg! { InspectorPanel() },
+            dismiss: FloatingDismiss::default().outside_click(false),
+        )
+}
+```
+
+With `dismiss: .never` only your own code closes it. `.menu` takes `dismiss:` as well.
+
 ### Placement Stability and Overflow Rules
 
 When a popover opens, Elegance picks the requested `FloatingEdge` (`Bottom`, `Top`, `Leading`, or `Trailing`) and keeps that side stable while the popover stays open so the panel never jitters back and forth as content grows or the anchor moves. By default (`FloatingOverflow::Clamp`), the panel stops at the boundary edge; pass `.overflow(FloatingOverflow::Flip)` only when you explicitly want it to flip to the opposite side if space runs out. If the anchor view is scrolled completely out of sight, the popover closes automatically (`FloatingDismiss::out_of_sight`).
@@ -148,7 +165,7 @@ fn SettingsLauncher() -> impl IntoView {
 
 ## Confirmation Alerts (`.alert` & `.alert_with`)
 
-Use `.alert(is_open, title, message, actions)` for concise confirmation prompts. Clicking any `AlertAction` automatically runs its closure and sets `is_open` to `false`:
+Use `.alert(is_open, title, message, actions)` for concise confirmation prompts. Clicking any `AlertAction` automatically runs its closure and sets `is_open` to `false`. The label of an action is text or any view, such as an `HStack` with an icon:
 
 - `AlertAction::new("Continue", || ...)`: default-role primary action.
 - `AlertAction::cancel("Cancel")`: cancel-role button that simply dismisses the alert.
@@ -244,7 +261,7 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `.popover(is_open, content) / .popover_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, at (a place inside the view), width, height and their limits, padded, motion, and style. |
+| `.popover(is_open, content) / .popover_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Anchors a floating panel beside the view. PopoverOptions configures edge, alignment, overflow, spacing, boundary, at (a place inside the view), dismiss, width, height and their limits, padded, motion, and style. |
 | `.sheet(is_open, content) / .sheet_with(..., opts)` | `impl IntoBinding<bool>, impl Fn() -> impl IntoView` | Presents a centered window-modal dialog over a dimmed scrim. SheetOptions controls width, height and their limits, dismiss_on_scrim, dismiss_on_escape, scrim, padded, motion, and style. |
 | `.alert(is_open, title, msg, actions) / .alert_with(..., opts)` | `impl IntoBinding<bool>, title, message, [AlertAction]` | Structured confirmation dialog with typed AlertAction buttons that auto-dismiss on click. |
 | `.tooltip(text) / .tooltip_with(text, opts) / .tooltip_view(fn, opts)` | `impl IntoProp<String> \| impl Fn() -> impl IntoView` | Non-blocking delayed hover panel with configurable edge, delay, overflow, boundary, at, and style. |
@@ -258,4 +275,5 @@ In both paths, keyboard input is routed directly to the deepest active popup or 
 - [`AlertAction`](../../reference/controls.md) (struct): Typed alert buttons: new, cancel, cancel_with, and destructive.
 - [`FloatingEdge`](../../reference/layout.md) (enum): Anchor side: Bottom, Top, Leading, or Trailing.
 - [`FloatingBoundary`](../../reference/layout.md) (enum): Containment area: Screen, Window, or Container.
+- [`FloatingDismiss`](../../reference/layout.md) (struct): What closes a popover or a menu: a click outside, Escape, or its anchor going out of sight.
 - [`FloatingOverflow`](../../reference/layout.md) (enum): Overflow behavior while open: Clamp or Flip.

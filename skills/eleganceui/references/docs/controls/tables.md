@@ -168,6 +168,7 @@ Pass any `Selection` binding (such as `State<Option<K>>` for single selection or
 | `selection / .selection(binding)` | `impl Selection` | - | Tracks selected row key(s) for pointer clicks and Up/Down keyboard navigation. |
 | `row_height / .row_height(h)` | `impl Number` | `32.0` | Fixed height in logical points per row, used for O(1) virtualized range calculations. |
 | `.separators(bool)` | `bool` | - | Shows or hides subtle horizontal dividers between data rows. |
+| `TableColumn(title, cell)` | `impl IntoLabel, impl Fn(&T) -> impl IntoView` | - | A column with a title, or any view such as an icon in its header, and what it shows for each row. |
 | `TableColumn::width / .min_width / .max_width` | `impl IntoProp<Length>, impl IntoProp<f32>` | `.fill, 48.0, none` | How wide the column is until it is dragged, and the limits of that and of a drag. |
 | `TableColumn::alignment / .resizable / .sort_by` | `HorizontalAlignment, bool, Fn(&T, &T) -> Ordering` | - | Configures horizontal alignment, divider resizing, and sorting. |
 

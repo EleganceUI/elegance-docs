@@ -164,8 +164,8 @@ Because `Router` diffs the layout stack between the previous and next routes, na
 
 Pages change at once unless you say otherwise. Set the motion on a `Slot()`, or on the `Router` for its outermost pages:
 
-- **`.page_slide()`:** A new page slides in over the one before, and out again on Back.
-- **`.transition(...)`:** Any `Transition`. It is reversed on Back, and not used when a page replaces another.
+- **`.transition(.page_slide)`:** A new page slides in over the one before, and out again on Back.
+- **`.transition(...)`:** Any other `Transition`, also [one of your own](../visuals/animations-and-transitions.md#transitions-of-your-own). It is reversed on Back, and not used when a page replaces another.
 - **`.transition_for(...)`:** Your own choice for each `NavigationDirection`. `.animation(...)` sets the timing.
 
 ```rust
@@ -321,7 +321,7 @@ fn AppRoot() -> impl IntoView {
     elg! {
         Router::<AppRoute>()
             .keep_pages(5)
-            .page_slide()
+            .transition(.page_slide)
     }
 }
 ```
@@ -394,7 +394,9 @@ fn ExportButton() -> impl IntoView {
 
     elg! {
         Button("Export", move || exporting.set(true))
-            .sheet(exporting, move || Router::<ExportStep>::local("/").page_slide())
+            .sheet(exporting, move || {
+                Router::<ExportStep>::local("/").transition(Transition::page_slide())
+            })
     }
 }
 ```
@@ -439,7 +441,7 @@ cargo elegance web --serve
 | `.on_before_navigate(guard)` | `impl Fn(&NavigateRequest) -> NavigateAnswer` | - | Global guard that can allow (Proceed), cancel (Stay), or rewrite (Redirect) a change of the path. |
 | `.keep_pages(count)` | `usize` | `10` | How many pages each slot keeps for Back, with their state and scroll position. 0 makes every page again. |
 | `.swipe_back(bool)` | `bool` | `true` | Goes back with a swipe of two fingers to the right on a touch pad. |
-| `.page_slide()` | `Router, Slot` | - | Slides a page in over the one before, and out again on Back. |
+| `.transition(transition)` | `impl Into<Transition>` | - | How pages change, reversed on Back: .page_slide slides a page in over the one before. |
 | `.transition_for(fn) / .animation(anim)` | `impl Fn(NavigationDirection) -> Transition` | - | Applies direction-aware transitions (Forward, Back, Replace) when route views swap. |
 
 ### Routing APIs

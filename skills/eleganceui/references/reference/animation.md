@@ -372,26 +372,56 @@ pub struct PhaseStep {
 ## Pose
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::Pose;` | **Crate:** `elg-animation`
-- **Summary:** How a view looks at one moment of a transition.
+- **Summary:** How a view looks while it is away, or at one moment on its way: what a Transition is made of.
 
 ```rust
 pub struct Pose {
     pub opacity: f32,
-    pub scale: f32,
+    pub scale_x: f32,
+    pub scale_y: f32,
+    pub rotation: f32,
+    pub blur: f32,
+    pub brightness: f32,
     pub x: f32,
     pub y: f32,
+    pub slide_x: f32,
+    pub slide_y: f32,
     pub anchor_x: f32,
     pub anchor_y: f32,
+    pub z_index: f32,
 }
 ```
 
 **Fields:**
 - `opacity: f32`: Opacity, 0 to 1.
-- `scale: f32`: Scale factor around the anchor.
+- `scale_x: f32`: Horizontal scale factor around the anchor.
+- `scale_y: f32`: Vertical scale factor around the anchor.
+- `rotation: f32`: Clockwise turn around the anchor, in degrees.
+- `blur: f32`: Radius of a blur, in points.
+- `brightness: f32`: Added to the brightness: -1 is black, 1 white.
 - `x: f32`: Horizontal offset in points.
 - `y: f32`: Vertical offset in points.
-- `anchor_x: f32`: Where scaling is anchored, 0 (leading) to 1 (trailing).
-- `anchor_y: f32`: Where scaling is anchored, 0 (top) to 1 (bottom).
+- `slide_x: f32`: Horizontal offset in widths of the view, to the right.
+- `slide_y: f32`: Vertical offset in heights of the view, down.
+- `anchor_x: f32`: What scaling and turning are around, 0 (leading) to 1 (trailing).
+- `anchor_y: f32`: What scaling and turning are around, 0 (top) to 1 (bottom).
+- `z_index: f32`: Where the view is in front of or behind those beside it for as long as it is on its way, as the modifier of this name says of one in place.
+
+**Methods:**
+- `pub fn opacity(self, opacity: impl Number) -> Self` - Opacity, 0 to 1.
+- `pub fn scale(self, scale: impl Number) -> Self` - The size, as a factor of the one in place.
+- `pub fn scale_x(self, scale: impl Number) -> Self` - The width, as a factor of the one in place.
+- `pub fn scale_y(self, scale: impl Number) -> Self` - The height, as a factor of the one in place.
+- `pub fn rotation(self, degrees: impl Number) -> Self` - Turned clockwise by this many degrees.
+- `pub fn blur(self, radius: impl Number) -> Self` - Blurred with a radius in points.
+- `pub fn brightness(self, amount: impl Number) -> Self` - Darker below 0 and brighter above: -1 is black, 1 white.
+- `pub fn x(self, points: impl Number) -> Self` - Moved to the right, in points.
+- `pub fn y(self, points: impl Number) -> Self` - Moved down, in points.
+- `pub fn slide_to(self, edges: impl Into<Edges>) -> Self` - Moved by its whole width or height, to beyond where the given edges are. Opposite edges cancel.
+- `pub fn slide_x(self, widths: impl Number) -> Self` - Moved to the right by a share of its width: 1 is all of it, and -0.3 is a third to the left.
+- `pub fn slide_y(self, heights: impl Number) -> Self` - Moved down by a share of its height.
+- `pub fn anchor(self, anchor: impl Into<Alignment>) -> Self` - What it is scaled and turned around: its center where nothing is said.
+- `pub fn z_index(self, z_index: impl Number) -> Self` - In front of the views beside it above 0, and behind them below, for as long as it is on its way.
 
 ## PropertyTrack
 
@@ -691,18 +721,20 @@ pub struct Transition { /* private fields */ }
 ```
 
 **Methods:**
+- `pub fn new(away: impl FnOnce(Pose) -> Pose) -> Self` - The view comes from the look that `away` gives it, and goes back to that:
 - `pub fn identity() -> Self` - No change: the view appears and disappears in place.
 - `pub fn opacity() -> Self` - Fades in and out.
 - `pub fn scale(from: f32, anchor: Alignment) -> Self` - Grows from and shrinks to `from` times its size, around `anchor`.
 - `pub fn offset(x: f32, y: f32) -> Self` - Moves in from and out to a fixed offset, in points.
 - `pub fn slide_to(edges: Edges) -> Self` - Slides in from and out to the given edges. Opposite edges cancel.
 - `pub fn slide() -> Self` - Slides in from the leading edge and out through the trailing one.
+- `pub fn page_slide() -> Self` - Slides in from the trailing edge over the view that goes, which moves a little the other way and dims: how one page follows another. `reversed` is the way back. Give it to both views.
 - `pub fn asymmetric(insertion: Transition, removal: Transition) -> Self` - Uses the insertion of `insertion` and the removal of `removal`.
-- `pub fn removes_in_place(&self) -> bool` - Whether a view disappears in place with it, so that there is nothing to see of it going.
-- `pub fn combined(self, other: Transition) -> Self` - Applies both transitions at once: opacities and scales multiply, offsets add.
-- `pub fn reversed(&self) -> Self` - Returns the reverse-direction counterpart of this transition (for example, when navigating back): asymmetric transitions swap insertion and removal, while symmetric spatial transitions negate their offset and edge directions.
-- `pub fn reduced(&self) -> Self` - Returns a reduced-motion equivalent of this transition: spatial motion (scaling, offsets, or edge slides) falls back to a subtle opacity cross-fade, while `Transition::identity` and pure opacity transitions stay unchanged.
-- `pub fn pose(&self, progress: f32, removal: bool, size: Size) -> Pose` - The look at `progress`, 0 being fully transitioned and 1 fully in place, for a view of `size` that is being removed or inserted.
+- `pub fn removes_in_place(&self) -> bool` - Whether a view disappears in place with it, so that there is nothing to see of it going. One that has a `z_index` to go with is there until the others have come, as under one that slides over it.
+- `pub fn combined(self, other: Transition) -> Self` - Applies both transitions at once: opacities and scales multiply, and the rest adds.
+- `pub fn reversed(&self) -> Self` - Returns the reverse-direction counterpart of this transition (for example, when navigating back): asymmetric transitions swap insertion and removal, while symmetric spatial transitions negate their offset, edge directions and turn.
+- `pub fn reduced(&self) -> Self` - Returns a reduced-motion equivalent of this transition: spatial motion (scaling, turning, offsets, or edge slides) falls back to a subtle opacity cross-fade, while `Transition::identity` and transitions without motion stay unchanged.
+- `pub fn pose(&self, progress: f32, removal: bool, size: Size) -> Pose` - The look at `progress`, 0 being fully transitioned and 1 fully in place, for a view of `size` that is being removed or inserted. Its offset is all in points.
 
 ## unrubber_band
 

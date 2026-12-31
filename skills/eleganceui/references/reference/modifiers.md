@@ -1,6 +1,6 @@
 # Elegance UI: All View Modifiers
 
-> Complete index of all 232 chained view modifiers in `eleganceui::prelude::*`, by family.
+> Complete index of all 237 chained view modifiers in `eleganceui::prelude::*`, by family.
 > Built-in views have every family. A component has the families it derives (`#[derive(ViewExt)]` for all of them), and always `Placement`.
 
 ## Layout, Padding & Frames
@@ -37,6 +37,10 @@ Spacing, fixed and flexible frames, aspect ratio, safe areas, and size or positi
   `fn padding_insets(self, insets: impl IntoProp<EdgeInsets>) -> Out`
 - **`.padding_with()`** (`LayoutExt`): Space on the sides that options sets.
   `fn padding_with(self, options: impl FnOnce(PaddingOptions) -> PaddingOptions) -> Out`
+- **`.pinned()`** (`LayoutExt`): Keeps the view in sight at edges of the scroll view that it is in, for as long as the stack, section or other container that it is in is in sight: .pinned(.top) for the header of a section, .pinned(.bottom) for a sum below a list, .pinned(.leading) for the first cell of a wide row.
+  `fn pinned(self, edges: impl IntoProp<Edges>) -> Out`
+- **`.pinned_with()`** (`LayoutExt`): The same with options: .pinned(.top, inset: 40) below another one of 40 points.
+  `fn pinned_with( self, edges: impl IntoProp<Edges>, options: impl FnOnce(PinnedOptions) -> PinnedOptions, ) -> Out`
 - **`.safe_area_padding()`** (`LayoutExt`): Adds padding matching the window's SafeAreaInsetsKey on edges and consumes those safe-area edges for descendants so nested safe-area padding does not double-pad.
   `fn safe_area_padding(self, edges: impl Into<Edges>) -> Out`
 
@@ -205,6 +209,8 @@ Fonts, weights, foreground styles, italics, line spacing, line limits, tracking,
   `fn multiline_text_alignment(self, alignment: impl IntoProp<TextAlignment>) -> Out`
 - **`.strikethrough()`** (`TextExt`): Draws a strikethrough line across text while strikethrough is true.
   `fn strikethrough(self, strikethrough: impl IntoProp<bool>) -> Out`
+- **`.strikethrough_with()`** (`TextExt`): The same, in a color and a style of its own.
+  `fn strikethrough_with( self, strikethrough: impl IntoProp<bool>, options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions, ) -> Out`
 - **`.text_outline()`** (`TextExt`): Alias for text_stroke.
   `fn text_outline(self, color: impl IntoProp<Color>, width: impl IntoProp<f32>) -> Out`
 - **`.text_scale()`** (`TextExt`): Alias for dynamic_type_scale.
@@ -221,6 +227,8 @@ Fonts, weights, foreground styles, italics, line spacing, line limits, tracking,
   `fn truncation_mode(self, mode: impl IntoProp<TruncationMode>) -> Out`
 - **`.underline()`** (`TextExt`): Draws an underline beneath text while underline is true.
   `fn underline(self, underline: impl IntoProp<bool>) -> Out`
+- **`.underline_with()`** (`TextExt`): The same, in a color and a style of its own.
+  `fn underline_with( self, underline: impl IntoProp<bool>, options: impl FnOnce(TextDecorationOptions) -> TextDecorationOptions, ) -> Out`
 
 ## Events, Gestures, Focus & Drag-and-Drop
 
@@ -497,6 +505,8 @@ What a view says to the one it is in: grid cells, split panes, scroll snap targe
   `fn scroll_target(self) -> Out`
 - **`.transition()`** (`Placement`): How this view comes in and goes out of a view that changes, inside with_animation.
   `fn transition(self, transition: impl Into<Transition>) -> Out`
+- **`.transition_with()`** (`Placement`): The same with a look of your own that the view comes from and goes back to: .transition(opacity: 0, rotation: -8, blur: 6).
+  `fn transition_with(self, away: impl FnOnce(Pose) -> Pose) -> Out`
 - **`.z_index()`** (`Placement`): Where the view is among its siblings: higher is in front.
   `fn z_index(self, z: impl IntoProp<f32>) -> Out`
 

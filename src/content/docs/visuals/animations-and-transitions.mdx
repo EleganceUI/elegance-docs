@@ -203,11 +203,46 @@ Available `Transition` constructors:
 - `Transition::scale(from, anchor)`: scales from `from` around `anchor` (for example `Alignment::CENTER`).
 - `Transition::offset(x, y)`: translates by fixed point offsets.
 - `Transition::slide()` / `Transition::slide_to(edges)`: slides in or out across the element's own size along an edge.
+- `Transition::page_slide()`: slides in from the trailing edge over the view that goes, which moves a little and dims. Use `.reversed()` of it on the way back. A [router](../../navigation/url-routing/#animate-page-changes) does that by itself.
 - `Transition::asymmetric(insertion, removal)` and `.combined(other)`: build compound or distinct enter/exit motions.
+
+### Transitions of Your Own
+
+Say how the view looks while it is away, and Elegance animates it from there and back:
+
+```rust
+elg! {
+    if shown.get() {
+        Card()
+            .transition(opacity: 0, rotation: -8, blur: 6, anchor: .bottom_leading)
+    }
+}
+```
+
+| Option | While it is away, the view is |
+| --- | --- |
+| `opacity`, `blur`, `brightness` | see-through, blurred by a radius in points, darker (below 0) or brighter |
+| `scale`, `scale_x`, `scale_y` | larger or smaller, by a factor |
+| `rotation` | turned clockwise, in degrees |
+| `x`, `y` | moved, in points |
+| `slide_x`, `slide_y`, `slide_to` | moved by a share of its own size, or by all of it past an edge |
+| `anchor` | scaled and turned around this point, and not around its center |
+| `z_index` | in front of the views beside it, or behind them, until it is in place |
+
+Where a transition is a value, make it with `Transition::new(|away| away.scale(0.9).blur(4))`. Two of them in `Transition::asymmetric` give a view another way out than in.
+
+When one view takes the place of another, `z_index` says which is in front. One that goes with a `z_index` alone does not move, and is there until the other has come over it:
+
+```rust
+let covers = Transition::asymmetric(
+    Transition::new(|away| away.slide_y(1)),
+    Transition::new(|away| away.z_index(-1)),
+);
+```
 
 ## Respecting Reduced Motion & Overscroll Physics
 
-Elegance automatically reads the operating system's Reduced Motion accessibility setting. When reduced motion is active, spatial transitions automatically degrade into gentle opacity fades (`Transition::reduced()`) and bouncy curves simplify (`Animation::reduced()`). Call `reduced_motion_active()` whenever custom procedural animations or gestures need to check the current reduced-motion state directly.
+Elegance automatically reads the operating system's Reduced Motion accessibility setting. When reduced motion is active, spatial transitions, also your own, automatically degrade into gentle opacity fades (`Transition::reduced()`) and bouncy curves simplify (`Animation::reduced()`). Call `reduced_motion_active()` whenever custom procedural animations or gestures need to check the current reduced-motion state directly.
 
 You can override reduced motion for a preview or test subtree with `.reduced_motion(true)` (`EnvironmentExt`), or opt a critical non-vestibular indicator out via `Animation::linear(1.0).ignores_reduced_motion(true)`.
 
@@ -222,6 +257,7 @@ Ready for multi-stage choreographies, phase loops, frame-clock scenes, and share
     { name: 'with_animation', kind: 'fn', summary: 'Runs state mutations inside an explicit animation transaction.' },
     { name: 'AnimationExt', kind: 'trait', summary: 'The family with .animation(curve, watching) for visual modifiers and .animates_layout(false) to keep frames from gliding.' },
     { name: 'Transition', kind: 'struct', summary: 'Composable mount/unmount entrance and exit effects.' },
+    { name: 'Pose', kind: 'struct', summary: 'How a view looks while it is away: what a transition of your own is made of.' },
     { name: 'Placement', kind: 'trait', summary: 'Has .transition(...), which every view and component can take in a condition or a list.' },
   ]}
 />

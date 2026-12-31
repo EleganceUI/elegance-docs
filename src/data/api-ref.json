@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:02:23.267Z",
+  "generatedAt": "2026-12-31T14:00:20.694Z",
   "symbolCount": 955,
   "categories": [
     {
@@ -13219,6 +13219,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -17195,6 +17196,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -21258,6 +21260,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -42244,6 +42247,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -47475,6 +47479,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },

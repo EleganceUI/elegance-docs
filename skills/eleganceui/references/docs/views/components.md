@@ -38,7 +38,7 @@ Under the hood, `#[component]` generates:
 
 - A struct `UserBadge` whose required props are tracked in the type system (omitting a required prop is a compile-time error).
 - Builder methods for each parameter, accepting `impl Into<T>` (for plain props) or `impl IntoProp<T>` (for `Prop<T>` props), plus typed dot-shorthand helpers.
-- An `ElgNew<()>` implementation so `UserBadge(...)` works in `elg!`, and a `Component` implementation with automatic `same_as` prop comparison.
+- `Element` and `ElgNew<()>` implementations so `UserBadge(...)` works in `elg!`, and a `Component` implementation with automatic `same_as` prop comparison.
 
 Notice that callers wrote `name: "Ada Lovelace"` even though the parameter type is `String`: because the generated setter accepts `impl Into<String>`, `&str` converts automatically.
 

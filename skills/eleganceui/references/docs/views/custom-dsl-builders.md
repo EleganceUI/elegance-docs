@@ -172,7 +172,7 @@ elg! {
 
 Notice four subtle details in that usage:
 
-- `#[component(constructor)]` makes `Card(...)` call `pub fn new() -> Self`, by implementing `ElgNew<()>`. The `new` method must be safe, synchronous, and non-generic, take zero arguments, and return `Self`.
+- `#[component(constructor)]` makes `Card(...)` call `pub fn new() -> Self`, by implementing `Element` and `ElgNew<()>`. The `new` method must be safe, synchronous, and non-generic, take zero arguments, and return `Self`.
 - It does not implement `Component`. On a function, `#[component]` writes the struct and its `Component` implementation for you. For a struct you write both yourself.
 - `#[derive(ChildrenExt)]` puts the views of the block into the field `children: Children`. The field must have that name and type.
 - `.highlighted(...)` is an inherent method on `Card`, so call it **before** modifiers like `.padding(16)` or `.clipped()`. Those go around the card and return a wrapper that has the card's modifier families but not its own methods.
@@ -283,10 +283,10 @@ impl ChildrenExt for Shelf {
 
 ## Supporting Positional Arguments with `ElgNew<Args>`
 
-If you want callers to pass positional arguments instead of (or in addition to) named arguments, implement `eleganceui::dsl::ElgNew<Args>` directly. Because `Args` is a tuple type, one struct can support multiple overloads cleanly:
+If you want callers to pass positional arguments instead of (or in addition to) named arguments, implement `eleganceui::dsl::ElgNew<Args>` directly, and `Element` for what it makes, which is mostly `Self`. Because `Args` is a tuple type, one struct can support multiple overloads cleanly:
 
 ```rust
-use eleganceui::dsl::ElgNew;
+use eleganceui::dsl::{ElgNew, Element};
 use eleganceui::prelude::*;
 
 pub struct Metric {
@@ -294,10 +294,12 @@ pub struct Metric {
     value: Prop<String>,
 }
 
-impl<L: Into<String>, V: IntoProp<String>> ElgNew<(L, V)> for Metric {
-    type Out = Metric;
+impl Element for Metric {
+    type Out = Self;
+}
 
-    fn elg_new((label, value): (L, V)) -> Self::Out {
+impl<L: Into<String>, V: IntoProp<String>> ElgNew<(L, V)> for Metric {
+    fn elg_new((label, value): (L, V)) -> Self {
         Self {
             label: label.into(),
             value: value.into_prop(),
@@ -317,7 +319,7 @@ impl Component for Metric {
 }
 ```
 
-Now `Metric("Active Users", "{active_count}")` works right inside `elg!`. Do not combine `#[component(constructor)]` with a manual `ElgNew<()>` impl on the same type, since both would implement `ElgNew<()>`. Plain `#[component]` on its methods is fine.
+Now `Metric("Active Users", "{active_count}")` works right inside `elg!`. Do not combine `#[component(constructor)]` with a manual `ElgNew<()>` impl on the same type, since both would implement `ElgNew<()>`. It implements `Element` as well, so leave that out when you add other overloads to it. Plain `#[component]` on its methods is fine.
 
 ## Supporting Content Closures (`{ item in ... }`)
 
@@ -343,6 +345,7 @@ Whenever `elg!` parses `DataBox(value) { item in Text("{item}") }`, it expands t
 | `#[derive(DotValues)]` | `derive macro` | Exposes unit variants of a Clone enum as .snake_case shorthands for T, Into<T>, and Prop<T>. |
 | `#[component(constructor)]` | `attribute macro` | On the impl block of a struct: elg! makes the struct by its name with a zero-arg pub fn new() -> Self, and its public methods are named arguments with dot shorthands. |
 | `#[component]` | `attribute macro` | On an impl block or trait: dot shorthands and *_with options for its methods, and nothing else. |
+| `Element` | `trait` | Says what the name of an element makes, for all of its overloads. |
 | `ElgNew<Args>` | `trait` | Enables Name(a, b) positional construction in elg! (one impl per argument tuple overload). |
 | `#[derive(ViewExt)]` | `derive macro` | Gives a component every built-in modifier, or those chosen with #[ext(except(...))] or #[ext(only(...))]. Derive LayoutExt, StyleExt, and the others for single families. |
 | `#[ext(Family)]` | `field attribute` | On a ViewModifiers field or prop: the families whose modifiers it takes. The component must have them, derived or written by hand. |

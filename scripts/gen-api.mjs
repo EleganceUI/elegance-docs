@@ -456,6 +456,9 @@ for (const item of Object.values(elgCrate.json.index)) {
   dslOverloads.set(targetType, list);
 }
 
+// What a `ForEach` makes depends on its items, so it has a method of its own and no `ElgNew`.
+dslOverloads.set('ForEach', ['ForEach(impl IntoItems)']);
+
 // ── Categorize every public symbol cleanly for developers ────────────────────
 const CATEGORIES = [
   {

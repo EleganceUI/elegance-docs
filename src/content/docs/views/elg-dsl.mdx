@@ -31,9 +31,9 @@ let plain_rust = VStack::new()
     .padding(24);
 ```
 
-Three traits power that expansion:
+These power that expansion:
 
-- `ElgNew<Args>` constructs an element from its **positional arguments** as a tuple (`()`, `(a,)`, `(a, b)`).
+- `ElgNew<Args>` constructs an element from its **positional arguments** as a tuple (`()`, `(a,)`, `(a, b)`). What it makes is said by `Element`, and is the same for every set of arguments.
 - Regular Rust **builder methods** handle **named arguments** (`key: value` becomes `.key(value)`).
 - `ChildrenExt` accepts a **trailing `{ ... }` block** of child views as a `Children` value.
 
@@ -65,6 +65,17 @@ fn LoginForm() -> impl IntoView {
 ```
 
 In `TextField("Password", password, secure: true, on_submit: submit)`, `("Password", password)` calls `TextField::new`, and then `.secure(true)` and `.on_submit(submit)` run as builder methods.
+
+Named arguments are the methods of the element itself, such as `spacing` of a stack or `action` of a button. View modifiers go after the element and its block. One among the arguments makes a `View` of the element, which takes no block and no arguments of its own any more:
+
+```rust
+elg! {
+    Button(action: save) {
+        Text("Save")
+    }
+    .on_appear(load)
+}
+```
 
 ### Named Arguments on View Modifiers
 

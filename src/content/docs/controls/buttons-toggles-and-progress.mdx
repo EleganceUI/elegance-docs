@@ -74,16 +74,16 @@ A button that asks before it deletes something can use `count` so that a double 
 
 ```rust
 elg! {
-    Button(
-        title: move || if is_sure.get() { "Are you sure?" } else { "Delete" }.to_string(),
-        on_press: move |press: &PressEvent| {
-            if press.count > 1 {
-                return;
-            }
+    Button {
+        Text(move || if is_sure.get() { "Are you sure?" } else { "Delete" }.to_string())
+    }
+    .on_press(move |press| {
+        if press.count > 1 {
+            return;
+        }
 
-            if is_sure.get() { delete() } else { is_sure.set(true) }
-        },
-    )
+        if is_sure.get() { delete() } else { is_sure.set(true) }
+    })
 }
 ```
 

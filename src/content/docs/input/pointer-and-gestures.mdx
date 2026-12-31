@@ -17,7 +17,7 @@ Rather than wiring a single monolithic event loop, you attach the exact level of
 
 ## Clicks, Activation & Hover State
 
-For most custom interactive surfaces, prefer `.on_press` over `.on_click`. It makes the view focusable, and one callback hears primary clicks and `Enter`/`Space`. The callback receives a `PressEvent` with the `source` of the press, its `modifiers`, and its `count`. On a control such as a `Button`, `.on_press` runs after the control's own action, and hears assistive technology too. For any other view, add `.accessibility_action(...)` for that. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, right-click handling, or a callback for a certain number of clicks.
+For most custom interactive surfaces, prefer `.on_press` over `.on_click`. It makes the view focusable, and one callback hears primary clicks, `Enter`/`Space`, and assistive technology, for which the view is a button named by the text inside. The callback receives a `PressEvent` with the `source` of the press, its `modifiers`, and its `count`. On a control such as a `Button`, `.on_press` runs after the control's own action. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, right-click handling, or a callback for a certain number of clicks.
 
 ```rust
 use eleganceui::prelude::*;
@@ -86,7 +86,7 @@ When hovering opens a rich preview or updates a chart crosshair, two specialized
     {
       name: '.on_press(cb)',
       type: 'impl FnMut(&PressEvent)',
-      description: 'Runs on a primary click, or on Space/Enter when focused. On a control it runs after the control\'s own action, also for a press from assistive technology. PressEvent says which of these it was, with modifiers and count.',
+      description: 'Runs on a primary click, on Space/Enter when focused, or on a press from assistive technology. PressEvent says which of these it was, with modifiers and count. On a control it runs after the control\'s own action.',
     },
     {
       name: '.on_click(cb) / .on_double_click(cb)',

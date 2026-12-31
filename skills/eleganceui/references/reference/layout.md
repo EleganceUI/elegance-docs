@@ -10,17 +10,17 @@
 
 ```rust
 pub struct AspectRatioOptions {
-    pub ratio: Option<f32>,
+    pub ratio: Option<Prop<f32>>,
     pub mode: ContentMode,
 }
 ```
 
 **Fields:**
-- `ratio: Option<f32>`
+- `ratio: Option<Prop<f32>>`
 - `mode: ContentMode`
 
 **Methods:**
-- `pub fn ratio(self, ratio: impl Number) -> Self` - Width divided by height.
+- `pub fn ratio(self, ratio: impl IntoProp<f32>) -> Self` - Width divided by height.
 - `pub fn mode(self, mode: impl Into<ContentMode>) -> Self`
 
 ## Cached
@@ -639,7 +639,7 @@ pub struct HStack { /* private fields */ }
 - `pub fn child(self, child: impl IntoView) -> Self` - Adds a child, after those already added.
 - `pub fn children(self, children: impl IntoIterator<Item = impl IntoView>) -> Self` - Adds children, in order.
 - `pub fn alignment(self, alignment: impl Into<VerticalAlignment>) -> Self` - Where shorter children go across the stack.
-- `pub fn spacing(self, spacing: impl Number) -> Self` - The gap between children, instead of the default.
+- `pub fn spacing(self, spacing: impl IntoProp<f32>) -> Self` - The gap between children, instead of the default. It can follow state, and glides as that changes in an animation.
 
 ## HStackLayout
 
@@ -1241,11 +1241,11 @@ pub struct ScrollPosition { /* private fields */ }
 
 **Methods:**
 - `pub fn new() -> Self`
-- `pub fn scroll_to_top(&self, animated: bool)` - Scrolls to the top, keeping the horizontal offset. It is done in the next layout of the scroll view; before it is built, in its first.
-- `pub fn scroll_to(&self, key: impl IntoItemKey)` - Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a `ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls both ways goes across no further than it takes for an item of a `ForEach` to be in sight, and stays where it is for one of a lazy list.
-- `pub fn reveal(&self, key: impl IntoItemKey)` - Scrolls no further than it takes for the item with this key to be in sight, without gliding, and not at all where it is: for the row that was chosen from elsewhere, or with the keys. The items are those of `scroll_to`.
-- `pub fn scroll_to_end(&self, animated: bool)` - Scrolls to the end, keeping the horizontal offset.
-- `pub fn scroll_to_offset(&self, offset: Point, animated: bool)` - Scrolls so that `offset` of the content, in points from its top left corner, is at the top left of the view, or as near to that as it scrolls. What a lazy list above it has not made yet is as long as the list estimates: to come back to a row of one, use `scroll_to`.
+- `pub fn scroll_to_top(&self)` - Scrolls to the top, keeping the horizontal offset. It is done in the next layout of the scroll view; before it is built, in its first.
+- `pub fn scroll_to(&self, key: impl IntoItemKey)` - Scrolls the item of a list inside it, which has this key, to the top: of a lazy list, or of a `ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls both ways goes across no further than it takes for an item of a `ForEach` to be in sight, and stays where it is for one of a lazy list.
+- `pub fn reveal(&self, key: impl IntoItemKey)` - Scrolls no further than it takes for the item with this key to be in sight, and not at all where it is: for the row that was chosen from elsewhere, or with the keys. The items are those of `scroll_to`.
+- `pub fn scroll_to_end(&self)` - Scrolls to the end, keeping the horizontal offset.
+- `pub fn scroll_to_offset(&self, offset: Point)` - Scrolls so that `offset` of the content, in points from its top left corner, is at the top left of the view, or as near to that as it scrolls. What a lazy list above it has not made yet is as long as the list estimates: to come back to a row of one, use `scroll_to`.
 - `pub fn offset(&self) -> Point` - How far the scroll view is scrolled, in points; while it glides, where it will come to rest. Reading it depends on it. It is zero until the scroll view is laid out, and stays as it was once that is gone.
 - `pub fn visual_offset(&self) -> Point` - The live drawn scroll offset in points, including animated glide progress and rubber-band overscroll past content bounds. Reading it subscribes to updates.
 - `pub fn phase(&self) -> ScrollPhase` - The current motion phase of the scroll view. Reading it subscribes to updates.
@@ -1583,7 +1583,7 @@ pub struct VStack { /* private fields */ }
 - `pub fn child(self, child: impl IntoView) -> Self` - Adds a child, after those already added.
 - `pub fn children(self, children: impl IntoIterator<Item = impl IntoView>) -> Self` - Adds children, in order.
 - `pub fn alignment(self, alignment: impl Into<HorizontalAlignment>) -> Self` - Where narrower children go across the stack.
-- `pub fn spacing(self, spacing: impl Number) -> Self` - The gap between children, instead of the default.
+- `pub fn spacing(self, spacing: impl IntoProp<f32>) -> Self` - The gap between children, instead of the default. It can follow state, and glides as that changes in an animation.
 
 ## VStackLayout
 

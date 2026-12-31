@@ -15,9 +15,11 @@ pub struct Animated<T> { /* private fields */ }
 **Methods:**
 - `pub fn new(value: T) -> Self` - A value at rest at `value`.
 - `pub fn set(&mut self, value: T, animation: Option<&Animation>)` - Moves to `value`: at once when `animation` is `None`, otherwise from wherever the value is now, starting at the current frame time.
+- `pub fn retarget(&mut self, value: T)` - Moves on to `value` instead, for a target that is known better on the way: a value that is moving goes on from where it is and arrives when it would have, and one at rest is there at once. A spring that is about to pass its target starts again from where it is, and passes `value` by no more than it would have.
 - `pub fn current(&self) -> T` - The value at the current frame time.
 - `pub fn target(&self) -> &T` - The value it is moving to.
 - `pub fn animating(&self) -> bool` - Whether it is still moving.
+- `pub fn translate(&mut self, x: f32, y: f32)` - Moves the start and the target by `x` and `y`, for what is laid out elsewhere and is to be seen where it was.
 - `pub fn shift(&mut self, delta: T)` - Moves the start and the target by `delta`, so a view that scrolled its content keeps its place in an animation that is under way.
 
 ## Animation

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T10:43:11.270Z",
-  "symbolCount": 922,
+  "generatedAt": "2026-12-30T20:09:31.326Z",
+  "symbolCount": 924,
   "categories": [
     {
       "id": "controls",
@@ -1694,7 +1694,7 @@
         "slug": "animated",
         "kind": "struct",
         "summary": "A value that is moving, or has moved, to a target.",
-        "methodCount": 6
+        "methodCount": 8
       },
       {
         "name": "Animation",
@@ -6122,6 +6122,13 @@
         "methodCount": 42
       },
       {
+        "name": "enclosing_animation",
+        "slug": "enclosing-animation",
+        "kind": "fn",
+        "summary": "The animation around what is asked for now, for what is done later and not by an effect: that of the with_animation it is asked in, or of the effect that asks for it.",
+        "methodCount": 0
+      },
+      {
         "name": "end_transaction",
         "slug": "end-transaction",
         "kind": "fn",
@@ -6301,6 +6308,13 @@
         "slug": "next-timer-due",
         "kind": "fn",
         "summary": "The earliest time a timer is due, if any timer has a finite one.",
+        "methodCount": 0
+      },
+      {
+        "name": "open_transaction",
+        "slug": "open-transaction",
+        "kind": "fn",
+        "summary": "The transaction that a write made now is in: that of the open begin_transaction, if any.",
         "methodCount": 0
       },
       {
@@ -8134,6 +8148,19 @@
           "docs": "Moves to `value`: at once when `animation` is `None`, otherwise from wherever the value is\nnow, starting at the current frame time."
         },
         {
+          "name": "retarget",
+          "signature": "pub fn retarget(&mut self, value: T)",
+          "params": [
+            {
+              "name": "value",
+              "type": "T"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Moves on to `value` instead, for a target that is known better on the way: a value that is moving\ngoes on from where it is and arrives when it would have, and one at rest is there at once. A spring that\nis about to pass its target starts again from where it is, and passes `value` by no more than it would have."
+        },
+        {
           "name": "current",
           "signature": "pub fn current(&self) -> T",
           "params": [],
@@ -8156,6 +8183,23 @@
           "returns": "bool",
           "hasSelf": true,
           "docs": "Whether it is still moving."
+        },
+        {
+          "name": "translate",
+          "signature": "pub fn translate(&mut self, x: f32, y: f32)",
+          "params": [
+            {
+              "name": "x",
+              "type": "f32"
+            },
+            {
+              "name": "y",
+              "type": "f32"
+            }
+          ],
+          "returns": null,
+          "hasSelf": true,
+          "docs": "Moves the start and the target by `x` and `y`, for what is laid out elsewhere and is to be seen where it was."
         },
         {
           "name": "shift",
@@ -9849,12 +9893,12 @@
       "importPath": "eleganceui::prelude::AspectRatioOptions",
       "summary": "An aspect ratio and what fills the space with it: with no ratio, that of the view's ideal size.",
       "docs": "An aspect ratio and what fills the space with it: with no ratio, that of the view's ideal size.",
-      "declaration": "pub struct AspectRatioOptions {\n    pub ratio: Option<f32>,\n    pub mode: ContentMode,\n}",
+      "declaration": "pub struct AspectRatioOptions {\n    pub ratio: Option<Prop<f32>>,\n    pub mode: ContentMode,\n}",
       "dslOverloads": [],
       "fields": [
         {
           "name": "ratio",
-          "type": "Option<f32>",
+          "type": "Option<Prop<f32>>",
           "docs": ""
         },
         {
@@ -9867,11 +9911,11 @@
       "methods": [
         {
           "name": "ratio",
-          "signature": "pub fn ratio(self, ratio: impl Number) -> Self",
+          "signature": "pub fn ratio(self, ratio: impl IntoProp<f32>) -> Self",
           "params": [
             {
               "name": "ratio",
-              "type": "impl Number"
+              "type": "impl IntoProp<f32>"
             }
           ],
           "returns": "Self",
@@ -9894,7 +9938,6 @@
       ],
       "traits": [
         "Clone",
-        "Copy",
         "Debug",
         "Default",
         "PartialEq"
@@ -15703,7 +15746,7 @@
       "importPath": "eleganceui::test::Control",
       "summary": "Shared between FakePlatform (owned by the app) and the test that scripts it.",
       "docs": "Shared between `FakePlatform` (owned by the app) and the test that scripts it.",
-      "declaration": "pub struct Control {\n    pub destroyed: RefCell<Vec<WindowId>>,\n    pub created: RefCell<Vec<(WindowId, String)>>,\n    pub descs: RefCell<Vec<WindowDesc>>,\n    pub waits: Cell<u64>,\n    pub initial_dark_mode: Cell<Option<bool>>,\n    pub initial_reduced_motion: Cell<bool>,\n    pub initial_text_scale: Cell<f32>,\n    pub initial_safe_area_insets: Cell<SafeAreaInsets>,\n    pub initial_refresh_millihertz: Cell<Option<u32>>,\n    pub initial_frame_clock: Cell<bool>,\n    pub initial_hands_first_frame_over: Cell<bool>,\n    pub initial_hands_all_over: Cell<bool>,\n    pub initial_cannot_hide: Cell<bool>,\n    pub accent: Cell<Option<Color>>,\n    pub accent_asked: Cell<u32>,\n    pub accent_later: Cell<bool>,\n    pub window_limit: Cell<Option<usize>>,\n    pub clipboard: Rc<FakeClipboard>,\n    pub monitors: RefCell<Vec<MonitorInfo>>,\n    pub initial_monitor: RefCell<Option<MonitorInfo>>,\n    pub popups_supported: Cell<bool>,\n    pub single_window: Cell<bool>,\n    pub shows_menus: Cell<bool>,\n    pub menus: RefCell<Vec<(WindowId, Vec<MenuEntry>)>>,\n    pub hosted: Cell<bool>,\n    pub popup_windows: RefCell<Vec<(WindowId, PopupSpec)>>,\n    pub popup_frames: RefCell<Vec<(WindowId, PopupFrame)>>,\n    pub may_quit: RefCell<Option<QuitQuery>>,\n    pub access: RefCell<Vec<(WindowId, AccessSnapshot)>>,\n    /* private fields */\n}",
+      "declaration": "pub struct Control {\n    pub destroyed: RefCell<Vec<WindowId>>,\n    pub created: RefCell<Vec<(WindowId, String)>>,\n    pub descs: RefCell<Vec<WindowDesc>>,\n    pub waits: Cell<u64>,\n    pub initial_dark_mode: Cell<Option<bool>>,\n    pub initial_reduced_motion: Cell<bool>,\n    pub initial_text_scale: Cell<f32>,\n    pub initial_safe_area_insets: Cell<SafeAreaInsets>,\n    pub initial_system_controls: Cell<Rect>,\n    pub initial_refresh_millihertz: Cell<Option<u32>>,\n    pub initial_frame_clock: Cell<bool>,\n    pub initial_hands_first_frame_over: Cell<bool>,\n    pub initial_hands_all_over: Cell<bool>,\n    pub initial_cannot_hide: Cell<bool>,\n    pub accent: Cell<Option<Color>>,\n    pub accent_asked: Cell<u32>,\n    pub accent_later: Cell<bool>,\n    pub window_limit: Cell<Option<usize>>,\n    pub clipboard: Rc<FakeClipboard>,\n    pub monitors: RefCell<Vec<MonitorInfo>>,\n    pub initial_monitor: RefCell<Option<MonitorInfo>>,\n    pub popups_supported: Cell<bool>,\n    pub single_window: Cell<bool>,\n    pub shows_menus: Cell<bool>,\n    pub menus: RefCell<Vec<(WindowId, Vec<MenuEntry>)>>,\n    pub hosted: Cell<bool>,\n    pub popup_windows: RefCell<Vec<(WindowId, PopupSpec)>>,\n    pub popup_frames: RefCell<Vec<(WindowId, PopupFrame)>>,\n    pub may_quit: RefCell<Option<QuitQuery>>,\n    pub access: RefCell<Vec<(WindowId, AccessSnapshot)>>,\n    /* private fields */\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -15745,6 +15788,11 @@
           "name": "initial_safe_area_insets",
           "type": "Cell<SafeAreaInsets>",
           "docs": "What a window made from now on reports of safe-area insets."
+        },
+        {
+          "name": "initial_system_controls",
+          "type": "Cell<Rect>",
+          "docs": "Where a window made from now on reports the controls that the system draws over its content."
         },
         {
           "name": "initial_refresh_millihertz",
@@ -20215,6 +20263,22 @@
       "traits": [
         "ElgNew"
       ]
+    },
+    {
+      "name": "enclosing_animation",
+      "slug": "enclosing-animation",
+      "kind": "fn",
+      "category": "internals",
+      "crate": "elg-animation",
+      "importPath": "eleganceui::prelude::enclosing_animation",
+      "summary": "The animation around what is asked for now, for what is done later and not by an effect: that of the with_animation it is asked in, or of the effect that asks for it.",
+      "docs": "The animation around what is asked for now, for what is done later and not by an effect: that of the\n`with_animation` it is asked in, or of the effect that asks for it.",
+      "declaration": "pub fn enclosing_animation() -> Option<Rc<Animation>>",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": []
     },
     {
       "name": "encode_wav",
@@ -29383,16 +29447,16 @@
         },
         {
           "name": "spacing",
-          "signature": "pub fn spacing(self, spacing: impl Number) -> Self",
+          "signature": "pub fn spacing(self, spacing: impl IntoProp<f32>) -> Self",
           "params": [
             {
               "name": "spacing",
-              "type": "impl Number"
+              "type": "impl IntoProp<f32>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The gap between children, instead of the default."
+          "docs": "The gap between children, instead of the default. It can follow state, and glides as that changes in an\nanimation."
         }
       ],
       "traits": [
@@ -33791,11 +33855,11 @@
         },
         {
           "name": "aspect_ratio",
-          "signature": "fn aspect_ratio(self, ratio: impl Number, mode: impl Into<ContentMode>) -> Out",
+          "signature": "fn aspect_ratio(self, ratio: impl IntoProp<f32>, mode: impl Into<ContentMode>) -> Out",
           "params": [
             {
               "name": "ratio",
-              "type": "impl Number"
+              "type": "impl IntoProp<f32>"
             },
             {
               "name": "mode",
@@ -33804,7 +33868,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Sizes the view at an aspect ratio: width divided by height, or with `None` that of the\nview's ideal size.\n\nPanics with a usage error when the ratio is not positive and finite."
+          "docs": "Sizes the view at an aspect ratio: width divided by height, or with `None` that of the\nview's ideal size. It can follow state, and the view glides to its size as that changes in an animation.\n\nPanics with a usage error when the ratio is not positive and finite. One that follows state is that of the\nview's ideal size while it is not."
         },
         {
           "name": "aspect_ratio_with",
@@ -39603,6 +39667,22 @@
           "docs": ""
         }
       ],
+      "variants": [],
+      "methods": [],
+      "traits": []
+    },
+    {
+      "name": "open_transaction",
+      "slug": "open-transaction",
+      "kind": "fn",
+      "category": "internals",
+      "crate": "elg-reactive",
+      "importPath": "eleganceui::prelude::open_transaction",
+      "summary": "The transaction that a write made now is in: that of the open begin_transaction, if any.",
+      "docs": "The transaction that a write made now is in: that of the open `begin_transaction`, if any.",
+      "declaration": "pub fn open_transaction() -> Option<Transaction>",
+      "dslOverloads": [],
+      "fields": [],
       "variants": [],
       "methods": [],
       "traits": []
@@ -47416,7 +47496,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ScrollPosition",
       "summary": "Scrolls a scroll view from code, and says where it is: make one, give it to the scroll view, and call it from event handlers.",
-      "docs": "Scrolls a scroll view from code, and says where it is: make one, give it to the scroll view, and call\nit from event handlers. Copies are of the same scroll view.",
+      "docs": "Scrolls a scroll view from code, and says where it is: make one, give it to the scroll view, and call\nit from event handlers. Copies are of the same scroll view.\n\nThe view jumps to where it is asked to go, and glides there where it is asked within\n`with_animation`, or where an `animation` around\nit runs:\n\n```rust\nwith_animation(Animation::smooth(0.45), || scroll.scroll_to_end());\n```\n\nA position that a scroll view had before gives its place to the next view that has it: of a lazy list, that is the row\nthat was at the start of the view. So a view that is made again, as when a tab is shown again, goes on where it was.",
       "declaration": "pub struct ScrollPosition { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -47432,13 +47512,8 @@
         },
         {
           "name": "scroll_to_top",
-          "signature": "pub fn scroll_to_top(&self, animated: bool)",
-          "params": [
-            {
-              "name": "animated",
-              "type": "bool"
-            }
-          ],
+          "signature": "pub fn scroll_to_top(&self)",
+          "params": [],
           "returns": null,
           "hasSelf": true,
           "docs": "Scrolls to the top, keeping the horizontal offset. It is done in the next layout of the scroll\nview; before it is built, in its first."
@@ -47454,7 +47529,7 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Scrolls the item of a list inside it, which has this key, to the top, without gliding: of a lazy list, or of a\n`ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls\nboth ways goes across no further than it takes for an item of a `ForEach` to be in sight, and\nstays where it is for one of a lazy list."
+          "docs": "Scrolls the item of a list inside it, which has this key, to the top: of a lazy list, or of a\n`ForEach` in any other view. Nothing happens if no list inside has the key. A view that scrolls\nboth ways goes across no further than it takes for an item of a `ForEach` to be in sight, and\nstays where it is for one of a lazy list."
         },
         {
           "name": "reveal",
@@ -47467,32 +47542,23 @@
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Scrolls no further than it takes for the item with this key to be in sight, without gliding, and not at all where\nit is: for the row that was chosen from elsewhere, or with the keys. The items are those of\n`scroll_to`."
+          "docs": "Scrolls no further than it takes for the item with this key to be in sight, and not at all where it is: for the\nrow that was chosen from elsewhere, or with the keys. The items are those of `scroll_to`."
         },
         {
           "name": "scroll_to_end",
-          "signature": "pub fn scroll_to_end(&self, animated: bool)",
-          "params": [
-            {
-              "name": "animated",
-              "type": "bool"
-            }
-          ],
+          "signature": "pub fn scroll_to_end(&self)",
+          "params": [],
           "returns": null,
           "hasSelf": true,
           "docs": "Scrolls to the end, keeping the horizontal offset."
         },
         {
           "name": "scroll_to_offset",
-          "signature": "pub fn scroll_to_offset(&self, offset: Point, animated: bool)",
+          "signature": "pub fn scroll_to_offset(&self, offset: Point)",
           "params": [
             {
               "name": "offset",
               "type": "Point"
-            },
-            {
-              "name": "animated",
-              "type": "bool"
             }
           ],
           "returns": null,
@@ -64616,16 +64682,16 @@
         },
         {
           "name": "spacing",
-          "signature": "pub fn spacing(self, spacing: impl Number) -> Self",
+          "signature": "pub fn spacing(self, spacing: impl IntoProp<f32>) -> Self",
           "params": [
             {
               "name": "spacing",
-              "type": "impl Number"
+              "type": "impl IntoProp<f32>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The gap between children, instead of the default."
+          "docs": "The gap between children, instead of the default. It can follow state, and glides as that changes in an\nanimation."
         }
       ],
       "traits": [
@@ -68058,7 +68124,7 @@
       "crate": "elg-animation",
       "importPath": "eleganceui::prelude::with_animation",
       "summary": "Runs changes, so that the effects its writes schedule run with animation.",
-      "docs": "Runs `changes`, so that the effects its writes schedule run with `animation`. Calls nest: the\ninner animation applies inside, and the outer one again after it returns.",
+      "docs": "Runs `changes`, so that the effects its writes schedule run with `animation`. Calls nest: the\ninner animation applies inside, and the outer one again after it returns.\n\nWhat glides with it:\n\n- where a view is and how large, whatever changed it: its frame, padding, the spacing of the stack around it, a row\n  that came before it. `.animates_layout(false)` turns that off for a view and what is inside it;\n- what a view is drawn with: colors and gradients, opacity, offset, scale, rotation, blur, shadows, corners, the\n  width of a border, the value of a slider or a progress;\n- views that come and go, as their `.transition` says, also the rows of a lazy stack;\n- scrolling from code, with a `ScrollPosition`.\n\nWhat changes at once: the content and the font of a text, what a `Canvas` draws, and the page of a tab view. Popovers,\nmenus, tooltips and sheets come and go with a motion of their own.",
       "declaration": "pub fn with_animation<R>(\n    animation: impl Into<Animation>,\n    changes: impl FnOnce() -> R,\n) -> R",
       "dslOverloads": [],
       "fields": [

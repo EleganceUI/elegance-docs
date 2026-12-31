@@ -90,7 +90,7 @@ When you only need a single decoration behind or on top of one view without chan
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `spacing` | `f32` | `8.0` | Gap in logical points inserted between adjacent children in VStack and HStack. |
+| `spacing` | `impl IntoProp<f32>` | `8.0` | Gap in logical points inserted between adjacent children in VStack and HStack. Can follow state, and glides inside with_animation(...). |
 | `alignment (VStack)` | `HorizontalAlignment` | `.center` | Horizontal placement of children: .leading, .center, or .trailing. |
 | `alignment (HStack)` | `VerticalAlignment` | `.center` | Vertical placement: .top, .center, .bottom, .first_text_baseline, or .last_text_baseline. |
 | `alignment (ZStack)` | `Alignment` | `.center` | 2D placement of layered children (.top_leading, .center, .bottom_trailing, and similar). |

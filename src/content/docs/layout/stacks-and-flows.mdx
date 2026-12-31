@@ -96,9 +96,9 @@ When you only need a single decoration behind or on top of one view without chan
   items={[
     {
       name: 'spacing',
-      type: 'f32',
+      type: 'impl IntoProp<f32>',
       defaultVal: '8.0',
-      description: 'Gap in logical points inserted between adjacent children in VStack and HStack.',
+      description: 'Gap in logical points inserted between adjacent children in VStack and HStack. Can follow state, and glides inside with_animation(...).',
     },
     {
       name: 'alignment (VStack)',

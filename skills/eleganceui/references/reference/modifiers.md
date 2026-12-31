@@ -8,7 +8,7 @@
 Spacing, fixed and flexible frames, aspect ratio, safe areas, and size or position observers.
 
 - **`.aspect_ratio()`** (`LayoutExt`): Sizes the view at an aspect ratio: width divided by height, or with None that of the view's ideal size.
-  `fn aspect_ratio(self, ratio: impl Number, mode: impl Into<ContentMode>) -> Out`
+  `fn aspect_ratio(self, ratio: impl IntoProp<f32>, mode: impl Into<ContentMode>) -> Out`
 - **`.aspect_ratio_with()`** (`LayoutExt`): An aspect ratio as options say, where the ratio is the view's own (an image's) unless it is given: .aspect_ratio(mode: .fill) or .aspect_ratio(ratio: 1.5, mode: .fill).
   `fn aspect_ratio_with( self, options: impl FnOnce(AspectRatioOptions) -> AspectRatioOptions, ) -> Out`
 - **`.container_relative_frame()`** (`LayoutExt`): Sizes the view along axes to match its enclosing container (or scroll viewport).

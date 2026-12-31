@@ -63,9 +63,20 @@ elg! {
                 .transition(Transition::opacity().combined(Transition::offset(0.0, -8.0)))
         }
     }
-    .animates_layout(true)
 }
 ```
+
+### What Follows `with_animation`
+
+| Follows the animation | Changes at once |
+|---|---|
+| Position and size, whatever changed them: a frame, padding, the `spacing` of a stack, an aspect ratio, a row that came before | The content and the font of a `Text` |
+| Colors and gradients, opacity, offset, scale, rotation, blur, shadows, corner radii, border widths | What a `Canvas` draws |
+| The value of a `Slider` or `Progress`, the chosen segment of a segmented `Picker` | The page of a `TabView` |
+| Views that come and go, including the rows of `LazyVStack` and `LazyHStack` | |
+| Scrolling with a `ScrollPosition` | |
+
+Popovers, menus, tooltips, and sheets come and go with a motion of their own.
 
 > **WARNING: Modifier order matters for .animation(...)**
 > `.animation(curve, watching)` only animates visual modifiers attached **above** it in the chain. If you put `.scale_effect(...)` after `.animation(...)`, the scale change will snap immediately instead of interpolating. Put `.animation(...)` at the bottom of the modifiers you want animated.
@@ -88,7 +99,7 @@ Springs are usually the best default for interactive UI because they inherit vel
 
 ## Layout Animations (`.animates_layout`)
 
-Layout changes (adding an item to a stack, changing padding, or resizing a panel) normally apply immediately so text and scroll views stay rock-steady. Opt a container or element into smooth frame interpolation with `.animates_layout(true)` (`AnimationExt`):
+Layout changes (adding an item to a stack, changing padding, or resizing a panel) glide when the state behind them changes inside `with_animation`, and apply at once otherwise:
 
 ```rust
 let wide = State::new(false);
@@ -98,7 +109,6 @@ elg! {
         RoundedRectangle(12)
             .fill(.accent)
             .frame(width: move || if wide.get() { 260.0 } else { 110.0 }, height: 48)
-            .animates_layout(true)
 
         Button("Resize", move || {
             with_animation(Animation::spring(0.4, 0.82), move || wide.toggle());
@@ -107,11 +117,13 @@ elg! {
 }
 ```
 
+Use `.animates_layout(false)` (`AnimationExt`) on a view that should go straight to its new frame, along with everything inside it, such as a text editor beside a panel that slides open.
+
 During a layout animation, Elegance tracks two frames for every element: its **target frame** (used by layout) and its **drawn frame** (interpolated each tick). Both painting and pointer hit testing use the drawn frame, so clicking a moving card always hits where it actually appears on screen.
 
 ## Mount & Unmount Transitions (`.transition`)
 
-When a view enters or leaves the tree inside an `if` branch or a `ForEach` list during a `with_animation(...)` transaction, attach `.transition(...)` to define its entrance and exit animation.
+When a view enters or leaves the tree inside an `if` branch or a `ForEach` list during a `with_animation(...)` transaction, it fades. Attach `.transition(...)` to define another entrance and exit animation. This works the same in `VStack`, `HStack`, `LazyVStack`, and `LazyHStack`.
 
 Elegance keeps exiting elements mounted under their parent until the exit finishes, skips them during layout so remaining siblings slide smoothly into place, and disposes their reactive scope once the animation completes.
 
@@ -148,7 +160,6 @@ elg! {
                 .transition(row_transition.clone())
         }
     }
-    .animates_layout(true)
 }
 ```
 
@@ -173,6 +184,6 @@ Ready for multi-stage choreographies, phase loops, frame-clock scenes, and share
 
 - [`Animation`](../../reference/animation.md) (struct): Timing curve or spring physics with delay, repeat, and reduced-motion support.
 - [`with_animation`](../../reference/animation.md) (fn): Runs state mutations inside an explicit animation transaction.
-- [`AnimationExt`](../../reference/modifiers.md) (trait): The family with .animation(curve, watching) for visual modifiers and .animates_layout(true) for frames.
+- [`AnimationExt`](../../reference/modifiers.md) (trait): The family with .animation(curve, watching) for visual modifiers and .animates_layout(false) to keep frames from gliding.
 - [`Transition`](../../reference/animation.md) (struct): Composable mount/unmount entrance and exit effects.
 - [`Placement`](../../reference/modifiers.md) (trait): Has .transition(...), which every view and component can take in a condition or a list.

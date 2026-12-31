@@ -151,7 +151,7 @@ Elegance tracks each row by its key across list updates:
 
 - **Unchanged key, equal value:** The row is left completely untouched.
 - **Unchanged key, changed value:** Elegance rebuilds the row view and tries an **in-place update** (preserving component `State<T>`, focus, and animations).
-- **Inserted or removed key:** Only the added or removed rows mount or unmount. Inside `with_animation(...)`, rows with `.transition(...)` animate in and out cleanly.
+- **Inserted or removed key:** Only the added or removed rows mount or unmount. Inside `with_animation(...)`, they fade in and out, or use their own `.transition(...)`, and the rows after them glide into place.
 
 Always key items by a stable identifier (`task.id`, database primary key, UUID string), never by the item's vector index. Using indices causes wrong rows to inherit state and transitions whenever an item is inserted or removed in the middle of the list.
 
@@ -182,8 +182,10 @@ Each row mounts once when its key first appears, its `Signal<Download>` updates 
 
 Both `VStack` and `LazyVStack` work with `ForEach`, and each shines in different situations:
 
-- **Use `VStack { ForEach(...) }` for short to medium lists (dozens of items) or animated removals:** A regular `VStack` mounts every item and retains exiting rows while their `.transition(...)` animations play out.
+- **Use `VStack { ForEach(...) }` for short to medium lists (dozens of items):** A regular `VStack` mounts every item.
 - **Use `ScrollView { LazyVStack { ForEach(...) } }` for long lists (hundreds or thousands of items):** `LazyVStack` (and `LazyHStack`) virtualizes the list, mounting only the items near the visible viewport as you scroll.
+
+Rows come and go the same way in both: change the list inside `with_animation(...)`, and a row that leaves stays until its `.transition(...)` has played out.
 
 ```rust
 elg! {

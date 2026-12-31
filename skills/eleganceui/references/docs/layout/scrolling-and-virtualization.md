@@ -208,9 +208,33 @@ effect(move || {
 });
 ```
 
+With `if_hidden(true)` the view only scrolls when some of the row, or of its margin, is out of sight. Here a file that was opened elsewhere goes to the middle of the list, and the list stays still when the file is already visible:
+
+```rust
+scroll.scroll_to_with(file, |to| to.align(ScrollAlignment::Center).if_hidden(true));
+```
+
 Keep a `ScrollPosition` outside a view that is made again, such as the page of a tab, and pass it to the new `ScrollView`: it goes on at the row where the old one was.
 
 `scroll_to` finds rows of a `ForEach` in any stack, lazy or not. Note how it works with lazy lists: because off-screen item heights are estimated until visited, Elegance re-aims as newly mounted rows report their true measured sizes, so the target lands accurately.
+
+### What a Scroll View Scrolls To by Itself
+
+A `ScrollView` keeps the caret in sight while you type, and scrolls to a view that takes the focus (with `Tab`, or because your code [focuses it](../input/focus-and-clipboard.md)) and to the row that is selected with the arrow keys. By default it scrolls no further than it has to and leaves 8 points to the edge. `reveal` changes that, with the same options as `scroll_to_with`:
+
+```rust
+elg! {
+    // More room around the line that is written in.
+    ScrollView(reveal: |to| to.margin(48)) {
+        ArticleEditor()
+    }
+
+    // The line that is written in stays in the middle, as on a typewriter.
+    ScrollView(reveal: |to| to.align(ScrollAlignment::Center)) {
+        ArticleEditor()
+    }
+}
+```
 
 ## Scroll Snapping (`ScrollSnapBehavior` and `.scroll_target()`)
 
@@ -271,6 +295,7 @@ elg! {
 - [`LazyHStack`](../../reference/layout.md) (struct): Virtualized horizontal stack mounting only visible ForEach items.
 - [`ScrollPosition`](../../reference/layout.md) (struct): Programmatic scroll controller and live offset/phase reader.
 - [`ScrollAlignment`](../../reference/layout.md) (enum): Where scroll_to_with puts a row: Start, Center, End, or Nearest.
+- [`ScrollToOptions`](../../reference/layout.md) (struct): Where scroll_to_with and reveal put something: align, margin, and if_hidden.
 - [`ScrollIndicators`](../../reference/layout.md) (enum): When scroll bars show: Automatic, Always, or Never.
 - [`ScrollSnapBehavior`](../../reference/layout.md) (enum): Resting-offset snap modes: None, Paging, Step, ViewAligned, and Custom.
 - [`ScrollMetrics`](../../reference/layout.md) (struct): Live snapshot of scroll offset, velocity, viewport size, content size, and phase.

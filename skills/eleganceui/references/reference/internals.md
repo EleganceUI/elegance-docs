@@ -426,6 +426,7 @@ pub trait ElementKind: Any
 - `fn is_spacer(&mut self, layout: &mut Layout<'_>, element: ElementId) -> bool` - Whether this element is flexible space, which stacks give no default gap next to and fill last.
 - `fn flattened_by_layouts(&self) -> bool` - Whether a layout around this element leaves it out and sees what is inside it instead, as `Layout::layout_children` does: it takes no space and no gap.
 - `fn is_container(&self) -> bool` - Whether the element places any number of views by each other, as a stack does, however many it has now: what is pinned in it stays in it.
+- `fn is_control(&self) -> bool` - Whether the element is a control, such as a button, which has the presses on it to itself.
 - `fn flows_in_text(&self) -> bool` - Whether the text of the one child of this element flows and wraps with what is written around it where the element is in a `Text`, as that of a link does. Only for an element that draws nothing around its child, and gives it the size it is offered itself.
 - `fn event_binding(&self) -> Option<EventBinding>` - The handler of events the element has, if it has one.
 - `fn allows_hit_testing(&self) -> bool` - Whether hit testing visits this element and its subtree.
@@ -1169,7 +1170,7 @@ pub struct TreeRef(/* private */);
 - `pub fn place_settled(&self, root: ElementId, position: Point, proposal: ProposedSize)` - Lays `root` out for `proposal` at `position`, and again while elements that make their children as they are laid out ask to, up to a few times.
 - `pub fn with_kind_mut<K: ElementKind, R>( &self, id: ElementId, f: impl FnOnce(&mut K) -> R, ) -> Option<R>` - Changes the element of kind `K` with `f`, and returns what `f` returns. `None` when the element is gone or is of another kind.
 - `pub fn update_kind<K: ElementKind>( &self, id: ElementId, f: impl FnOnce(&mut K) -> Change, ) -> Option<()>` - Changes the element of kind `K` with `f`, and does what the change asks for. `None` when the element is gone or is of another kind. The same rules apply to `f` as for `with_kind_mut`.
-- `pub fn event_target(&self, id: ElementId) -> Option<EventTarget>` - The handler of events of the element, as it is now; `None` for an element that has none, or that is gone.
+- `pub fn event_target(&self, id: ElementId) -> Option<EventTarget>` - The handler of events of the element, as it is now; `None` for an element that has none, or that is gone. Also for one with `on_press` on a control: it is told of the presses by the control, which has focus, and hears nothing itself.
 - `pub fn reveal(&self, id: ElementId) -> bool` - Scrolls the views that scroll what is around the element `id` far enough that it is in sight, where it is drawn now, and returns whether any scrolled.
 - `pub fn reveal_rect(&self, id: ElementId, frame: Rect) -> bool` - The same for `frame`, a rectangle in the space that the element is laid out in, which need not be where the element is: a place in it that is not made yet.
 - `pub fn drawn_shift(&self, id: ElementId) -> Point` - How far what is drawn inside the element is from where it was laid out: the offsets of the elements above it. A point in the window is moved back by it to be where the element was laid out.

@@ -124,6 +124,8 @@ elg! {
 
 With `dismiss: .never` only your own code closes it. `.menu` takes `dismiss:` as well.
 
+A popover that stays open on a click outside leaves the rest of the window usable, and the keyboard goes where the user clicks: into a text field of the popover, and back to the document with a click there, while the popover stays open. When a popover closes that has the focus, the view that had it before gets it back.
+
 ### Placement Stability and Overflow Rules
 
 When a popover opens, Elegance picks the requested `FloatingEdge` (`Bottom`, `Top`, `Leading`, or `Trailing`) and keeps that side stable while the popover stays open so the panel never jitters back and forth as content grows or the anchor moves. By default (`FloatingOverflow::Clamp`), the panel stops at the boundary edge; pass `.overflow(FloatingOverflow::Flip)` only when you explicitly want it to flip to the opposite side if space runs out. If the anchor view is scrolled completely out of sight, the popover closes automatically (`FloatingDismiss::out_of_sight`).

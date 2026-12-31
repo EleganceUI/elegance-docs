@@ -1369,7 +1369,7 @@ pub struct ScrollSnapRequest {
 ## ScrollToOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::ScrollToOptions;` | **Crate:** `elg-ui`
-- **Summary:** Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.
+- **Summary:** Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to, or what ScrollView::reveal brings into sight.
 
 ```rust
 pub struct ScrollToOptions { /* private fields */ }
@@ -1378,6 +1378,7 @@ pub struct ScrollToOptions { /* private fields */ }
 **Methods:**
 - `pub fn align(self, align: impl Into<ScrollAlignment>) -> Self` - Where in the view the item goes; to the start of it by default.
 - `pub fn margin(self, margin: impl Number) -> Self` - How much room is left between the item and the edge of the view that it goes to, such as for a header that covers the edge. None by default, and 8 points with `ScrollAlignment::Nearest`.
+- `pub fn if_hidden(self, if_hidden: bool) -> Self` - With true, the view stays where it is while all of the item is in sight with its margin, or while an item that is longer than the view fills it. `ScrollAlignment::Nearest` does so anyway.
 
 ## ScrollView
 
@@ -1398,6 +1399,7 @@ pub struct ScrollView { /* private fields */ }
 - `pub fn anchor(self, anchor: impl IntoProp<UnitPoint>) -> Self` - Where it starts, and what it holds on to as the content or the view changes size: the bottom for a log or a chat, the center for a canvas. By default it is the top leading corner. It stays there without animating, or glides with the animation that the size changed in. Scrolled elsewhere, it stays where it is, until it is scrolled back.
 - `pub fn position(self, position: ScrollPosition) -> Self` - A position to scroll it from code with.
 - `pub fn snap_behavior(self, behavior: impl Into<ScrollSnapBehavior>) -> Self` - How the scroll view snaps its resting offset after wheel, trackpad, touch, or bar scrolling.
+- `pub fn reveal(self, options: impl FnOnce(ScrollToOptions) -> ScrollToOptions) -> Self` - Where it brings what it scrolls to by itself: the caret as one types, what takes the focus, and the row that is selected with the keys. No further than it takes for that to be in sight by default.
 - `pub fn on_scroll_phase_change( self, action: impl FnMut(ScrollPhase, ScrollPhase) + 'static, ) -> Self` - Runs `action` with `(previous_phase, new_phase)` whenever the scroll motion phase changes.
 - `pub fn on_scroll_change(self, action: impl FnMut(&ScrollMetrics) + 'static) -> Self` - Runs `action` with live scroll metrics whenever the drawn offset, velocity, or phase changes.
 

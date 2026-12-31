@@ -62,6 +62,33 @@ Choose the button style that matches visual hierarchy:
 - **`BorderedButtonStyle`:** Raised surface with an outline for secondary actions alongside a primary button.
 - **`PlainButtonStyle`:** Unframed label that dims while pressed or disabled, ideal for icon buttons and inline toolbar actions.
 
+### How a Button Was Pressed
+
+Use `.on_press` when it matters how a button was pressed. It works on [any view](../../input/pointer-and-gestures/), and a button that has an action too runs that first. The callback receives a `PressEvent`:
+
+- **`source`**: `PressSource::Pointer`, `Key`, or `Accessibility`.
+- **`modifiers`**: the modifier keys that were held.
+- **`count`**: 1 for a press on its own, 2 for the second of two quick ones, and so on, with the pointer and with the keys alike.
+
+A button that asks before it deletes something can use `count` so that a double click, or `Enter` pressed twice, does not answer its own question:
+
+```rust
+elg! {
+    Button {
+        Text(move || if is_sure.get() { "Are you sure?" } else { "Delete" }.to_string())
+    }
+    .on_press(move |press| {
+        if press.count > 1 {
+            return;
+        }
+
+        if is_sure.get() { delete() } else { is_sure.set(true) }
+    })
+}
+```
+
+For something that only a double click does, use [`.on_double_click`](../../input/pointer-and-gestures/). It takes the second click instead of the button.
+
 ## Navigating and Opening Destinations with `Link`
 
 Use `Link` instead of a plain-styled `Button` whenever clicking opens a URL or moves to another screen. `Link` renders with a pointing-hand cursor and hover underline by default, and reports `AccessRole::Link` to screen readers.

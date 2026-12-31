@@ -11,13 +11,13 @@ Every interactive view in Elegance responds to mice, trackpads, styluses, and to
 
 Rather than wiring a single monolithic event loop, you attach the exact level of input handling a view needs:
 
-- Use **semantic modifiers** (`.on_activate`, `.on_click`, `.hovered`) for buttons, cards, and interactive rows.
+- Use **semantic modifiers** (`.on_press`, `.on_click`, `.hovered`) for buttons, cards, and interactive rows.
 - Use **gesture recognizers** (`DragGesture`, `LongPressGesture`, `MagnifyGesture`, `RotateGesture`) when an interaction has thresholds, velocity, axis locking, or cancellation phases.
 - Drop down to **raw event handlers** (`.on_pointer`, `.on_scroll`, and their `_capture` variants) for custom canvases, scrubbers, or containers that must intercept events before children see them.
 
 ## Clicks, Activation & Hover State
 
-For most custom interactive surfaces, prefer `.on_activate` over `.on_click`. When a view is focusable, `.on_activate` fires from primary mouse clicks, keyboard `Enter`/`Space`, and assistive technology press actions from one callback. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, modifier keys, right-click handling, or multi-click counts.
+For most custom interactive surfaces, prefer `.on_press` over `.on_click`. It makes the view focusable, and one callback hears primary clicks, `Enter`/`Space`, and assistive technology, for which the view is a button named by the text inside. The callback receives a `PressEvent` with the `source` of the press, its `modifiers`, and its `count`. On a control such as a `Button`, `.on_press` runs after the control's own action. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, right-click handling, or a callback for a certain number of clicks.
 
 ```rust
 use eleganceui::prelude::*;
@@ -54,7 +54,7 @@ fn InteractiveCard(title: String, opened: State<bool>) -> impl IntoView {
             }
         })
         .on_double_click(move |_event| clicks.set(0))
-        .on_activate(move || opened.set(true))
+        .on_press(move |_press| opened.set(true))
     }
 }
 ```
@@ -84,9 +84,9 @@ When hovering opens a rich preview or updates a chart crosshair, two specialized
   heading="Core Pointer & Hover Modifiers"
   items={[
     {
-      name: '.on_activate(cb)',
-      type: 'impl FnMut()',
-      description: 'Unified activation callback triggered by primary click, Space/Enter when focused, or assistive technology press.',
+      name: '.on_press(cb)',
+      type: 'impl FnMut(&PressEvent)',
+      description: 'Runs on a primary click, on Space/Enter when focused, or on a press from assistive technology. PressEvent says which of these it was, with modifiers and count. On a control it runs after the control\'s own action.',
     },
     {
       name: '.on_click(cb) / .on_double_click(cb)',

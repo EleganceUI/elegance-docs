@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T20:11:00.667Z",
-  "symbolCount": 953,
+  "generatedAt": "2026-12-31T14:30:27.276Z",
+  "symbolCount": 955,
   "categories": [
     {
       "id": "controls",
@@ -1258,15 +1258,15 @@
         "name": "ScrollToOptions",
         "slug": "scrolltooptions",
         "kind": "struct",
-        "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.",
-        "methodCount": 2
+        "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to, or what ScrollView::reveal brings into sight.",
+        "methodCount": 3
       },
       {
         "name": "ScrollView",
         "slug": "scrollview",
         "kind": "struct",
         "summary": "Content that is shown through a window of its own, which is all the room that the scroll view is offered: the content has its ideal size along the axes that scroll, and what is offered across.",
-        "methodCount": 10
+        "methodCount": 11
       },
       {
         "name": "Section",
@@ -4621,7 +4621,7 @@
         "slug": "eventhandler",
         "kind": "trait",
         "summary": "Receives the events of one mounted view.",
-        "methodCount": 27
+        "methodCount": 28
       },
       {
         "name": "EventModifier",
@@ -4971,6 +4971,20 @@
         "slug": "pointerstyle",
         "kind": "enum",
         "summary": "The shape of the mouse pointer over a view.",
+        "methodCount": 0
+      },
+      {
+        "name": "PressEvent",
+        "slug": "pressevent",
+        "kind": "struct",
+        "summary": "A press of a view with on_press, whatever it was made with.",
+        "methodCount": 0
+      },
+      {
+        "name": "PressSource",
+        "slug": "presssource",
+        "kind": "enum",
+        "summary": "What a view was pressed with.",
         "methodCount": 0
       },
       {
@@ -6322,7 +6336,7 @@
         "slug": "elementkind",
         "kind": "trait",
         "summary": "What an element is and does.",
-        "methodCount": 43
+        "methodCount": 44
       },
       {
         "name": "enclosing_animation",
@@ -13192,6 +13206,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -17168,6 +17183,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -20773,6 +20789,14 @@
           "docs": "Whether the element places any number of views by each other, as a stack does, however many it has now: what is\npinned in it stays in it."
         },
         {
+          "name": "is_control",
+          "signature": "fn is_control(&self) -> bool",
+          "params": [],
+          "returns": "bool",
+          "hasSelf": true,
+          "docs": "Whether the element is a control, such as a button, which has the presses on it to itself."
+        },
+        {
           "name": "flows_in_text",
           "signature": "fn flows_in_text(&self) -> bool",
           "params": [],
@@ -21231,6 +21255,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -22723,17 +22748,17 @@
           "docs": "Runs `action` on the second click, and lets the first one go on to the views outside. On a control, such as a\nbutton, the first click is the control's, and the second is not."
         },
         {
-          "name": "on_activate",
-          "signature": "fn on_activate(self, action: impl FnMut() + 'static) -> Out",
+          "name": "on_press",
+          "signature": "fn on_press(self, action: impl FnMut(&PressEvent) + 'static) -> Out",
           "params": [
             {
               "name": "action",
-              "type": "impl FnMut() + 'static"
+              "type": "impl FnMut(&PressEvent) + 'static"
             }
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Runs `action` on a click, or on Space or Enter with focus, while the view is enabled."
+          "docs": "Runs `action` when the view is pressed: with a click, with Space or Enter while it has focus, or by a screen reader,\nfor which the view is a button named by the text inside. It is told which it was, with which modifiers, and how many\npresses came one right after the other.\n\nOn a control, such as a button, it runs after what the control does itself.\n\n```rust\n// Two quick presses do not also answer what the first one asked.\nButton::default().title(\"Delete\").on_press(|press| {\n    if press.count == 1 {\n        delete();\n    }\n})\n```"
         },
         {
           "name": "on_hover_change",
@@ -23436,6 +23461,14 @@
           "returns": "Option<(Rect, f32)>",
           "hasSelf": true,
           "docs": "Where the text is put, as a rectangle in the window and where the caret is across it, for\nthe input method to show what it has next to it."
+        },
+        {
+          "name": "caret",
+          "signature": "fn caret(&self) -> Option<Rect>",
+          "params": [],
+          "returns": "Option<Rect>",
+          "hasSelf": true,
+          "docs": "Where the caret of a view for text is, in the space that the view is laid out in, once it is."
         },
         {
           "name": "hover_delay",
@@ -32740,7 +32773,7 @@
       "importPath": "eleganceui::prelude::KeyEvent",
       "summary": "",
       "docs": "",
-      "declaration": "pub struct KeyEvent {\n    pub kind: KeyKind,\n    pub key: Key,\n    pub modifiers: Modifiers,\n    pub repeat: bool,\n}",
+      "declaration": "pub struct KeyEvent {\n    pub kind: KeyKind,\n    pub key: Key,\n    pub modifiers: Modifiers,\n    pub repeat: bool,\n    pub press_count: u32,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -32762,6 +32795,11 @@
           "name": "repeat",
           "type": "bool",
           "docs": "The system repeats the key that is held."
+        },
+        {
+          "name": "press_count",
+          "type": "u32",
+          "docs": "How many presses of the key came one right after the other, up to this one: 2 for the second of two. What repeats\na press, and its release, say the same. The window counts them as it gives the event to its views."
         }
       ],
       "variants": [],
@@ -42204,6 +42242,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -44982,6 +45021,82 @@
       "traits": []
     },
     {
+      "name": "PressEvent",
+      "slug": "pressevent",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PressEvent",
+      "summary": "A press of a view with on_press, whatever it was made with.",
+      "docs": "A press of a view with `on_press`, whatever it was made with.",
+      "declaration": "pub struct PressEvent {\n    pub source: PressSource,\n    pub modifiers: Modifiers,\n    pub count: u32,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "source",
+          "type": "PressSource",
+          "docs": ""
+        },
+        {
+          "name": "modifiers",
+          "type": "Modifiers",
+          "docs": ""
+        },
+        {
+          "name": "count",
+          "type": "u32",
+          "docs": "How many presses came one right after the other from the same source, up to this one: 2 for the second click of a\ndouble click, and for an Enter that quickly follows another."
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "PressSource",
+      "slug": "presssource",
+      "kind": "enum",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PressSource",
+      "summary": "What a view was pressed with.",
+      "docs": "What a view was pressed with.",
+      "declaration": "pub enum PressSource {\n    Pointer,\n    Key,\n    Accessibility,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Pointer",
+          "signature": "Pointer",
+          "docs": "The mouse, a finger or a pen."
+        },
+        {
+          "name": "Key",
+          "signature": "Key",
+          "docs": "A key, such as Space or Enter while the view had focus."
+        },
+        {
+          "name": "Accessibility",
+          "signature": "Accessibility",
+          "docs": "A screen reader, or another tool that uses the app for someone."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "primary_modifier",
       "slug": "primary-modifier",
       "kind": "fn",
@@ -47359,6 +47474,7 @@
       "variants": [],
       "methods": [],
       "traits": [
+        "Element",
         "ElgNew"
       ]
     },
@@ -49260,8 +49376,8 @@
       "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ScrollToOptions",
-      "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.",
-      "docs": "Where in the view an item goes that `ScrollPosition::scroll_to_with` scrolls to.",
+      "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to, or what ScrollView::reveal brings into sight.",
+      "docs": "Where in the view an item goes that `ScrollPosition::scroll_to_with` scrolls to, or what `ScrollView::reveal`\nbrings into sight.",
       "declaration": "pub struct ScrollToOptions { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -49292,6 +49408,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "How much room is left between the item and the edge of the view that it goes to, such as for a header that\ncovers the edge. None by default, and 8 points with `ScrollAlignment::Nearest`."
+        },
+        {
+          "name": "if_hidden",
+          "signature": "pub fn if_hidden(self, if_hidden: bool) -> Self",
+          "params": [
+            {
+              "name": "if_hidden",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "With true, the view stays where it is while all of the item is in sight with its margin, or while an item that is\nlonger than the view fills it. `ScrollAlignment::Nearest` does so anyway."
         }
       ],
       "traits": [
@@ -49423,6 +49552,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "How the scroll view snaps its resting offset after wheel, trackpad, touch, or bar scrolling."
+        },
+        {
+          "name": "reveal",
+          "signature": "pub fn reveal(self, options: impl FnOnce(ScrollToOptions) -> ScrollToOptions) -> Self",
+          "params": [
+            {
+              "name": "options",
+              "type": "impl FnOnce(ScrollToOptions) -> ScrollToOptions"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Where it brings what it scrolls to by itself: the caret as one types, what takes the focus, and the row that is\nselected with the keys. No further than it takes for that to be in sight by default.\n\n```rust\n// The line that one writes in stays in the middle.\nScrollView::new(page).reveal(|to| to.align(ScrollAlignment::Center))\n```"
         },
         {
           "name": "on_scroll_phase_change",
@@ -63309,7 +63451,7 @@
           ],
           "returns": "Option<EventTarget>",
           "hasSelf": true,
-          "docs": "The handler of events of the element, as it is now; `None` for an element that has none, or\nthat is gone."
+          "docs": "The handler of events of the element, as it is now; `None` for an element that has none, or\nthat is gone. Also for one with `on_press` on a control: it is told of the presses by the control, which has focus,\nand hears nothing itself."
         },
         {
           "name": "reveal",
@@ -65538,7 +65680,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::View",
       "summary": "An immutable description of what to show.",
-      "docs": "An immutable description of what to show. Cheap to copy and to mount any number of times.\n\n# Finding View Modifiers\n\nThe modifiers are in families, each a trait (all re-exported in `eleganceui::prelude::*`). A `View` and the views\nof the framework have all of them; a `Component` has those that it derives, and\n`Placement`, which every view has. See `crate::ext`.\n\nControl-specific `.style(...)` methods live directly on each concrete control (for example\n`crate::Button::style`), while subtree-wide styling uses `crate::EnvironmentExt::control_style`.\n\n| What it is for | Modifiers | Trait |\n|---|---|---|\n| Padding, frames, safe areas, the size and geometry it has | `.padding`, `.frame`, `.container_relative_frame`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`, `.coordinate_space` | `crate::LayoutExt` |\n| Backgrounds, borders, clips, shadows, filters, transforms | `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.rotation_effect`, `.scale_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted` | `crate::StyleExt` |\n| Fonts and typography | `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_spacing`, `.line_height`, `.line_limit`, `.tracking`, `.underline`, `.strikethrough`, `.text_shadow`, `.text_stroke` | `crate::TextExt` |\n| Pointer, keys, gestures, focus, drag and drop, selection | `.on_click`, `.on_double_click`, `.on_activate`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_scroll`, `.on_drag`, `.on_long_press`, `.on_magnify`, `.on_rotate`, `.disabled`, `.pointer_style`, `.window_drag_area`, `.focused`, `.focusable`, `.focus_scope`, `.focus_visible`, `.focus_ring`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection` | `crate::EventExt` |\n| Overlays and menus | `.popover`, `.sheet`, `.alert`, `.tooltip`, `.menu`, `.context_menu`, `.floating`, `.floating_container` | `crate::OverlayExt` |\n| Animations and keyframes | `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry` | `crate::AnimationExt` |\n| Theme, tokens, control styles, links, environment | `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.reduced_motion`, `.layout_direction`, `.open_url_handler`, `.open_in_new_window_handler` | `crate::EnvironmentExt` |\n| What runs as it appears or changes, and tasks | `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id` | `crate::LifecycleExt` |\n| Accessibility and live regions | `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`, `.accessibility_hidden`, `.accessibility_action` | `crate::AccessibilityExt` |\n| Modifiers of your own | `.modifier`, `.modifiers`, `.apply`, `.layout_modifier`, `.decoration_modifier`, `.effect_modifier`, `.event_modifier` | `crate::ModifierExt` |\n| What it says to the view it is in, and its identity | `.grid_cell_columns`, `.grid_cell_alignment`, `.grid_column_alignment`, `.pane_size`, `.pane_visible`, `.scroll_target`, `.layout_value`, `.layout_priority`, `.z_index`, `.id`, `.transition` | `crate::Placement` |\n\nFor shapes (`crate::Shape` / `crate::IntoShape`), `.fill`, `.stroke`, `.stroke_border`, and\n`.trim` live on `crate::ShapeExt`.",
+      "docs": "An immutable description of what to show. Cheap to copy and to mount any number of times.\n\n# Finding View Modifiers\n\nThe modifiers are in families, each a trait (all re-exported in `eleganceui::prelude::*`). A `View` and the views\nof the framework have all of them; a `Component` has those that it derives, and\n`Placement`, which every view has. See `crate::ext`.\n\nControl-specific `.style(...)` methods live directly on each concrete control (for example\n`crate::Button::style`), while subtree-wide styling uses `crate::EnvironmentExt::control_style`.\n\n| What it is for | Modifiers | Trait |\n|---|---|---|\n| Padding, frames, safe areas, the size and geometry it has | `.padding`, `.frame`, `.container_relative_frame`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`, `.coordinate_space` | `crate::LayoutExt` |\n| Backgrounds, borders, clips, shadows, filters, transforms | `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.rotation_effect`, `.scale_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted` | `crate::StyleExt` |\n| Fonts and typography | `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_spacing`, `.line_height`, `.line_limit`, `.tracking`, `.underline`, `.strikethrough`, `.text_shadow`, `.text_stroke` | `crate::TextExt` |\n| Pointer, keys, gestures, focus, drag and drop, selection | `.on_click`, `.on_double_click`, `.on_press`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_scroll`, `.on_drag`, `.on_long_press`, `.on_magnify`, `.on_rotate`, `.disabled`, `.pointer_style`, `.window_drag_area`, `.focused`, `.focusable`, `.focus_scope`, `.focus_visible`, `.focus_ring`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection` | `crate::EventExt` |\n| Overlays and menus | `.popover`, `.sheet`, `.alert`, `.tooltip`, `.menu`, `.context_menu`, `.floating`, `.floating_container` | `crate::OverlayExt` |\n| Animations and keyframes | `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry` | `crate::AnimationExt` |\n| Theme, tokens, control styles, links, environment | `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.reduced_motion`, `.layout_direction`, `.open_url_handler`, `.open_in_new_window_handler` | `crate::EnvironmentExt` |\n| What runs as it appears or changes, and tasks | `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id` | `crate::LifecycleExt` |\n| Accessibility and live regions | `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`, `.accessibility_hidden`, `.accessibility_action` | `crate::AccessibilityExt` |\n| Modifiers of your own | `.modifier`, `.modifiers`, `.apply`, `.layout_modifier`, `.decoration_modifier`, `.effect_modifier`, `.event_modifier` | `crate::ModifierExt` |\n| What it says to the view it is in, and its identity | `.grid_cell_columns`, `.grid_cell_alignment`, `.grid_column_alignment`, `.pane_size`, `.pane_visible`, `.scroll_target`, `.layout_value`, `.layout_priority`, `.z_index`, `.id`, `.transition` | `crate::Placement` |\n\nFor shapes (`crate::Shape` / `crate::IntoShape`), `.fill`, `.stroke`, `.stroke_border`, and\n`.trim` live on `crate::ShapeExt`.",
       "declaration": "pub struct View { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],

@@ -270,8 +270,6 @@ Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and r
   `fn hovered(self, is_hovered: impl IntoBinding<bool>) -> Out`
 - **`.key_context()`** (`EventExt`): What the KeyContext of a binding knows the view by, with spaces between the words: Pane right.
   `fn key_context(self, words: impl IntoProp<String>) -> Out`
-- **`.on_activate()`** (`EventExt`): Runs action on a click, or on Space or Enter with focus, while the view is enabled.
-  `fn on_activate(self, action: impl FnMut() + 'static) -> Out`
 - **`.on_click()`** (`EventExt`): Runs action when the left button is pressed and released inside the view.
   `fn on_click(self, action: impl FnMut(&ClickEvent) + 'static) -> Out`
 - **`.on_click_with()`** (`EventExt`): Runs action for the clicks that options say.
@@ -312,6 +310,8 @@ Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and r
   `fn on_pointer_enter(self, action: impl FnMut() + 'static) -> Out`
 - **`.on_pointer_leave()`** (`EventExt`): Runs action as the pointer leaves the view, without the hover delay.
   `fn on_pointer_leave(self, action: impl FnMut() + 'static) -> Out`
+- **`.on_press()`** (`EventExt`): Runs action when the view is pressed: with a click, with Space or Enter while it has focus, or by a screen reader, for which the view is a button named by the text inside.
+  `fn on_press(self, action: impl FnMut(&PressEvent) + 'static) -> Out`
 - **`.on_rotate()`** (`EventExt`): Runs action as a twist over the view goes on.
   `fn on_rotate(self, action: impl FnMut(&RotateEvent) + 'static) -> Out`
 - **`.on_scroll()`** (`EventExt`): Wheel and touch pad scrolling, with locations from the top left corner of the view.

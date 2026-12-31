@@ -1,7 +1,7 @@
 # Elegance API Reference: Events, Focus & Accessibility
 
 > Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
-> 90 public symbols.
+> 89 public symbols.
 
 ## AccessibilityAction
 
@@ -721,7 +721,7 @@ pub struct FocusHandle { /* private fields */ }
 ```
 
 **Methods:**
-- `pub fn new() -> Self` - Creates an unbound focus handle to pass to `.focus_scope_with` or `.focus_trap_with`.
+- `pub fn new() -> Self` - Creates an unbound focus handle to pass to `.focus_scope_with`.
 - `pub fn from_manager(focus: FocusManager) -> Self` - Creates a window-level handle backed by `focus`.
 - `pub fn from_environment(environment: &EnvironmentValues) -> Option<Self>` - Returns the nearest enclosing focus scope handle from `FocusScopeKey`, or else a window-level handle from `FocusKey`.
 - `pub fn is_attached(&self) -> bool` - Whether this handle is connected to a live window focus manager (and live scope, if bound).
@@ -858,7 +858,7 @@ pub enum FocusRole {
 ```rust
 pub struct FocusScopeOptions {
     pub trap: Prop<bool>,
-    pub auto_focus: bool,
+    pub auto_focus: Option<bool>,
     pub restore_focus: bool,
     pub handle: Option<FocusHandle>,
 }
@@ -866,40 +866,16 @@ pub struct FocusScopeOptions {
 
 **Fields:**
 - `trap: Prop<bool>`: Whether Tab / Shift+Tab traversal is trapped inside this scope.
-- `auto_focus: bool`: Whether mounting or activating the scope moves focus inside it when focus is outside.
+- `auto_focus: Option<bool>`: Whether focus moves inside, if it is outside, as the scope appears and as it starts to trap. Unset, it only does as the scope starts to trap.
 - `restore_focus: bool`: Whether unmounting or deactivating the scope restores focus to where it was previously.
 - `handle: Option<FocusHandle>`: Optional handle to bind to this scope for programmatic traversal and restoration.
 
 **Methods:**
 - `pub fn new() -> Self`
 - `pub fn trap(self, trap: impl IntoProp<bool>) -> Self` - Whether Tab / Shift+Tab traversal is trapped inside this scope.
-- `pub fn auto_focus(self, auto_focus: bool) -> Self` - Whether mounting or activating the scope moves focus inside it when focus is outside.
+- `pub fn auto_focus(self, auto_focus: bool) -> Self` - Whether focus moves inside, if it is outside, as the scope appears and as it starts to trap. By default it only does as the scope starts to trap.
 - `pub fn restore_focus(self, restore_focus: bool) -> Self` - Whether unmounting or deactivating the scope restores focus to where it was before.
 - `pub fn handle(self, handle: FocusHandle) -> Self` - Binds `handle` to this scope so callers can traverse or restore focus programmatically.
-
-## FocusTrapOptions
-
-- **Kind:** `struct` | **Import:** `use eleganceui::prelude::FocusTrapOptions;` | **Crate:** `elg-ui`
-- **Summary:** Configuration for EventExt::focus_trap_with.
-
-```rust
-pub struct FocusTrapOptions {
-    pub auto_focus: bool,
-    pub restore_focus: bool,
-    pub handle: Option<FocusHandle>,
-}
-```
-
-**Fields:**
-- `auto_focus: bool`: Whether activating the trap moves focus inside it when focus is outside (default `true`).
-- `restore_focus: bool`: Whether deactivating or unmounting the trap restores previous focus (default `true`).
-- `handle: Option<FocusHandle>`: Optional handle to bind to this trap scope for programmatic traversal and restoration.
-
-**Methods:**
-- `pub fn new() -> Self`
-- `pub fn auto_focus(self, auto_focus: bool) -> Self` - Whether activating the trap moves focus inside it when focus is outside.
-- `pub fn restore_focus(self, restore_focus: bool) -> Self` - Whether deactivating or unmounting the trap restores previous focus.
-- `pub fn handle(self, handle: FocusHandle) -> Self` - Binds `handle` to this trap scope so callers can traverse or restore focus programmatically.
 
 ## Gesture
 
@@ -1183,12 +1159,13 @@ pub struct KeyEvent {
 ## KeyframeAnimatorOptions
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::KeyframeAnimatorOptions;` | **Crate:** `elg-ui`
-- **Summary:** Playback and anchor options for AnimationExt.
+- **Summary:** When and how AnimationExt::keyframe_animator_with plays: once on mount, unless there is a trigger or an active.
 
 ```rust
 pub struct KeyframeAnimatorOptions {
     pub playback: KeyframePlayback,
     pub anchor: UnitPoint,
+    /* private fields */
 }
 ```
 
@@ -1197,6 +1174,8 @@ pub struct KeyframeAnimatorOptions {
 - `anchor: UnitPoint`
 
 **Methods:**
+- `pub fn trigger(self, trigger: impl AnimationValue + Clone) -> Self` - Stays as it is until `trigger` changes, and plays from the start each time that it does.
+- `pub fn active(self, active: impl IntoProp<bool>) -> Self` - Plays while `active` is true, and goes back to how it was when it is not.
 - `pub fn repeating(self, repeating: bool) -> Self` - Plays forever when `true`, or once when `false`.
 - `pub fn repeat_count(self, count: i32) -> Self` - Plays `count` times (at least once).
 - `pub fn autoreverses(self, autoreverses: bool) -> Self` - Runs backwards on every second play when `true`.

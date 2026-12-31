@@ -356,15 +356,7 @@ pub struct WindowHandle { /* private fields */ }
 - `pub fn start_text_input(&self, secure: bool)` - Starts text input in the window: the text the user types, and what the input method is composing, come as `InputEvent::TextCommit` and `InputEvent::TextComposition`. `secure`: what is typed is not to be learned by the system, as for a password. Does nothing for a window that has closed.
 - `pub fn stop_text_input(&self)` - Stops what `start_text_input` started.
 - `pub fn set_text_input_area(&self, area: Rect, cursor: f32)` - Says where text is being put, as a rectangle in points of the window's content and where the cursor is across it, for the system to show what it has for the input next to it.
-- `pub fn set_clipboard_text(&self, text: &str)` - Puts `text` on the system clipboard. Does nothing for a window that has closed; if the platform cannot, a warning is logged.
-- `pub fn clipboard_text(&self) -> Option<String>` - The text on the system clipboard. None for a window that has closed, where there is no clipboard or no text on it, or when the platform cannot read it, which logs a warning.
-- `pub fn set_clipboard_html(&self, html: &str, alt_text: Option<&str>)` - Puts `html` on the system clipboard, optionally alongside a plain-text fallback `alt_text`. Does nothing for a window that has closed; logs a warning if unsupported or if writing fails.
-- `pub fn clipboard_html(&self) -> Option<String>` - The HTML fragment on the system clipboard, if any.
-- `pub fn set_clipboard_image(&self, image: &ClipboardImage)` - Puts an RGBA `image` on the system clipboard. Does nothing for a window that has closed; logs a warning if unsupported or if writing fails.
-- `pub fn clipboard_image(&self) -> Option<ClipboardImage>` - The RGBA image on the system clipboard, if any.
-- `pub fn set_clipboard_files(&self, paths: &[PathBuf])` - Puts a list of file `paths` on the system clipboard. Does nothing for a window that has closed; logs a warning if unsupported or if writing fails.
-- `pub fn clipboard_files(&self) -> Option<Vec<PathBuf>>` - The list of file paths on the system clipboard, if any.
-- `pub fn clear_clipboard(&self)` - Clears the system clipboard. Does nothing for a window that has closed.
+- `pub fn clipboard(&self) -> ClipboardHandle` - The system clipboard, as views have it from `ClipboardKey`. It reads nothing and writes nowhere once the window has closed. What the platform cannot do logs a warning.
 - `pub fn on_presented(&self, callback: impl FnOnce(bool) + 'static)` - Asks to be told whether the window's frame was presented: `callback` is called once, on the UI thread, between events and never inside this call, with true if it was and false if the window was hidden or minimized or closed before the result was known. The frame it is about is the one the asking turn posts, or the next one when the turn leaves changes for a frame, or else the last one drawn.
 
 ## WindowMaterial

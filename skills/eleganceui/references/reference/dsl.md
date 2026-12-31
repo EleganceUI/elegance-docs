@@ -175,7 +175,7 @@ pub trait ModifierFn: FnOnce(View) -> View + Clone + 'static
 ## Number
 
 - **Kind:** `trait` | **Import:** `use eleganceui::prelude::Number;` | **Crate:** `elg-ui`
-- **Summary:** A number of any type, as a length in points: what a view takes where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12).
+- **Summary:** A number of any type: a length in points, where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12), or what a control such as a Slider edits.
 
 ```rust
 pub trait Number: Copy
@@ -183,6 +183,8 @@ pub trait Number: Copy
 
 **Methods:**
 - `fn to_f32(self) -> f32`
+- `fn to_f64(self) -> f64`
+- `fn from_f64(number: f64) -> Self` - The number of this type that is the nearest to `number`.
 
 ## Prop
 

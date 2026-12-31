@@ -96,9 +96,9 @@ Outside `elg!`, call the `_with` methods directly: `.frame_with(|f| f.width(Leng
 Elegance groups its modifiers into ten **families**. Each is a trait in `eleganceui::prelude::*`, and a derive of the same name that gives the family to a component:
 
 - **Layout & sizing (`LayoutExt`):** `.padding`, `.frame`, `.container_relative_frame`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`.
-- **Backgrounds, borders & effects (`StyleExt`):** `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.hairline_border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.scale_effect`, `.rotation_effect`, `.skew_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted`.
+- **Backgrounds, borders & effects (`StyleExt`):** `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.scale_effect`, `.rotation_effect`, `.skew_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted`.
 - **Typography (`TextExt`):** `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_limit`, `.line_spacing`, `.tracking`, `.underline`, `.strikethrough`.
-- **Events, focus & drag-and-drop (`EventExt`):** `.on_click`, `.on_double_click`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_drag`, `.on_long_press`, `.disabled`, `.focused`, `.focusable`, `.focus_scope`, `.focus_trap`, `.pointer_style`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection`.
+- **Events, focus & drag-and-drop (`EventExt`):** `.on_click`, `.on_double_click`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_drag`, `.on_long_press`, `.disabled`, `.focused`, `.focusable`, `.focus_scope`, `.pointer_style`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection`.
 - **Overlays (`OverlayExt`):** `.popover`, `.menu`, `.sheet`, `.alert`, `.tooltip`, `.context_menu`, `.floating`.
 - **Animation (`AnimationExt`):** `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry`.
 - **Themes, styles & environment (`EnvironmentExt`):** `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.layout_direction`, `.reduced_motion`.
@@ -216,7 +216,7 @@ impl ViewModifier for CardSurface {
             content
                 .padding(16)
                 .background_in(.surface, RoundedRectangle(self.radius))
-                .border_in(.outline, 1.0, RoundedRectangle(self.radius))
+                .border(.outline, 1.0, shape: RoundedRectangle(self.radius))
         }
     }
 }

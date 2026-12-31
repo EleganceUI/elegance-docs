@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T20:09:31.326Z",
-  "symbolCount": 924,
+  "generatedAt": "2026-12-30T20:10:23.315Z",
+  "symbolCount": 929,
   "categories": [
     {
       "id": "controls",
@@ -203,6 +203,20 @@
         "methodCount": 5
       },
       {
+        "name": "IntoNumberBinding",
+        "slug": "intonumberbinding",
+        "kind": "trait",
+        "summary": "What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.",
+        "methodCount": 1
+      },
+      {
+        "name": "IntoNumberRangeBinding",
+        "slug": "intonumberrangebinding",
+        "kind": "trait",
+        "summary": "What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.",
+        "methodCount": 1
+      },
+      {
         "name": "Label",
         "slug": "label",
         "kind": "struct",
@@ -329,11 +343,18 @@
         "methodCount": 0
       },
       {
+        "name": "NumberBinding",
+        "slug": "numberbinding",
+        "kind": "struct",
+        "summary": "A number of any type that a control edits, as one of f64.",
+        "methodCount": 0
+      },
+      {
         "name": "NumberInput",
         "slug": "numberinput",
         "kind": "struct",
         "summary": "A number that is typed, stepped with the arrows or Up and Down (Shift for ten steps), or scrubbed by dragging sideways on it while it is not being edited.",
-        "methodCount": 15
+        "methodCount": 13
       },
       {
         "name": "NumberInputConfiguration",
@@ -341,6 +362,20 @@
         "kind": "struct",
         "summary": "What a NumberInputStyle draws a number input from: the field with the number, the two steps, and the state.",
         "methodCount": 10
+      },
+      {
+        "name": "NumberRange",
+        "slug": "numberrange",
+        "kind": "trait",
+        "summary": "What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.",
+        "methodCount": 2
+      },
+      {
+        "name": "NumberRangeBinding",
+        "slug": "numberrangebinding",
+        "kind": "struct",
+        "summary": "The two ends of a range of numbers of any type that a control edits.",
+        "methodCount": 0
       },
       {
         "name": "Picker",
@@ -388,8 +423,8 @@
         "name": "RangeSlider",
         "slug": "rangeslider",
         "kind": "struct",
-        "summary": "A dual-thumb slider bound to an interval (RangeInclusive<f32> or (f32, f32)).",
-        "methodCount": 8
+        "summary": "A slider of two numbers, with a thumb for each: a RangeInclusive or a pair of numbers of any type.",
+        "methodCount": 7
       },
       {
         "name": "RangeSliderConfiguration",
@@ -466,7 +501,7 @@
         "slug": "stepper",
         "kind": "struct",
         "summary": "A discrete increment/decrement control bound to a numeric value.",
-        "methodCount": 10
+        "methodCount": 8
       },
       {
         "name": "StepperConfiguration",
@@ -870,6 +905,13 @@
         "methodCount": 2
       },
       {
+        "name": "IntoQueryValues",
+        "slug": "intoqueryvalues",
+        "kind": "trait",
+        "summary": "What a query parameter is set to: one value (\"date\"), several ([\"ui\", \"gpu\"] or a Vec), or one that there may not be (an Option), where None removes the parameter.",
+        "methodCount": 1
+      },
+      {
         "name": "Layout",
         "slug": "layout",
         "kind": "struct",
@@ -1000,7 +1042,7 @@
         "slug": "navigator",
         "kind": "struct",
         "summary": "Reactive handle to the nearest enclosing Router, retrieved via Environment::<RouterKey>::new().get().",
-        "methodCount": 32
+        "methodCount": 28
       },
       {
         "name": "PaddingOptions",
@@ -1154,7 +1196,7 @@
         "slug": "urlpath",
         "kind": "struct",
         "summary": "A parsed, normalized application URL consisting of decoded path segments, multi-valued query parameters, and an optional hash fragment.",
-        "methodCount": 24
+        "methodCount": 23
       },
       {
         "name": "VFlow",
@@ -1233,7 +1275,7 @@
         "slug": "animationext",
         "kind": "trait",
         "summary": "Animations of the changes of a view, keyframes, and geometry that two views share.",
-        "methodCount": 11
+        "methodCount": 7
       },
       {
         "name": "EnvironmentExt",
@@ -1247,7 +1289,7 @@
         "slug": "eventext",
         "kind": "trait",
         "summary": "Clicks, the pointer, keys and gestures; the focus; drag and drop; the selection of rows; and whether a view takes any of them.",
-        "methodCount": 56
+        "methodCount": 54
       },
       {
         "name": "LayoutExt",
@@ -1296,7 +1338,7 @@
         "slug": "styleext",
         "kind": "trait",
         "summary": "Backgrounds, borders, overlays and masks; clipping, shadows, filters and transforms; and the tint and the redaction of the views inside.",
-        "methodCount": 76
+        "methodCount": 65
       },
       {
         "name": "TextExt",
@@ -1649,8 +1691,8 @@
         "name": "Number",
         "slug": "number",
         "kind": "trait",
-        "summary": "A number of any type, as a length in points: what a view takes where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12).",
-        "methodCount": 1
+        "summary": "A number of any type: a length in points, where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12), or what a control such as a Slider edits.",
+        "methodCount": 3
       },
       {
         "name": "Prop",
@@ -2045,8 +2087,8 @@
         "name": "BorderOptions",
         "slug": "borderoptions",
         "kind": "struct",
-        "summary": "Options for a styled border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) in elg!.",
-        "methodCount": 10
+        "summary": "Options for a border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) or .border(.outline, .hairline, edges: .bottom) in elg!.",
+        "methodCount": 11
       },
       {
         "name": "BorderWidth",
@@ -2119,10 +2161,10 @@
         "methodCount": 2
       },
       {
-        "name": "CornerRadiiOptions",
-        "slug": "cornerradiioptions",
+        "name": "CornerRadiusOptions",
+        "slug": "cornerradiusoptions",
         "kind": "struct",
-        "summary": "Per-corner radii built by naming the corners or edges to round: .corner_radii(top_left: 12, top_right: 12) or .corner_radii(top: 12).",
+        "summary": "The curve of rounded corners, and the corners that have another radius than the rest: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous).",
         "methodCount": 9
       },
       {
@@ -3498,7 +3540,7 @@
         "name": "FocusScopeKey",
         "slug": "focusscopekey",
         "kind": "struct",
-        "summary": "The nearest enclosing focus scope handle, set by .focus_scope(...) and .focus_trap(...).",
+        "summary": "The nearest enclosing focus scope handle, set by .focus_scope(...).",
         "methodCount": 0
       },
       {
@@ -4491,13 +4533,6 @@
         "methodCount": 5
       },
       {
-        "name": "FocusTrapOptions",
-        "slug": "focustrapoptions",
-        "kind": "struct",
-        "summary": "Configuration for EventExt::focus_trap_with.",
-        "methodCount": 4
-      },
-      {
         "name": "Gesture",
         "slug": "gesture",
         "kind": "trait",
@@ -4613,8 +4648,8 @@
         "name": "KeyframeAnimatorOptions",
         "slug": "keyframeanimatoroptions",
         "kind": "struct",
-        "summary": "Playback and anchor options for AnimationExt.",
-        "methodCount": 5
+        "summary": "When and how AnimationExt::keyframe_animator_with plays: once on mount, unless there is a trigger or an active.",
+        "methodCount": 7
       },
       {
         "name": "KeyframeTrack",
@@ -5015,7 +5050,7 @@
         "slug": "windowhandle",
         "kind": "struct",
         "summary": "A window an app can act on.",
-        "methodCount": 34
+        "methodCount": 26
       },
       {
         "name": "WindowMaterial",
@@ -8542,7 +8577,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Plays `timeline` once on mount. Pass `repeating: true`, `autoreverses: true`, `delay: ...`,\nor `anchor: ...` in `elg!`, or use `keyframe_animator_with`."
+          "docs": "Plays `timeline` once on mount."
         },
         {
           "name": "keyframe_animator_with",
@@ -8559,83 +8594,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Plays `timeline` on mount with custom `KeyframeAnimatorOptions`."
-        },
-        {
-          "name": "keyframe_animator_on",
-          "signature": "fn keyframe_animator_on(\n    self,\n    timeline: KeyframeTimeline,\n    trigger: impl AnimationValue + Clone,\n) -> Out",
-          "params": [
-            {
-              "name": "timeline",
-              "type": "KeyframeTimeline"
-            },
-            {
-              "name": "trigger",
-              "type": "impl AnimationValue + Clone"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Replays `timeline` from the start whenever `trigger` changes."
-        },
-        {
-          "name": "keyframe_animator_on_with",
-          "signature": "fn keyframe_animator_on_with(\n    self,\n    timeline: KeyframeTimeline,\n    trigger: impl AnimationValue + Clone,\n    options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions,\n) -> Out",
-          "params": [
-            {
-              "name": "timeline",
-              "type": "KeyframeTimeline"
-            },
-            {
-              "name": "trigger",
-              "type": "impl AnimationValue + Clone"
-            },
-            {
-              "name": "options",
-              "type": "impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Replays `timeline` from the start whenever `trigger` changes, with custom options."
-        },
-        {
-          "name": "keyframe_animator_when",
-          "signature": "fn keyframe_animator_when(\n    self,\n    timeline: KeyframeTimeline,\n    active: impl IntoProp<bool>,\n) -> Out",
-          "params": [
-            {
-              "name": "timeline",
-              "type": "KeyframeTimeline"
-            },
-            {
-              "name": "active",
-              "type": "impl IntoProp<bool>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Plays `timeline` while `active` is `true` and resets to neutral when `false`."
-        },
-        {
-          "name": "keyframe_animator_when_with",
-          "signature": "fn keyframe_animator_when_with(\n    self,\n    timeline: KeyframeTimeline,\n    active: impl IntoProp<bool>,\n    options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions,\n) -> Out",
-          "params": [
-            {
-              "name": "timeline",
-              "type": "KeyframeTimeline"
-            },
-            {
-              "name": "active",
-              "type": "impl IntoProp<bool>"
-            },
-            {
-              "name": "options",
-              "type": "impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Plays `timeline` while `active` is `true` with custom options."
+          "docs": "Plays `timeline` when and as `options` say: on mount, each time a value changes\n(`.keyframe_animator(shake, trigger: tries)` in `elg!`), or for as long as something is so\n(`.keyframe_animator(pulse, active: is_busy, repeating: true)`)."
         },
         {
           "name": "matched_geometry",
@@ -11357,9 +11316,9 @@
       "category": "paint-shapes",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::BorderOptions",
-      "summary": "Options for a styled border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) in elg!.",
-      "docs": "Options for a styled border on a view:\n`.border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round)` in `elg!`.",
-      "declaration": "pub struct BorderOptions {\n    pub shape: Shape,\n    pub style: Option<StrokeStyle>,\n    pub cap: Option<LineCap>,\n    pub join: Option<LineJoin>,\n    pub miter_limit: Option<f32>,\n    pub dash: Option<Vec<f32>>,\n    pub dash_phase: Option<Prop<f32>>,\n    pub alignment: StrokeAlignment,\n    pub double: Option<bool>,\n}",
+      "summary": "Options for a border on a view: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round) or .border(.outline, .hairline, edges: .bottom) in elg!.",
+      "docs": "Options for a border on a view:\n`.border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0], cap: .round)` or\n`.border(.outline, .hairline, edges: .bottom)` in `elg!`.",
+      "declaration": "pub struct BorderOptions {\n    pub shape: Shape,\n    pub edges: Edges,\n    pub style: Option<StrokeStyle>,\n    pub cap: Option<LineCap>,\n    pub join: Option<LineJoin>,\n    pub miter_limit: Option<f32>,\n    pub dash: Option<Vec<f32>>,\n    pub dash_phase: Option<Prop<f32>>,\n    pub alignment: StrokeAlignment,\n    pub double: Option<bool>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -11368,9 +11327,14 @@
           "docs": ""
         },
         {
+          "name": "edges",
+          "type": "Edges",
+          "docs": "The sides that it is along, with the rounded corners at their ends. A shape that is a path has none, and its line\ngoes all around."
+        },
+        {
           "name": "style",
           "type": "Option<StrokeStyle>",
-          "docs": ""
+          "docs": "Its width is that of the border instead."
         },
         {
           "name": "cap",
@@ -11417,6 +11381,19 @@
             {
               "name": "shape",
               "type": "impl IntoShape"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": ""
+        },
+        {
+          "name": "edges",
+          "signature": "pub fn edges(self, edges: impl Into<Edges>) -> Self",
+          "params": [
+            {
+              "name": "edges",
+              "type": "impl Into<Edges>"
             }
           ],
           "returns": "Self",
@@ -16550,17 +16527,22 @@
       ]
     },
     {
-      "name": "CornerRadiiOptions",
-      "slug": "cornerradiioptions",
+      "name": "CornerRadiusOptions",
+      "slug": "cornerradiusoptions",
       "kind": "struct",
       "category": "paint-shapes",
       "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::CornerRadiiOptions",
-      "summary": "Per-corner radii built by naming the corners or edges to round: .corner_radii(top_left: 12, top_right: 12) or .corner_radii(top: 12).",
-      "docs": "Per-corner radii built by naming the corners or edges to round:\n`.corner_radii(top_left: 12, top_right: 12)` or `.corner_radii(top: 12)`.",
-      "declaration": "pub struct CornerRadiiOptions {\n    pub top_left: Option<Prop<f32>>,\n    pub top_right: Option<Prop<f32>>,\n    pub bottom_right: Option<Prop<f32>>,\n    pub bottom_left: Option<Prop<f32>>,\n}",
+      "importPath": "eleganceui::prelude::CornerRadiusOptions",
+      "summary": "The curve of rounded corners, and the corners that have another radius than the rest: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous).",
+      "docs": "The curve of rounded corners, and the corners that have another radius than the rest:\n`.corner_radius(12, bottom: 0)` or `.corner_radius(12, style: .continuous)`.",
+      "declaration": "pub struct CornerRadiusOptions {\n    pub style: CornerStyle,\n    pub top_left: Option<Prop<f32>>,\n    pub top_right: Option<Prop<f32>>,\n    pub bottom_right: Option<Prop<f32>>,\n    pub bottom_left: Option<Prop<f32>>,\n}",
       "dslOverloads": [],
       "fields": [
+        {
+          "name": "style",
+          "type": "CornerStyle",
+          "docs": ""
+        },
         {
           "name": "top_left",
           "type": "Option<Prop<f32>>",
@@ -16584,6 +16566,19 @@
       ],
       "variants": [],
       "methods": [
+        {
+          "name": "style",
+          "signature": "pub fn style(self, style: impl Into<CornerStyle>) -> Self",
+          "params": [
+            {
+              "name": "style",
+              "type": "impl Into<CornerStyle>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "How the corners curve into the edges: as a circle, or continuous, as those of the shapes of macOS and iOS."
+        },
         {
           "name": "top_left",
           "signature": "pub fn top_left(self, radius: impl IntoProp<f32>) -> Self",
@@ -16687,19 +16682,6 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Top-right and bottom-right corners."
-        },
-        {
-          "name": "all",
-          "signature": "pub fn all(self, radius: impl IntoProp<f32>) -> Self",
-          "params": [
-            {
-              "name": "radius",
-              "type": "impl IntoProp<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Every corner."
         }
       ],
       "traits": [
@@ -19382,7 +19364,7 @@
       "importPath": "eleganceui::prelude::Effects",
       "summary": "What one effect modifier asks for.",
       "docs": "What one effect modifier asks for. Each modifier is an element of its own, so chained ones\napply one after the other.",
-      "declaration": "pub struct Effects {\n    pub clip_shape: Option<Shape>,\n    pub corner_radii: Option<Prop<CornerRadii>>,\n    pub content_shape: Option<Shape>,\n    pub ignores_hits: bool,\n    pub offset: Option<(Prop<f32>, Prop<f32>)>,\n    pub z_index: Option<Prop<f32>>,\n    pub opacity: Option<Prop<f32>>,\n    pub shadow: Option<Prop<Shadow>>,\n    pub inner_shadow: Option<Prop<Shadow>>,\n    pub blur: Option<(Prop<f32>, bool)>,\n    pub color_filter: Option<ColorFilter>,\n    pub blend_mode: Option<BlendMode>,\n    pub compositing_group: bool,\n    pub rotation: Option<Prop<f32>>,\n    pub scale: Option<(Prop<f32>, Prop<f32>)>,\n    pub skew: Option<(Prop<f32>, Prop<f32>)>,\n    pub transform: Option<Prop<Transform2D>>,\n    pub anchor: UnitPoint,\n    pub hit_test_transformed: Option<bool>,\n}",
+      "declaration": "pub struct Effects {\n    pub clip_shape: Option<Shape>,\n    pub corner_radii: Option<Prop<CornerRadii>>,\n    pub corner_style: CornerStyle,\n    pub content_shape: Option<Shape>,\n    pub ignores_hits: bool,\n    pub offset: Option<(Prop<f32>, Prop<f32>)>,\n    pub z_index: Option<Prop<f32>>,\n    pub opacity: Option<Prop<f32>>,\n    pub shadow: Option<Prop<Shadow>>,\n    pub inner_shadow: Option<Prop<Shadow>>,\n    pub blur: Option<(Prop<f32>, bool)>,\n    pub color_filter: Option<ColorFilter>,\n    pub blend_mode: Option<BlendMode>,\n    pub compositing_group: bool,\n    pub rotation: Option<Prop<f32>>,\n    pub scale: Option<(Prop<f32>, Prop<f32>)>,\n    pub skew: Option<(Prop<f32>, Prop<f32>)>,\n    pub transform: Option<Prop<Transform2D>>,\n    pub anchor: UnitPoint,\n    pub hit_test_transformed: Option<bool>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -19394,6 +19376,11 @@
           "name": "corner_radii",
           "type": "Option<Prop<CornerRadii>>",
           "docs": "Clips to a rounded rectangle whose corner radii can be uniform, per-corner, or reactive."
+        },
+        {
+          "name": "corner_style",
+          "type": "CornerStyle",
+          "docs": "How those corners curve into the edges."
         },
         {
           "name": "content_shape",
@@ -22048,37 +22035,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Marks this view subtree as a focus scope with customized `FocusScopeOptions`."
-        },
-        {
-          "name": "focus_trap",
-          "signature": "fn focus_trap(self, active: impl IntoProp<bool>) -> Out",
-          "params": [
-            {
-              "name": "active",
-              "type": "impl IntoProp<bool>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Traps Tab / Shift+Tab traversal inside this view while `active` is true, moving focus\ninto the subtree on activation and restoring previous focus on deactivation or dismissal."
-        },
-        {
-          "name": "focus_trap_with",
-          "signature": "fn focus_trap_with(\n    self,\n    active: impl IntoProp<bool>,\n    options: impl FnOnce(FocusTrapOptions) -> FocusTrapOptions,\n) -> Out",
-          "params": [
-            {
-              "name": "active",
-              "type": "impl IntoProp<bool>"
-            },
-            {
-              "name": "options",
-              "type": "impl FnOnce(FocusTrapOptions) -> FocusTrapOptions"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Traps Tab / Shift+Tab traversal inside this view while `active` is true, with customized\n`FocusTrapOptions`."
+          "docs": "A focus scope as `options` say. With `trap`, Tab and Shift+Tab stay inside it, focus goes in, and comes back\nafter it: `.focus_scope(trap: is_open)` in `elg!`."
         },
         {
           "name": "focus_visible",
@@ -25053,7 +25010,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FocusHandle",
       "summary": "A handle for programmatic focus traversal, inspection, saving, and restoration.",
-      "docs": "A handle for programmatic focus traversal, inspection, saving, and restoration.\n\nA `FocusHandle` can be created with `FocusHandle::new` and attached to a view subtree via\n`.focus_scope_with(|o| o.handle(handle))` or `.focus_trap_with(active, |o| o.handle(handle))`,\nobtained from a `FocusManager` via `FocusManager::handle`, or read from the environment\nvia `FocusHandle::from_environment`.",
+      "docs": "A handle for programmatic focus traversal, inspection, saving, and restoration.\n\nA `FocusHandle` can be created with `FocusHandle::new` and attached to a view subtree via\n`.focus_scope_with(|o| o.handle(handle))`, obtained from a `FocusManager` via\n`FocusManager::handle`, or read from the environment via `FocusHandle::from_environment`.",
       "declaration": "pub struct FocusHandle { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -25065,7 +25022,7 @@
           "params": [],
           "returns": "Self",
           "hasSelf": false,
-          "docs": "Creates an unbound focus handle to pass to `.focus_scope_with` or `.focus_trap_with`."
+          "docs": "Creates an unbound focus handle to pass to `.focus_scope_with`."
         },
         {
           "name": "from_manager",
@@ -25834,8 +25791,8 @@
       "category": "styles-tokens",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::FocusScopeKey",
-      "summary": "The nearest enclosing focus scope handle, set by .focus_scope(...) and .focus_trap(...).",
-      "docs": "The nearest enclosing focus scope handle, set by `.focus_scope(...)` and `.focus_trap(...)`.",
+      "summary": "The nearest enclosing focus scope handle, set by .focus_scope(...).",
+      "docs": "The nearest enclosing focus scope handle, set by `.focus_scope(...)`.",
       "declaration": "pub struct FocusScopeKey;",
       "dslOverloads": [],
       "fields": [],
@@ -25854,7 +25811,7 @@
       "importPath": "eleganceui::prelude::FocusScopeOptions",
       "summary": "Configuration for EventExt::focus_scope_with.",
       "docs": "Configuration for `EventExt::focus_scope_with`.",
-      "declaration": "pub struct FocusScopeOptions {\n    pub trap: Prop<bool>,\n    pub auto_focus: bool,\n    pub restore_focus: bool,\n    pub handle: Option<FocusHandle>,\n}",
+      "declaration": "pub struct FocusScopeOptions {\n    pub trap: Prop<bool>,\n    pub auto_focus: Option<bool>,\n    pub restore_focus: bool,\n    pub handle: Option<FocusHandle>,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -25864,8 +25821,8 @@
         },
         {
           "name": "auto_focus",
-          "type": "bool",
-          "docs": "Whether mounting or activating the scope moves focus inside it when focus is outside."
+          "type": "Option<bool>",
+          "docs": "Whether focus moves inside, if it is outside, as the scope appears and as it starts to trap. Unset, it only does\nas the scope starts to trap."
         },
         {
           "name": "restore_focus",
@@ -25912,7 +25869,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Whether mounting or activating the scope moves focus inside it when focus is outside."
+          "docs": "Whether focus moves inside, if it is outside, as the scope appears and as it starts to trap. By default it only\ndoes as the scope starts to trap."
         },
         {
           "name": "restore_focus",
@@ -25939,89 +25896,6 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "Binds `handle` to this scope so callers can traverse or restore focus programmatically."
-        }
-      ],
-      "traits": [
-        "Clone",
-        "Default"
-      ]
-    },
-    {
-      "name": "FocusTrapOptions",
-      "slug": "focustrapoptions",
-      "kind": "struct",
-      "category": "events-a11y",
-      "crate": "elg-ui",
-      "importPath": "eleganceui::prelude::FocusTrapOptions",
-      "summary": "Configuration for EventExt::focus_trap_with.",
-      "docs": "Configuration for `EventExt::focus_trap_with`.",
-      "declaration": "pub struct FocusTrapOptions {\n    pub auto_focus: bool,\n    pub restore_focus: bool,\n    pub handle: Option<FocusHandle>,\n}",
-      "dslOverloads": [],
-      "fields": [
-        {
-          "name": "auto_focus",
-          "type": "bool",
-          "docs": "Whether activating the trap moves focus inside it when focus is outside (default `true`)."
-        },
-        {
-          "name": "restore_focus",
-          "type": "bool",
-          "docs": "Whether deactivating or unmounting the trap restores previous focus (default `true`)."
-        },
-        {
-          "name": "handle",
-          "type": "Option<FocusHandle>",
-          "docs": "Optional handle to bind to this trap scope for programmatic traversal and restoration."
-        }
-      ],
-      "variants": [],
-      "methods": [
-        {
-          "name": "new",
-          "signature": "pub fn new() -> Self",
-          "params": [],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": ""
-        },
-        {
-          "name": "auto_focus",
-          "signature": "pub fn auto_focus(self, auto_focus: bool) -> Self",
-          "params": [
-            {
-              "name": "auto_focus",
-              "type": "bool"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Whether activating the trap moves focus inside it when focus is outside."
-        },
-        {
-          "name": "restore_focus",
-          "signature": "pub fn restore_focus(self, restore_focus: bool) -> Self",
-          "params": [
-            {
-              "name": "restore_focus",
-              "type": "bool"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Whether deactivating or unmounting the trap restores previous focus."
-        },
-        {
-          "name": "handle",
-          "signature": "pub fn handle(self, handle: FocusHandle) -> Self",
-          "params": [
-            {
-              "name": "handle",
-              "type": "FocusHandle"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Binds `handle` to this trap scope so callers can traverse or restore focus programmatically."
         }
       ],
       "traits": [
@@ -31047,6 +30921,56 @@
       "traits": []
     },
     {
+      "name": "IntoNumberBinding",
+      "slug": "intonumberbinding",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::IntoNumberBinding",
+      "summary": "What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure, which it only shows.",
+      "docs": "What a control that edits a number takes: a state or a binding of a number of any type, or a computed one or a closure,\nwhich it only shows.",
+      "declaration": "pub trait IntoNumberBinding",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "into_number_binding",
+          "signature": "fn into_number_binding(self) -> NumberBinding",
+          "params": [],
+          "returns": "NumberBinding",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "IntoNumberRangeBinding",
+      "slug": "intonumberrangebinding",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::IntoNumberRangeBinding",
+      "summary": "What a control that edits a range takes: a state or a binding of a NumberRange of numbers of any type, or a computed one or a closure, which it only shows.",
+      "docs": "What a control that edits a range takes: a state or a binding of a `NumberRange` of numbers of any type, or a computed\none or a closure, which it only shows.",
+      "declaration": "pub trait IntoNumberRangeBinding",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "into_number_range_binding",
+          "signature": "fn into_number_range_binding(self) -> NumberRangeBinding",
+          "params": [],
+          "returns": "NumberRangeBinding",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
       "name": "IntoProp",
       "slug": "intoprop",
       "kind": "trait",
@@ -31065,6 +30989,31 @@
           "signature": "fn into_prop(self) -> Prop<T>",
           "params": [],
           "returns": "Prop<T>",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "IntoQueryValues",
+      "slug": "intoqueryvalues",
+      "kind": "trait",
+      "category": "layout",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::IntoQueryValues",
+      "summary": "What a query parameter is set to: one value (\"date\"), several ([\"ui\", \"gpu\"] or a Vec), or one that there may not be (an Option), where None removes the parameter.",
+      "docs": "What a query parameter is set to: one value (`\"date\"`), several (`[\"ui\", \"gpu\"]` or a `Vec`), or one that there may\nnot be (an `Option`), where `None` removes the parameter.",
+      "declaration": "pub trait IntoQueryValues",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "into_query_values",
+          "signature": "fn into_query_values(self) -> Vec<String>",
+          "params": [],
+          "returns": "Vec<String>",
           "hasSelf": true,
           "docs": ""
         }
@@ -31760,9 +31709,9 @@
       "category": "events-a11y",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::KeyframeAnimatorOptions",
-      "summary": "Playback and anchor options for AnimationExt.",
-      "docs": "Playback and anchor options for `AnimationExt`.",
-      "declaration": "pub struct KeyframeAnimatorOptions {\n    pub playback: KeyframePlayback,\n    pub anchor: UnitPoint,\n}",
+      "summary": "When and how AnimationExt::keyframe_animator_with plays: once on mount, unless there is a trigger or an active.",
+      "docs": "When and how `AnimationExt::keyframe_animator_with` plays: once on\nmount, unless there is a `trigger` or an `active`.",
+      "declaration": "pub struct KeyframeAnimatorOptions {\n    pub playback: KeyframePlayback,\n    pub anchor: UnitPoint,\n    /* private fields */\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -31778,6 +31727,32 @@
       ],
       "variants": [],
       "methods": [
+        {
+          "name": "trigger",
+          "signature": "pub fn trigger(self, trigger: impl AnimationValue + Clone) -> Self",
+          "params": [
+            {
+              "name": "trigger",
+              "type": "impl AnimationValue + Clone"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Stays as it is until `trigger` changes, and plays from the start each time that it does."
+        },
+        {
+          "name": "active",
+          "signature": "pub fn active(self, active: impl IntoProp<bool>) -> Self",
+          "params": [
+            {
+              "name": "active",
+              "type": "impl IntoProp<bool>"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Plays while `active` is true, and goes back to how it was when it is not."
+        },
         {
           "name": "repeating",
           "signature": "pub fn repeating(self, repeating: bool) -> Self",
@@ -31846,10 +31821,7 @@
       ],
       "traits": [
         "Clone",
-        "Copy",
-        "Debug",
-        "Default",
-        "PartialEq"
+        "Default"
       ]
     },
     {
@@ -38800,41 +38772,24 @@
         },
         {
           "name": "replace_query",
-          "signature": "pub fn replace_query(&self, key: impl Into<String>, value: impl Into<String>)",
+          "signature": "pub fn replace_query(&self, key: impl Into<String>, values: impl IntoQueryValues)",
           "params": [
             {
               "name": "key",
               "type": "impl Into<String>"
             },
             {
-              "name": "value",
-              "type": "impl Into<String>"
+              "name": "values",
+              "type": "impl IntoQueryValues"
             }
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Replaces query parameter `key` with `value` in place without adding a Back history entry\nand without remounting the active view."
+          "docs": "Sets the query parameter `key` to `values` in place, without adding a Back history entry and without\nremounting the active view: one value, several, or none, which removes the parameter.\n\n```rust\nnav.replace_query(\"sort\", \"date\");\nnav.replace_query(\"tag\", [\"ui\", \"gpu\"]);\nnav.replace_query(\"tag\", None);\n```"
         },
         {
           "name": "push_query",
-          "signature": "pub fn push_query(&self, key: impl Into<String>, value: impl Into<String>)",
-          "params": [
-            {
-              "name": "key",
-              "type": "impl Into<String>"
-            },
-            {
-              "name": "value",
-              "type": "impl Into<String>"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Updates query parameter `key` to `value` and pushes a new history entry, updating the\nactive view in place without remounting."
-        },
-        {
-          "name": "replace_query_all",
-          "signature": "pub fn replace_query_all<I, S>(&self, key: impl Into<String>, values: I)\nwhere\n    I: IntoIterator<Item = S>,\n    S: Into<String>,",
+          "signature": "pub fn push_query(&self, key: impl Into<String>, values: impl IntoQueryValues)",
           "params": [
             {
               "name": "key",
@@ -38842,55 +38797,12 @@
             },
             {
               "name": "values",
-              "type": "I"
+              "type": "impl IntoQueryValues"
             }
           ],
           "returns": null,
           "hasSelf": true,
-          "docs": "Replaces all occurrences of query parameter `key` with `values` in place without adding a\nBack history entry."
-        },
-        {
-          "name": "push_query_all",
-          "signature": "pub fn push_query_all<I, S>(&self, key: impl Into<String>, values: I)\nwhere\n    I: IntoIterator<Item = S>,\n    S: Into<String>,",
-          "params": [
-            {
-              "name": "key",
-              "type": "impl Into<String>"
-            },
-            {
-              "name": "values",
-              "type": "I"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Replaces all occurrences of query parameter `key` with `values` and pushes a new history\nentry."
-        },
-        {
-          "name": "remove_query",
-          "signature": "pub fn remove_query(&self, key: &str)",
-          "params": [
-            {
-              "name": "key",
-              "type": "&str"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Removes all occurrences of query parameter `key` in place without adding a Back history\nentry."
-        },
-        {
-          "name": "push_remove_query",
-          "signature": "pub fn push_remove_query(&self, key: &str)",
-          "params": [
-            {
-              "name": "key",
-              "type": "&str"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Removes all occurrences of query parameter `key` and pushes a new history entry."
+          "docs": "`replace_query` that adds a history entry, for Back to undo it."
         },
         {
           "name": "query_binding",
@@ -39140,8 +39052,8 @@
       "category": "dsl",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::Number",
-      "summary": "A number of any type, as a length in points: what a view takes where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12).",
-      "docs": "A number of any type, as a length in points: what a view takes where a plain `12` or `12.0`\nreads naturally, as in `VStack(spacing: 12)`.",
+      "summary": "A number of any type: a length in points, where a plain 12 or 12.0 reads naturally, as in VStack(spacing: 12), or what a control such as a Slider edits.",
+      "docs": "A number of any type: a length in points, where a plain `12` or `12.0` reads naturally, as in\n`VStack(spacing: 12)`, or what a control such as a `Slider` edits.",
       "declaration": "pub trait Number: Copy",
       "dslOverloads": [],
       "fields": [],
@@ -39154,9 +39066,48 @@
           "returns": "f32",
           "hasSelf": true,
           "docs": ""
+        },
+        {
+          "name": "to_f64",
+          "signature": "fn to_f64(self) -> f64",
+          "params": [],
+          "returns": "f64",
+          "hasSelf": true,
+          "docs": ""
+        },
+        {
+          "name": "from_f64",
+          "signature": "fn from_f64(number: f64) -> Self",
+          "params": [
+            {
+              "name": "number",
+              "type": "f64"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": "The number of this type that is the nearest to `number`."
         }
       ],
       "traits": []
+    },
+    {
+      "name": "NumberBinding",
+      "slug": "numberbinding",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::NumberBinding",
+      "summary": "A number of any type that a control edits, as one of f64.",
+      "docs": "A number of any type that a control edits, as one of `f64`. It holds the binding of the app, as one that converts would\nhave to be made in the scope of the control.",
+      "declaration": "pub struct NumberBinding { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone"
+      ]
     },
     {
       "name": "NumberInput",
@@ -39169,49 +39120,23 @@
       "docs": "A number that is typed, stepped with the arrows or Up and Down (Shift for ten steps), or scrubbed by\ndragging sideways on it while it is not being edited. Text that is not a number goes back to the\nnumber when the field is left, and the number stays within its range. Typing applies on Enter and\nwhen the field is left, unless it is live. Its look is the style's, a box with arrows stacked at\nits end.",
       "declaration": "pub struct NumberInput { /* private fields */ }",
       "dslOverloads": [
-        "NumberInput(impl NumberSource)"
+        "NumberInput(impl IntoNumberBinding)"
       ],
       "fields": [],
       "variants": [],
       "methods": [
         {
           "name": "new",
-          "signature": "pub fn new(value: impl IntoBinding<f64>) -> Self",
+          "signature": "pub fn new(value: impl IntoNumberBinding) -> Self",
           "params": [
             {
               "name": "value",
-              "type": "impl IntoBinding<f64>"
+              "type": "impl IntoNumberBinding"
             }
           ],
           "returns": "Self",
           "hasSelf": false,
-          "docs": "A number input of a number of floating point."
-        },
-        {
-          "name": "float",
-          "signature": "pub fn float(value: impl IntoBinding<f32>) -> Self",
-          "params": [
-            {
-              "name": "value",
-              "type": "impl IntoBinding<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": "One of a number of `f32`."
-        },
-        {
-          "name": "integer",
-          "signature": "pub fn integer(value: impl IntoBinding<i32>) -> Self",
-          "params": [
-            {
-              "name": "value",
-              "type": "impl IntoBinding<i32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": "One of a whole number: it is set to whole numbers only, and shows no decimals."
+          "docs": "A number input of a number of any type: `NumberInput(count)`. One of a whole number is set to whole numbers only, and\nshows no decimals."
         },
         {
           "name": "min",
@@ -39525,6 +39450,66 @@
       "methods": [],
       "traits": [
         "EnvironmentKey"
+      ]
+    },
+    {
+      "name": "NumberRange",
+      "slug": "numberrange",
+      "kind": "trait",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::NumberRange",
+      "summary": "What holds the two ends of a range: a RangeInclusive, or a pair of the lowest and the highest.",
+      "docs": "What holds the two ends of a range: a `RangeInclusive`, or a pair of the lowest and the highest.",
+      "declaration": "pub trait NumberRange: Clone + 'static",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [
+        {
+          "name": "between",
+          "signature": "fn between(low: Self::Number, high: Self::Number) -> Self",
+          "params": [
+            {
+              "name": "low",
+              "type": "Self::Number"
+            },
+            {
+              "name": "high",
+              "type": "Self::Number"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": false,
+          "docs": ""
+        },
+        {
+          "name": "ends",
+          "signature": "fn ends(&self) -> (Self::Number, Self::Number)",
+          "params": [],
+          "returns": "(Self::Number, Self::Number)",
+          "hasSelf": true,
+          "docs": ""
+        }
+      ],
+      "traits": []
+    },
+    {
+      "name": "NumberRangeBinding",
+      "slug": "numberrangebinding",
+      "kind": "struct",
+      "category": "controls",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::NumberRangeBinding",
+      "summary": "The two ends of a range of numbers of any type that a control edits.",
+      "docs": "The two ends of a range of numbers of any type that a control edits.",
+      "declaration": "pub struct NumberRangeBinding { /* private fields */ }",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone"
       ]
     },
     {
@@ -39923,7 +39908,7 @@
         {
           "name": "style",
           "type": "Option<StrokeStyle>",
-          "docs": "Optional preset stroke style."
+          "docs": "Its width is that of the outline instead."
         },
         {
           "name": "cap",
@@ -44398,48 +44383,35 @@
       "category": "controls",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::RangeSlider",
-      "summary": "A dual-thumb slider bound to an interval (RangeInclusive<f32> or (f32, f32)).",
-      "docs": "A dual-thumb slider bound to an interval (`RangeInclusive<f32>` or `(f32, f32)`).",
+      "summary": "A slider of two numbers, with a thumb for each: a RangeInclusive or a pair of numbers of any type.",
+      "docs": "A slider of two numbers, with a thumb for each: a `RangeInclusive` or a pair of numbers of any type.",
       "declaration": "pub struct RangeSlider { /* private fields */ }",
       "dslOverloads": [
-        "RangeSlider(impl RangeSliderSource)"
+        "RangeSlider(impl IntoNumberRangeBinding)"
       ],
       "fields": [],
       "variants": [],
       "methods": [
         {
           "name": "new",
-          "signature": "pub fn new(range: impl IntoBinding<RangeInclusive<f32>>) -> Self",
+          "signature": "pub fn new(range: impl IntoNumberRangeBinding) -> Self",
           "params": [
             {
               "name": "range",
-              "type": "impl IntoBinding<RangeInclusive<f32>>"
+              "type": "impl IntoNumberRangeBinding"
             }
           ],
           "returns": "Self",
           "hasSelf": false,
-          "docs": "Creates a range slider bound to a `RangeInclusive<f32>` state or binding."
-        },
-        {
-          "name": "tuple",
-          "signature": "pub fn tuple(range: impl IntoBinding<(f32, f32)>) -> Self",
-          "params": [
-            {
-              "name": "range",
-              "type": "impl IntoBinding<(f32, f32)>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": "Creates a range slider bound directly to a `(f32, f32)` state or binding."
+          "docs": "A range slider of a `RangeInclusive` or a pair of numbers of any type, from 0 to 1."
         },
         {
           "name": "min",
-          "signature": "pub fn min(self, min: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn min(self, min: impl IntoProp<f64>) -> Self",
           "params": [
             {
               "name": "min",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<f64>"
             }
           ],
           "returns": "Self",
@@ -44448,11 +44420,11 @@
         },
         {
           "name": "max",
-          "signature": "pub fn max(self, max: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn max(self, max: impl IntoProp<f64>) -> Self",
           "params": [
             {
               "name": "max",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<f64>"
             }
           ],
           "returns": "Self",
@@ -44461,29 +44433,29 @@
         },
         {
           "name": "step",
-          "signature": "pub fn step(self, step: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn step(self, step: impl IntoProp<f64>) -> Self",
           "params": [
             {
               "name": "step",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<f64>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Step granularity between allowed values; `0.0` for continuous."
+          "docs": "The distance between the values it can take; 0 for any, which is 1 for whole numbers."
         },
         {
           "name": "min_distance",
-          "signature": "pub fn min_distance(self, distance: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn min_distance(self, distance: impl IntoProp<f64>) -> Self",
           "params": [
             {
               "name": "distance",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<f64>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Minimum allowed gap between low and high values (defaults to `0.0`)."
+          "docs": "Minimum allowed gap between low and high values (defaults to `0.0`), which is rounded up for whole numbers."
         },
         {
           "name": "on_editing_changed",
@@ -50154,31 +50126,31 @@
       "docs": "A value in a range, picked by dragging a thumb along a track, or with the arrow keys, Page Up and\nPage Down, Home and End while it has focus. It takes the width it is offered, and 160 points where\nthat is open. The slider writes the value inside the range, and on a step counted from the\nsmallest value.",
       "declaration": "pub struct Slider { /* private fields */ }",
       "dslOverloads": [
-        "Slider(impl IntoBinding<f32>)"
+        "Slider(impl IntoNumberBinding)"
       ],
       "fields": [],
       "variants": [],
       "methods": [
         {
           "name": "new",
-          "signature": "pub fn new(value: impl IntoBinding<f32>) -> Self",
+          "signature": "pub fn new(value: impl IntoNumberBinding) -> Self",
           "params": [
             {
               "name": "value",
-              "type": "impl IntoBinding<f32>"
+              "type": "impl IntoNumberBinding"
             }
           ],
           "returns": "Self",
           "hasSelf": false,
-          "docs": "A slider from 0 to 1."
+          "docs": "A slider of a number of any type, from 0 to 1."
         },
         {
           "name": "min",
-          "signature": "pub fn min(self, min: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn min(self, min: impl IntoProp<f64>) -> Self",
           "params": [
             {
               "name": "min",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<f64>"
             }
           ],
           "returns": "Self",
@@ -50187,11 +50159,11 @@
         },
         {
           "name": "max",
-          "signature": "pub fn max(self, max: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn max(self, max: impl IntoProp<f64>) -> Self",
           "params": [
             {
               "name": "max",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<f64>"
             }
           ],
           "returns": "Self",
@@ -50200,16 +50172,16 @@
         },
         {
           "name": "step",
-          "signature": "pub fn step(self, step: impl IntoProp<f32>) -> Self",
+          "signature": "pub fn step(self, step: impl IntoProp<f64>) -> Self",
           "params": [
             {
               "name": "step",
-              "type": "impl IntoProp<f32>"
+              "type": "impl IntoProp<f64>"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "The distance between the values it can take; 0 for any."
+          "docs": "The distance between the values it can take; 0 for any, which is 1 for a whole number."
         },
         {
           "name": "on_editing_changed",
@@ -51246,50 +51218,24 @@
       "docs": "A discrete increment/decrement control bound to a numeric value.",
       "declaration": "pub struct Stepper { /* private fields */ }",
       "dslOverloads": [
-        "Stepper(impl StepperSource)",
-        "Stepper(impl IntoLabel, impl StepperSource)"
+        "Stepper(impl IntoNumberBinding)",
+        "Stepper(impl IntoLabel, impl IntoNumberBinding)"
       ],
       "fields": [],
       "variants": [],
       "methods": [
         {
           "name": "new",
-          "signature": "pub fn new(value: impl IntoBinding<f64>) -> Self",
+          "signature": "pub fn new(value: impl IntoNumberBinding) -> Self",
           "params": [
             {
               "name": "value",
-              "type": "impl IntoBinding<f64>"
+              "type": "impl IntoNumberBinding"
             }
           ],
           "returns": "Self",
           "hasSelf": false,
-          "docs": "A stepper editing a `f64` binding without a label."
-        },
-        {
-          "name": "float",
-          "signature": "pub fn float(value: impl IntoBinding<f32>) -> Self",
-          "params": [
-            {
-              "name": "value",
-              "type": "impl IntoBinding<f32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": "A stepper editing an `f32` binding."
-        },
-        {
-          "name": "integer",
-          "signature": "pub fn integer(value: impl IntoBinding<i32>) -> Self",
-          "params": [
-            {
-              "name": "value",
-              "type": "impl IntoBinding<i32>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": false,
-          "docs": "A stepper editing an `i32` binding."
+          "docs": "A stepper of a number of any type, without a label."
         },
         {
           "name": "label",
@@ -51332,11 +51278,11 @@
         },
         {
           "name": "range",
-          "signature": "pub fn range(self, range: RangeInclusive<f64>) -> Self",
+          "signature": "pub fn range(self, range: RangeInclusive<impl Number>) -> Self",
           "params": [
             {
               "name": "range",
-              "type": "RangeInclusive<f64>"
+              "type": "RangeInclusive<impl Number>"
             }
           ],
           "returns": "Self",
@@ -51354,7 +51300,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Sets the increment/decrement amount (defaults to `1.0`)."
+          "docs": "Sets the increment/decrement amount (defaults to `1.0`), which is at least 1 for whole numbers."
         },
         {
           "name": "wrap",
@@ -51367,7 +51313,7 @@
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "When true (and both `min` and `max` are set), stepping past one end wraps to the other."
+          "docs": "When true (and both `min` and `max` are set), stepping past one end wraps to the other. A number without negatives\nhas 0 as its `min` when no other is set."
         },
         {
           "name": "style",
@@ -52480,41 +52426,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "A line of `width` inside the edge of this view (logical points or `BorderWidth::Hairline`).\nAccepts solid colours and gradients."
-        },
-        {
-          "name": "hairline_border",
-          "signature": "fn hairline_border(self, style: impl IntoProp<ShapeStyle>) -> Out",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A crisp 1-physical-pixel border inside the edge of this view."
-        },
-        {
-          "name": "border_in",
-          "signature": "fn border_in(\n    self,\n    style: impl IntoProp<ShapeStyle>,\n    width: impl IntoProp<BorderWidth>,\n    shape: impl IntoShape,\n) -> Out",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            },
-            {
-              "name": "width",
-              "type": "impl IntoProp<BorderWidth>"
-            },
-            {
-              "name": "shape",
-              "type": "impl IntoShape"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A line of `width` inside the edge of `shape` over this view (logical points or\n`BorderWidth::Hairline`)."
+          "docs": "A line of `width` inside the edges of this view (logical points or `BorderWidth::Hairline`, which is one pixel).\nAccepts solid colours and gradients."
         },
         {
           "name": "border_with",
@@ -52535,66 +52447,7 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "A border configured with `options`:\n`.border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0])` in `elg!`."
-        },
-        {
-          "name": "border_styled",
-          "signature": "fn border_styled(self, style: impl IntoProp<ShapeStyle>, stroke: StrokeStyle) -> Out",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            },
-            {
-              "name": "stroke",
-              "type": "StrokeStyle"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A styled border (dashed, dotted, double, etc.) inside the edge of this view."
-        },
-        {
-          "name": "border_styled_in",
-          "signature": "fn border_styled_in(\n    self,\n    style: impl IntoProp<ShapeStyle>,\n    stroke: StrokeStyle,\n    shape: impl IntoShape,\n) -> Out",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            },
-            {
-              "name": "stroke",
-              "type": "StrokeStyle"
-            },
-            {
-              "name": "shape",
-              "type": "impl IntoShape"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A styled border inside the edge of `shape` over this view."
-        },
-        {
-          "name": "border_styled_with",
-          "signature": "fn border_styled_with(\n    self,\n    style: impl IntoProp<ShapeStyle>,\n    stroke: StrokeStyle,\n    options: impl FnOnce(BorderOptions) -> BorderOptions,\n) -> Out",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            },
-            {
-              "name": "stroke",
-              "type": "StrokeStyle"
-            },
-            {
-              "name": "options",
-              "type": "impl FnOnce(BorderOptions) -> BorderOptions"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A styled border configured with `options`:\n`.border_styled(.accent, StrokeStyle::dashed(2.0, 6.0, 4.0), corner_radius: 8)` in `elg!`."
+          "docs": "A border in a shape, along some edges, or in dashes, as `options` say:\n`.border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0])` or\n`.border(.outline, .hairline, edges: .bottom)` in `elg!`."
         },
         {
           "name": "outline",
@@ -52633,82 +52486,6 @@
           "returns": "Out",
           "hasSelf": true,
           "docs": "An outline configured with `options`:\n`.outline(.accent, 2, offset: 4, corner_radius: 8)` in `elg!`."
-        },
-        {
-          "name": "outline_styled",
-          "signature": "fn outline_styled(self, style: impl IntoProp<ShapeStyle>, stroke: StrokeStyle) -> Out",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            },
-            {
-              "name": "stroke",
-              "type": "StrokeStyle"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A styled outline drawn outside this view's bounds without shifting layout."
-        },
-        {
-          "name": "outline_styled_with",
-          "signature": "fn outline_styled_with(\n    self,\n    style: impl IntoProp<ShapeStyle>,\n    stroke: StrokeStyle,\n    options: impl FnOnce(OutlineOptions) -> OutlineOptions,\n) -> Out",
-          "params": [
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            },
-            {
-              "name": "stroke",
-              "type": "StrokeStyle"
-            },
-            {
-              "name": "options",
-              "type": "impl FnOnce(OutlineOptions) -> OutlineOptions"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "A styled outline configured with `options`:\n`.outline_styled(.accent, StrokeStyle::dashed(2.0, 6.0, 4.0), offset: 4)` in `elg!`."
-        },
-        {
-          "name": "border_edges",
-          "signature": "fn border_edges(\n    self,\n    edges: impl Into<Edges>,\n    style: impl IntoProp<ShapeStyle>,\n    width: impl IntoProp<BorderWidth>,\n) -> Out",
-          "params": [
-            {
-              "name": "edges",
-              "type": "impl Into<Edges>"
-            },
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            },
-            {
-              "name": "width",
-              "type": "impl IntoProp<BorderWidth>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Draws borders along the selected `edges` inside this view's bounds without overlapping at\ncorners. Supports solid colours, gradients, and `BorderWidth::Hairline` (1 physical pixel)."
-        },
-        {
-          "name": "hairline_border_edges",
-          "signature": "fn hairline_border_edges(\n    self,\n    edges: impl Into<Edges>,\n    style: impl IntoProp<ShapeStyle>,\n) -> Out",
-          "params": [
-            {
-              "name": "edges",
-              "type": "impl Into<Edges>"
-            },
-            {
-              "name": "style",
-              "type": "impl IntoProp<ShapeStyle>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Draws crisp 1-physical-pixel hairline borders along the selected `edges` inside this view's\nbounds."
         },
         {
           "name": "mask",
@@ -52823,46 +52600,24 @@
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Clips to a rounded rectangle with a uniform radius, per-corner `CornerRadii`, or a\nreactive prop producing either."
+          "docs": "Clips to a rounded rectangle with the same radius for every corner or one for each (`CornerRadii`)."
         },
         {
-          "name": "corner_radii",
-          "signature": "fn corner_radii(self, radii: impl IntoProp<CornerRadii>) -> Out",
+          "name": "corner_radius_with",
+          "signature": "fn corner_radius_with(\n    self,\n    radii: impl IntoProp<CornerRadii>,\n    options: impl FnOnce(CornerRadiusOptions) -> CornerRadiusOptions,\n) -> Out",
           "params": [
             {
               "name": "radii",
               "type": "impl IntoProp<CornerRadii>"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Clips to a rounded rectangle with per-corner radii (or a uniform radius / reactive prop)."
-        },
-        {
-          "name": "corner_radii_with",
-          "signature": "fn corner_radii_with(\n    self,\n    options: impl FnOnce(CornerRadiiOptions) -> CornerRadiiOptions,\n) -> Out",
-          "params": [
+            },
             {
               "name": "options",
-              "type": "impl FnOnce(CornerRadiiOptions) -> CornerRadiiOptions"
+              "type": "impl FnOnce(CornerRadiusOptions) -> CornerRadiusOptions"
             }
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Clips to a rounded rectangle with the corners that `options` round:\n`.corner_radii(top_left: 12, top_right: 12)`."
-        },
-        {
-          "name": "continuous_corner_radius",
-          "signature": "fn continuous_corner_radius(self, radius: impl Number) -> Out",
-          "params": [
-            {
-              "name": "radius",
-              "type": "impl Number"
-            }
-          ],
-          "returns": "Out",
-          "hasSelf": true,
-          "docs": "Clips to a rounded rectangle with continuous (squircle) corner smoothing."
+          "docs": "Clips to a rounded rectangle, with other radii for some corners or another curve, as `options` say:\n`.corner_radius(12, bottom: 0)` or `.corner_radius(12, style: .continuous)` in `elg!`."
         },
         {
           "name": "content_shape",
@@ -62571,24 +62326,7 @@
         },
         {
           "name": "with_query",
-          "signature": "pub fn with_query(self, key: impl Into<String>, value: impl Into<String>) -> Self",
-          "params": [
-            {
-              "name": "key",
-              "type": "impl Into<String>"
-            },
-            {
-              "name": "value",
-              "type": "impl Into<String>"
-            }
-          ],
-          "returns": "Self",
-          "hasSelf": true,
-          "docs": "Returns a copy with `key` set to a single `value` (replacing any prior occurrences of\n`key`)."
-        },
-        {
-          "name": "with_query_values",
-          "signature": "pub fn with_query_values<I, S>(self, key: impl Into<String>, values: I) -> Self\nwhere\n    I: IntoIterator<Item = S>,\n    S: Into<String>,",
+          "signature": "pub fn with_query(self, key: impl Into<String>, values: impl IntoQueryValues) -> Self",
           "params": [
             {
               "name": "key",
@@ -62596,12 +62334,12 @@
             },
             {
               "name": "values",
-              "type": "I"
+              "type": "impl IntoQueryValues"
             }
           ],
           "returns": "Self",
           "hasSelf": true,
-          "docs": "Returns a copy with all occurrences of `key` replaced by `values`."
+          "docs": "Returns a copy with `key` set to `values`: one, several, or none, which removes it. They take the place of what\n`key` was set to before."
         },
         {
           "name": "append_query",
@@ -64058,7 +63796,7 @@
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::View",
       "summary": "An immutable description of what to show.",
-      "docs": "An immutable description of what to show. Cheap to copy and to mount any number of times.\n\n# Finding View Modifiers\n\nThe modifiers are in families, each a trait (all re-exported in `eleganceui::prelude::*`). A `View` and the views\nof the framework have all of them; a `Component` has those that it derives, and\n`Placement`, which every view has. See `crate::ext`.\n\nControl-specific `.style(...)` methods live directly on each concrete control (for example\n`crate::Button::style`), while subtree-wide styling uses `crate::EnvironmentExt::control_style`.\n\n| What it is for | Modifiers | Trait |\n|---|---|---|\n| Padding, frames, safe areas, the size and geometry it has | `.padding`, `.frame`, `.container_relative_frame`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`, `.coordinate_space` | `crate::LayoutExt` |\n| Backgrounds, borders, clips, shadows, filters, transforms | `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.hairline_border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.rotation_effect`, `.scale_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted` | `crate::StyleExt` |\n| Fonts and typography | `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_spacing`, `.line_height`, `.line_limit`, `.tracking`, `.underline`, `.strikethrough`, `.text_shadow`, `.text_stroke` | `crate::TextExt` |\n| Pointer, keys, gestures, focus, drag and drop, selection | `.on_click`, `.on_double_click`, `.on_activate`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_scroll`, `.on_drag`, `.on_long_press`, `.on_magnify`, `.on_rotate`, `.disabled`, `.pointer_style`, `.window_drag_area`, `.focused`, `.focusable`, `.focus_scope`, `.focus_trap`, `.focus_visible`, `.focus_ring`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection` | `crate::EventExt` |\n| Overlays and menus | `.popover`, `.sheet`, `.alert`, `.tooltip`, `.menu`, `.context_menu`, `.floating`, `.floating_container` | `crate::OverlayExt` |\n| Animations and keyframes | `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry` | `crate::AnimationExt` |\n| Theme, tokens, control styles, links, environment | `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.reduced_motion`, `.layout_direction`, `.open_url_handler`, `.open_in_new_window_handler` | `crate::EnvironmentExt` |\n| What runs as it appears or changes, and tasks | `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id` | `crate::LifecycleExt` |\n| Accessibility and live regions | `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`, `.accessibility_hidden`, `.accessibility_action` | `crate::AccessibilityExt` |\n| Modifiers of your own | `.modifier`, `.modifiers`, `.apply`, `.layout_modifier`, `.decoration_modifier`, `.effect_modifier`, `.event_modifier` | `crate::ModifierExt` |\n| What it says to the view it is in, and its identity | `.grid_cell_columns`, `.grid_cell_alignment`, `.grid_column_alignment`, `.pane_size`, `.pane_visible`, `.scroll_target`, `.layout_value`, `.layout_priority`, `.z_index`, `.id`, `.transition` | `crate::Placement` |\n\nFor shapes (`crate::Shape` / `crate::IntoShape`), `.fill`, `.stroke`, `.stroke_border`, and\n`.trim` live on `crate::ShapeExt`.",
+      "docs": "An immutable description of what to show. Cheap to copy and to mount any number of times.\n\n# Finding View Modifiers\n\nThe modifiers are in families, each a trait (all re-exported in `eleganceui::prelude::*`). A `View` and the views\nof the framework have all of them; a `Component` has those that it derives, and\n`Placement`, which every view has. See `crate::ext`.\n\nControl-specific `.style(...)` methods live directly on each concrete control (for example\n`crate::Button::style`), while subtree-wide styling uses `crate::EnvironmentExt::control_style`.\n\n| What it is for | Modifiers | Trait |\n|---|---|---|\n| Padding, frames, safe areas, the size and geometry it has | `.padding`, `.frame`, `.container_relative_frame`, `.aspect_ratio`, `.safe_area_padding`, `.ignores_safe_area`, `.on_size_change`, `.on_geometry_change`, `.coordinate_space` | `crate::LayoutExt` |\n| Backgrounds, borders, clips, shadows, filters, transforms | `.background`, `.background_in`, `.background_view`, `.overlay`, `.border`, `.outline`, `.mask`, `.backdrop_blur`, `.opacity`, `.corner_radius`, `.clip_shape`, `.clipped`, `.shadow`, `.inner_shadow`, `.blur`, `.offset`, `.rotation_effect`, `.scale_effect`, `.blend_mode`, `.allows_hit_testing`, `.content_shape`, `.tint`, `.redacted` | `crate::StyleExt` |\n| Fonts and typography | `.font`, `.font_weight`, `.foreground_style`, `.italic`, `.monospaced_digits`, `.line_spacing`, `.line_height`, `.line_limit`, `.tracking`, `.underline`, `.strikethrough`, `.text_shadow`, `.text_stroke` | `crate::TextExt` |\n| Pointer, keys, gestures, focus, drag and drop, selection | `.on_click`, `.on_double_click`, `.on_activate`, `.on_hover_change`, `.hovered`, `.on_pointer`, `.on_key`, `.on_command`, `.on_scroll`, `.on_drag`, `.on_long_press`, `.on_magnify`, `.on_rotate`, `.disabled`, `.pointer_style`, `.window_drag_area`, `.focused`, `.focusable`, `.focus_scope`, `.focus_visible`, `.focus_ring`, `.draggable`, `.drop_destination`, `.on_drop`, `.selection` | `crate::EventExt` |\n| Overlays and menus | `.popover`, `.sheet`, `.alert`, `.tooltip`, `.menu`, `.context_menu`, `.floating`, `.floating_container` | `crate::OverlayExt` |\n| Animations and keyframes | `.animation`, `.animates_layout`, `.keyframe_animator`, `.matched_geometry` | `crate::AnimationExt` |\n| Theme, tokens, control styles, links, environment | `.control_style`, `.theme`, `.color_scheme`, `.tokens`, `.environment`, `.reduced_motion`, `.layout_direction`, `.open_url_handler`, `.open_in_new_window_handler` | `crate::EnvironmentExt` |\n| What runs as it appears or changes, and tasks | `.on_appear`, `.on_disappear`, `.on_change`, `.task`, `.task_id` | `crate::LifecycleExt` |\n| Accessibility and live regions | `.accessibility_label`, `.accessibility_value`, `.accessibility_hint`, `.accessibility_role`, `.accessibility_live_region`, `.accessibility_hidden`, `.accessibility_action` | `crate::AccessibilityExt` |\n| Modifiers of your own | `.modifier`, `.modifiers`, `.apply`, `.layout_modifier`, `.decoration_modifier`, `.effect_modifier`, `.event_modifier` | `crate::ModifierExt` |\n| What it says to the view it is in, and its identity | `.grid_cell_columns`, `.grid_cell_alignment`, `.grid_column_alignment`, `.pane_size`, `.pane_visible`, `.scroll_target`, `.layout_value`, `.layout_priority`, `.z_index`, `.id`, `.transition` | `crate::Placement` |\n\nFor shapes (`crate::Shape` / `crate::IntoShape`), `.fill`, `.stroke`, `.stroke_border`, and\n`.trim` live on `crate::ShapeExt`.",
       "declaration": "pub struct View { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -67512,100 +67250,12 @@
           "docs": "Says where text is being put, as a rectangle in points of the window's content and where the\ncursor is across it, for the system to show what it has for the input next to it."
         },
         {
-          "name": "set_clipboard_text",
-          "signature": "pub fn set_clipboard_text(&self, text: &str)",
-          "params": [
-            {
-              "name": "text",
-              "type": "&str"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Puts `text` on the system clipboard. Does nothing for a window that has closed; if the\nplatform cannot, a warning is logged."
-        },
-        {
-          "name": "clipboard_text",
-          "signature": "pub fn clipboard_text(&self) -> Option<String>",
+          "name": "clipboard",
+          "signature": "pub fn clipboard(&self) -> ClipboardHandle",
           "params": [],
-          "returns": "Option<String>",
+          "returns": "ClipboardHandle",
           "hasSelf": true,
-          "docs": "The text on the system clipboard. None for a window that has closed, where there is no\nclipboard or no text on it, or when the platform cannot read it, which logs a warning."
-        },
-        {
-          "name": "set_clipboard_html",
-          "signature": "pub fn set_clipboard_html(&self, html: &str, alt_text: Option<&str>)",
-          "params": [
-            {
-              "name": "html",
-              "type": "&str"
-            },
-            {
-              "name": "alt_text",
-              "type": "Option<&str>"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Puts `html` on the system clipboard, optionally alongside a plain-text fallback `alt_text`.\nDoes nothing for a window that has closed; logs a warning if unsupported or if writing fails."
-        },
-        {
-          "name": "clipboard_html",
-          "signature": "pub fn clipboard_html(&self) -> Option<String>",
-          "params": [],
-          "returns": "Option<String>",
-          "hasSelf": true,
-          "docs": "The HTML fragment on the system clipboard, if any."
-        },
-        {
-          "name": "set_clipboard_image",
-          "signature": "pub fn set_clipboard_image(&self, image: &ClipboardImage)",
-          "params": [
-            {
-              "name": "image",
-              "type": "&ClipboardImage"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Puts an RGBA `image` on the system clipboard. Does nothing for a window that has closed;\nlogs a warning if unsupported or if writing fails."
-        },
-        {
-          "name": "clipboard_image",
-          "signature": "pub fn clipboard_image(&self) -> Option<ClipboardImage>",
-          "params": [],
-          "returns": "Option<ClipboardImage>",
-          "hasSelf": true,
-          "docs": "The RGBA image on the system clipboard, if any."
-        },
-        {
-          "name": "set_clipboard_files",
-          "signature": "pub fn set_clipboard_files(&self, paths: &[PathBuf])",
-          "params": [
-            {
-              "name": "paths",
-              "type": "&[PathBuf]"
-            }
-          ],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Puts a list of file `paths` on the system clipboard. Does nothing for a window that has\nclosed; logs a warning if unsupported or if writing fails."
-        },
-        {
-          "name": "clipboard_files",
-          "signature": "pub fn clipboard_files(&self) -> Option<Vec<PathBuf>>",
-          "params": [],
-          "returns": "Option<Vec<PathBuf>>",
-          "hasSelf": true,
-          "docs": "The list of file paths on the system clipboard, if any."
-        },
-        {
-          "name": "clear_clipboard",
-          "signature": "pub fn clear_clipboard(&self)",
-          "params": [],
-          "returns": null,
-          "hasSelf": true,
-          "docs": "Clears the system clipboard. Does nothing for a window that has closed."
+          "docs": "The system clipboard, as views have it from `ClipboardKey`. It reads nothing and writes\nnowhere once the window has closed. What the platform cannot do logs a warning."
         },
         {
           "name": "on_presented",

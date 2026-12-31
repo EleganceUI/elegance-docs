@@ -1,6 +1,6 @@
 # Elegance UI: All View Modifiers
 
-> Complete index of all 249 chained view modifiers in `eleganceui::prelude::*`, by family.
+> Complete index of all 232 chained view modifiers in `eleganceui::prelude::*`, by family.
 > Built-in views have every family. A component has the families it derives (`#[derive(ViewExt)]` for all of them), and always `Placement`.
 
 ## Layout, Padding & Frames
@@ -68,19 +68,9 @@ Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows
   `fn blur(self, radius: impl IntoProp<f32>) -> Out`
 - **`.blur_with()`** (`StyleExt`): The same, with options on how the edges are blurred.
   `fn blur_with( self, radius: impl IntoProp<f32>, options: impl FnOnce(BlurOptions) -> BlurOptions, ) -> Out`
-- **`.border()`** (`StyleExt`): A line of width inside the edge of this view (logical points or BorderWidth::Hairline).
+- **`.border()`** (`StyleExt`): A line of width inside the edges of this view (logical points or BorderWidth::Hairline, which is one pixel).
   `fn border( self, style: impl IntoProp<ShapeStyle>, width: impl IntoProp<BorderWidth>, ) -> Out`
-- **`.border_edges()`** (`StyleExt`): Draws borders along the selected edges inside this view's bounds without overlapping at corners.
-  `fn border_edges( self, edges: impl Into<Edges>, style: impl IntoProp<ShapeStyle>, width: impl IntoProp<BorderWidth>, ) -> Out`
-- **`.border_in()`** (`StyleExt`): A line of width inside the edge of shape over this view (logical points or BorderWidth::Hairline).
-  `fn border_in( self, style: impl IntoProp<ShapeStyle>, width: impl IntoProp<BorderWidth>, shape: impl IntoShape, ) -> Out`
-- **`.border_styled()`** (`StyleExt`): A styled border (dashed, dotted, double, etc.) inside the edge of this view.
-  `fn border_styled(self, style: impl IntoProp<ShapeStyle>, stroke: StrokeStyle) -> Out`
-- **`.border_styled_in()`** (`StyleExt`): A styled border inside the edge of shape over this view.
-  `fn border_styled_in( self, style: impl IntoProp<ShapeStyle>, stroke: StrokeStyle, shape: impl IntoShape, ) -> Out`
-- **`.border_styled_with()`** (`StyleExt`): A styled border configured with options: .border_styled(.accent, StrokeStyle::dashed(2.0, 6.0, 4.0), corner_radius: 8) in elg!.
-  `fn border_styled_with( self, style: impl IntoProp<ShapeStyle>, stroke: StrokeStyle, options: impl FnOnce(BorderOptions) -> BorderOptions, ) -> Out`
-- **`.border_with()`** (`StyleExt`): A border configured with options: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0]) in elg!.
+- **`.border_with()`** (`StyleExt`): A border in a shape, along some edges, or in dashes, as options say: .border(.accent, 2, shape: RoundedRectangle(8), dash: [6.0, 4.0]) or .border(.outline, .hairline, edges: .bottom) in elg!.
   `fn border_with( self, style: impl IntoProp<ShapeStyle>, width: impl IntoProp<BorderWidth>, options: impl FnOnce(BorderOptions) -> BorderOptions, ) -> Out`
 - **`.brightness()`** (`StyleExt`): Adds amount to each colour: -1 is black, 0 unchanged, 1 white.
   `fn brightness(self, amount: impl IntoProp<f32>) -> Out`
@@ -100,26 +90,18 @@ Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows
   `fn compositing_group(self) -> Out`
 - **`.content_shape()`** (`StyleExt`): Takes hits where shape, which fills the view's bounds, is instead of where the content draws.
   `fn content_shape(self, shape: impl IntoShape) -> Out`
-- **`.continuous_corner_radius()`** (`StyleExt`): Clips to a rounded rectangle with continuous (squircle) corner smoothing.
-  `fn continuous_corner_radius(self, radius: impl Number) -> Out`
 - **`.contrast()`** (`StyleExt`): 0 is flat gray, 1 unchanged, more is more contrast.
   `fn contrast(self, amount: impl IntoProp<f32>) -> Out`
-- **`.corner_radii()`** (`StyleExt`): Clips to a rounded rectangle with per-corner radii (or a uniform radius / reactive prop).
-  `fn corner_radii(self, radii: impl IntoProp<CornerRadii>) -> Out`
-- **`.corner_radii_with()`** (`StyleExt`): Clips to a rounded rectangle with the corners that options round: .corner_radii(top_left: 12, top_right: 12).
-  `fn corner_radii_with( self, options: impl FnOnce(CornerRadiiOptions) -> CornerRadiiOptions, ) -> Out`
-- **`.corner_radius()`** (`StyleExt`): Clips to a rounded rectangle with a uniform radius, per-corner CornerRadii, or a reactive prop producing either.
+- **`.corner_radius()`** (`StyleExt`): Clips to a rounded rectangle with the same radius for every corner or one for each (CornerRadii).
   `fn corner_radius(self, radii: impl IntoProp<CornerRadii>) -> Out`
+- **`.corner_radius_with()`** (`StyleExt`): Clips to a rounded rectangle, with other radii for some corners or another curve, as options say: .corner_radius(12, bottom: 0) or .corner_radius(12, style: .continuous) in elg!.
+  `fn corner_radius_with( self, radii: impl IntoProp<CornerRadii>, options: impl FnOnce(CornerRadiusOptions) -> CornerRadiusOptions, ) -> Out`
 - **`.flip_horizontal()`** (`StyleExt`): Mirrors what the view draws horizontally about its centre.
   `fn flip_horizontal(self) -> Out`
 - **`.flip_vertical()`** (`StyleExt`): Mirrors what the view draws vertically about its centre.
   `fn flip_vertical(self) -> Out`
 - **`.grayscale()`** (`StyleExt`): 0 is unchanged, 1 fully gray.
   `fn grayscale(self, amount: impl IntoProp<f32>) -> Out`
-- **`.hairline_border()`** (`StyleExt`): A crisp 1-physical-pixel border inside the edge of this view.
-  `fn hairline_border(self, style: impl IntoProp<ShapeStyle>) -> Out`
-- **`.hairline_border_edges()`** (`StyleExt`): Draws crisp 1-physical-pixel hairline borders along the selected edges inside this view's bounds.
-  `fn hairline_border_edges( self, edges: impl Into<Edges>, style: impl IntoProp<ShapeStyle>, ) -> Out`
 - **`.hit_test_transformed()`** (`StyleExt`): Enables or disables transform-aware hit testing for transformed views in this subtree.
   `fn hit_test_transformed(self, enabled: impl IntoProp<bool>) -> Out`
 - **`.hue_rotation()`** (`StyleExt`): Turns each hue around the colour wheel by degrees.
@@ -142,10 +124,6 @@ Backgrounds, overlays, borders, masks, backdrop blur, opacity, clipping, shadows
   `fn opacity(self, opacity: impl IntoProp<f32>) -> Out`
 - **`.outline()`** (`StyleExt`): An outline of width drawn outside this view's bounds without shifting layout.
   `fn outline( self, style: impl IntoProp<ShapeStyle>, width: impl IntoProp<BorderWidth>, ) -> Out`
-- **`.outline_styled()`** (`StyleExt`): A styled outline drawn outside this view's bounds without shifting layout.
-  `fn outline_styled(self, style: impl IntoProp<ShapeStyle>, stroke: StrokeStyle) -> Out`
-- **`.outline_styled_with()`** (`StyleExt`): A styled outline configured with options: .outline_styled(.accent, StrokeStyle::dashed(2.0, 6.0, 4.0), offset: 4) in elg!.
-  `fn outline_styled_with( self, style: impl IntoProp<ShapeStyle>, stroke: StrokeStyle, options: impl FnOnce(OutlineOptions) -> OutlineOptions, ) -> Out`
 - **`.outline_with()`** (`StyleExt`): An outline configured with options: .outline(.accent, 2, offset: 4, corner_radius: 8) in elg!.
   `fn outline_with( self, style: impl IntoProp<ShapeStyle>, width: impl IntoProp<BorderWidth>, options: impl FnOnce(OutlineOptions) -> OutlineOptions, ) -> Out`
 - **`.overlay()`** (`StyleExt`): A view in front of this one, sized to it and centred.
@@ -268,12 +246,8 @@ Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and r
   `fn focus_ring_with(self, style: impl FnOnce(FocusRingStyle) -> FocusRingStyle) -> Out`
 - **`.focus_scope()`** (`EventExt`): Marks this view subtree as a focus scope: provides a FocusHandle via FocusScopeKey and restores previous focus on unmount if focus is inside the scope.
   `fn focus_scope(self) -> Out`
-- **`.focus_scope_with()`** (`EventExt`): Marks this view subtree as a focus scope with customized FocusScopeOptions.
+- **`.focus_scope_with()`** (`EventExt`): A focus scope as options say.
   `fn focus_scope_with( self, options: impl FnOnce(FocusScopeOptions) -> FocusScopeOptions, ) -> Out`
-- **`.focus_trap()`** (`EventExt`): Traps Tab / Shift+Tab traversal inside this view while active is true, moving focus into the subtree on activation and restoring previous focus on deactivation or dismissal.
-  `fn focus_trap(self, active: impl IntoProp<bool>) -> Out`
-- **`.focus_trap_with()`** (`EventExt`): Traps Tab / Shift+Tab traversal inside this view while active is true, with customized FocusTrapOptions.
-  `fn focus_trap_with( self, active: impl IntoProp<bool>, options: impl FnOnce(FocusTrapOptions) -> FocusTrapOptions, ) -> Out`
 - **`.focus_visible()`** (`EventExt`): Tracks whether keyboard focus is inside this view and should show a focus ring (true for Tab or programmatic keyboard focus, false for pointer clicks or when unfocused).
   `fn focus_visible(self, is_visible: impl IntoBinding<bool>) -> Out`
 - **`.focusable()`** (`EventExt`): Whether the view can take keyboard focus.
@@ -406,15 +380,7 @@ Implicit property animations, layout animations, keyframe timelines, and matched
   `fn animation( self, animation: impl Into<Animation>, watching: impl AnimationValue + Clone, ) -> Out`
 - **`.keyframe_animator()`** (`AnimationExt`): Plays timeline once on mount.
   `fn keyframe_animator(self, timeline: KeyframeTimeline) -> Out`
-- **`.keyframe_animator_on()`** (`AnimationExt`): Replays timeline from the start whenever trigger changes.
-  `fn keyframe_animator_on( self, timeline: KeyframeTimeline, trigger: impl AnimationValue + Clone, ) -> Out`
-- **`.keyframe_animator_on_with()`** (`AnimationExt`): Replays timeline from the start whenever trigger changes, with custom options.
-  `fn keyframe_animator_on_with( self, timeline: KeyframeTimeline, trigger: impl AnimationValue + Clone, options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions, ) -> Out`
-- **`.keyframe_animator_when()`** (`AnimationExt`): Plays timeline while active is true and resets to neutral when false.
-  `fn keyframe_animator_when( self, timeline: KeyframeTimeline, active: impl IntoProp<bool>, ) -> Out`
-- **`.keyframe_animator_when_with()`** (`AnimationExt`): Plays timeline while active is true with custom options.
-  `fn keyframe_animator_when_with( self, timeline: KeyframeTimeline, active: impl IntoProp<bool>, options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions, ) -> Out`
-- **`.keyframe_animator_with()`** (`AnimationExt`): Plays timeline on mount with custom KeyframeAnimatorOptions.
+- **`.keyframe_animator_with()`** (`AnimationExt`): Plays timeline when and as options say: on mount, each time a value changes (.keyframe_animator(shake, trigger: tries) in elg!), or for as long as something is so (.keyframe_animator(pulse, active: is_busy, repeating: true)).
   `fn keyframe_animator_with( self, timeline: KeyframeTimeline, options: impl FnOnce(KeyframeAnimatorOptions) -> KeyframeAnimatorOptions, ) -> Out`
 - **`.matched_geometry()`** (`AnimationExt`): Matches this view's geometry with other views sharing id in namespace using the default options (MatchedGeometryProperties::Frame, UnitPoint::CENTER, is_source: true).
   `fn matched_geometry( self, id: impl IntoProp<ItemKey>, namespace: impl Into<Namespace>, ) -> Out`

@@ -54,18 +54,18 @@ Use `.focus_ring(FocusRingStyle)` or `.focus_ring_with(|style| ...)` to adjust r
 
 When a dialog, command palette, or drawer opens, pressing `Tab` should cycle through the controls inside that overlay rather than leaking into dimmed views behind it. When the overlay closes, focus should return to the button that opened it.
 
-Elegance provides two container modifiers, both in `EventExt`:
+`.focus_scope()`, in `EventExt`, makes a container a focus scope: it can be driven with a `FocusHandle`, and focus goes back to where it was before if the container goes away while focus is inside. Its options make a modal of it:
 
-- **`.focus_scope()` / `.focus_scope_with(|o| ...)`** creates a named focus boundary that can be driven with a `FocusHandle` without necessarily trapping `Tab`.
-- **`.focus_trap(active)` / `.focus_trap_with(active, |o| ...)`** wraps `Tab` and `Shift+Tab` inside the container while `active` is `true`, and can automatically focus the first control on entry and restore previous focus on exit.
+- **`trap: open`** keeps `Tab` and `Shift+Tab` inside the container while `open` is `true`. Focus goes to the first control in it as that starts, and back to where it was when it ends.
+- **`auto_focus: false`** leaves focus where it is as the trap starts. `auto_focus: true` also takes it as a scope without a trap appears.
+- **`restore_focus: false`** leaves focus where it is at the end.
+- **`handle: handle`** connects a `FocusHandle` of yours.
 
 ```rust
 use eleganceui::prelude::*;
 
 #[component]
 fn RenameDialog(open: State<bool>, name: State<String>) -> impl IntoView {
-    let trap_handle = FocusHandle::new();
-
     elg! {
         VStack(alignment: .leading, spacing: 12) {
             Text("Rename Project").font(.headline)
@@ -82,25 +82,21 @@ fn RenameDialog(open: State<bool>, name: State<String>) -> impl IntoView {
         }
         .padding(20)
         .background_in(.surface, RoundedRectangle(12))
-        .focus_trap_with(open, move |opts| {
-            opts.auto_focus(true)
-                .restore_focus(true)
-                .handle(trap_handle.clone())
-        })
+        .focus_scope(trap: open)
         .on_key_press(Key::Escape, move || open.set(false))
     }
 }
 ```
 
 <Callout type="note" title="Built-in sheets and alerts trap focus automatically">
-  You do not need to add `.focus_trap` manually when using `.sheet(...)` or `.alert(...)` from [Popovers, Sheets, Alerts & Tooltips](../../controls/overlays-and-modals/). Those overlays manage focus trapping and restoration for you. Use `.focus_trap` when building custom inline modals, side drawers, or multi-step wizards.
+  You do not need to add `.focus_scope(trap: ..)` manually when using `.sheet(...)` or `.alert(...)` from [Popovers, Sheets, Alerts & Tooltips](../../controls/overlays-and-modals/). Those overlays manage focus trapping and restoration for you. Use it when building custom inline modals, side drawers, or multi-step wizards.
 </Callout>
 
 ## Programmatic Traversal with `FocusHandle` & `FocusKey`
 
 There are two ways to obtain a `FocusHandle`:
 
-1. **Scoped handle:** Create `let handle = FocusHandle::new();` and attach it to a container via `.focus_scope_with(|o| o.handle(handle.clone()))` or `.focus_trap_with(..., |o| o.handle(handle.clone()))`. Methods like `handle.focus_first()`, `handle.focus_last()`, and `handle.contains_focus()` then operate within that scope.
+1. **Scoped handle:** Create `let handle = FocusHandle::new();` and attach it to a container via `.focus_scope(handle: handle.clone())`. Methods like `handle.focus_first()`, `handle.focus_last()`, and `handle.contains_focus()` then operate within that scope.
 2. **Window-wide handle:** Read the active window's `FocusManager` from the environment with `Environment::<FocusKey>::new().get()` (`Option<FocusManager>`), and call `.handle()` or invoke manager methods directly (`focus_next()`, `focus_previous()`, `clear()`, `save()`, `restore(&saved)`).
 
 ```rust
@@ -195,6 +191,8 @@ fn ShareSnippet(code: String, status: State<String>) -> impl IntoView {
 }
 ```
 
+Outside of the views, such as in a menu action or a callback of the app, `window.clipboard()` on a `WindowHandle` gives you the same handle.
+
 ### Rich Formats: HTML, Images & File Paths
 
 Beyond plain text, `ClipboardHandle` supports three additional payload formats:
@@ -216,7 +214,7 @@ Beyond plain text, `ClipboardHandle` supports three additional payload formats:
 <TopicList
   heading="Focus & Clipboard APIs"
   items={[
-    { name: 'EventExt', kind: 'trait', summary: 'The family with .focused, .focus_scope, .focus_trap, .focus_visible, and .focus_ring.' },
+    { name: 'EventExt', kind: 'trait', summary: 'The family with .focused, .focus_scope, .focus_visible, and .focus_ring.' },
     { name: 'FocusHandle', kind: 'struct', summary: 'Programmatic focus traversal, containment queries, and save/restore.' },
     { name: 'FocusKey', kind: 'struct', summary: 'Environment key providing Option<FocusManager> for the active window.' },
     { name: 'FocusRingStyle', kind: 'struct', summary: 'Configures focus ring color, stroke width, offset, and corner radius.' },

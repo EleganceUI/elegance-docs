@@ -802,7 +802,7 @@ pub struct FocusRingKey;
 ## FocusScopeKey
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::FocusScopeKey;` | **Crate:** `elg-ui`
-- **Summary:** The nearest enclosing focus scope handle, set by .focus_scope(...) and .focus_trap(...).
+- **Summary:** The nearest enclosing focus scope handle, set by .focus_scope(...).
 
 ```rust
 pub struct FocusScopeKey;

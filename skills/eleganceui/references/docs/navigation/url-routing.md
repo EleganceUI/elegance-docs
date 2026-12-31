@@ -269,7 +269,15 @@ All of these are reactive inside closures, `Computed`, and effects:
 - **`nav.title()`:** The title of the current route, for a title bar of your own.
 - **`nav.query("q")` and `nav.query_all("tag")`:** The values of a query parameter.
 
-To change the query from a callback, use `nav.replace_query("q", "rust")`, `nav.replace_query_all("tag", ["ui", "gpu"])`, or `nav.remove_query("q")`. Their `push_` forms (`push_query`, `push_query_all`, `push_remove_query`) add a history entry, so that Back undoes the change.
+To change the query from a callback, use `nav.replace_query(key, values)`. It takes one value, several, or `None`, which removes the parameter:
+
+```rust
+nav.replace_query("sort", "date");
+nav.replace_query("tag", ["ui", "gpu"]);
+nav.replace_query("tag", None);
+```
+
+`nav.push_query(key, values)` does the same and adds a history entry, so that Back undoes the change.
 
 ### Bind Controls to the Query
 

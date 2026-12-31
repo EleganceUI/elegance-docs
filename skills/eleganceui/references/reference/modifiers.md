@@ -271,7 +271,7 @@ Clicks, hover state, pointer and keyboard handlers, gestures, focus scopes and r
 - **`.key_context()`** (`EventExt`): What the KeyContext of a binding knows the view by, with spaces between the words: Pane right.
   `fn key_context(self, words: impl IntoProp<String>) -> Out`
 - **`.on_activate()`** (`EventExt`): Runs action on a click, or on Space or Enter with focus, while the view is enabled.
-  `fn on_activate(self, action: impl FnMut() + 'static) -> Out`
+  `fn on_activate(self, action: impl FnMut(&PressEvent) + 'static) -> Out`
 - **`.on_click()`** (`EventExt`): Runs action when the left button is pressed and released inside the view.
   `fn on_click(self, action: impl FnMut(&ClickEvent) + 'static) -> Out`
 - **`.on_click_with()`** (`EventExt`): Runs action for the clicks that options say.

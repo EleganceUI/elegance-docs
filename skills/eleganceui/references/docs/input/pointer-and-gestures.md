@@ -12,7 +12,7 @@ Rather than wiring a single monolithic event loop, you attach the exact level of
 
 ## Clicks, Activation & Hover State
 
-For most custom interactive surfaces, prefer `.on_activate` over `.on_click`. When a view is focusable, `.on_activate` fires from primary mouse clicks, keyboard `Enter`/`Space`, and assistive technology press actions from one callback. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, modifier keys, right-click handling, or multi-click counts.
+For most custom interactive surfaces, prefer `.on_activate` over `.on_click`. When a view is focusable, `.on_activate` fires from primary mouse clicks, keyboard `Enter`/`Space`, and assistive technology press actions from one callback. The callback receives a `PressEvent` with the `source` of the press, its `modifiers`, and its `count`. Reach for `.on_click` or `.on_click_with` when you specifically need pointer coordinates, right-click handling, or a callback for a certain number of clicks.
 
 ```rust
 use eleganceui::prelude::*;
@@ -49,7 +49,7 @@ fn InteractiveCard(title: String, opened: State<bool>) -> impl IntoView {
             }
         })
         .on_double_click(move |_event| clicks.set(0))
-        .on_activate(move || opened.set(true))
+        .on_activate(move |_press| opened.set(true))
     }
 }
 ```
@@ -79,7 +79,7 @@ When hovering opens a rich preview or updates a chart crosshair, two specialized
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `.on_activate(cb)` | `impl FnMut()` | Unified activation callback triggered by primary click, Space/Enter when focused, or assistive technology press. |
+| `.on_activate(cb)` | `impl FnMut(&PressEvent)` | Unified activation callback triggered by primary click, Space/Enter when focused, or assistive technology press. PressEvent says which of these it was, with modifiers and count. |
 | `.on_click(cb) / .on_double_click(cb)` | `impl FnMut(&ClickEvent)` | Fires on primary click or double-click with local/window coordinates, PointerButton, Modifiers, and click_count. |
 | `.on_click_with(cb, opts)` | `impl FnMut(&ClickEvent), FnOnce(ClickOptions) -> ClickOptions` | Matches a specific pointer button or click count (for example middle-click or triple-click). |
 | `.hovered(binding) / .on_hover_change(cb) / .on_pointer_enter / .on_pointer_leave` | `impl IntoBinding<bool> / impl FnMut(bool) / impl FnMut()` | Keeps a boolean state synchronized with hover status, or runs callbacks on pointer enter and leave. |

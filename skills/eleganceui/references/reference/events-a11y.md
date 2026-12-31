@@ -1,7 +1,7 @@
 # Elegance API Reference: Events, Focus & Accessibility
 
 > Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
-> 89 public symbols.
+> 91 public symbols.
 
 ## AccessibilityAction
 
@@ -619,6 +619,7 @@ pub trait EventHandler
 - `fn text_input(&mut self, _event: &TextInputEvent) -> EventResult`
 - `fn secure_text_input(&self) -> bool` - Whether the text input of the platform is for a secret: no learning of what is typed, and no input method.
 - `fn text_input_area(&self) -> Option<(Rect, f32)>` - Where the text is put, as a rectangle in the window and where the caret is across it, for the input method to show what it has next to it.
+- `fn caret(&self) -> Option<Rect>` - Where the caret of a view for text is, in the space that the view is laid out in, once it is.
 - `fn hover_delay(&self) -> Option<HoverDelay>` - The delay of this handler alone; `None` uses the environment's.
 - `fn hover_ends_on_press(&self) -> bool` - Whether a press on the view ends its hover, also while it waits to be told of it: it is not hovered again before the pointer left.
 - `fn yields_double_click(&self) -> bool` - Whether the view leaves a second click to a handler of double clicks that is on nothing but this view.
@@ -1144,6 +1145,7 @@ pub struct KeyEvent {
     pub key: Key,
     pub modifiers: Modifiers,
     pub repeat: bool,
+    pub press_count: u32,
 }
 ```
 
@@ -1152,6 +1154,7 @@ pub struct KeyEvent {
 - `key: Key`
 - `modifiers: Modifiers`
 - `repeat: bool`: The system repeats the key that is held.
+- `press_count: u32`: How many presses of the key came one right after the other, up to this one: 2 for the second of two. What repeats a press, and its release, say the same. The window counts them as it gives the event to its views.
 
 **Methods:**
 - `pub fn new(kind: KeyKind, key: Key) -> Self`
@@ -1596,6 +1599,42 @@ pub enum PointerStyle {
 - `ResizeNwse`: The corners from the top left to the bottom right.
 - `ResizeNesw`: The corners from the top right to the bottom left.
 - `NotAllowed`
+
+## PressEvent
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::PressEvent;` | **Crate:** `elg-ui`
+- **Summary:** A press of a control, or of a view with on_activate, whatever it was made with.
+
+```rust
+pub struct PressEvent {
+    pub source: PressSource,
+    pub modifiers: Modifiers,
+    pub count: u32,
+}
+```
+
+**Fields:**
+- `source: PressSource`
+- `modifiers: Modifiers`
+- `count: u32`: How many presses came one right after the other from the same source, up to this one: 2 for the second click of a double click, and for an Enter that quickly follows another.
+
+## PressSource
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::PressSource;` | **Crate:** `elg-ui`
+- **Summary:** What a view was pressed with.
+
+```rust
+pub enum PressSource {
+    Pointer,
+    Key,
+    Accessibility,
+}
+```
+
+**Variants:**
+- `Pointer`: The mouse, a finger or a pen.
+- `Key`: A key, such as Space or Enter while the view had focus.
+- `Accessibility`: A screen reader, or another tool that uses the app for someone.
 
 ## primary_modifier
 

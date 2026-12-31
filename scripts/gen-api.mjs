@@ -697,7 +697,7 @@ function categorize(name, crateName, kind, importPath) {
   if (INTERNAL_NAMES.has(name)) return 'internals';
   if (crateName === 'elg_reactive' || STATE_NAMES.has(name)) return 'state';
   if (crateName === 'elg_animation' || ANIMATION_NAMES.has(name)) return 'animation';
-  if (EVENTS_A11Y_NAMES.has(name) || crateName === 'elg_platform' || name.includes('Event') || name.includes('Access') || name.includes('Focus') || name.includes('Pointer') || name.includes('Key') || name.includes('Gesture') || name.includes('Drag') || name.includes('Drop') || name.includes('Hover') || name.includes('Click')) {
+  if (EVENTS_A11Y_NAMES.has(name) || crateName === 'elg_platform' || name.includes('Event') || name.includes('Access') || name.includes('Focus') || name.includes('Pointer') || name.includes('Key') || name.includes('Gesture') || name.includes('Drag') || name.includes('Drop') || name.includes('Hover') || name.includes('Click') || name.startsWith('Press')) {
     if (!name.endsWith('Key')) return 'events-a11y';
   }
   if (crateName === 'elg_media' || TEXT_MEDIA_NAMES.has(name)) {

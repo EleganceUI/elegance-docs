@@ -76,7 +76,7 @@ Load only the specific guide(s) relevant to the current task:
 - **[Shapes, Paint & Geometry (77)](references/reference/paint-shapes.md):** Vector shapes, colors, gradients, blend modes, points, rectangles, alignments, and transforms.
 - **[Text, Fonts & Media (71)](references/reference/text-media.md):** Typography, icons, images, audio playback/recording, video players, cameras, and live video feeds.
 - **[Styles & Design Tokens (182)](references/reference/styles-tokens.md):** Semantic theme tokens, environment values, and customizable control style protocols.
-- **[Events, Focus & Accessibility (89)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
+- **[Events, Focus & Accessibility (91)](references/reference/events-a11y.md):** Pointer, keyboard, drag-and-drop, gesture events, focus management, and AccessKit accessibility specs.
 - **[App & Windows (21)](references/reference/app-windows.md):** Application lifecycle, window descriptors, error handling, and platform detection.
 - **[Files & Platform Services (21)](references/reference/desktop.md):** File and folder pickers and reading what was chosen, notifications, tray icons, taskbar/dock badges, and opening URLs.
 - **[Storage (31)](references/reference/storage.md):** Settings, session values, secrets, cookies, and databases that an app saves under its id.

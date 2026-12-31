@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T20:11:00.667Z",
-  "symbolCount": 953,
+  "generatedAt": "2026-12-31T13:02:23.267Z",
+  "symbolCount": 955,
   "categories": [
     {
       "id": "controls",
@@ -123,7 +123,7 @@
         "slug": "button",
         "kind": "struct",
         "summary": "A push button: a label that runs an action when it is clicked, or activated with Space or Enter while it has focus.",
-        "methodCount": 5
+        "methodCount": 6
       },
       {
         "name": "ButtonConfiguration",
@@ -1258,15 +1258,15 @@
         "name": "ScrollToOptions",
         "slug": "scrolltooptions",
         "kind": "struct",
-        "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.",
-        "methodCount": 2
+        "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to, or what ScrollView::reveal brings into sight.",
+        "methodCount": 3
       },
       {
         "name": "ScrollView",
         "slug": "scrollview",
         "kind": "struct",
         "summary": "Content that is shown through a window of its own, which is all the room that the scroll view is offered: the content has its ideal size along the axes that scroll, and what is offered across.",
-        "methodCount": 10
+        "methodCount": 11
       },
       {
         "name": "Section",
@@ -4621,7 +4621,7 @@
         "slug": "eventhandler",
         "kind": "trait",
         "summary": "Receives the events of one mounted view.",
-        "methodCount": 27
+        "methodCount": 28
       },
       {
         "name": "EventModifier",
@@ -4971,6 +4971,20 @@
         "slug": "pointerstyle",
         "kind": "enum",
         "summary": "The shape of the mouse pointer over a view.",
+        "methodCount": 0
+      },
+      {
+        "name": "PressEvent",
+        "slug": "pressevent",
+        "kind": "struct",
+        "summary": "A press of a control, or of a view with on_activate, whatever it was made with.",
+        "methodCount": 0
+      },
+      {
+        "name": "PressSource",
+        "slug": "presssource",
+        "kind": "enum",
+        "summary": "What a view was pressed with.",
         "methodCount": 0
       },
       {
@@ -12460,6 +12474,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "What it does when it is clicked."
+        },
+        {
+          "name": "on_press",
+          "signature": "pub fn on_press(self, action: impl FnMut(&PressEvent) + 'static) -> Self",
+          "params": [
+            {
+              "name": "action",
+              "type": "impl FnMut(&PressEvent) + 'static"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "What it does when it is clicked, told how it was: with the pointer or a key, with which modifiers, and how many\npresses came one right after the other. In place of `action`.\n\n```rust\n// Two quick presses do not also answer what the first one asked.\nButton::default().label(\"Delete\").on_press(|press| {\n    if press.count == 1 {\n        delete();\n    }\n})\n```"
         },
         {
           "name": "label",
@@ -22724,16 +22751,16 @@
         },
         {
           "name": "on_activate",
-          "signature": "fn on_activate(self, action: impl FnMut() + 'static) -> Out",
+          "signature": "fn on_activate(self, action: impl FnMut(&PressEvent) + 'static) -> Out",
           "params": [
             {
               "name": "action",
-              "type": "impl FnMut() + 'static"
+              "type": "impl FnMut(&PressEvent) + 'static"
             }
           ],
           "returns": "Out",
           "hasSelf": true,
-          "docs": "Runs `action` on a click, or on Space or Enter with focus, while the view is enabled."
+          "docs": "Runs `action` on a click, or on Space or Enter with focus, while the view is enabled. It is told which it was, and\nhow many presses came one right after the other."
         },
         {
           "name": "on_hover_change",
@@ -23436,6 +23463,14 @@
           "returns": "Option<(Rect, f32)>",
           "hasSelf": true,
           "docs": "Where the text is put, as a rectangle in the window and where the caret is across it, for\nthe input method to show what it has next to it."
+        },
+        {
+          "name": "caret",
+          "signature": "fn caret(&self) -> Option<Rect>",
+          "params": [],
+          "returns": "Option<Rect>",
+          "hasSelf": true,
+          "docs": "Where the caret of a view for text is, in the space that the view is laid out in, once it is."
         },
         {
           "name": "hover_delay",
@@ -32740,7 +32775,7 @@
       "importPath": "eleganceui::prelude::KeyEvent",
       "summary": "",
       "docs": "",
-      "declaration": "pub struct KeyEvent {\n    pub kind: KeyKind,\n    pub key: Key,\n    pub modifiers: Modifiers,\n    pub repeat: bool,\n}",
+      "declaration": "pub struct KeyEvent {\n    pub kind: KeyKind,\n    pub key: Key,\n    pub modifiers: Modifiers,\n    pub repeat: bool,\n    pub press_count: u32,\n}",
       "dslOverloads": [],
       "fields": [
         {
@@ -32762,6 +32797,11 @@
           "name": "repeat",
           "type": "bool",
           "docs": "The system repeats the key that is held."
+        },
+        {
+          "name": "press_count",
+          "type": "u32",
+          "docs": "How many presses of the key came one right after the other, up to this one: 2 for the second of two. What repeats\na press, and its release, say the same. The window counts them as it gives the event to its views."
         }
       ],
       "variants": [],
@@ -44982,6 +45022,82 @@
       "traits": []
     },
     {
+      "name": "PressEvent",
+      "slug": "pressevent",
+      "kind": "struct",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PressEvent",
+      "summary": "A press of a control, or of a view with on_activate, whatever it was made with.",
+      "docs": "A press of a control, or of a view with `on_activate`, whatever it was made with.",
+      "declaration": "pub struct PressEvent {\n    pub source: PressSource,\n    pub modifiers: Modifiers,\n    pub count: u32,\n}",
+      "dslOverloads": [],
+      "fields": [
+        {
+          "name": "source",
+          "type": "PressSource",
+          "docs": ""
+        },
+        {
+          "name": "modifiers",
+          "type": "Modifiers",
+          "docs": ""
+        },
+        {
+          "name": "count",
+          "type": "u32",
+          "docs": "How many presses came one right after the other from the same source, up to this one: 2 for the second click of a\ndouble click, and for an Enter that quickly follows another."
+        }
+      ],
+      "variants": [],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "name": "PressSource",
+      "slug": "presssource",
+      "kind": "enum",
+      "category": "events-a11y",
+      "crate": "elg-ui",
+      "importPath": "eleganceui::prelude::PressSource",
+      "summary": "What a view was pressed with.",
+      "docs": "What a view was pressed with.",
+      "declaration": "pub enum PressSource {\n    Pointer,\n    Key,\n    Accessibility,\n}",
+      "dslOverloads": [],
+      "fields": [],
+      "variants": [
+        {
+          "name": "Pointer",
+          "signature": "Pointer",
+          "docs": "The mouse, a finger or a pen."
+        },
+        {
+          "name": "Key",
+          "signature": "Key",
+          "docs": "A key, such as Space or Enter while the view had focus."
+        },
+        {
+          "name": "Accessibility",
+          "signature": "Accessibility",
+          "docs": "A screen reader, or another tool that uses the app for someone."
+        }
+      ],
+      "methods": [],
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "name": "primary_modifier",
       "slug": "primary-modifier",
       "kind": "fn",
@@ -49260,8 +49376,8 @@
       "category": "layout",
       "crate": "elg-ui",
       "importPath": "eleganceui::prelude::ScrollToOptions",
-      "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to.",
-      "docs": "Where in the view an item goes that `ScrollPosition::scroll_to_with` scrolls to.",
+      "summary": "Where in the view an item goes that ScrollPosition::scroll_to_with scrolls to, or what ScrollView::reveal brings into sight.",
+      "docs": "Where in the view an item goes that `ScrollPosition::scroll_to_with` scrolls to, or what `ScrollView::reveal`\nbrings into sight.",
       "declaration": "pub struct ScrollToOptions { /* private fields */ }",
       "dslOverloads": [],
       "fields": [],
@@ -49292,6 +49408,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "How much room is left between the item and the edge of the view that it goes to, such as for a header that\ncovers the edge. None by default, and 8 points with `ScrollAlignment::Nearest`."
+        },
+        {
+          "name": "if_hidden",
+          "signature": "pub fn if_hidden(self, if_hidden: bool) -> Self",
+          "params": [
+            {
+              "name": "if_hidden",
+              "type": "bool"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "With true, the view stays where it is while all of the item is in sight with its margin, or while an item that is\nlonger than the view fills it. `ScrollAlignment::Nearest` does so anyway."
         }
       ],
       "traits": [
@@ -49423,6 +49552,19 @@
           "returns": "Self",
           "hasSelf": true,
           "docs": "How the scroll view snaps its resting offset after wheel, trackpad, touch, or bar scrolling."
+        },
+        {
+          "name": "reveal",
+          "signature": "pub fn reveal(self, options: impl FnOnce(ScrollToOptions) -> ScrollToOptions) -> Self",
+          "params": [
+            {
+              "name": "options",
+              "type": "impl FnOnce(ScrollToOptions) -> ScrollToOptions"
+            }
+          ],
+          "returns": "Self",
+          "hasSelf": true,
+          "docs": "Where it brings what it scrolls to by itself: the caret as one types, what takes the focus, and the row that is\nselected with the keys. No further than it takes for that to be in sight by default.\n\n```rust\n// The line that one writes in stays in the middle.\nScrollView::new(page).reveal(|to| to.align(ScrollAlignment::Center))\n```"
         },
         {
           "name": "on_scroll_phase_change",

@@ -554,7 +554,8 @@ const CONTROL_NAMES = new Set([
   'WindowControls', 'MenuBar', 'MenuBarItem', 'MenuBarPlacement', 'MenuBarView', 'MenuRole',
   'MenuSource', 'MenuRequest', 'MenuItemShown', 'RangeThumb', 'SelectionController',
   'NumberInputConfiguration', 'RowConfiguration', 'menu_bar_view', 'find_menu_item',
-  'resolve_menus',
+  'resolve_menus', 'Date', 'Weekday', 'ParseDateError', 'DateValue', 'DateRange', 'DateBounds',
+  'DateBinding', 'DateRangeBinding', 'IntoDateBinding', 'IntoDateBounds', 'IntoDateRangeBinding',
   'NumberBinding', 'NumberRange', 'NumberRangeBinding', 'IntoNumberBinding', 'IntoNumberRangeBinding',
 ]);
 
@@ -686,6 +687,8 @@ function categorize(name, crateName, kind, importPath) {
   if (FILES_AND_PLATFORM_NAMES.has(name)) {
     return 'desktop';
   }
+  // The dates that a date picker edits, which are of the core crate.
+  if (crateName === 'elg_core' && CONTROL_NAMES.has(name)) return 'controls';
   if (APP_NAMES.has(name) || crateName === 'elg_app' || crateName === 'elg_core') {
     return 'app-windows';
   }

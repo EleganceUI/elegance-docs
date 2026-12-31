@@ -337,6 +337,18 @@ export const DOC_NAV: NavSection[] = [
         ],
       },
       {
+        title: 'Dates & Calendars',
+        slug: 'controls/dates',
+        kind: 'article',
+        articleKind: 'Guide',
+        symbols: [
+          { name: 'DatePicker', kind: 'struct' },
+          { name: 'DateRangePicker', kind: 'struct' },
+          { name: 'Date', kind: 'struct' },
+          { name: 'Weekday', kind: 'enum' },
+        ],
+      },
+      {
         title: 'Menus & Context Menus',
         slug: 'controls/menus',
         kind: 'article',

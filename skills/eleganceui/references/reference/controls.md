@@ -1,7 +1,7 @@
 # Elegance API Reference: Controls & Inputs
 
 > Interactive buttons, text fields, sliders, pickers, tabs, tables, menus, and progress indicators.
-> 80 public symbols.
+> 94 public symbols.
 
 ## AlertAction
 
@@ -239,6 +239,146 @@ pub struct ContextMenuOptions { /* private fields */ }
 - `pub fn follow<F: Fn() -> Option<Point> + 'static>( self, follow: impl Fn(Point) -> F + 'static, ) -> Self` - For a view that scrolls or zooms what is in it by itself, such as a canvas that the app draws: the menu goes where that goes. `follow` is given where the pointer opened the menu, from the top left corner of the view, and what it returns says where that is now, or `None` once it is gone, which closes the menu. It is asked in every frame while the menu is open, and must do nothing else.
 - `pub fn style(self, style: impl MenuStyle) -> Self` - Overrides the style of this context menu.
 
+## Date
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::Date;` | **Crate:** `elg-core`
+- **Summary:** A day of the Gregorian calendar, from the year 1 to 9999.
+
+```rust
+pub struct Date { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn new(year: i32, month: u32, day: u32) -> Option<Self>` - The day, with the month and the day counted from 1; none where there is no such day.
+- `pub fn today() -> Self` - The day it is where the user is, by the clock and the time zone of the system.
+- `pub fn year(self) -> i32`
+- `pub fn month(self) -> u32` - The month, where January is 1.
+- `pub fn day(self) -> u32` - The day of the month, from 1.
+- `pub fn month_name(self) -> &'static str` - The name of its month in English.
+- `pub fn weekday(self) -> Weekday`
+- `pub fn add_days(self, days: i32) -> Self` - The day that is `days` after this one, or before it where that is negative. It ends at `Date::MIN` and `Date::MAX`.
+- `pub fn add_months(self, months: i32) -> Self` - The same day `months` later, or earlier where that is negative. In a month that is shorter, it is the last day: a month after January 31 is February 28. It ends at `Date::MIN` and `Date::MAX`.
+- `pub fn days_since(self, other: Self) -> i32` - How many days it is after `other`, or before it where that is negative.
+- `pub fn start_of_month(self) -> Self` - The first day of its month.
+- `pub fn start_of_week(self, first: Weekday) -> Self` - The first day of its week, where weeks begin on `first`.
+
+## DateBinding
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DateBinding;` | **Crate:** `elg-ui`
+- **Summary:** The day that a control edits, whether there can be none or not.
+
+```rust
+pub struct DateBinding(/* private */);
+```
+
+## DateBounds
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DateBounds;` | **Crate:** `elg-ui`
+- **Summary:** The days that can be chosen, from the first to the last.
+
+```rust
+pub struct DateBounds(/* private */);
+```
+
+## DatePicker
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DatePicker;` | **Crate:** `elg-ui`
+- **Summary:** Chooses a day: DatePicker("Due", due) for a State<Date>, or a State<Option<Date>>, which can be cleared.
+- **`elg!` DSL:** `DatePicker(impl IntoDateBinding)`, `DatePicker(impl IntoLabel, impl IntoDateBinding)`
+
+```rust
+pub struct DatePicker(/* private */);
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, selection: impl IntoDateBinding) -> Self`
+- `pub fn unlabeled(selection: impl IntoDateBinding) -> Self`
+- `pub fn format(self, format: impl Fn(Date) -> String + 'static) -> Self` - How the day is written on the button: `30 Dec 2026` unless set.
+- `pub fn range(self, range: impl IntoDateBounds) -> Self` - The days that there are to choose from: a range such as `Date::today()..`, or a closure that returns one. All of them unless set.
+- `pub fn first_weekday(self, weekday: impl Into<Weekday>) -> Self` - The day that weeks begin on: Monday unless set.
+- `pub fn placeholder(self, placeholder: impl IntoProp<String>) -> Self` - What the button says where nothing is chosen.
+- `pub fn style(self, style: impl DatePickerStyle) -> Self` - Overrides the style of this picker.
+
+## DatePickerConfiguration
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DatePickerConfiguration;` | **Crate:** `elg-ui`
+- **Summary:** What a DatePickerStyle draws a DatePicker or a DateRangePicker from.
+
+```rust
+pub struct DatePickerConfiguration { /* private fields */ }
+```
+
+**Methods:**
+- `pub fn label(&self) -> Option<View>` - What the day is for, if it says so.
+- `pub fn date(&self) -> Option<Date>` - The day that is chosen, which is the first where it is a range. A tracked read.
+- `pub fn days(&self) -> Option<RangeInclusive<Date>>` - The days that are chosen, from the first to the last: just the one where it is not a range. A tracked read.
+- `pub fn text(&self) -> String` - What is chosen as text, or the placeholder where there is nothing. A tracked read.
+- `pub fn select(&self, date: Option<Date>)` - Chooses a day, or none, and closes the calendar if it is in a popover. A day that is not offered is left out, as is none where there has to be one. Where it is a range, the day is all of it.
+- `pub fn select_days(&self, days: RangeInclusive<Date>)` - Chooses the days from the first to the last, as `select` does one: `today.add_days(-6)..=today`. Where it is not a range, that is the first of them.
+- `pub fn offers(&self, date: Date) -> bool` - Whether the day can be chosen. A tracked read.
+- `pub fn is_optional(&self) -> bool` - Whether there can be nothing chosen, so that it can be cleared. A tracked read.
+- `pub fn is_range(&self) -> bool` - Whether it is a range of days that is chosen, as in a `DateRangePicker`. A tracked read.
+- `pub fn first_weekday(&self) -> Weekday` - The day that weeks begin on. A tracked read.
+- `pub fn is_open(&self) -> bool` - Whether the popover with the calendar is open. A tracked read.
+- `pub fn set_open(&self, open: bool)` - Opens or closes the popover with the calendar. It does not open while the picker is disabled.
+- `pub fn open_binding(&self) -> Binding<bool>` - Whether it is open, for the popover of a style of your own.
+- `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+- `pub fn calendar(&self) -> View` - The month with the day that is chosen, to choose one from. The arrow keys go from day to day, Page Up and Page Down from month to month, and with Shift from year to year.
+
+## DateRange
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::DateRange;` | **Crate:** `elg-ui`
+- **Summary:** What a DateRangePicker can edit: the first and the last day as a RangeInclusive or a pair, or an Option of them, which can be cleared.
+
+```rust
+pub trait DateRange: Clone + 'static
+```
+
+**Methods:**
+- `fn ends(&self) -> Option<(Date, Date)>` - The first and the last day.
+- `fn from_ends(ends: Option<(Date, Date)>) -> Option<Self>` - What holds these days, if it can.
+
+## DateRangeBinding
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DateRangeBinding;` | **Crate:** `elg-ui`
+- **Summary:** The first and the last day that a control edits, whether there can be none or not.
+
+```rust
+pub struct DateRangeBinding(/* private */);
+```
+
+## DateRangePicker
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::DateRangePicker;` | **Crate:** `elg-ui`
+- **Summary:** Chooses a range of days by its first and its last: DateRangePicker("Stay", stay) for a State<RangeInclusive<Date>> or a State<(Date, Date)>, or for a state of an Option of them, which can be cleared.
+- **`elg!` DSL:** `DateRangePicker(impl IntoDateRangeBinding)`, `DateRangePicker(impl IntoLabel, impl IntoDateRangeBinding)`
+
+```rust
+pub struct DateRangePicker(/* private */);
+```
+
+**Methods:**
+- `pub fn new(label: impl IntoLabel, selection: impl IntoDateRangeBinding) -> Self`
+- `pub fn unlabeled(selection: impl IntoDateRangeBinding) -> Self`
+- `pub fn format(self, format: impl Fn(Date, Date) -> String + 'static) -> Self` - How the first and the last day are written on the button: `24 – 30 Dec 2026` unless set.
+- `pub fn range(self, range: impl IntoDateBounds) -> Self` - The days that there are to choose from: a range such as `Date::today()..`, or a closure that returns one. All of them unless set.
+- `pub fn first_weekday(self, weekday: impl Into<Weekday>) -> Self` - The day that weeks begin on: Monday unless set.
+- `pub fn placeholder(self, placeholder: impl IntoProp<String>) -> Self` - What the button says where nothing is chosen.
+- `pub fn style(self, style: impl DatePickerStyle) -> Self` - Overrides the style of this picker.
+
+## DateValue
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::DateValue;` | **Crate:** `elg-ui`
+- **Summary:** What a DatePicker can edit: a Date, or an Option of one, which can be cleared.
+
+```rust
+pub trait DateValue: Clone + 'static
+```
+
+**Methods:**
+- `fn date(&self) -> Option<Date>`
+- `fn from_date(date: Option<Date>) -> Option<Self>` - What holds this day, if it can.
+
 ## DeepLinkChannel
 
 - **Kind:** `struct` | **Import:** `use eleganceui::prelude::DeepLinkChannel;` | **Crate:** `elg-ui`
@@ -285,6 +425,42 @@ pub struct DisclosureGroupConfiguration { /* private fields */ }
 - `pub fn is_expanded(&self) -> bool` - Whether the group is currently expanded. A tracked read.
 - `pub fn toggle(&self)` - Flips the expansion state inside the style's animation.
 - `pub fn is_enabled(&self) -> bool` - False inside `.disabled(true)`. A tracked read.
+
+## IntoDateBinding
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoDateBinding;` | **Crate:** `elg-ui`
+- **Summary:** What a DatePicker takes: a state or a binding of a Date or an Option<Date>, or a computed one or a closure, which it only shows.
+
+```rust
+pub trait IntoDateBinding
+```
+
+**Methods:**
+- `fn into_date_binding(self) -> DateBinding`
+
+## IntoDateBounds
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoDateBounds;` | **Crate:** `elg-ui`
+- **Summary:** What can say which days a DatePicker or a DateRangePicker offers: a range of dates such as today.., or a closure that returns one and follows the state it reads.
+
+```rust
+pub trait IntoDateBounds
+```
+
+**Methods:**
+- `fn into_date_bounds(self) -> DateBounds`
+
+## IntoDateRangeBinding
+
+- **Kind:** `trait` | **Import:** `use eleganceui::prelude::IntoDateRangeBinding;` | **Crate:** `elg-ui`
+- **Summary:** What a DateRangePicker takes: a state or a binding of a DateRange, such as State<Option<RangeInclusive<Date>>>, or a computed one or a closure, which it only shows.
+
+```rust
+pub trait IntoDateRangeBinding
+```
+
+**Methods:**
+- `fn into_date_range_binding(self) -> DateRangeBinding`
 
 ## IntoNumberBinding
 
@@ -795,6 +971,15 @@ pub trait NumberRange: Clone + 'static
 
 ```rust
 pub struct NumberRangeBinding { /* private fields */ }
+```
+
+## ParseDateError
+
+- **Kind:** `struct` | **Import:** `use eleganceui::prelude::ParseDateError;` | **Crate:** `elg-core`
+- **Summary:** A text that is not a day as Date writes it.
+
+```rust
+pub struct ParseDateError;
 ```
 
 ## Picker
@@ -1540,6 +1725,36 @@ pub struct TooltipOptions {
 - `pub fn motion(self, motion: PopupMotion) -> Self` - What it does as it comes and goes.
 - `pub fn delay(self, seconds: f64) -> Self` - How long the pointer rests on the view before the tooltip shows, in seconds.
 - `pub fn style(self, style: impl TooltipStyle) -> Self` - Overrides the style of this tooltip.
+
+## Weekday
+
+- **Kind:** `enum` | **Import:** `use eleganceui::prelude::Weekday;` | **Crate:** `elg-core`
+- **Summary:** A day of the week.
+
+```rust
+pub enum Weekday {
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday,
+    Sunday,
+}
+```
+
+**Variants:**
+- `Monday`
+- `Tuesday`
+- `Wednesday`
+- `Thursday`
+- `Friday`
+- `Saturday`
+- `Sunday`
+
+**Methods:**
+- `pub fn name(self) -> &'static str` - Its name in English.
+- `pub fn add_days(self, days: i32) -> Self` - The day of the week that is `days` after this one, or before it where that is negative.
 
 ## WindowControls
 
